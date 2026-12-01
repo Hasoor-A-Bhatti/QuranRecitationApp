@@ -1,0 +1,2180 @@
+{
+  "id": "069",
+  "number": 69,
+  "slug": "069-al-haqqah",
+  "name": "Al-Haqqah",
+  "arabicName": "الحاقة",
+  "englishTitle": "The Reality",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 53,
+  "totalDurationSeconds": 407.982,
+  "totalDurationFormatted": "6:48",
+  "totalSizeBytes": 6611716,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 69,
+      "ayah": 1,
+      "verseKey": "69:1",
+      "title": "Al-Haqqah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          654
+        ],
+        [
+          2,
+          654,
+          1589
+        ],
+        [
+          3,
+          1589,
+          2822
+        ],
+        [
+          4,
+          2822,
+          6588
+        ]
+      ],
+      "filename": "069000.mp3",
+      "path": "audio/albums/069-al-haqqah/069000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069000.mp3",
+      "sizeBytes": 165638,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 69,
+      "ayah": 2,
+      "verseKey": "69:2",
+      "title": "Al-Haqqah — Verse 2",
+      "arabicText": "ٱلْحَآقَّةُ",
+      "segments": [
+        [
+          1,
+          0,
+          5125
+        ]
+      ],
+      "filename": "069001.mp3",
+      "path": "audio/albums/069-al-haqqah/069001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069001.mp3",
+      "sizeBytes": 83718,
+      "durationSeconds": 5.198,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 69,
+      "ayah": 3,
+      "verseKey": "69:3",
+      "title": "Al-Haqqah — Verse 3",
+      "arabicText": "مَا ٱلْحَآقَّةُ",
+      "segments": [
+        [
+          1,
+          0,
+          205
+        ],
+        [
+          2,
+          205,
+          5440
+        ]
+      ],
+      "filename": "069002.mp3",
+      "path": "audio/albums/069-al-haqqah/069002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069002.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 69,
+      "ayah": 4,
+      "verseKey": "69:4",
+      "title": "Al-Haqqah — Verse 4",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا ٱلْحَآقَّةُ",
+      "segments": [
+        [
+          1,
+          0,
+          2435
+        ],
+        [
+          2,
+          2435,
+          3595
+        ],
+        [
+          3,
+          3595,
+          3775
+        ],
+        [
+          4,
+          3775,
+          8230
+        ]
+      ],
+      "filename": "069003.mp3",
+      "path": "audio/albums/069-al-haqqah/069003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069003.mp3",
+      "sizeBytes": 134709,
+      "durationSeconds": 8.385,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 69,
+      "ayah": 5,
+      "verseKey": "69:5",
+      "title": "Al-Haqqah — Verse 5",
+      "arabicText": "كَذَّبَتْ ثَمُودُ وَعَادٌۢ بِٱلْقَارِعَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          1945
+        ],
+        [
+          3,
+          1945,
+          3954
+        ],
+        [
+          4,
+          3955,
+          6200
+        ]
+      ],
+      "filename": "069004.mp3",
+      "path": "audio/albums/069-al-haqqah/069004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069004.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 69,
+      "ayah": 6,
+      "verseKey": "69:6",
+      "title": "Al-Haqqah — Verse 6",
+      "arabicText": "فَأَمَّا ثَمُودُ فَأُهْلِكُوا۟ بِٱلطَّاغِيَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1765
+        ],
+        [
+          2,
+          1765,
+          2685
+        ],
+        [
+          3,
+          2685,
+          4065
+        ],
+        [
+          4,
+          4065,
+          6250
+        ]
+      ],
+      "filename": "069005.mp3",
+      "path": "audio/albums/069-al-haqqah/069005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069005.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 69,
+      "ayah": 7,
+      "verseKey": "69:7",
+      "title": "Al-Haqqah — Verse 7",
+      "arabicText": "وَأَمَّا عَادٌۭ فَأُهْلِكُوا۟ بِرِيحٍۢ صَرْصَرٍ عَاتِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          3165
+        ],
+        [
+          3,
+          3165,
+          4565
+        ],
+        [
+          4,
+          4565,
+          6155
+        ],
+        [
+          5,
+          6155,
+          7495
+        ],
+        [
+          6,
+          7495,
+          9550
+        ]
+      ],
+      "filename": "069006.mp3",
+      "path": "audio/albums/069-al-haqqah/069006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069006.mp3",
+      "sizeBytes": 155189,
+      "durationSeconds": 9.665,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 69,
+      "ayah": 8,
+      "verseKey": "69:8",
+      "title": "Al-Haqqah — Verse 8",
+      "arabicText": "سَخَّرَهَا عَلَيْهِمْ سَبْعَ لَيَالٍۢ وَثَمَٰنِيَةَ أَيَّامٍ حُسُومًۭا فَتَرَى ٱلْقَوْمَ فِيهَا صَرْعَىٰ كَأَنَّهُمْ أَعْجَازُ نَخْلٍ خَاوِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3195
+        ],
+        [
+          4,
+          3195,
+          5215
+        ],
+        [
+          5,
+          5215,
+          6795
+        ],
+        [
+          6,
+          6795,
+          8065
+        ],
+        [
+          7,
+          8065,
+          10175
+        ],
+        [
+          8,
+          10175,
+          10735
+        ],
+        [
+          9,
+          10735,
+          11695
+        ],
+        [
+          10,
+          11695,
+          12615
+        ],
+        [
+          11,
+          12615,
+          13565
+        ],
+        [
+          12,
+          13565,
+          15545
+        ],
+        [
+          13,
+          15545,
+          16655
+        ],
+        [
+          14,
+          16655,
+          17545
+        ],
+        [
+          15,
+          17545,
+          19290
+        ]
+      ],
+      "filename": "069007.mp3",
+      "path": "audio/albums/069-al-haqqah/069007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069007.mp3",
+      "sizeBytes": 311506,
+      "durationSeconds": 19.435,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 69,
+      "ayah": 9,
+      "verseKey": "69:9",
+      "title": "Al-Haqqah — Verse 9",
+      "arabicText": "فَهَلْ تَرَىٰ لَهُم مِّنۢ بَاقِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1305
+        ],
+        [
+          3,
+          1305,
+          1935
+        ],
+        [
+          4,
+          1935,
+          3715
+        ],
+        [
+          5,
+          3715,
+          5510
+        ]
+      ],
+      "filename": "069008.mp3",
+      "path": "audio/albums/069-al-haqqah/069008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069008.mp3",
+      "sizeBytes": 91242,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 69,
+      "ayah": 10,
+      "verseKey": "69:10",
+      "title": "Al-Haqqah — Verse 10",
+      "arabicText": "وَجَآءَ فِرْعَوْنُ وَمَن قَبْلَهُۥ وَٱلْمُؤْتَفِكَٰتُ بِٱلْخَاطِئَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          2375
+        ],
+        [
+          2,
+          2375,
+          3595
+        ],
+        [
+          3,
+          3595,
+          4965
+        ],
+        [
+          4,
+          4965,
+          6145
+        ],
+        [
+          5,
+          6145,
+          8165
+        ],
+        [
+          6,
+          8165,
+          10240
+        ]
+      ],
+      "filename": "069009.mp3",
+      "path": "audio/albums/069-al-haqqah/069009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069009.mp3",
+      "sizeBytes": 166892,
+      "durationSeconds": 10.397,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 69,
+      "ayah": 11,
+      "verseKey": "69:11",
+      "title": "Al-Haqqah — Verse 11",
+      "arabicText": "فَعَصَوْا۟ رَسُولَ رَبِّهِمْ فَأَخَذَهُمْ أَخْذَةًۭ رَّابِيَةً",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1845
+        ],
+        [
+          3,
+          1845,
+          2875
+        ],
+        [
+          4,
+          2875,
+          4145
+        ],
+        [
+          5,
+          4145,
+          5125
+        ],
+        [
+          6,
+          5125,
+          7150
+        ]
+      ],
+      "filename": "069010.mp3",
+      "path": "audio/albums/069-al-haqqah/069010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069010.mp3",
+      "sizeBytes": 117155,
+      "durationSeconds": 7.288,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 69,
+      "ayah": 12,
+      "verseKey": "69:12",
+      "title": "Al-Haqqah — Verse 12",
+      "arabicText": "إِنَّا لَمَّا طَغَا ٱلْمَآءُ حَمَلْنَٰكُمْ فِى ٱلْجَارِيَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          3015
+        ],
+        [
+          3,
+          3015,
+          3475
+        ],
+        [
+          4,
+          3475,
+          5874
+        ],
+        [
+          5,
+          5875,
+          7455
+        ],
+        [
+          6,
+          7455,
+          7675
+        ],
+        [
+          7,
+          7675,
+          9480
+        ]
+      ],
+      "filename": "069011.mp3",
+      "path": "audio/albums/069-al-haqqah/069011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069011.mp3",
+      "sizeBytes": 153936,
+      "durationSeconds": 9.587,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 69,
+      "ayah": 13,
+      "verseKey": "69:13",
+      "title": "Al-Haqqah — Verse 13",
+      "arabicText": "لِنَجْعَلَهَا لَكُمْ تَذْكِرَةًۭ وَتَعِيَهَآ أُذُنٌۭ وَٰعِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1605
+        ],
+        [
+          2,
+          1605,
+          2195
+        ],
+        [
+          3,
+          2195,
+          4245
+        ],
+        [
+          4,
+          4245,
+          7584
+        ],
+        [
+          5,
+          7585,
+          8625
+        ],
+        [
+          6,
+          8625,
+          11110
+        ]
+      ],
+      "filename": "069012.mp3",
+      "path": "audio/albums/069-al-haqqah/069012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069012.mp3",
+      "sizeBytes": 180267,
+      "durationSeconds": 11.233,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 69,
+      "ayah": 14,
+      "verseKey": "69:14",
+      "title": "Al-Haqqah — Verse 14",
+      "arabicText": "فَإِذَا نُفِخَ فِى ٱلصُّورِ نَفْخَةٌۭ وَٰحِدَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1505
+        ],
+        [
+          3,
+          1505,
+          1705
+        ],
+        [
+          4,
+          1705,
+          2655
+        ],
+        [
+          5,
+          2655,
+          4875
+        ],
+        [
+          6,
+          4875,
+          6430
+        ]
+      ],
+      "filename": "069013.mp3",
+      "path": "audio/albums/069-al-haqqah/069013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069013.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 69,
+      "ayah": 15,
+      "verseKey": "69:15",
+      "title": "Al-Haqqah — Verse 15",
+      "arabicText": "وَحُمِلَتِ ٱلْأَرْضُ وَٱلْجِبَالُ فَدُكَّتَا دَكَّةًۭ وَٰحِدَةًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2045
+        ],
+        [
+          3,
+          2045,
+          3275
+        ],
+        [
+          4,
+          3275,
+          4645
+        ],
+        [
+          5,
+          4645,
+          5695
+        ],
+        [
+          6,
+          5695,
+          8420
+        ]
+      ],
+      "filename": "069014.mp3",
+      "path": "audio/albums/069-al-haqqah/069014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069014.mp3",
+      "sizeBytes": 137635,
+      "durationSeconds": 8.568,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 69,
+      "ayah": 16,
+      "verseKey": "69:16",
+      "title": "Al-Haqqah — Verse 16",
+      "arabicText": "فَيَوْمَئِذٍۢ وَقَعَتِ ٱلْوَاقِعَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          1595
+        ],
+        [
+          2,
+          1595,
+          3265
+        ],
+        [
+          3,
+          3265,
+          5150
+        ]
+      ],
+      "filename": "069015.mp3",
+      "path": "audio/albums/069-al-haqqah/069015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069015.mp3",
+      "sizeBytes": 85390,
+      "durationSeconds": 5.303,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 69,
+      "ayah": 17,
+      "verseKey": "69:17",
+      "title": "Al-Haqqah — Verse 17",
+      "arabicText": "وَٱنشَقَّتِ ٱلسَّمَآءُ فَهِىَ يَوْمَئِذٍۢ وَاهِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1985
+        ],
+        [
+          2,
+          1985,
+          4455
+        ],
+        [
+          3,
+          4455,
+          5125
+        ],
+        [
+          4,
+          5125,
+          6435
+        ],
+        [
+          5,
+          6435,
+          8910
+        ]
+      ],
+      "filename": "069016.mp3",
+      "path": "audio/albums/069-al-haqqah/069016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069016.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 69,
+      "ayah": 18,
+      "verseKey": "69:18",
+      "title": "Al-Haqqah — Verse 18",
+      "arabicText": "وَٱلْمَلَكُ عَلَىٰٓ أَرْجَآئِهَا ۚ وَيَحْمِلُ عَرْشَ رَبِّكَ فَوْقَهُمْ يَوْمَئِذٍۢ ثَمَٰنِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          3125
+        ],
+        [
+          3,
+          3125,
+          6270
+        ],
+        [
+          4,
+          6270,
+          7895
+        ],
+        [
+          5,
+          7895,
+          8871
+        ],
+        [
+          6,
+          8871,
+          9846
+        ],
+        [
+          7,
+          9846,
+          11471
+        ],
+        [
+          8,
+          11471,
+          13097
+        ],
+        [
+          9,
+          13097,
+          14722
+        ]
+      ],
+      "filename": "069017.mp3",
+      "path": "audio/albums/069-al-haqqah/069017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069017.mp3",
+      "sizeBytes": 243379,
+      "durationSeconds": 15.177,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 69,
+      "ayah": 19,
+      "verseKey": "69:19",
+      "title": "Al-Haqqah — Verse 19",
+      "arabicText": "يَوْمَئِذٍۢ تُعْرَضُونَ لَا تَخْفَىٰ مِنكُمْ خَافِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "filename": "069018.mp3",
+      "path": "audio/albums/069-al-haqqah/069018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069018.mp3",
+      "sizeBytes": 135963,
+      "durationSeconds": 8.464,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 69,
+      "ayah": 20,
+      "verseKey": "69:20",
+      "title": "Al-Haqqah — Verse 20",
+      "arabicText": "فَأَمَّا مَنْ أُوتِىَ كِتَٰبَهُۥ بِيَمِينِهِۦ فَيَقُولُ هَآؤُمُ ٱقْرَءُوا۟ كِتَٰبِيَهْ",
+      "segments": [
+        [
+          1,
+          0,
+          2055
+        ],
+        [
+          2,
+          2055,
+          2345
+        ],
+        [
+          3,
+          2345,
+          3315
+        ],
+        [
+          4,
+          3315,
+          4645
+        ],
+        [
+          5,
+          4645,
+          6185
+        ],
+        [
+          6,
+          6185,
+          7295
+        ],
+        [
+          7,
+          7295,
+          9435
+        ],
+        [
+          8,
+          9435,
+          10355
+        ],
+        [
+          9,
+          10355,
+          12380
+        ]
+      ],
+      "filename": "069019.mp3",
+      "path": "audio/albums/069-al-haqqah/069019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069019.mp3",
+      "sizeBytes": 200747,
+      "durationSeconds": 12.513,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 69,
+      "ayah": 21,
+      "verseKey": "69:21",
+      "title": "Al-Haqqah — Verse 21",
+      "arabicText": "إِنِّى ظَنَنتُ أَنِّى مُلَٰقٍ حِسَابِيَهْ",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          3185
+        ],
+        [
+          3,
+          3185,
+          4675
+        ],
+        [
+          4,
+          4675,
+          5775
+        ],
+        [
+          5,
+          5775,
+          7700
+        ]
+      ],
+      "filename": "069020.mp3",
+      "path": "audio/albums/069-al-haqqah/069020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069020.mp3",
+      "sizeBytes": 125932,
+      "durationSeconds": 7.837,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 69,
+      "ayah": 22,
+      "verseKey": "69:22",
+      "title": "Al-Haqqah — Verse 22",
+      "arabicText": "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          1055
+        ],
+        [
+          3,
+          1055,
+          2035
+        ],
+        [
+          4,
+          2035,
+          3760
+        ]
+      ],
+      "filename": "069021.mp3",
+      "path": "audio/albums/069-al-haqqah/069021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069021.mp3",
+      "sizeBytes": 62820,
+      "durationSeconds": 3.892,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 69,
+      "ayah": 23,
+      "verseKey": "69:23",
+      "title": "Al-Haqqah — Verse 23",
+      "arabicText": "فِى جَنَّةٍ عَالِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          2344
+        ],
+        [
+          3,
+          2345,
+          3960
+        ]
+      ],
+      "filename": "069022.mp3",
+      "path": "audio/albums/069-al-haqqah/069022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069022.mp3",
+      "sizeBytes": 65328,
+      "durationSeconds": 4.049,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 69,
+      "ayah": 24,
+      "verseKey": "69:24",
+      "title": "Al-Haqqah — Verse 24",
+      "arabicText": "قُطُوفُهَا دَانِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          3040
+        ]
+      ],
+      "filename": "069023.mp3",
+      "path": "audio/albums/069-al-haqqah/069023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069023.mp3",
+      "sizeBytes": 50700,
+      "durationSeconds": 3.135,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 69,
+      "ayah": 25,
+      "verseKey": "69:25",
+      "title": "Al-Haqqah — Verse 25",
+      "arabicText": "كُلُوا۟ وَٱشْرَبُوا۟ هَنِيٓـًٔۢا بِمَآ أَسْلَفْتُمْ فِى ٱلْأَيَّامِ ٱلْخَالِيَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1685
+        ],
+        [
+          3,
+          1685,
+          4405
+        ],
+        [
+          4,
+          4405,
+          6685
+        ],
+        [
+          5,
+          6685,
+          8015
+        ],
+        [
+          6,
+          8015,
+          8235
+        ],
+        [
+          7,
+          8235,
+          9495
+        ],
+        [
+          8,
+          9495,
+          11570
+        ]
+      ],
+      "filename": "069024.mp3",
+      "path": "audio/albums/069-al-haqqah/069024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069024.mp3",
+      "sizeBytes": 187790,
+      "durationSeconds": 11.703,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 69,
+      "ayah": 26,
+      "verseKey": "69:26",
+      "title": "Al-Haqqah — Verse 26",
+      "arabicText": "وَأَمَّا مَنْ أُوتِىَ كِتَٰبَهُۥ بِشِمَالِهِۦ فَيَقُولُ يَٰلَيْتَنِى لَمْ أُوتَ كِتَٰبِيَهْ",
+      "segments": [
+        [
+          1,
+          0,
+          2015
+        ],
+        [
+          2,
+          2015,
+          2415
+        ],
+        [
+          3,
+          2415,
+          3255
+        ],
+        [
+          4,
+          3255,
+          4575
+        ],
+        [
+          5,
+          4575,
+          6105
+        ],
+        [
+          6,
+          6105,
+          7295
+        ],
+        [
+          7,
+          7295,
+          8905
+        ],
+        [
+          8,
+          8905,
+          9315
+        ],
+        [
+          9,
+          9315,
+          9995
+        ],
+        [
+          10,
+          9995,
+          11860
+        ]
+      ],
+      "filename": "069025.mp3",
+      "path": "audio/albums/069-al-haqqah/069025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069025.mp3",
+      "sizeBytes": 192388,
+      "durationSeconds": 11.99,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 69,
+      "ayah": 27,
+      "verseKey": "69:27",
+      "title": "Al-Haqqah — Verse 27",
+      "arabicText": "وَلَمْ أَدْرِ مَا حِسَابِيَهْ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1335
+        ],
+        [
+          3,
+          1335,
+          1715
+        ],
+        [
+          4,
+          1715,
+          3550
+        ]
+      ],
+      "filename": "069026.mp3",
+      "path": "audio/albums/069-al-haqqah/069026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069026.mp3",
+      "sizeBytes": 59059,
+      "durationSeconds": 3.657,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 69,
+      "ayah": 28,
+      "verseKey": "69:28",
+      "title": "Al-Haqqah — Verse 28",
+      "arabicText": "يَٰلَيْتَهَا كَانَتِ ٱلْقَاضِيَةَ",
+      "segments": [
+        [
+          1,
+          0,
+          1595
+        ],
+        [
+          2,
+          1595,
+          2465
+        ],
+        [
+          3,
+          2465,
+          4260
+        ]
+      ],
+      "filename": "069027.mp3",
+      "path": "audio/albums/069-al-haqqah/069027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069027.mp3",
+      "sizeBytes": 70344,
+      "durationSeconds": 4.362,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 69,
+      "ayah": 29,
+      "verseKey": "69:29",
+      "title": "Al-Haqqah — Verse 29",
+      "arabicText": "مَآ أَغْنَىٰ عَنِّى مَالِيَهْ ۜ",
+      "segments": [
+        [
+          1,
+          0,
+          2035
+        ],
+        [
+          2,
+          2035,
+          2855
+        ],
+        [
+          3,
+          2855,
+          4325
+        ],
+        [
+          4,
+          4325,
+          6210
+        ]
+      ],
+      "filename": "069028.mp3",
+      "path": "audio/albums/069-al-haqqah/069028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069028.mp3",
+      "sizeBytes": 101691,
+      "durationSeconds": 6.322,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 69,
+      "ayah": 30,
+      "verseKey": "69:30",
+      "title": "Al-Haqqah — Verse 30",
+      "arabicText": "هَلَكَ عَنِّى سُلْطَٰنِيَهْ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          2145
+        ],
+        [
+          3,
+          2145,
+          4280
+        ]
+      ],
+      "filename": "069029.mp3",
+      "path": "audio/albums/069-al-haqqah/069029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069029.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 69,
+      "ayah": 31,
+      "verseKey": "69:31",
+      "title": "Al-Haqqah — Verse 31",
+      "arabicText": "خُذُوهُ فَغُلُّوهُ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          4680
+        ]
+      ],
+      "filename": "069030.mp3",
+      "path": "audio/albums/069-al-haqqah/069030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069030.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 69,
+      "ayah": 32,
+      "verseKey": "69:32",
+      "title": "Al-Haqqah — Verse 32",
+      "arabicText": "ثُمَّ ٱلْجَحِيمَ صَلُّوهُ",
+      "segments": [
+        [
+          1,
+          0,
+          1465
+        ],
+        [
+          2,
+          1465,
+          2625
+        ],
+        [
+          3,
+          2625,
+          5770
+        ]
+      ],
+      "filename": "069031.mp3",
+      "path": "audio/albums/069-al-haqqah/069031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069031.mp3",
+      "sizeBytes": 95421,
+      "durationSeconds": 5.93,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 69,
+      "ayah": 33,
+      "verseKey": "69:33",
+      "title": "Al-Haqqah — Verse 33",
+      "arabicText": "ثُمَّ فِى سِلْسِلَةٍۢ ذَرْعُهَا سَبْعُونَ ذِرَاعًۭا فَٱسْلُكُوهُ",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2935
+        ],
+        [
+          4,
+          2935,
+          4775
+        ],
+        [
+          5,
+          4775,
+          5815
+        ],
+        [
+          6,
+          5815,
+          7495
+        ],
+        [
+          7,
+          7495,
+          11160
+        ]
+      ],
+      "filename": "069032.mp3",
+      "path": "audio/albums/069-al-haqqah/069032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069032.mp3",
+      "sizeBytes": 181103,
+      "durationSeconds": 11.285,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 69,
+      "ayah": 34,
+      "verseKey": "69:34",
+      "title": "Al-Haqqah — Verse 34",
+      "arabicText": "إِنَّهُۥ كَانَ لَا يُؤْمِنُ بِٱللَّهِ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1775
+        ],
+        [
+          2,
+          1775,
+          2375
+        ],
+        [
+          3,
+          2375,
+          2905
+        ],
+        [
+          4,
+          2905,
+          3805
+        ],
+        [
+          5,
+          3805,
+          4955
+        ],
+        [
+          6,
+          4955,
+          7850
+        ]
+      ],
+      "filename": "069033.mp3",
+      "path": "audio/albums/069-al-haqqah/069033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069033.mp3",
+      "sizeBytes": 128440,
+      "durationSeconds": 7.993,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 69,
+      "ayah": 35,
+      "verseKey": "69:35",
+      "title": "Al-Haqqah — Verse 35",
+      "arabicText": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1555
+        ],
+        [
+          3,
+          1555,
+          2065
+        ],
+        [
+          4,
+          2065,
+          3045
+        ],
+        [
+          5,
+          3045,
+          6700
+        ]
+      ],
+      "filename": "069034.mp3",
+      "path": "audio/albums/069-al-haqqah/069034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069034.mp3",
+      "sizeBytes": 109632,
+      "durationSeconds": 6.818,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 69,
+      "ayah": 36,
+      "verseKey": "69:36",
+      "title": "Al-Haqqah — Verse 36",
+      "arabicText": "فَلَيْسَ لَهُ ٱلْيَوْمَ هَٰهُنَا حَمِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1165
+        ],
+        [
+          3,
+          1165,
+          2015
+        ],
+        [
+          4,
+          2015,
+          3135
+        ],
+        [
+          5,
+          3135,
+          6930
+        ]
+      ],
+      "filename": "069035.mp3",
+      "path": "audio/albums/069-al-haqqah/069035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069035.mp3",
+      "sizeBytes": 112976,
+      "durationSeconds": 7.027,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 69,
+      "ayah": 37,
+      "verseKey": "69:37",
+      "title": "Al-Haqqah — Verse 37",
+      "arabicText": "وَلَا طَعَامٌ إِلَّا مِنْ غِسْلِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1785
+        ],
+        [
+          3,
+          1785,
+          2625
+        ],
+        [
+          4,
+          2625,
+          3045
+        ],
+        [
+          5,
+          3045,
+          6560
+        ]
+      ],
+      "filename": "069036.mp3",
+      "path": "audio/albums/069-al-haqqah/069036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069036.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 69,
+      "ayah": 38,
+      "verseKey": "69:38",
+      "title": "Al-Haqqah — Verse 38",
+      "arabicText": "لَّا يَأْكُلُهُۥٓ إِلَّا ٱلْخَٰطِـُٔونَ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          2885
+        ],
+        [
+          3,
+          2885,
+          3605
+        ],
+        [
+          4,
+          3605,
+          7570
+        ]
+      ],
+      "filename": "069037.mp3",
+      "path": "audio/albums/069-al-haqqah/069037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069037.mp3",
+      "sizeBytes": 123842,
+      "durationSeconds": 7.706,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 69,
+      "ayah": 39,
+      "verseKey": "69:39",
+      "title": "Al-Haqqah — Verse 39",
+      "arabicText": "فَلَآ أُقْسِمُ بِمَا تُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2405
+        ],
+        [
+          2,
+          2405,
+          3265
+        ],
+        [
+          3,
+          3265,
+          3865
+        ],
+        [
+          4,
+          3865,
+          7020
+        ]
+      ],
+      "filename": "069038.mp3",
+      "path": "audio/albums/069-al-haqqah/069038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069038.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 69,
+      "ayah": 40,
+      "verseKey": "69:40",
+      "title": "Al-Haqqah — Verse 40",
+      "arabicText": "وَمَا لَا تُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1075
+        ],
+        [
+          3,
+          1075,
+          4360
+        ]
+      ],
+      "filename": "069039.mp3",
+      "path": "audio/albums/069-al-haqqah/069039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069039.mp3",
+      "sizeBytes": 72434,
+      "durationSeconds": 4.493,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 69,
+      "ayah": 41,
+      "verseKey": "69:41",
+      "title": "Al-Haqqah — Verse 41",
+      "arabicText": "إِنَّهُۥ لَقَوْلُ رَسُولٍۢ كَرِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2615
+        ],
+        [
+          3,
+          2615,
+          4135
+        ],
+        [
+          4,
+          4135,
+          7890
+        ]
+      ],
+      "filename": "069040.mp3",
+      "path": "audio/albums/069-al-haqqah/069040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069040.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 69,
+      "ayah": 42,
+      "verseKey": "69:42",
+      "title": "Al-Haqqah — Verse 42",
+      "arabicText": "وَمَا هُوَ بِقَوْلِ شَاعِرٍۢ ۚ قَلِيلًۭا مَّا تُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1005
+        ],
+        [
+          3,
+          1005,
+          1885
+        ],
+        [
+          4,
+          1885,
+          2875
+        ],
+        [
+          5,
+          2875,
+          3985
+        ],
+        [
+          6,
+          3985,
+          5315
+        ],
+        [
+          7,
+          5315,
+          8670
+        ]
+      ],
+      "filename": "069041.mp3",
+      "path": "audio/albums/069-al-haqqah/069041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069041.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 69,
+      "ayah": 43,
+      "verseKey": "69:43",
+      "title": "Al-Haqqah — Verse 43",
+      "arabicText": "وَلَا بِقَوْلِ كَاهِنٍۢ ۚ قَلِيلًۭا مَّا تَذَكَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2295
+        ],
+        [
+          4,
+          2295,
+          3555
+        ],
+        [
+          5,
+          3555,
+          4735
+        ],
+        [
+          6,
+          4735,
+          8900
+        ]
+      ],
+      "filename": "069042.mp3",
+      "path": "audio/albums/069-al-haqqah/069042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069042.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 69,
+      "ayah": 44,
+      "verseKey": "69:44",
+      "title": "Al-Haqqah — Verse 44",
+      "arabicText": "تَنزِيلٌۭ مِّن رَّبِّ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2245
+        ],
+        [
+          2,
+          2245,
+          3045
+        ],
+        [
+          3,
+          3045,
+          3945
+        ],
+        [
+          4,
+          3945,
+          7300
+        ]
+      ],
+      "filename": "069043.mp3",
+      "path": "audio/albums/069-al-haqqah/069043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069043.mp3",
+      "sizeBytes": 119663,
+      "durationSeconds": 7.445,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 69,
+      "ayah": 45,
+      "verseKey": "69:45",
+      "title": "Al-Haqqah — Verse 45",
+      "arabicText": "وَلَوْ تَقَوَّلَ عَلَيْنَا بَعْضَ ٱلْأَقَاوِيلِ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1605
+        ],
+        [
+          3,
+          1605,
+          2645
+        ],
+        [
+          4,
+          2645,
+          3225
+        ],
+        [
+          5,
+          3225,
+          6910
+        ]
+      ],
+      "filename": "069044.mp3",
+      "path": "audio/albums/069-al-haqqah/069044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069044.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 69,
+      "ayah": 46,
+      "verseKey": "69:46",
+      "title": "Al-Haqqah — Verse 46",
+      "arabicText": "لَأَخَذْنَا مِنْهُ بِٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          1885
+        ],
+        [
+          3,
+          1885,
+          4890
+        ]
+      ],
+      "filename": "069045.mp3",
+      "path": "audio/albums/069-al-haqqah/069045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069045.mp3",
+      "sizeBytes": 80793,
+      "durationSeconds": 5.016,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 69,
+      "ayah": 47,
+      "verseKey": "69:47",
+      "title": "Al-Haqqah — Verse 47",
+      "arabicText": "ثُمَّ لَقَطَعْنَا مِنْهُ ٱلْوَتِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2255
+        ],
+        [
+          3,
+          2255,
+          2865
+        ],
+        [
+          4,
+          2865,
+          6400
+        ]
+      ],
+      "filename": "069046.mp3",
+      "path": "audio/albums/069-al-haqqah/069046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069046.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 69,
+      "ayah": 48,
+      "verseKey": "69:48",
+      "title": "Al-Haqqah — Verse 48",
+      "arabicText": "فَمَا مِنكُم مِّنْ أَحَدٍ عَنْهُ حَٰجِزِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          2265
+        ],
+        [
+          3,
+          2265,
+          3155
+        ],
+        [
+          4,
+          3155,
+          3975
+        ],
+        [
+          5,
+          3975,
+          4615
+        ],
+        [
+          6,
+          4615,
+          8390
+        ]
+      ],
+      "filename": "069047.mp3",
+      "path": "audio/albums/069-al-haqqah/069047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069047.mp3",
+      "sizeBytes": 136799,
+      "durationSeconds": 8.516,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 69,
+      "ayah": 49,
+      "verseKey": "69:49",
+      "title": "Al-Haqqah — Verse 49",
+      "arabicText": "وَإِنَّهُۥ لَتَذْكِرَةٌۭ لِّلْمُتَّقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1805
+        ],
+        [
+          2,
+          1805,
+          3135
+        ],
+        [
+          3,
+          3135,
+          7250
+        ]
+      ],
+      "filename": "069048.mp3",
+      "path": "audio/albums/069-al-haqqah/069048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069048.mp3",
+      "sizeBytes": 118827,
+      "durationSeconds": 7.393,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 69,
+      "ayah": 50,
+      "verseKey": "69:50",
+      "title": "Al-Haqqah — Verse 50",
+      "arabicText": "وَإِنَّا لَنَعْلَمُ أَنَّ مِنكُم مُّكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1585
+        ],
+        [
+          2,
+          1585,
+          2585
+        ],
+        [
+          3,
+          2585,
+          3705
+        ],
+        [
+          4,
+          3705,
+          5605
+        ],
+        [
+          5,
+          5605,
+          9410
+        ]
+      ],
+      "filename": "069049.mp3",
+      "path": "audio/albums/069-al-haqqah/069049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069049.mp3",
+      "sizeBytes": 153518,
+      "durationSeconds": 9.561,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 69,
+      "ayah": 51,
+      "verseKey": "69:51",
+      "title": "Al-Haqqah — Verse 51",
+      "arabicText": "وَإِنَّهُۥ لَحَسْرَةٌ عَلَى ٱلْكَٰفِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1625
+        ],
+        [
+          2,
+          1625,
+          2905
+        ],
+        [
+          3,
+          2905,
+          3295
+        ],
+        [
+          4,
+          3295,
+          7070
+        ]
+      ],
+      "filename": "069050.mp3",
+      "path": "audio/albums/069-al-haqqah/069050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069050.mp3",
+      "sizeBytes": 115901,
+      "durationSeconds": 7.21,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 69,
+      "ayah": 52,
+      "verseKey": "69:52",
+      "title": "Al-Haqqah — Verse 52",
+      "arabicText": "وَإِنَّهُۥ لَحَقُّ ٱلْيَقِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1815
+        ],
+        [
+          2,
+          1815,
+          2655
+        ],
+        [
+          3,
+          2655,
+          6380
+        ]
+      ],
+      "filename": "069051.mp3",
+      "path": "audio/albums/069-al-haqqah/069051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069051.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 69,
+      "ayah": 53,
+      "verseKey": "69:53",
+      "title": "Al-Haqqah — Verse 53",
+      "arabicText": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2425
+        ],
+        [
+          4,
+          2425,
+          7810
+        ]
+      ],
+      "filename": "069052.mp3",
+      "path": "audio/albums/069-al-haqqah/069052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/069052.mp3",
+      "sizeBytes": 127604,
+      "durationSeconds": 7.941,
+      "durationFormatted": "0:08"
+    }
+  ]
+}

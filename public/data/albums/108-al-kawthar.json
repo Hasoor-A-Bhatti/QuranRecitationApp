@@ -1,0 +1,156 @@
+{
+  "id": "108",
+  "number": 108,
+  "slug": "108-al-kawthar",
+  "name": "Al-Kawthar",
+  "arabicName": "الكوثر",
+  "englishTitle": "The Abundance",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 4,
+  "totalDurationSeconds": 22.152,
+  "totalDurationFormatted": "0:22",
+  "totalSizeBytes": 409897,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 108,
+      "ayah": 1,
+      "verseKey": "108:1",
+      "title": "Al-Kawthar — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          632
+        ],
+        [
+          2,
+          632,
+          1535
+        ],
+        [
+          3,
+          1535,
+          2726
+        ],
+        [
+          4,
+          2726,
+          6363
+        ]
+      ],
+      "filename": "108000.mp3",
+      "path": "audio/albums/108-al-kawthar/108000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/108000.mp3",
+      "sizeBytes": 159996,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 108,
+      "ayah": 2,
+      "verseKey": "108:2",
+      "title": "Al-Kawthar — Verse 2",
+      "arabicText": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          3510
+        ],
+        [
+          2,
+          3510,
+          5010
+        ],
+        [
+          3,
+          5010,
+          6245
+        ]
+      ],
+      "filename": "108001.mp3",
+      "path": "audio/albums/108-al-kawthar/108001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/108001.mp3",
+      "sizeBytes": 107960,
+      "durationSeconds": 6.713,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 108,
+      "ayah": 3,
+      "verseKey": "108:3",
+      "title": "Al-Kawthar — Verse 3",
+      "arabicText": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          1555
+        ],
+        [
+          3,
+          1555,
+          2970
+        ]
+      ],
+      "filename": "108002.mp3",
+      "path": "audio/albums/108-al-kawthar/108002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/108002.mp3",
+      "sizeBytes": 57387,
+      "durationSeconds": 3.553,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 108,
+      "ayah": 4,
+      "verseKey": "108:4",
+      "title": "Al-Kawthar — Verse 4",
+      "arabicText": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          2725
+        ],
+        [
+          3,
+          2725,
+          3095
+        ],
+        [
+          4,
+          3095,
+          4720
+        ]
+      ],
+      "filename": "108003.mp3",
+      "path": "audio/albums/108-al-kawthar/108003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/108003.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    }
+  ]
+}

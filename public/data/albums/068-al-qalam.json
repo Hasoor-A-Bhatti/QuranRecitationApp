@@ -1,0 +1,2400 @@
+{
+  "id": "068",
+  "number": 68,
+  "slug": "068-al-qalam",
+  "name": "Al-Qalam",
+  "arabicName": "القلم",
+  "englishTitle": "The Pen",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 53,
+  "totalDurationSeconds": 458.345,
+  "totalDurationFormatted": "7:38",
+  "totalSizeBytes": 7414824,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 68,
+      "ayah": 1,
+      "verseKey": "68:1",
+      "title": "Al-Qalam — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          622
+        ],
+        [
+          2,
+          622,
+          1511
+        ],
+        [
+          3,
+          1511,
+          2683
+        ],
+        [
+          4,
+          2683,
+          6263
+        ]
+      ],
+      "filename": "068000.mp3",
+      "path": "audio/albums/068-al-qalam/068000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068000.mp3",
+      "sizeBytes": 157488,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 68,
+      "ayah": 2,
+      "verseKey": "68:2",
+      "title": "Al-Qalam — Verse 2",
+      "arabicText": "نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          4210
+        ],
+        [
+          2,
+          4210,
+          5190
+        ],
+        [
+          3,
+          5190,
+          5880
+        ],
+        [
+          4,
+          5880,
+          7010
+        ],
+        [
+          1,
+          7010,
+          9415
+        ]
+      ],
+      "filename": "068001.mp3",
+      "path": "audio/albums/068-al-qalam/068001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068001.mp3",
+      "sizeBytes": 152264,
+      "durationSeconds": 9.482,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 68,
+      "ayah": 3,
+      "verseKey": "68:3",
+      "title": "Al-Qalam — Verse 3",
+      "arabicText": "مَآ أَنتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2145
+        ],
+        [
+          2,
+          2145,
+          3395
+        ],
+        [
+          3,
+          3395,
+          4465
+        ],
+        [
+          4,
+          4465,
+          5205
+        ],
+        [
+          5,
+          5205,
+          8230
+        ]
+      ],
+      "filename": "068002.mp3",
+      "path": "audio/albums/068-al-qalam/068002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068002.mp3",
+      "sizeBytes": 134291,
+      "durationSeconds": 8.359,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 68,
+      "ayah": 4,
+      "verseKey": "68:4",
+      "title": "Al-Qalam — Verse 4",
+      "arabicText": "وَإِنَّ لَكَ لَأَجْرًا غَيْرَ مَمْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1505
+        ],
+        [
+          2,
+          1505,
+          1955
+        ],
+        [
+          3,
+          1955,
+          2925
+        ],
+        [
+          4,
+          2925,
+          3555
+        ],
+        [
+          5,
+          3555,
+          6480
+        ]
+      ],
+      "filename": "068003.mp3",
+      "path": "audio/albums/068-al-qalam/068003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068003.mp3",
+      "sizeBytes": 106288,
+      "durationSeconds": 6.609,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 68,
+      "ayah": 5,
+      "verseKey": "68:5",
+      "title": "Al-Qalam — Verse 5",
+      "arabicText": "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1685
+        ],
+        [
+          2,
+          1685,
+          2465
+        ],
+        [
+          3,
+          2465,
+          3275
+        ],
+        [
+          4,
+          3275,
+          6370
+        ]
+      ],
+      "filename": "068004.mp3",
+      "path": "audio/albums/068-al-qalam/068004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068004.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 68,
+      "ayah": 6,
+      "verseKey": "68:6",
+      "title": "Al-Qalam — Verse 6",
+      "arabicText": "فَسَتُبْصِرُ وَيُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1175
+        ],
+        [
+          2,
+          1175,
+          4110
+        ]
+      ],
+      "filename": "068005.mp3",
+      "path": "audio/albums/068-al-qalam/068005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068005.mp3",
+      "sizeBytes": 68672,
+      "durationSeconds": 4.258,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 68,
+      "ayah": 7,
+      "verseKey": "68:7",
+      "title": "Al-Qalam — Verse 7",
+      "arabicText": "بِأَييِّكُمُ ٱلْمَفْتُونُ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          4410
+        ]
+      ],
+      "filename": "068006.mp3",
+      "path": "audio/albums/068-al-qalam/068006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068006.mp3",
+      "sizeBytes": 73269,
+      "durationSeconds": 4.545,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 68,
+      "ayah": 8,
+      "verseKey": "68:8",
+      "title": "Al-Qalam — Verse 8",
+      "arabicText": "إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1355
+        ],
+        [
+          2,
+          1355,
+          2155
+        ],
+        [
+          3,
+          2155,
+          2485
+        ],
+        [
+          4,
+          2485,
+          3335
+        ],
+        [
+          5,
+          3335,
+          4625
+        ],
+        [
+          6,
+          4625,
+          5195
+        ],
+        [
+          7,
+          5195,
+          5625
+        ],
+        [
+          8,
+          5625,
+          7545
+        ],
+        [
+          9,
+          7545,
+          8165
+        ],
+        [
+          10,
+          8165,
+          9035
+        ],
+        [
+          11,
+          9035,
+          12370
+        ]
+      ],
+      "filename": "068007.mp3",
+      "path": "audio/albums/068-al-qalam/068007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068007.mp3",
+      "sizeBytes": 200747,
+      "durationSeconds": 12.513,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 68,
+      "ayah": 9,
+      "verseKey": "68:9",
+      "title": "Al-Qalam — Verse 9",
+      "arabicText": "فَلَا تُطِعِ ٱلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          955
+        ],
+        [
+          3,
+          955,
+          4540
+        ]
+      ],
+      "filename": "068008.mp3",
+      "path": "audio/albums/068-al-qalam/068008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068008.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 68,
+      "ayah": 10,
+      "verseKey": "68:10",
+      "title": "Al-Qalam — Verse 10",
+      "arabicText": "وَدُّوا۟ لَوْ تُدْهِنُ فَيُدْهِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1085
+        ],
+        [
+          3,
+          1085,
+          1995
+        ],
+        [
+          4,
+          1995,
+          5270
+        ]
+      ],
+      "filename": "068009.mp3",
+      "path": "audio/albums/068-al-qalam/068009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068009.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 68,
+      "ayah": 11,
+      "verseKey": "68:11",
+      "title": "Al-Qalam — Verse 11",
+      "arabicText": "وَلَا تُطِعْ كُلَّ حَلَّافٍۢ مَّهِينٍ",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          1105
+        ],
+        [
+          3,
+          1105,
+          1745
+        ],
+        [
+          4,
+          1745,
+          2965
+        ],
+        [
+          5,
+          2965,
+          6510
+        ]
+      ],
+      "filename": "068010.mp3",
+      "path": "audio/albums/068-al-qalam/068010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068010.mp3",
+      "sizeBytes": 106706,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 68,
+      "ayah": 12,
+      "verseKey": "68:12",
+      "title": "Al-Qalam — Verse 12",
+      "arabicText": "هَمَّازٍۢ مَّشَّآءٍۭ بِنَمِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1825
+        ],
+        [
+          2,
+          1825,
+          6295
+        ],
+        [
+          3,
+          6295,
+          9210
+        ]
+      ],
+      "filename": "068011.mp3",
+      "path": "audio/albums/068-al-qalam/068011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068011.mp3",
+      "sizeBytes": 149756,
+      "durationSeconds": 9.326,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 68,
+      "ayah": 13,
+      "verseKey": "68:13",
+      "title": "Al-Qalam — Verse 13",
+      "arabicText": "مَّنَّاعٍۢ لِّلْخَيْرِ مُعْتَدٍ أَثِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1715
+        ],
+        [
+          2,
+          1715,
+          2925
+        ],
+        [
+          3,
+          2925,
+          3905
+        ],
+        [
+          4,
+          3905,
+          6810
+        ]
+      ],
+      "filename": "068012.mp3",
+      "path": "audio/albums/068-al-qalam/068012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068012.mp3",
+      "sizeBytes": 111722,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 68,
+      "ayah": 14,
+      "verseKey": "68:14",
+      "title": "Al-Qalam — Verse 14",
+      "arabicText": "عُتُلٍّۭ بَعْدَ ذَٰلِكَ زَنِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2315
+        ],
+        [
+          3,
+          2315,
+          3115
+        ],
+        [
+          4,
+          3115,
+          6860
+        ]
+      ],
+      "filename": "068013.mp3",
+      "path": "audio/albums/068-al-qalam/068013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068013.mp3",
+      "sizeBytes": 112558,
+      "durationSeconds": 7.001,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 68,
+      "ayah": 15,
+      "verseKey": "68:15",
+      "title": "Al-Qalam — Verse 15",
+      "arabicText": "أَن كَانَ ذَا مَالٍۢ وَبَنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          1995
+        ],
+        [
+          3,
+          1995,
+          2385
+        ],
+        [
+          4,
+          2385,
+          4035
+        ],
+        [
+          5,
+          4035,
+          7550
+        ]
+      ],
+      "filename": "068014.mp3",
+      "path": "audio/albums/068-al-qalam/068014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068014.mp3",
+      "sizeBytes": 123425,
+      "durationSeconds": 7.68,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 68,
+      "ayah": 16,
+      "verseKey": "68:16",
+      "title": "Al-Qalam — Verse 16",
+      "arabicText": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَٰتُنَا قَالَ أَسَٰطِيرُ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1385
+        ],
+        [
+          3,
+          1385,
+          2195
+        ],
+        [
+          4,
+          2195,
+          3645
+        ],
+        [
+          5,
+          3645,
+          4345
+        ],
+        [
+          6,
+          4345,
+          5465
+        ],
+        [
+          7,
+          5465,
+          9170
+        ]
+      ],
+      "filename": "068015.mp3",
+      "path": "audio/albums/068-al-qalam/068015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068015.mp3",
+      "sizeBytes": 149338,
+      "durationSeconds": 9.3,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 68,
+      "ayah": 17,
+      "verseKey": "68:17",
+      "title": "Al-Qalam — Verse 17",
+      "arabicText": "سَنَسِمُهُۥ عَلَى ٱلْخُرْطُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          1575
+        ],
+        [
+          3,
+          1575,
+          5240
+        ]
+      ],
+      "filename": "068016.mp3",
+      "path": "audio/albums/068-al-qalam/068016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068016.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 68,
+      "ayah": 18,
+      "verseKey": "68:18",
+      "title": "Al-Qalam — Verse 18",
+      "arabicText": "إِنَّا بَلَوْنَٰهُمْ كَمَا بَلَوْنَآ أَصْحَٰبَ ٱلْجَنَّةِ إِذْ أَقْسَمُوا۟ لَيَصْرِمُنَّهَا مُصْبِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1435
+        ],
+        [
+          2,
+          1435,
+          2885
+        ],
+        [
+          3,
+          2885,
+          3495
+        ],
+        [
+          4,
+          3495,
+          5625
+        ],
+        [
+          5,
+          5625,
+          6555
+        ],
+        [
+          6,
+          6555,
+          8275
+        ],
+        [
+          7,
+          8275,
+          8635
+        ],
+        [
+          8,
+          8635,
+          9575
+        ],
+        [
+          9,
+          9575,
+          12085
+        ],
+        [
+          10,
+          12085,
+          15340
+        ]
+      ],
+      "filename": "068017.mp3",
+      "path": "audio/albums/068-al-qalam/068017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068017.mp3",
+      "sizeBytes": 248394,
+      "durationSeconds": 15.491,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 68,
+      "ayah": 19,
+      "verseKey": "68:19",
+      "title": "Al-Qalam — Verse 19",
+      "arabicText": "وَلَا يَسْتَثْنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          4500
+        ]
+      ],
+      "filename": "068018.mp3",
+      "path": "audio/albums/068-al-qalam/068018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068018.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 68,
+      "ayah": 20,
+      "verseKey": "68:20",
+      "title": "Al-Qalam — Verse 20",
+      "arabicText": "فَطَافَ عَلَيْهَا طَآئِفٌۭ مِّن رَّبِّكَ وَهُمْ نَآئِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1705
+        ],
+        [
+          3,
+          1705,
+          4225
+        ],
+        [
+          4,
+          4225,
+          4995
+        ],
+        [
+          5,
+          4995,
+          6075
+        ],
+        [
+          6,
+          6075,
+          6685
+        ],
+        [
+          7,
+          6685,
+          11210
+        ]
+      ],
+      "filename": "068019.mp3",
+      "path": "audio/albums/068-al-qalam/068019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068019.mp3",
+      "sizeBytes": 181939,
+      "durationSeconds": 11.337,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 68,
+      "ayah": 21,
+      "verseKey": "68:21",
+      "title": "Al-Qalam — Verse 21",
+      "arabicText": "فَأَصْبَحَتْ كَٱلصَّرِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          4240
+        ]
+      ],
+      "filename": "068020.mp3",
+      "path": "audio/albums/068-al-qalam/068020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068020.mp3",
+      "sizeBytes": 70344,
+      "durationSeconds": 4.362,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 68,
+      "ayah": 22,
+      "verseKey": "68:22",
+      "title": "Al-Qalam — Verse 22",
+      "arabicText": "فَتَنَادَوْا۟ مُصْبِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          4210
+        ]
+      ],
+      "filename": "068021.mp3",
+      "path": "audio/albums/068-al-qalam/068021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068021.mp3",
+      "sizeBytes": 69508,
+      "durationSeconds": 4.31,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 68,
+      "ayah": 23,
+      "verseKey": "68:23",
+      "title": "Al-Qalam — Verse 23",
+      "arabicText": "أَنِ ٱغْدُوا۟ عَلَىٰ حَرْثِكُمْ إِن كُنتُمْ صَٰرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          885
+        ],
+        [
+          3,
+          885,
+          1545
+        ],
+        [
+          4,
+          1545,
+          2565
+        ],
+        [
+          5,
+          2565,
+          3495
+        ],
+        [
+          6,
+          3495,
+          5075
+        ],
+        [
+          7,
+          5075,
+          8110
+        ]
+      ],
+      "filename": "068022.mp3",
+      "path": "audio/albums/068-al-qalam/068022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068022.mp3",
+      "sizeBytes": 132202,
+      "durationSeconds": 8.229,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 68,
+      "ayah": 24,
+      "verseKey": "68:24",
+      "title": "Al-Qalam — Verse 24",
+      "arabicText": "فَٱنطَلَقُوا۟ وَهُمْ يَتَخَٰفَتُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1845
+        ],
+        [
+          2,
+          1845,
+          2365
+        ],
+        [
+          3,
+          2365,
+          6340
+        ]
+      ],
+      "filename": "068023.mp3",
+      "path": "audio/albums/068-al-qalam/068023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068023.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 68,
+      "ayah": 25,
+      "verseKey": "68:25",
+      "title": "Al-Qalam — Verse 25",
+      "arabicText": "أَن لَّا يَدْخُلَنَّهَا ٱلْيَوْمَ عَلَيْكُم مِّسْكِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          245
+        ],
+        [
+          2,
+          245,
+          795
+        ],
+        [
+          3,
+          795,
+          2745
+        ],
+        [
+          4,
+          2745,
+          3575
+        ],
+        [
+          5,
+          3575,
+          4715
+        ],
+        [
+          6,
+          4715,
+          8220
+        ]
+      ],
+      "filename": "068024.mp3",
+      "path": "audio/albums/068-al-qalam/068024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068024.mp3",
+      "sizeBytes": 134291,
+      "durationSeconds": 8.359,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 68,
+      "ayah": 26,
+      "verseKey": "68:26",
+      "title": "Al-Qalam — Verse 26",
+      "arabicText": "وَغَدَوْا۟ عَلَىٰ حَرْدٍۢ قَٰدِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1335
+        ],
+        [
+          3,
+          1335,
+          3095
+        ],
+        [
+          4,
+          3095,
+          6760
+        ]
+      ],
+      "filename": "068025.mp3",
+      "path": "audio/albums/068-al-qalam/068025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068025.mp3",
+      "sizeBytes": 110886,
+      "durationSeconds": 6.896,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 68,
+      "ayah": 27,
+      "verseKey": "68:27",
+      "title": "Al-Qalam — Verse 27",
+      "arabicText": "فَلَمَّا رَأَوْهَا قَالُوٓا۟ إِنَّا لَضَآلُّونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2235
+        ],
+        [
+          3,
+          2235,
+          4395
+        ],
+        [
+          4,
+          4395,
+          5725
+        ],
+        [
+          5,
+          5725,
+          12180
+        ]
+      ],
+      "filename": "068026.mp3",
+      "path": "audio/albums/068-al-qalam/068026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068026.mp3",
+      "sizeBytes": 197403,
+      "durationSeconds": 12.304,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 68,
+      "ayah": 28,
+      "verseKey": "68:28",
+      "title": "Al-Qalam — Verse 28",
+      "arabicText": "بَلْ نَحْنُ مَحْرُومُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          935
+        ],
+        [
+          3,
+          935,
+          4570
+        ]
+      ],
+      "filename": "068027.mp3",
+      "path": "audio/albums/068-al-qalam/068027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068027.mp3",
+      "sizeBytes": 75777,
+      "durationSeconds": 4.702,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 68,
+      "ayah": 29,
+      "verseKey": "68:29",
+      "title": "Al-Qalam — Verse 29",
+      "arabicText": "قَالَ أَوْسَطُهُمْ أَلَمْ أَقُل لَّكُمْ لَوْلَا تُسَبِّحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2245
+        ],
+        [
+          4,
+          2245,
+          2785
+        ],
+        [
+          5,
+          2785,
+          3495
+        ],
+        [
+          6,
+          3495,
+          4255
+        ],
+        [
+          7,
+          4255,
+          7680
+        ]
+      ],
+      "filename": "068028.mp3",
+      "path": "audio/albums/068-al-qalam/068028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068028.mp3",
+      "sizeBytes": 126768,
+      "durationSeconds": 7.889,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 68,
+      "ayah": 30,
+      "verseKey": "68:30",
+      "title": "Al-Qalam — Verse 30",
+      "arabicText": "قَالُوا۟ سُبْحَٰنَ رَبِّنَآ إِنَّا كُنَّا ظَٰلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1655
+        ],
+        [
+          3,
+          1655,
+          4095
+        ],
+        [
+          4,
+          4095,
+          5365
+        ],
+        [
+          5,
+          5365,
+          6935
+        ],
+        [
+          6,
+          6935,
+          10390
+        ]
+      ],
+      "filename": "068029.mp3",
+      "path": "audio/albums/068-al-qalam/068029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068029.mp3",
+      "sizeBytes": 170236,
+      "durationSeconds": 10.606,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 68,
+      "ayah": 31,
+      "verseKey": "68:31",
+      "title": "Al-Qalam — Verse 31",
+      "arabicText": "فَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍۢ يَتَلَٰوَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          1975
+        ],
+        [
+          3,
+          1975,
+          2605
+        ],
+        [
+          4,
+          2605,
+          4025
+        ],
+        [
+          5,
+          4025,
+          7640
+        ]
+      ],
+      "filename": "068030.mp3",
+      "path": "audio/albums/068-al-qalam/068030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068030.mp3",
+      "sizeBytes": 125096,
+      "durationSeconds": 7.784,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 68,
+      "ayah": 32,
+      "verseKey": "68:32",
+      "title": "Al-Qalam — Verse 32",
+      "arabicText": "قَالُوا۟ يَٰوَيْلَنَآ إِنَّا كُنَّا طَٰغِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          3855
+        ],
+        [
+          3,
+          3855,
+          5135
+        ],
+        [
+          4,
+          5135,
+          6565
+        ],
+        [
+          5,
+          6565,
+          9680
+        ]
+      ],
+      "filename": "068031.mp3",
+      "path": "audio/albums/068-al-qalam/068031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068031.mp3",
+      "sizeBytes": 157697,
+      "durationSeconds": 9.822,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 68,
+      "ayah": 33,
+      "verseKey": "68:33",
+      "title": "Al-Qalam — Verse 33",
+      "arabicText": "عَسَىٰ رَبُّنَآ أَن يُبْدِلَنَا خَيْرًۭا مِّنْهَآ إِنَّآ إِلَىٰ رَبِّنَا رَٰغِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          3255
+        ],
+        [
+          3,
+          3255,
+          3555
+        ],
+        [
+          4,
+          3555,
+          5155
+        ],
+        [
+          5,
+          5155,
+          5875
+        ],
+        [
+          6,
+          5875,
+          8815
+        ],
+        [
+          7,
+          8815,
+          9995
+        ],
+        [
+          8,
+          9995,
+          11975
+        ],
+        [
+          8,
+          11975,
+          12455
+        ],
+        [
+          9,
+          12455,
+          13485
+        ],
+        [
+          10,
+          13485,
+          16680
+        ]
+      ],
+      "filename": "068032.mp3",
+      "path": "audio/albums/068-al-qalam/068032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068032.mp3",
+      "sizeBytes": 270128,
+      "durationSeconds": 16.849,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 68,
+      "ayah": 34,
+      "verseKey": "68:34",
+      "title": "Al-Qalam — Verse 34",
+      "arabicText": "كَذَٰلِكَ ٱلْعَذَابُ ۖ وَلَعَذَابُ ٱلْءَاخِرَةِ أَكْبَرُ ۚ لَوْ كَانُوا۟ يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          925
+        ],
+        [
+          2,
+          925,
+          3965
+        ],
+        [
+          3,
+          3965,
+          5495
+        ],
+        [
+          4,
+          5495,
+          6745
+        ],
+        [
+          5,
+          6745,
+          7975
+        ],
+        [
+          6,
+          7975,
+          8425
+        ],
+        [
+          7,
+          8425,
+          9335
+        ],
+        [
+          8,
+          9335,
+          13640
+        ]
+      ],
+      "filename": "068033.mp3",
+      "path": "audio/albums/068-al-qalam/068033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068033.mp3",
+      "sizeBytes": 221645,
+      "durationSeconds": 13.819,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 68,
+      "ayah": 35,
+      "verseKey": "68:35",
+      "title": "Al-Qalam — Verse 35",
+      "arabicText": "إِنَّ لِلْمُتَّقِينَ عِندَ رَبِّهِمْ جَنَّٰتِ ٱلنَّعِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          2565
+        ],
+        [
+          3,
+          2565,
+          3565
+        ],
+        [
+          4,
+          3565,
+          4565
+        ],
+        [
+          5,
+          4565,
+          6105
+        ],
+        [
+          6,
+          6105,
+          9830
+        ]
+      ],
+      "filename": "068034.mp3",
+      "path": "audio/albums/068-al-qalam/068034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068034.mp3",
+      "sizeBytes": 160205,
+      "durationSeconds": 9.979,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 68,
+      "ayah": 36,
+      "verseKey": "68:36",
+      "title": "Al-Qalam — Verse 36",
+      "arabicText": "أَفَنَجْعَلُ ٱلْمُسْلِمِينَ كَٱلْمُجْرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2445
+        ],
+        [
+          3,
+          2445,
+          6410
+        ]
+      ],
+      "filename": "068035.mp3",
+      "path": "audio/albums/068-al-qalam/068035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068035.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 68,
+      "ayah": 37,
+      "verseKey": "68:37",
+      "title": "Al-Qalam — Verse 37",
+      "arabicText": "مَا لَكُمْ كَيْفَ تَحْكُمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          955
+        ],
+        [
+          3,
+          955,
+          1565
+        ],
+        [
+          4,
+          1565,
+          4910
+        ]
+      ],
+      "filename": "068036.mp3",
+      "path": "audio/albums/068-al-qalam/068036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068036.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 68,
+      "ayah": 38,
+      "verseKey": "68:38",
+      "title": "Al-Qalam — Verse 38",
+      "arabicText": "أَمْ لَكُمْ كِتَٰبٌۭ فِيهِ تَدْرُسُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          295
+        ],
+        [
+          2,
+          295,
+          855
+        ],
+        [
+          3,
+          855,
+          1655
+        ],
+        [
+          4,
+          1655,
+          3075
+        ],
+        [
+          5,
+          3075,
+          5930
+        ]
+      ],
+      "filename": "068037.mp3",
+      "path": "audio/albums/068-al-qalam/068037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068037.mp3",
+      "sizeBytes": 97511,
+      "durationSeconds": 6.06,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 68,
+      "ayah": 39,
+      "verseKey": "68:39",
+      "title": "Al-Qalam — Verse 39",
+      "arabicText": "إِنَّ لَكُمْ فِيهِ لَمَا تَخَيَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          1695
+        ],
+        [
+          3,
+          1695,
+          2365
+        ],
+        [
+          4,
+          2365,
+          2895
+        ],
+        [
+          5,
+          2895,
+          6090
+        ]
+      ],
+      "filename": "068038.mp3",
+      "path": "audio/albums/068-al-qalam/068038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068038.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 68,
+      "ayah": 40,
+      "verseKey": "68:40",
+      "title": "Al-Qalam — Verse 40",
+      "arabicText": "أَمْ لَكُمْ أَيْمَٰنٌ عَلَيْنَا بَٰلِغَةٌ إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ ۙ إِنَّ لَكُمْ لَمَا تَحْكُمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          935
+        ],
+        [
+          3,
+          935,
+          2015
+        ],
+        [
+          4,
+          2015,
+          3025
+        ],
+        [
+          5,
+          3025,
+          4135
+        ],
+        [
+          6,
+          4135,
+          4765
+        ],
+        [
+          7,
+          4765,
+          5275
+        ],
+        [
+          8,
+          5275,
+          6505
+        ],
+        [
+          9,
+          6505,
+          7645
+        ],
+        [
+          10,
+          7645,
+          8175
+        ],
+        [
+          11,
+          8175,
+          8785
+        ],
+        [
+          12,
+          8785,
+          11770
+        ]
+      ],
+      "filename": "068039.mp3",
+      "path": "audio/albums/068-al-qalam/068039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068039.mp3",
+      "sizeBytes": 191134,
+      "durationSeconds": 11.912,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 68,
+      "ayah": 41,
+      "verseKey": "68:41",
+      "title": "Al-Qalam — Verse 41",
+      "arabicText": "سَلْهُمْ أَيُّهُم بِذَٰلِكَ زَعِيمٌ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          2475
+        ],
+        [
+          3,
+          2475,
+          3415
+        ],
+        [
+          4,
+          3415,
+          6250
+        ]
+      ],
+      "filename": "068040.mp3",
+      "path": "audio/albums/068-al-qalam/068040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068040.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 68,
+      "ayah": 42,
+      "verseKey": "68:42",
+      "title": "Al-Qalam — Verse 42",
+      "arabicText": "أَمْ لَهُمْ شُرَكَآءُ فَلْيَأْتُوا۟ بِشُرَكَآئِهِمْ إِن كَانُوا۟ صَٰدِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          895
+        ],
+        [
+          3,
+          895,
+          3475
+        ],
+        [
+          4,
+          3475,
+          4655
+        ],
+        [
+          5,
+          4655,
+          7545
+        ],
+        [
+          6,
+          7545,
+          8565
+        ],
+        [
+          7,
+          8565,
+          9335
+        ],
+        [
+          8,
+          9335,
+          12820
+        ]
+      ],
+      "filename": "068041.mp3",
+      "path": "audio/albums/068-al-qalam/068041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068041.mp3",
+      "sizeBytes": 207016,
+      "durationSeconds": 12.904,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 68,
+      "ayah": 43,
+      "verseKey": "68:43",
+      "title": "Al-Qalam — Verse 43",
+      "arabicText": "يَوْمَ يُكْشَفُ عَن سَاقٍۢ وَيُدْعَوْنَ إِلَى ٱلسُّجُودِ فَلَا يَسْتَطِيعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          515
+        ],
+        [
+          2,
+          515,
+          1315
+        ],
+        [
+          3,
+          1315,
+          1895
+        ],
+        [
+          4,
+          1895,
+          3655
+        ],
+        [
+          5,
+          3655,
+          4755
+        ],
+        [
+          6,
+          4755,
+          5135
+        ],
+        [
+          7,
+          5135,
+          6165
+        ],
+        [
+          8,
+          6165,
+          6695
+        ],
+        [
+          9,
+          6695,
+          10360
+        ]
+      ],
+      "filename": "068042.mp3",
+      "path": "audio/albums/068-al-qalam/068042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068042.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 68,
+      "ayah": 44,
+      "verseKey": "68:44",
+      "title": "Al-Qalam — Verse 44",
+      "arabicText": "خَٰشِعَةً أَبْصَٰرُهُمْ تَرْهَقُهُمْ ذِلَّةٌۭ ۖ وَقَدْ كَانُوا۟ يُدْعَوْنَ إِلَى ٱلسُّجُودِ وَهُمْ سَٰلِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3785
+        ],
+        [
+          4,
+          3785,
+          5125
+        ],
+        [
+          5,
+          5125,
+          5685
+        ],
+        [
+          6,
+          5685,
+          6475
+        ],
+        [
+          7,
+          6475,
+          7405
+        ],
+        [
+          8,
+          7405,
+          7795
+        ],
+        [
+          9,
+          7795,
+          8825
+        ],
+        [
+          10,
+          8825,
+          9335
+        ],
+        [
+          11,
+          9335,
+          12700
+        ]
+      ],
+      "filename": "068043.mp3",
+      "path": "audio/albums/068-al-qalam/068043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068043.mp3",
+      "sizeBytes": 206180,
+      "durationSeconds": 12.852,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 68,
+      "ayah": 45,
+      "verseKey": "68:45",
+      "title": "Al-Qalam — Verse 45",
+      "arabicText": "فَذَرْنِى وَمَن يُكَذِّبُ بِهَٰذَا ٱلْحَدِيثِ ۖ سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          1315
+        ],
+        [
+          3,
+          1315,
+          3155
+        ],
+        [
+          4,
+          3155,
+          3845
+        ],
+        [
+          5,
+          3845,
+          6795
+        ],
+        [
+          6,
+          6795,
+          8405
+        ],
+        [
+          7,
+          8405,
+          9555
+        ],
+        [
+          8,
+          9555,
+          10145
+        ],
+        [
+          9,
+          10145,
+          10585
+        ],
+        [
+          10,
+          10585,
+          13710
+        ]
+      ],
+      "filename": "068044.mp3",
+      "path": "audio/albums/068-al-qalam/068044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068044.mp3",
+      "sizeBytes": 222481,
+      "durationSeconds": 13.871,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 68,
+      "ayah": 46,
+      "verseKey": "68:46",
+      "title": "Al-Qalam — Verse 46",
+      "arabicText": "وَأُمْلِى لَهُمْ ۚ إِنَّ كَيْدِى مَتِينٌ",
+      "segments": [
+        [
+          1,
+          0,
+          925
+        ],
+        [
+          2,
+          925,
+          1575
+        ],
+        [
+          3,
+          1575,
+          3155
+        ],
+        [
+          4,
+          3155,
+          3965
+        ],
+        [
+          5,
+          3965,
+          6690
+        ]
+      ],
+      "filename": "068045.mp3",
+      "path": "audio/albums/068-al-qalam/068045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068045.mp3",
+      "sizeBytes": 109632,
+      "durationSeconds": 6.818,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 68,
+      "ayah": 47,
+      "verseKey": "68:47",
+      "title": "Al-Qalam — Verse 47",
+      "arabicText": "أَمْ تَسْـَٔلُهُمْ أَجْرًۭا فَهُم مِّن مَّغْرَمٍۢ مُّثْقَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          1445
+        ],
+        [
+          3,
+          1445,
+          2865
+        ],
+        [
+          4,
+          2865,
+          3445
+        ],
+        [
+          5,
+          3445,
+          4525
+        ],
+        [
+          6,
+          4525,
+          5995
+        ],
+        [
+          7,
+          5995,
+          9960
+        ]
+      ],
+      "filename": "068046.mp3",
+      "path": "audio/albums/068-al-qalam/068046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068046.mp3",
+      "sizeBytes": 162295,
+      "durationSeconds": 10.109,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 68,
+      "ayah": 48,
+      "verseKey": "68:48",
+      "title": "Al-Qalam — Verse 48",
+      "arabicText": "أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          285
+        ],
+        [
+          2,
+          285,
+          2055
+        ],
+        [
+          3,
+          2055,
+          2895
+        ],
+        [
+          4,
+          2895,
+          3525
+        ],
+        [
+          5,
+          3525,
+          6580
+        ]
+      ],
+      "filename": "068047.mp3",
+      "path": "audio/albums/068-al-qalam/068047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068047.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 68,
+      "ayah": 49,
+      "verseKey": "68:49",
+      "title": "Al-Qalam — Verse 49",
+      "arabicText": "فَٱصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تَكُن كَصَاحِبِ ٱلْحُوتِ إِذْ نَادَىٰ وَهُوَ مَكْظُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2285
+        ],
+        [
+          4,
+          2285,
+          2775
+        ],
+        [
+          5,
+          2775,
+          3935
+        ],
+        [
+          6,
+          3935,
+          4975
+        ],
+        [
+          7,
+          4975,
+          5775
+        ],
+        [
+          8,
+          5775,
+          6085
+        ],
+        [
+          9,
+          6085,
+          6925
+        ],
+        [
+          10,
+          6925,
+          7445
+        ],
+        [
+          11,
+          7445,
+          10630
+        ]
+      ],
+      "filename": "068048.mp3",
+      "path": "audio/albums/068-al-qalam/068048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068048.mp3",
+      "sizeBytes": 173580,
+      "durationSeconds": 10.815,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 68,
+      "ayah": 50,
+      "verseKey": "68:50",
+      "title": "Al-Qalam — Verse 50",
+      "arabicText": "لَّوْلَآ أَن تَدَٰرَكَهُۥ نِعْمَةٌۭ مِّن رَّبِّهِۦ لَنُبِذَ بِٱلْعَرَآءِ وَهُوَ مَذْمُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2155
+        ],
+        [
+          2,
+          2155,
+          3155
+        ],
+        [
+          3,
+          3155,
+          4575
+        ],
+        [
+          4,
+          4575,
+          5425
+        ],
+        [
+          5,
+          5425,
+          6335
+        ],
+        [
+          6,
+          6335,
+          7575
+        ],
+        [
+          7,
+          7575,
+          8305
+        ],
+        [
+          8,
+          8305,
+          11255
+        ],
+        [
+          9,
+          11255,
+          11775
+        ],
+        [
+          10,
+          11775,
+          14340
+        ]
+      ],
+      "filename": "068049.mp3",
+      "path": "audio/albums/068-al-qalam/068049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068049.mp3",
+      "sizeBytes": 238781,
+      "durationSeconds": 14.89,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 68,
+      "ayah": 51,
+      "verseKey": "68:51",
+      "title": "Al-Qalam — Verse 51",
+      "arabicText": "فَٱجْتَبَٰهُ رَبُّهُۥ فَجَعَلَهُۥ مِنَ ٱلصَّٰلِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          1735
+        ],
+        [
+          3,
+          1735,
+          2945
+        ],
+        [
+          4,
+          2945,
+          3315
+        ],
+        [
+          5,
+          3315,
+          6940
+        ]
+      ],
+      "filename": "068050.mp3",
+      "path": "audio/albums/068-al-qalam/068050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068050.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 68,
+      "ayah": 52,
+      "verseKey": "68:52",
+      "title": "Al-Qalam — Verse 52",
+      "arabicText": "وَإِن يَكَادُ ٱلَّذِينَ كَفَرُوا۟ لَيُزْلِقُونَكَ بِأَبْصَٰرِهِمْ لَمَّا سَمِعُوا۟ ٱلذِّكْرَ وَيَقُولُونَ إِنَّهُۥ لَمَجْنُونٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2795
+        ],
+        [
+          4,
+          2795,
+          3655
+        ],
+        [
+          5,
+          3655,
+          5315
+        ],
+        [
+          6,
+          5315,
+          6915
+        ],
+        [
+          7,
+          6915,
+          8145
+        ],
+        [
+          8,
+          8145,
+          8815
+        ],
+        [
+          9,
+          8815,
+          9635
+        ],
+        [
+          10,
+          9635,
+          10945
+        ],
+        [
+          11,
+          10945,
+          12445
+        ],
+        [
+          12,
+          12445,
+          15860
+        ]
+      ],
+      "filename": "068051.mp3",
+      "path": "audio/albums/068-al-qalam/068051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068051.mp3",
+      "sizeBytes": 256336,
+      "durationSeconds": 15.987,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 68,
+      "ayah": 53,
+      "verseKey": "68:53",
+      "title": "Al-Qalam — Verse 53",
+      "arabicText": "وَمَا هُوَ إِلَّا ذِكْرٌۭ لِّلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          935
+        ],
+        [
+          3,
+          935,
+          1855
+        ],
+        [
+          4,
+          1855,
+          2495
+        ],
+        [
+          5,
+          2495,
+          8100
+        ]
+      ],
+      "filename": "068052.mp3",
+      "path": "audio/albums/068-al-qalam/068052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/068052.mp3",
+      "sizeBytes": 134709,
+      "durationSeconds": 8.385,
+      "durationFormatted": "0:08"
+    }
+  ]
+}

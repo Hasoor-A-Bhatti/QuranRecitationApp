@@ -1,0 +1,568 @@
+{
+  "id": "091",
+  "number": 91,
+  "slug": "091-ash-shams",
+  "name": "Ash-Shams",
+  "arabicName": "الشمس",
+  "englishTitle": "The Sun",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 16,
+  "totalDurationSeconds": 80.037,
+  "totalDurationFormatted": "1:20",
+  "totalSizeBytes": 1345137,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 91,
+      "ayah": 1,
+      "verseKey": "91:1",
+      "title": "Ash-Shams — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          662
+        ],
+        [
+          2,
+          662,
+          1608
+        ],
+        [
+          3,
+          1608,
+          2855
+        ],
+        [
+          4,
+          2855,
+          6664
+        ]
+      ],
+      "filename": "091000.mp3",
+      "path": "audio/albums/091-ash-shams/091000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091000.mp3",
+      "sizeBytes": 167519,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 91,
+      "ayah": 2,
+      "verseKey": "91:2",
+      "title": "Ash-Shams — Verse 2",
+      "arabicText": "وَٱلشَّمْسِ وَضُحَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          1070
+        ],
+        [
+          2,
+          1070,
+          2575
+        ]
+      ],
+      "filename": "091001.mp3",
+      "path": "audio/albums/091-ash-shams/091001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091001.mp3",
+      "sizeBytes": 50282,
+      "durationSeconds": 3.109,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 91,
+      "ayah": 3,
+      "verseKey": "91:3",
+      "title": "Ash-Shams — Verse 3",
+      "arabicText": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          515
+        ],
+        [
+          2,
+          515,
+          1095
+        ],
+        [
+          3,
+          1095,
+          2560
+        ]
+      ],
+      "filename": "091002.mp3",
+      "path": "audio/albums/091-ash-shams/091002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091002.mp3",
+      "sizeBytes": 56551,
+      "durationSeconds": 3.5,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 91,
+      "ayah": 4,
+      "verseKey": "91:4",
+      "title": "Ash-Shams — Verse 4",
+      "arabicText": "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          1835
+        ],
+        [
+          2,
+          1835,
+          2465
+        ],
+        [
+          3,
+          2465,
+          3940
+        ]
+      ],
+      "filename": "091003.mp3",
+      "path": "audio/albums/091-ash-shams/091003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091003.mp3",
+      "sizeBytes": 76613,
+      "durationSeconds": 4.754,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 91,
+      "ayah": 5,
+      "verseKey": "91:5",
+      "title": "Ash-Shams — Verse 5",
+      "arabicText": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          1335
+        ],
+        [
+          3,
+          1335,
+          2900
+        ]
+      ],
+      "filename": "091004.mp3",
+      "path": "audio/albums/091-ash-shams/091004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091004.mp3",
+      "sizeBytes": 59477,
+      "durationSeconds": 3.683,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 91,
+      "ayah": 6,
+      "verseKey": "91:6",
+      "title": "Ash-Shams — Verse 6",
+      "arabicText": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          2305
+        ],
+        [
+          2,
+          2305,
+          2975
+        ],
+        [
+          3,
+          2975,
+          4210
+        ]
+      ],
+      "filename": "091005.mp3",
+      "path": "audio/albums/091-ash-shams/091005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091005.mp3",
+      "sizeBytes": 80375,
+      "durationSeconds": 4.989,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 91,
+      "ayah": 7,
+      "verseKey": "91:7",
+      "title": "Ash-Shams — Verse 7",
+      "arabicText": "وَٱلْأَرْضِ وَمَا طَحَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1235
+        ],
+        [
+          3,
+          1235,
+          2520
+        ]
+      ],
+      "filename": "091006.mp3",
+      "path": "audio/albums/091-ash-shams/091006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091006.mp3",
+      "sizeBytes": 54043,
+      "durationSeconds": 3.344,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 91,
+      "ayah": 8,
+      "verseKey": "91:8",
+      "title": "Ash-Shams — Verse 8",
+      "arabicText": "وَنَفْسٍۢ وَمَا سَوَّىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          1855
+        ],
+        [
+          3,
+          1855,
+          3430
+        ]
+      ],
+      "filename": "091007.mp3",
+      "path": "audio/albums/091-ash-shams/091007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091007.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 91,
+      "ayah": 9,
+      "verseKey": "91:9",
+      "title": "Ash-Shams — Verse 9",
+      "arabicText": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          2235
+        ],
+        [
+          3,
+          2235,
+          4070
+        ]
+      ],
+      "filename": "091008.mp3",
+      "path": "audio/albums/091-ash-shams/091008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091008.mp3",
+      "sizeBytes": 83300,
+      "durationSeconds": 5.172,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 91,
+      "ayah": 10,
+      "verseKey": "91:10",
+      "title": "Ash-Shams — Verse 10",
+      "arabicText": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          685
+        ],
+        [
+          3,
+          685,
+          1625
+        ],
+        [
+          4,
+          1625,
+          3110
+        ]
+      ],
+      "filename": "091009.mp3",
+      "path": "audio/albums/091-ash-shams/091009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091009.mp3",
+      "sizeBytes": 66582,
+      "durationSeconds": 4.127,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 91,
+      "ayah": 11,
+      "verseKey": "91:11",
+      "title": "Ash-Shams — Verse 11",
+      "arabicText": "وَقَدْ خَابَ مَن دَسَّىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          115
+        ],
+        [
+          2,
+          115,
+          865
+        ],
+        [
+          3,
+          865,
+          1905
+        ],
+        [
+          4,
+          1905,
+          3410
+        ]
+      ],
+      "filename": "091010.mp3",
+      "path": "audio/albums/091-ash-shams/091010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091010.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 91,
+      "ayah": 12,
+      "verseKey": "91:12",
+      "title": "Ash-Shams — Verse 12",
+      "arabicText": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1415
+        ],
+        [
+          3,
+          1415,
+          3080
+        ]
+      ],
+      "filename": "091011.mp3",
+      "path": "audio/albums/091-ash-shams/091011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091011.mp3",
+      "sizeBytes": 65328,
+      "durationSeconds": 4.049,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 91,
+      "ayah": 13,
+      "verseKey": "91:13",
+      "title": "Ash-Shams — Verse 13",
+      "arabicText": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          35
+        ],
+        [
+          2,
+          35,
+          1505
+        ],
+        [
+          3,
+          1505,
+          2900
+        ]
+      ],
+      "filename": "091012.mp3",
+      "path": "audio/albums/091-ash-shams/091012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091012.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 91,
+      "ayah": 14,
+      "verseKey": "91:14",
+      "title": "Ash-Shams — Verse 14",
+      "arabicText": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          975
+        ],
+        [
+          3,
+          975,
+          1895
+        ],
+        [
+          4,
+          1895,
+          2825
+        ],
+        [
+          5,
+          2825,
+          3625
+        ],
+        [
+          6,
+          3625,
+          4585
+        ],
+        [
+          7,
+          4585,
+          6300
+        ]
+      ],
+      "filename": "091013.mp3",
+      "path": "audio/albums/091-ash-shams/091013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091013.mp3",
+      "sizeBytes": 117155,
+      "durationSeconds": 7.288,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 91,
+      "ayah": 15,
+      "verseKey": "91:15",
+      "title": "Ash-Shams — Verse 15",
+      "arabicText": "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3535
+        ],
+        [
+          4,
+          3535,
+          4535
+        ],
+        [
+          5,
+          4535,
+          6245
+        ],
+        [
+          6,
+          6245,
+          8135
+        ],
+        [
+          7,
+          8135,
+          10010
+        ]
+      ],
+      "filename": "091014.mp3",
+      "path": "audio/albums/091-ash-shams/091014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091014.mp3",
+      "sizeBytes": 175669,
+      "durationSeconds": 10.945,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 91,
+      "ayah": 16,
+      "verseKey": "91:16",
+      "title": "Ash-Shams — Verse 16",
+      "arabicText": "وَلَا يَخَافُ عُقْبَٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          125
+        ],
+        [
+          2,
+          125,
+          1345
+        ],
+        [
+          3,
+          1345,
+          4970
+        ]
+      ],
+      "filename": "091015.mp3",
+      "path": "audio/albums/091-ash-shams/091015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/091015.mp3",
+      "sizeBytes": 90824,
+      "durationSeconds": 5.642,
+      "durationFormatted": "0:06"
+    }
+  ]
+}

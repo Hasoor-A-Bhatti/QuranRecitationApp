@@ -1,0 +1,1042 @@
+{
+  "id": "081",
+  "number": 81,
+  "slug": "081-at-takwir",
+  "name": "At-Takwir",
+  "arabicName": "التكوير",
+  "englishTitle": "The Overthrowing",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 30,
+  "totalDurationSeconds": 132.806,
+  "totalDurationFormatted": "2:13",
+  "totalSizeBytes": 2193486,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 81,
+      "ayah": 1,
+      "verseKey": "81:1",
+      "title": "At-Takwir — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          619
+        ],
+        [
+          2,
+          619,
+          1505
+        ],
+        [
+          3,
+          1505,
+          2672
+        ],
+        [
+          4,
+          2672,
+          6237
+        ]
+      ],
+      "filename": "081000.mp3",
+      "path": "audio/albums/081-at-takwir/081000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081000.mp3",
+      "sizeBytes": 156861,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 81,
+      "ayah": 2,
+      "verseKey": "81:2",
+      "title": "At-Takwir — Verse 2",
+      "arabicText": "إِذَا ٱلشَّمْسُ كُوِّرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          380
+        ],
+        [
+          2,
+          380,
+          1290
+        ],
+        [
+          3,
+          1290,
+          2355
+        ]
+      ],
+      "filename": "081001.mp3",
+      "path": "audio/albums/081-at-takwir/081001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081001.mp3",
+      "sizeBytes": 38579,
+      "durationSeconds": 2.377,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 81,
+      "ayah": 3,
+      "verseKey": "81:3",
+      "title": "At-Takwir — Verse 3",
+      "arabicText": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          2035
+        ],
+        [
+          3,
+          2035,
+          3640
+        ]
+      ],
+      "filename": "081002.mp3",
+      "path": "audio/albums/081-at-takwir/081002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081002.mp3",
+      "sizeBytes": 59895,
+      "durationSeconds": 3.709,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 81,
+      "ayah": 4,
+      "verseKey": "81:4",
+      "title": "At-Takwir — Verse 4",
+      "arabicText": "وَإِذَا ٱلْجِبَالُ سُيِّرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2660
+        ]
+      ],
+      "filename": "081003.mp3",
+      "path": "audio/albums/081-at-takwir/081003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081003.mp3",
+      "sizeBytes": 44430,
+      "durationSeconds": 2.743,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 81,
+      "ayah": 5,
+      "verseKey": "81:5",
+      "title": "At-Takwir — Verse 5",
+      "arabicText": "وَإِذَا ٱلْعِشَارُ عُطِّلَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1815
+        ],
+        [
+          3,
+          1815,
+          2740
+        ]
+      ],
+      "filename": "081004.mp3",
+      "path": "audio/albums/081-at-takwir/081004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081004.mp3",
+      "sizeBytes": 45266,
+      "durationSeconds": 2.795,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 81,
+      "ayah": 6,
+      "verseKey": "81:6",
+      "title": "At-Takwir — Verse 6",
+      "arabicText": "وَإِذَا ٱلْوُحُوشُ حُشِرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1745
+        ],
+        [
+          3,
+          1745,
+          2510
+        ]
+      ],
+      "filename": "081005.mp3",
+      "path": "audio/albums/081-at-takwir/081005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081005.mp3",
+      "sizeBytes": 41505,
+      "durationSeconds": 2.56,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 81,
+      "ayah": 7,
+      "verseKey": "81:7",
+      "title": "At-Takwir — Verse 7",
+      "arabicText": "وَإِذَا ٱلْبِحَارُ سُجِّرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1705
+        ],
+        [
+          3,
+          1705,
+          2770
+        ]
+      ],
+      "filename": "081006.mp3",
+      "path": "audio/albums/081-at-takwir/081006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081006.mp3",
+      "sizeBytes": 45684,
+      "durationSeconds": 2.821,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 81,
+      "ayah": 8,
+      "verseKey": "81:8",
+      "title": "At-Takwir — Verse 8",
+      "arabicText": "وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1955
+        ],
+        [
+          3,
+          1955,
+          3040
+        ]
+      ],
+      "filename": "081007.mp3",
+      "path": "audio/albums/081-at-takwir/081007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081007.mp3",
+      "sizeBytes": 50282,
+      "durationSeconds": 3.109,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 81,
+      "ayah": 9,
+      "verseKey": "81:9",
+      "title": "At-Takwir — Verse 9",
+      "arabicText": "وَإِذَا ٱلْمَوْءُۥدَةُ سُئِلَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          2025
+        ],
+        [
+          3,
+          2025,
+          2910
+        ]
+      ],
+      "filename": "081008.mp3",
+      "path": "audio/albums/081-at-takwir/081008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081008.mp3",
+      "sizeBytes": 48192,
+      "durationSeconds": 2.978,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 81,
+      "ayah": 10,
+      "verseKey": "81:10",
+      "title": "At-Takwir — Verse 10",
+      "arabicText": "بِأَىِّ ذَنۢبٍۢ قُتِلَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          2645
+        ],
+        [
+          3,
+          2645,
+          4150
+        ]
+      ],
+      "filename": "081009.mp3",
+      "path": "audio/albums/081-at-takwir/081009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081009.mp3",
+      "sizeBytes": 68254,
+      "durationSeconds": 4.232,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 81,
+      "ayah": 11,
+      "verseKey": "81:11",
+      "title": "At-Takwir — Verse 11",
+      "arabicText": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1305
+        ],
+        [
+          3,
+          1305,
+          2140
+        ]
+      ],
+      "filename": "081010.mp3",
+      "path": "audio/albums/081-at-takwir/081010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081010.mp3",
+      "sizeBytes": 36071,
+      "durationSeconds": 2.22,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 81,
+      "ayah": 12,
+      "verseKey": "81:12",
+      "title": "At-Takwir — Verse 12",
+      "arabicText": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          2955
+        ],
+        [
+          3,
+          2955,
+          3750
+        ]
+      ],
+      "filename": "081011.mp3",
+      "path": "audio/albums/081-at-takwir/081011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081011.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 81,
+      "ayah": 13,
+      "verseKey": "81:13",
+      "title": "At-Takwir — Verse 13",
+      "arabicText": "وَإِذَا ٱلْجَحِيمُ سُعِّرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          1675
+        ],
+        [
+          3,
+          1675,
+          2700
+        ]
+      ],
+      "filename": "081012.mp3",
+      "path": "audio/albums/081-at-takwir/081012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081012.mp3",
+      "sizeBytes": 44848,
+      "durationSeconds": 2.769,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 81,
+      "ayah": 14,
+      "verseKey": "81:14",
+      "title": "At-Takwir — Verse 14",
+      "arabicText": "وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          2195
+        ],
+        [
+          3,
+          2195,
+          3660
+        ]
+      ],
+      "filename": "081013.mp3",
+      "path": "audio/albums/081-at-takwir/081013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081013.mp3",
+      "sizeBytes": 60731,
+      "durationSeconds": 3.762,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 81,
+      "ayah": 15,
+      "verseKey": "81:15",
+      "title": "At-Takwir — Verse 15",
+      "arabicText": "عَلِمَتْ نَفْسٌۭ مَّآ أَحْضَرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1545
+        ],
+        [
+          3,
+          1545,
+          3385
+        ],
+        [
+          4,
+          3385,
+          4950
+        ]
+      ],
+      "filename": "081014.mp3",
+      "path": "audio/albums/081-at-takwir/081014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081014.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 81,
+      "ayah": 16,
+      "verseKey": "81:16",
+      "title": "At-Takwir — Verse 16",
+      "arabicText": "فَلَآ أُقْسِمُ بِٱلْخُنَّسِ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          3325
+        ],
+        [
+          3,
+          3325,
+          5750
+        ]
+      ],
+      "filename": "081015.mp3",
+      "path": "audio/albums/081-at-takwir/081015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081015.mp3",
+      "sizeBytes": 94167,
+      "durationSeconds": 5.851,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 81,
+      "ayah": 17,
+      "verseKey": "81:17",
+      "title": "At-Takwir — Verse 17",
+      "arabicText": "ٱلْجَوَارِ ٱلْكُنَّسِ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          3500
+        ]
+      ],
+      "filename": "081016.mp3",
+      "path": "audio/albums/081-at-takwir/081016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081016.mp3",
+      "sizeBytes": 58641,
+      "durationSeconds": 3.631,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 81,
+      "ayah": 18,
+      "verseKey": "81:18",
+      "title": "At-Takwir — Verse 18",
+      "arabicText": "وَٱلَّيْلِ إِذَا عَسْعَسَ",
+      "segments": [
+        [
+          1,
+          0,
+          905
+        ],
+        [
+          2,
+          905,
+          1665
+        ],
+        [
+          3,
+          1665,
+          2840
+        ]
+      ],
+      "filename": "081017.mp3",
+      "path": "audio/albums/081-at-takwir/081017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081017.mp3",
+      "sizeBytes": 47774,
+      "durationSeconds": 2.952,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 81,
+      "ayah": 19,
+      "verseKey": "81:19",
+      "title": "At-Takwir — Verse 19",
+      "arabicText": "وَٱلصُّبْحِ إِذَا تَنَفَّسَ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          1625
+        ],
+        [
+          3,
+          1625,
+          3130
+        ]
+      ],
+      "filename": "081018.mp3",
+      "path": "audio/albums/081-at-takwir/081018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081018.mp3",
+      "sizeBytes": 51954,
+      "durationSeconds": 3.213,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 81,
+      "ayah": 20,
+      "verseKey": "81:20",
+      "title": "At-Takwir — Verse 20",
+      "arabicText": "إِنَّهُۥ لَقَوْلُ رَسُولٍۢ كَرِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1585
+        ],
+        [
+          2,
+          1585,
+          2495
+        ],
+        [
+          3,
+          2495,
+          3645
+        ],
+        [
+          4,
+          3645,
+          5960
+        ]
+      ],
+      "filename": "081019.mp3",
+      "path": "audio/albums/081-at-takwir/081019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081019.mp3",
+      "sizeBytes": 97511,
+      "durationSeconds": 6.06,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 81,
+      "ayah": 21,
+      "verseKey": "81:21",
+      "title": "At-Takwir — Verse 21",
+      "arabicText": "ذِى قُوَّةٍ عِندَ ذِى ٱلْعَرْشِ مَكِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          305
+        ],
+        [
+          2,
+          305,
+          1385
+        ],
+        [
+          3,
+          1385,
+          2355
+        ],
+        [
+          4,
+          2355,
+          2505
+        ],
+        [
+          5,
+          2505,
+          3385
+        ],
+        [
+          6,
+          3385,
+          5340
+        ]
+      ],
+      "filename": "081020.mp3",
+      "path": "audio/albums/081-at-takwir/081020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081020.mp3",
+      "sizeBytes": 87898,
+      "durationSeconds": 5.46,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 81,
+      "ayah": 22,
+      "verseKey": "81:22",
+      "title": "At-Takwir — Verse 22",
+      "arabicText": "مُّطَاعٍۢ ثَمَّ أَمِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2715
+        ],
+        [
+          3,
+          2715,
+          4840
+        ]
+      ],
+      "filename": "081021.mp3",
+      "path": "audio/albums/081-at-takwir/081021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081021.mp3",
+      "sizeBytes": 79539,
+      "durationSeconds": 4.937,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 81,
+      "ayah": 23,
+      "verseKey": "81:23",
+      "title": "At-Takwir — Verse 23",
+      "arabicText": "وَمَا صَاحِبُكُم بِمَجْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          2415
+        ],
+        [
+          3,
+          2415,
+          5010
+        ]
+      ],
+      "filename": "081022.mp3",
+      "path": "audio/albums/081-at-takwir/081022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081022.mp3",
+      "sizeBytes": 82882,
+      "durationSeconds": 5.146,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 81,
+      "ayah": 24,
+      "verseKey": "81:24",
+      "title": "At-Takwir — Verse 24",
+      "arabicText": "وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2675
+        ],
+        [
+          4,
+          2675,
+          5150
+        ]
+      ],
+      "filename": "081023.mp3",
+      "path": "audio/albums/081-at-takwir/081023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081023.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 81,
+      "ayah": 25,
+      "verseKey": "81:25",
+      "title": "At-Takwir — Verse 25",
+      "arabicText": "وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          895
+        ],
+        [
+          3,
+          895,
+          1375
+        ],
+        [
+          4,
+          1375,
+          2285
+        ],
+        [
+          5,
+          2285,
+          5040
+        ]
+      ],
+      "filename": "081024.mp3",
+      "path": "audio/albums/081-at-takwir/081024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081024.mp3",
+      "sizeBytes": 82882,
+      "durationSeconds": 5.146,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 81,
+      "ayah": 26,
+      "verseKey": "81:26",
+      "title": "At-Takwir — Verse 26",
+      "arabicText": "وَمَا هُوَ بِقَوْلِ شَيْطَٰنٍۢ رَّجِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          335
+        ],
+        [
+          2,
+          335,
+          945
+        ],
+        [
+          3,
+          945,
+          1735
+        ],
+        [
+          4,
+          1735,
+          2555
+        ],
+        [
+          5,
+          2555,
+          3700
+        ]
+      ],
+      "filename": "081025.mp3",
+      "path": "audio/albums/081-at-takwir/081025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081025.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 81,
+      "ayah": 27,
+      "verseKey": "81:27",
+      "title": "At-Takwir — Verse 27",
+      "arabicText": "فَأَيْنَ تَذْهَبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          3110
+        ]
+      ],
+      "filename": "081026.mp3",
+      "path": "audio/albums/081-at-takwir/081026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081026.mp3",
+      "sizeBytes": 52371,
+      "durationSeconds": 3.239,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 81,
+      "ayah": 28,
+      "verseKey": "81:28",
+      "title": "At-Takwir — Verse 28",
+      "arabicText": "إِنْ هُوَ إِلَّا ذِكْرٌۭ لِّلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          335
+        ],
+        [
+          2,
+          335,
+          715
+        ],
+        [
+          3,
+          715,
+          1585
+        ],
+        [
+          4,
+          1585,
+          2215
+        ],
+        [
+          5,
+          2215,
+          5170
+        ]
+      ],
+      "filename": "081027.mp3",
+      "path": "audio/albums/081-at-takwir/081027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081027.mp3",
+      "sizeBytes": 86226,
+      "durationSeconds": 5.355,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 81,
+      "ayah": 29,
+      "verseKey": "81:29",
+      "title": "At-Takwir — Verse 29",
+      "arabicText": "لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          3035
+        ],
+        [
+          3,
+          3035,
+          4235
+        ],
+        [
+          4,
+          4235,
+          4535
+        ],
+        [
+          5,
+          4535,
+          8120
+        ]
+      ],
+      "filename": "081028.mp3",
+      "path": "audio/albums/081-at-takwir/081028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081028.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 81,
+      "ayah": 30,
+      "verseKey": "81:30",
+      "title": "At-Takwir — Verse 30",
+      "arabicText": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          2975
+        ],
+        [
+          3,
+          2975,
+          4505
+        ],
+        [
+          4,
+          4505,
+          4935
+        ],
+        [
+          5,
+          4935,
+          6915
+        ],
+        [
+          6,
+          6915,
+          8055
+        ],
+        [
+          7,
+          8055,
+          8645
+        ],
+        [
+          8,
+          8645,
+          12320
+        ]
+      ],
+      "filename": "081029.mp3",
+      "path": "audio/albums/081-at-takwir/081029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/081029.mp3",
+      "sizeBytes": 208688,
+      "durationSeconds": 13.009,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

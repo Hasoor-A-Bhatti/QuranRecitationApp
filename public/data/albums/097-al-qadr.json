@@ -1,0 +1,288 @@
+{
+  "id": "097",
+  "number": 97,
+  "slug": "097-al-qadr",
+  "name": "Al-Qadr",
+  "arabicName": "القدر",
+  "englishTitle": "The Power",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 6,
+  "totalDurationSeconds": 42.03,
+  "totalDurationFormatted": "0:42",
+  "totalSizeBytes": 725709,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 97,
+      "ayah": 1,
+      "verseKey": "97:1",
+      "title": "Al-Qadr — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          592
+        ],
+        [
+          2,
+          592,
+          1438
+        ],
+        [
+          3,
+          1438,
+          2554
+        ],
+        [
+          4,
+          2554,
+          5962
+        ]
+      ],
+      "filename": "097000.mp3",
+      "path": "audio/albums/097-al-qadr/097000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/097000.mp3",
+      "sizeBytes": 149965,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 97,
+      "ayah": 2,
+      "verseKey": "97:2",
+      "title": "Al-Qadr — Verse 2",
+      "arabicText": "إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          2949
+        ],
+        [
+          2,
+          2950,
+          5470
+        ],
+        [
+          3,
+          5470,
+          5940
+        ],
+        [
+          4,
+          5940,
+          6760
+        ],
+        [
+          5,
+          6760,
+          7885
+        ]
+      ],
+      "filename": "097001.mp3",
+      "path": "audio/albums/097-al-qadr/097001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/097001.mp3",
+      "sizeBytes": 128022,
+      "durationSeconds": 7.967,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 97,
+      "ayah": 3,
+      "verseKey": "97:3",
+      "title": "Al-Qadr — Verse 3",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          2045
+        ],
+        [
+          2,
+          2045,
+          3175
+        ],
+        [
+          3,
+          3175,
+          3585
+        ],
+        [
+          4,
+          3585,
+          4395
+        ],
+        [
+          5,
+          4395,
+          5860
+        ]
+      ],
+      "filename": "097002.mp3",
+      "path": "audio/albums/097-al-qadr/097002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/097002.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 97,
+      "ayah": 4,
+      "verseKey": "97:4",
+      "title": "Al-Qadr — Verse 4",
+      "arabicText": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1635
+        ],
+        [
+          3,
+          1635,
+          2315
+        ],
+        [
+          4,
+          2315,
+          3675
+        ],
+        [
+          5,
+          3675,
+          4235
+        ],
+        [
+          6,
+          4235,
+          5400
+        ]
+      ],
+      "filename": "097003.mp3",
+      "path": "audio/albums/097-al-qadr/097003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/097003.mp3",
+      "sizeBytes": 89152,
+      "durationSeconds": 5.538,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 97,
+      "ayah": 5,
+      "verseKey": "97:5",
+      "title": "Al-Qadr — Verse 5",
+      "arabicText": "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          3995
+        ],
+        [
+          3,
+          3995,
+          4925
+        ],
+        [
+          4,
+          4925,
+          5825
+        ],
+        [
+          5,
+          5825,
+          6525
+        ],
+        [
+          6,
+          6525,
+          7535
+        ],
+        [
+          7,
+          7535,
+          9445
+        ],
+        [
+          8,
+          9445,
+          10035
+        ],
+        [
+          9,
+          10035,
+          10640
+        ]
+      ],
+      "filename": "097004.mp3",
+      "path": "audio/albums/097-al-qadr/097004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/097004.mp3",
+      "sizeBytes": 177759,
+      "durationSeconds": 11.076,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 97,
+      "ayah": 6,
+      "verseKey": "97:6",
+      "title": "Al-Qadr — Verse 6",
+      "arabicText": "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1215
+        ],
+        [
+          3,
+          1215,
+          2115
+        ],
+        [
+          4,
+          2115,
+          3025
+        ],
+        [
+          5,
+          3025,
+          4720
+        ]
+      ],
+      "filename": "097005.mp3",
+      "path": "audio/albums/097-al-qadr/097005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/097005.mp3",
+      "sizeBytes": 84136,
+      "durationSeconds": 5.224,
+      "durationFormatted": "0:05"
+    }
+  ]
+}

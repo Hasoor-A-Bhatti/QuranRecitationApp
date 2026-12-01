@@ -1,0 +1,1842 @@
+{
+  "id": "070",
+  "number": 70,
+  "slug": "070-al-maarij",
+  "name": "Al-Ma'arij",
+  "arabicName": "المعارج",
+  "englishTitle": "The Ascending Stairways",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 45,
+  "totalDurationSeconds": 320.337,
+  "totalDurationFormatted": "5:20",
+  "totalSizeBytes": 5200093,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 70,
+      "ayah": 1,
+      "verseKey": "70:1",
+      "title": "Al-Ma'arij — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1444
+        ],
+        [
+          3,
+          1444,
+          2565
+        ],
+        [
+          4,
+          2565,
+          5987
+        ]
+      ],
+      "filename": "070000.mp3",
+      "path": "audio/albums/070-al-maarij/070000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070000.mp3",
+      "sizeBytes": 150592,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 70,
+      "ayah": 2,
+      "verseKey": "70:2",
+      "title": "Al-Ma'arij — Verse 2",
+      "arabicText": "سَأَلَ سَآئِلٌۢ بِعَذَابٍۢ وَاقِعٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          720
+        ],
+        [
+          2,
+          720,
+          3789
+        ],
+        [
+          3,
+          3790,
+          6090
+        ],
+        [
+          4,
+          6090,
+          7265
+        ]
+      ],
+      "filename": "070001.mp3",
+      "path": "audio/albums/070-al-maarij/070001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070001.mp3",
+      "sizeBytes": 117573,
+      "durationSeconds": 7.314,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 70,
+      "ayah": 3,
+      "verseKey": "70:3",
+      "title": "Al-Ma'arij — Verse 3",
+      "arabicText": "لِّلْكَٰفِرِينَ لَيْسَ لَهُۥ دَافِعٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1675
+        ],
+        [
+          2,
+          1675,
+          2465
+        ],
+        [
+          3,
+          2465,
+          3025
+        ],
+        [
+          4,
+          3025,
+          4340
+        ]
+      ],
+      "filename": "070002.mp3",
+      "path": "audio/albums/070-al-maarij/070002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070002.mp3",
+      "sizeBytes": 72016,
+      "durationSeconds": 4.467,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 70,
+      "ayah": 4,
+      "verseKey": "70:4",
+      "title": "Al-Ma'arij — Verse 4",
+      "arabicText": "مِّنَ ٱللَّهِ ذِى ٱلْمَعَارِجِ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          1355
+        ],
+        [
+          3,
+          1355,
+          1545
+        ],
+        [
+          4,
+          1545,
+          2860
+        ]
+      ],
+      "filename": "070003.mp3",
+      "path": "audio/albums/070-al-maarij/070003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070003.mp3",
+      "sizeBytes": 56133,
+      "durationSeconds": 3.474,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 70,
+      "ayah": 5,
+      "verseKey": "70:5",
+      "title": "Al-Ma'arij — Verse 5",
+      "arabicText": "تَعْرُجُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ إِلَيْهِ فِى يَوْمٍۢ كَانَ مِقْدَارُهُۥ خَمْسِينَ أَلْفَ سَنَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          3425
+        ],
+        [
+          3,
+          3425,
+          4425
+        ],
+        [
+          4,
+          4425,
+          5235
+        ],
+        [
+          5,
+          5235,
+          5665
+        ],
+        [
+          6,
+          5665,
+          7355
+        ],
+        [
+          7,
+          7355,
+          7935
+        ],
+        [
+          8,
+          7935,
+          9375
+        ],
+        [
+          9,
+          9375,
+          10445
+        ],
+        [
+          10,
+          10445,
+          11035
+        ],
+        [
+          11,
+          11035,
+          12220
+        ]
+      ],
+      "filename": "070004.mp3",
+      "path": "audio/albums/070-al-maarij/070004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070004.mp3",
+      "sizeBytes": 206598,
+      "durationSeconds": 12.878,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 70,
+      "ayah": 6,
+      "verseKey": "70:6",
+      "title": "Al-Ma'arij — Verse 6",
+      "arabicText": "فَٱصْبِرْ صَبْرًۭا جَمِيلًا",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          2155
+        ],
+        [
+          3,
+          2155,
+          3850
+        ]
+      ],
+      "filename": "070005.mp3",
+      "path": "audio/albums/070-al-maarij/070005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070005.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 70,
+      "ayah": 7,
+      "verseKey": "70:7",
+      "title": "Al-Ma'arij — Verse 7",
+      "arabicText": "إِنَّهُمْ يَرَوْنَهُۥ بَعِيدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1625
+        ],
+        [
+          2,
+          1625,
+          2855
+        ],
+        [
+          3,
+          2855,
+          4110
+        ]
+      ],
+      "filename": "070006.mp3",
+      "path": "audio/albums/070-al-maarij/070006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070006.mp3",
+      "sizeBytes": 73269,
+      "durationSeconds": 4.545,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 70,
+      "ayah": 8,
+      "verseKey": "70:8",
+      "title": "Al-Ma'arij — Verse 8",
+      "arabicText": "وَنَرَىٰهُ قَرِيبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          2320
+        ]
+      ],
+      "filename": "070007.mp3",
+      "path": "audio/albums/070-al-maarij/070007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070007.mp3",
+      "sizeBytes": 44848,
+      "durationSeconds": 2.769,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 70,
+      "ayah": 9,
+      "verseKey": "70:9",
+      "title": "Al-Ma'arij — Verse 9",
+      "arabicText": "يَوْمَ تَكُونُ ٱلسَّمَآءُ كَٱلْمُهْلِ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1395
+        ],
+        [
+          3,
+          1395,
+          3815
+        ],
+        [
+          4,
+          3815,
+          5210
+        ]
+      ],
+      "filename": "070008.mp3",
+      "path": "audio/albums/070-al-maarij/070008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070008.mp3",
+      "sizeBytes": 86226,
+      "durationSeconds": 5.355,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 70,
+      "ayah": 10,
+      "verseKey": "70:10",
+      "title": "Al-Ma'arij — Verse 10",
+      "arabicText": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          2065
+        ],
+        [
+          3,
+          2065,
+          3440
+        ]
+      ],
+      "filename": "070009.mp3",
+      "path": "audio/albums/070-al-maarij/070009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070009.mp3",
+      "sizeBytes": 57805,
+      "durationSeconds": 3.579,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 70,
+      "ayah": 11,
+      "verseKey": "70:11",
+      "title": "Al-Ma'arij — Verse 11",
+      "arabicText": "وَلَا يَسْـَٔلُ حَمِيمٌ حَمِيمًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1375
+        ],
+        [
+          3,
+          1375,
+          2405
+        ],
+        [
+          4,
+          2405,
+          4040
+        ]
+      ],
+      "filename": "070010.mp3",
+      "path": "audio/albums/070-al-maarij/070010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070010.mp3",
+      "sizeBytes": 67000,
+      "durationSeconds": 4.153,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 70,
+      "ayah": 12,
+      "verseKey": "70:12",
+      "title": "Al-Ma'arij — Verse 12",
+      "arabicText": "يُبَصَّرُونَهُمْ ۚ يَوَدُّ ٱلْمُجْرِمُ لَوْ يَفْتَدِى مِنْ عَذَابِ يَوْمِئِذٍۭ بِبَنِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          2485
+        ],
+        [
+          2,
+          2485,
+          3245
+        ],
+        [
+          3,
+          3245,
+          4235
+        ],
+        [
+          4,
+          4235,
+          4625
+        ],
+        [
+          5,
+          4625,
+          5695
+        ],
+        [
+          6,
+          5695,
+          6025
+        ],
+        [
+          7,
+          6025,
+          6885
+        ],
+        [
+          8,
+          6885,
+          8815
+        ],
+        [
+          9,
+          8815,
+          12430
+        ]
+      ],
+      "filename": "070011.mp3",
+      "path": "audio/albums/070-al-maarij/070011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070011.mp3",
+      "sizeBytes": 201583,
+      "durationSeconds": 12.565,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 70,
+      "ayah": 13,
+      "verseKey": "70:13",
+      "title": "Al-Ma'arij — Verse 13",
+      "arabicText": "وَصَٰحِبَتِهِۦ وَأَخِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          1725
+        ],
+        [
+          2,
+          1725,
+          4690
+        ]
+      ],
+      "filename": "070012.mp3",
+      "path": "audio/albums/070-al-maarij/070012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070012.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 70,
+      "ayah": 14,
+      "verseKey": "70:14",
+      "title": "Al-Ma'arij — Verse 14",
+      "arabicText": "وَفَصِيلَتِهِ ٱلَّتِى تُـْٔوِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          2365
+        ],
+        [
+          3,
+          2365,
+          5160
+        ]
+      ],
+      "filename": "070013.mp3",
+      "path": "audio/albums/070-al-maarij/070013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070013.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 70,
+      "ayah": 15,
+      "verseKey": "70:15",
+      "title": "Al-Ma'arij — Verse 15",
+      "arabicText": "وَمَن فِى ٱلْأَرْضِ جَمِيعًۭا ثُمَّ يُنجِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          1375
+        ],
+        [
+          3,
+          1375,
+          2195
+        ],
+        [
+          4,
+          2195,
+          4024
+        ],
+        [
+          5,
+          4025,
+          5375
+        ],
+        [
+          6,
+          5375,
+          9760
+        ]
+      ],
+      "filename": "070014.mp3",
+      "path": "audio/albums/070-al-maarij/070014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070014.mp3",
+      "sizeBytes": 158533,
+      "durationSeconds": 9.874,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 70,
+      "ayah": 16,
+      "verseKey": "70:16",
+      "title": "Al-Ma'arij — Verse 16",
+      "arabicText": "كَلَّآ ۖ إِنَّهَا لَظَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          2495
+        ],
+        [
+          2,
+          2495,
+          4305
+        ],
+        [
+          3,
+          4305,
+          5520
+        ]
+      ],
+      "filename": "070015.mp3",
+      "path": "audio/albums/070-al-maarij/070015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070015.mp3",
+      "sizeBytes": 90824,
+      "durationSeconds": 5.642,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 70,
+      "ayah": 17,
+      "verseKey": "70:17",
+      "title": "Al-Ma'arij — Verse 17",
+      "arabicText": "نَزَّاعَةًۭ لِّلشَّوَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          2710
+        ]
+      ],
+      "filename": "070016.mp3",
+      "path": "audio/albums/070-al-maarij/070016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070016.mp3",
+      "sizeBytes": 54043,
+      "durationSeconds": 3.344,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 70,
+      "ayah": 18,
+      "verseKey": "70:18",
+      "title": "Al-Ma'arij — Verse 18",
+      "arabicText": "تَدْعُوا۟ مَنْ أَدْبَرَ وَتَوَلَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          285
+        ],
+        [
+          2,
+          285,
+          675
+        ],
+        [
+          3,
+          675,
+          1565
+        ],
+        [
+          4,
+          1565,
+          2910
+        ]
+      ],
+      "filename": "070017.mp3",
+      "path": "audio/albums/070-al-maarij/070017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070017.mp3",
+      "sizeBytes": 61149,
+      "durationSeconds": 3.788,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 70,
+      "ayah": 19,
+      "verseKey": "70:19",
+      "title": "Al-Ma'arij — Verse 19",
+      "arabicText": "وَجَمَعَ فَأَوْعَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1810
+        ]
+      ],
+      "filename": "070018.mp3",
+      "path": "audio/albums/070-al-maarij/070018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070018.mp3",
+      "sizeBytes": 40669,
+      "durationSeconds": 2.508,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 70,
+      "ayah": 20,
+      "verseKey": "70:20",
+      "title": "Al-Ma'arij — Verse 20",
+      "arabicText": "۞ إِنَّ ٱلْإِنسَٰنَ خُلِقَ هَلُوعًا",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          2875
+        ],
+        [
+          3,
+          2875,
+          3575
+        ],
+        [
+          4,
+          3575,
+          5210
+        ]
+      ],
+      "filename": "070019.mp3",
+      "path": "audio/albums/070-al-maarij/070019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070019.mp3",
+      "sizeBytes": 90406,
+      "durationSeconds": 5.616,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 70,
+      "ayah": 21,
+      "verseKey": "70:21",
+      "title": "Al-Ma'arij — Verse 21",
+      "arabicText": "إِذَا مَسَّهُ ٱلشَّرُّ جَزُوعًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1325
+        ],
+        [
+          3,
+          1325,
+          2135
+        ],
+        [
+          4,
+          2135,
+          3730
+        ]
+      ],
+      "filename": "070020.mp3",
+      "path": "audio/albums/070-al-maarij/070020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070020.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 70,
+      "ayah": 22,
+      "verseKey": "70:22",
+      "title": "Al-Ma'arij — Verse 22",
+      "arabicText": "وَإِذَا مَسَّهُ ٱلْخَيْرُ مَنُوعًا",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1555
+        ],
+        [
+          3,
+          1555,
+          2405
+        ],
+        [
+          4,
+          2405,
+          3870
+        ]
+      ],
+      "filename": "070021.mp3",
+      "path": "audio/albums/070-al-maarij/070021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070021.mp3",
+      "sizeBytes": 64074,
+      "durationSeconds": 3.971,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 70,
+      "ayah": 23,
+      "verseKey": "70:23",
+      "title": "Al-Ma'arij — Verse 23",
+      "arabicText": "إِلَّا ٱلْمُصَلِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          3720
+        ]
+      ],
+      "filename": "070022.mp3",
+      "path": "audio/albums/070-al-maarij/070022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070022.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 70,
+      "ayah": 24,
+      "verseKey": "70:24",
+      "title": "Al-Ma'arij — Verse 24",
+      "arabicText": "ٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَآئِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1175
+        ],
+        [
+          2,
+          1175,
+          1515
+        ],
+        [
+          3,
+          1515,
+          2005
+        ],
+        [
+          4,
+          2005,
+          3385
+        ],
+        [
+          5,
+          3385,
+          7850
+        ]
+      ],
+      "filename": "070023.mp3",
+      "path": "audio/albums/070-al-maarij/070023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070023.mp3",
+      "sizeBytes": 128022,
+      "durationSeconds": 7.967,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 70,
+      "ayah": 25,
+      "verseKey": "70:25",
+      "title": "Al-Ma'arij — Verse 25",
+      "arabicText": "وَٱلَّذِينَ فِىٓ أَمْوَٰلِهِمْ حَقٌّۭ مَّعْلُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          2745
+        ],
+        [
+          3,
+          2745,
+          4015
+        ],
+        [
+          4,
+          4015,
+          4695
+        ],
+        [
+          5,
+          4695,
+          8410
+        ]
+      ],
+      "filename": "070024.mp3",
+      "path": "audio/albums/070-al-maarij/070024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070024.mp3",
+      "sizeBytes": 137635,
+      "durationSeconds": 8.568,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 70,
+      "ayah": 26,
+      "verseKey": "70:26",
+      "title": "Al-Ma'arij — Verse 26",
+      "arabicText": "لِّلسَّآئِلِ وَٱلْمَحْرُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          2695
+        ],
+        [
+          2,
+          2695,
+          6290
+        ]
+      ],
+      "filename": "070025.mp3",
+      "path": "audio/albums/070-al-maarij/070025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070025.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 70,
+      "ayah": 27,
+      "verseKey": "70:27",
+      "title": "Al-Ma'arij — Verse 27",
+      "arabicText": "وَٱلَّذِينَ يُصَدِّقُونَ بِيَوْمِ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3285
+        ],
+        [
+          4,
+          3285,
+          5850
+        ]
+      ],
+      "filename": "070026.mp3",
+      "path": "audio/albums/070-al-maarij/070026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070026.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 70,
+      "ayah": 28,
+      "verseKey": "70:28",
+      "title": "Al-Ma'arij — Verse 28",
+      "arabicText": "وَٱلَّذِينَ هُم مِّنْ عَذَابِ رَبِّهِم مُّشْفِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          1505
+        ],
+        [
+          3,
+          1505,
+          2575
+        ],
+        [
+          4,
+          2575,
+          3375
+        ],
+        [
+          5,
+          3375,
+          4795
+        ],
+        [
+          6,
+          4795,
+          8690
+        ]
+      ],
+      "filename": "070027.mp3",
+      "path": "audio/albums/070-al-maarij/070027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070027.mp3",
+      "sizeBytes": 141397,
+      "durationSeconds": 8.803,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 70,
+      "ayah": 29,
+      "verseKey": "70:29",
+      "title": "Al-Ma'arij — Verse 29",
+      "arabicText": "إِنَّ عَذَابَ رَبِّهِمْ غَيْرُ مَأْمُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2765
+        ],
+        [
+          4,
+          2765,
+          3415
+        ],
+        [
+          5,
+          3415,
+          6450
+        ]
+      ],
+      "filename": "070028.mp3",
+      "path": "audio/albums/070-al-maarij/070028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070028.mp3",
+      "sizeBytes": 105870,
+      "durationSeconds": 6.583,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 70,
+      "ayah": 30,
+      "verseKey": "70:30",
+      "title": "Al-Ma'arij — Verse 30",
+      "arabicText": "وَٱلَّذِينَ هُمْ لِفُرُوجِهِمْ حَٰفِظُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          1415
+        ],
+        [
+          3,
+          1415,
+          2805
+        ],
+        [
+          4,
+          2805,
+          5880
+        ]
+      ],
+      "filename": "070029.mp3",
+      "path": "audio/albums/070-al-maarij/070029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070029.mp3",
+      "sizeBytes": 97093,
+      "durationSeconds": 6.034,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 70,
+      "ayah": 31,
+      "verseKey": "70:31",
+      "title": "Al-Ma'arij — Verse 31",
+      "arabicText": "إِلَّا عَلَىٰٓ أَزْوَٰجِهِمْ أَوْ مَا مَلَكَتْ أَيْمَٰنُهُمْ فَإِنَّهُمْ غَيْرُ مَلُومِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          2895
+        ],
+        [
+          3,
+          2895,
+          4335
+        ],
+        [
+          4,
+          4335,
+          4705
+        ],
+        [
+          5,
+          4705,
+          5085
+        ],
+        [
+          6,
+          5085,
+          5885
+        ],
+        [
+          7,
+          5885,
+          7255
+        ],
+        [
+          8,
+          7255,
+          9085
+        ],
+        [
+          9,
+          9085,
+          9665
+        ],
+        [
+          10,
+          9665,
+          12620
+        ]
+      ],
+      "filename": "070030.mp3",
+      "path": "audio/albums/070-al-maarij/070030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070030.mp3",
+      "sizeBytes": 204927,
+      "durationSeconds": 12.774,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 70,
+      "ayah": 32,
+      "verseKey": "70:32",
+      "title": "Al-Ma'arij — Verse 32",
+      "arabicText": "فَمَنِ ٱبْتَغَىٰ وَرَآءَ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْعَادُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1375
+        ],
+        [
+          3,
+          1375,
+          3435
+        ],
+        [
+          4,
+          3435,
+          4175
+        ],
+        [
+          5,
+          4175,
+          6694
+        ],
+        [
+          6,
+          6695,
+          7035
+        ],
+        [
+          7,
+          7035,
+          10030
+        ]
+      ],
+      "filename": "070031.mp3",
+      "path": "audio/albums/070-al-maarij/070031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070031.mp3",
+      "sizeBytes": 163549,
+      "durationSeconds": 10.188,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 70,
+      "ayah": 33,
+      "verseKey": "70:33",
+      "title": "Al-Ma'arij — Verse 33",
+      "arabicText": "وَٱلَّذِينَ هُمْ لِأَمَٰنَٰتِهِمْ وَعَهْدِهِمْ رَٰعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          1445
+        ],
+        [
+          3,
+          1445,
+          3245
+        ],
+        [
+          4,
+          3245,
+          4325
+        ],
+        [
+          5,
+          4325,
+          7140
+        ]
+      ],
+      "filename": "070032.mp3",
+      "path": "audio/albums/070-al-maarij/070032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070032.mp3",
+      "sizeBytes": 117573,
+      "durationSeconds": 7.314,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 70,
+      "ayah": 34,
+      "verseKey": "70:34",
+      "title": "Al-Ma'arij — Verse 34",
+      "arabicText": "وَٱلَّذِينَ هُم بِشَهَٰدَٰتِهِمْ قَآئِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1975
+        ],
+        [
+          3,
+          1975,
+          3855
+        ],
+        [
+          4,
+          3855,
+          8820
+        ]
+      ],
+      "filename": "070033.mp3",
+      "path": "audio/albums/070-al-maarij/070033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070033.mp3",
+      "sizeBytes": 144322,
+      "durationSeconds": 8.986,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 70,
+      "ayah": 35,
+      "verseKey": "70:35",
+      "title": "Al-Ma'arij — Verse 35",
+      "arabicText": "وَٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ يُحَافِظُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          1515
+        ],
+        [
+          3,
+          1515,
+          2095
+        ],
+        [
+          4,
+          2095,
+          3265
+        ],
+        [
+          5,
+          3265,
+          6980
+        ]
+      ],
+      "filename": "070034.mp3",
+      "path": "audio/albums/070-al-maarij/070034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070034.mp3",
+      "sizeBytes": 114647,
+      "durationSeconds": 7.131,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 70,
+      "ayah": 36,
+      "verseKey": "70:36",
+      "title": "Al-Ma'arij — Verse 36",
+      "arabicText": "أُو۟لَٰٓئِكَ فِى جَنَّٰتٍۢ مُّكْرَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2465
+        ],
+        [
+          2,
+          2465,
+          2835
+        ],
+        [
+          3,
+          2835,
+          4855
+        ],
+        [
+          4,
+          4855,
+          8640
+        ]
+      ],
+      "filename": "070035.mp3",
+      "path": "audio/albums/070-al-maarij/070035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070035.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 70,
+      "ayah": 37,
+      "verseKey": "70:37",
+      "title": "Al-Ma'arij — Verse 37",
+      "arabicText": "فَمَالِ ٱلَّذِينَ كَفَرُوا۟ قِبَلَكَ مُهْطِعِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2445
+        ],
+        [
+          4,
+          2445,
+          3315
+        ],
+        [
+          5,
+          3315,
+          6260
+        ]
+      ],
+      "filename": "070036.mp3",
+      "path": "audio/albums/070-al-maarij/070036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070036.mp3",
+      "sizeBytes": 102945,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 70,
+      "ayah": 38,
+      "verseKey": "70:38",
+      "title": "Al-Ma'arij — Verse 38",
+      "arabicText": "عَنِ ٱلْيَمِينِ وَعَنِ ٱلشِّمَالِ عِزِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          1355
+        ],
+        [
+          3,
+          1355,
+          1925
+        ],
+        [
+          4,
+          1925,
+          2885
+        ],
+        [
+          5,
+          2885,
+          5570
+        ]
+      ],
+      "filename": "070037.mp3",
+      "path": "audio/albums/070-al-maarij/070037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070037.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 70,
+      "ayah": 39,
+      "verseKey": "70:39",
+      "title": "Al-Ma'arij — Verse 39",
+      "arabicText": "أَيَطْمَعُ كُلُّ ٱمْرِئٍۢ مِّنْهُمْ أَن يُدْخَلَ جَنَّةَ نَعِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          1535
+        ],
+        [
+          3,
+          1535,
+          2185
+        ],
+        [
+          4,
+          2185,
+          3735
+        ],
+        [
+          1,
+          3735,
+          5665
+        ],
+        [
+          7,
+          5665,
+          7315
+        ],
+        [
+          8,
+          7315,
+          10020
+        ]
+      ],
+      "filename": "070038.mp3",
+      "path": "audio/albums/070-al-maarij/070038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070038.mp3",
+      "sizeBytes": 163131,
+      "durationSeconds": 10.162,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 70,
+      "ayah": 40,
+      "verseKey": "70:40",
+      "title": "Al-Ma'arij — Verse 40",
+      "arabicText": "كَلَّآ ۖ إِنَّا خَلَقْنَٰهُم مِّمَّا يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          3095
+        ],
+        [
+          3,
+          3095,
+          4415
+        ],
+        [
+          4,
+          4415,
+          6475
+        ],
+        [
+          5,
+          6475,
+          9710
+        ]
+      ],
+      "filename": "070039.mp3",
+      "path": "audio/albums/070-al-maarij/070039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070039.mp3",
+      "sizeBytes": 158533,
+      "durationSeconds": 9.874,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 70,
+      "ayah": 41,
+      "verseKey": "70:41",
+      "title": "Al-Ma'arij — Verse 41",
+      "arabicText": "فَلَآ أُقْسِمُ بِرَبِّ ٱلْمَشَٰرِقِ وَٱلْمَغَٰرِبِ إِنَّا لَقَٰدِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1765
+        ],
+        [
+          2,
+          1765,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3345
+        ],
+        [
+          4,
+          3345,
+          4555
+        ],
+        [
+          5,
+          4555,
+          5875
+        ],
+        [
+          6,
+          5875,
+          7345
+        ],
+        [
+          7,
+          7345,
+          10550
+        ]
+      ],
+      "filename": "070040.mp3",
+      "path": "audio/albums/070-al-maarij/070040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070040.mp3",
+      "sizeBytes": 171908,
+      "durationSeconds": 10.71,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 70,
+      "ayah": 42,
+      "verseKey": "70:42",
+      "title": "Al-Ma'arij — Verse 42",
+      "arabicText": "عَلَىٰٓ أَن نُّبَدِّلَ خَيْرًۭا مِّنْهُمْ وَمَا نَحْنُ بِمَسْبُوقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1895
+        ],
+        [
+          2,
+          1895,
+          2245
+        ],
+        [
+          3,
+          2245,
+          3825
+        ],
+        [
+          4,
+          3825,
+          4465
+        ],
+        [
+          5,
+          4465,
+          6145
+        ],
+        [
+          6,
+          6145,
+          6695
+        ],
+        [
+          7,
+          6695,
+          7305
+        ],
+        [
+          8,
+          7305,
+          10790
+        ]
+      ],
+      "filename": "070041.mp3",
+      "path": "audio/albums/070-al-maarij/070041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070041.mp3",
+      "sizeBytes": 175251,
+      "durationSeconds": 10.919,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 70,
+      "ayah": 43,
+      "verseKey": "70:43",
+      "title": "Al-Ma'arij — Verse 43",
+      "arabicText": "فَذَرْهُمْ يَخُوضُوا۟ وَيَلْعَبُوا۟ حَتَّىٰ يُلَٰقُوا۟ يَوْمَهُمُ ٱلَّذِى يُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          2065
+        ],
+        [
+          3,
+          2065,
+          3145
+        ],
+        [
+          4,
+          3145,
+          3965
+        ],
+        [
+          5,
+          3965,
+          4955
+        ],
+        [
+          6,
+          4955,
+          6005
+        ],
+        [
+          7,
+          6005,
+          6885
+        ],
+        [
+          8,
+          6885,
+          10050
+        ]
+      ],
+      "filename": "070042.mp3",
+      "path": "audio/albums/070-al-maarij/070042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070042.mp3",
+      "sizeBytes": 163549,
+      "durationSeconds": 10.188,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 70,
+      "ayah": 44,
+      "verseKey": "70:44",
+      "title": "Al-Ma'arij — Verse 44",
+      "arabicText": "يَوْمَ يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ سِرَاعًۭا كَأَنَّهُمْ إِلَىٰ نُصُبٍۢ يُوفِضُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1695
+        ],
+        [
+          3,
+          1695,
+          2065
+        ],
+        [
+          4,
+          2065,
+          3275
+        ],
+        [
+          5,
+          3275,
+          4875
+        ],
+        [
+          6,
+          4875,
+          6835
+        ],
+        [
+          7,
+          6835,
+          7435
+        ],
+        [
+          8,
+          7435,
+          8875
+        ],
+        [
+          9,
+          8875,
+          12310
+        ]
+      ],
+      "filename": "070043.mp3",
+      "path": "audio/albums/070-al-maarij/070043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070043.mp3",
+      "sizeBytes": 199911,
+      "durationSeconds": 12.46,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 70,
+      "ayah": 45,
+      "verseKey": "70:45",
+      "title": "Al-Ma'arij — Verse 45",
+      "arabicText": "خَٰشِعَةً أَبْصَٰرُهُمْ تَرْهَقُهُمْ ذِلَّةٌۭ ۚ ذَٰلِكَ ٱلْيَوْمُ ٱلَّذِى كَانُوا۟ يُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          925
+        ],
+        [
+          2,
+          925,
+          2545
+        ],
+        [
+          3,
+          2545,
+          3665
+        ],
+        [
+          4,
+          3665,
+          5125
+        ],
+        [
+          5,
+          5125,
+          5975
+        ],
+        [
+          6,
+          5975,
+          6705
+        ],
+        [
+          7,
+          6705,
+          7725
+        ],
+        [
+          8,
+          7725,
+          8675
+        ],
+        [
+          9,
+          8675,
+          14090
+        ]
+      ],
+      "filename": "070044.mp3",
+      "path": "audio/albums/070-al-maarij/070044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/070044.mp3",
+      "sizeBytes": 232930,
+      "durationSeconds": 14.524,
+      "durationFormatted": "0:15"
+    }
+  ]
+}

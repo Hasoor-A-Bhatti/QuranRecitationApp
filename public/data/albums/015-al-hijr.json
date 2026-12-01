@@ -1,0 +1,4962 @@
+{
+  "id": "015",
+  "number": 15,
+  "slug": "015-al-hijr",
+  "name": "Al-Hijr",
+  "arabicName": "الحجر",
+  "englishTitle": "The Rocky Tract",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 100,
+  "totalDurationSeconds": 960.552,
+  "totalDurationFormatted": "16:01",
+  "totalSizeBytes": 15472345,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 15,
+      "ayah": 1,
+      "verseKey": "15:1",
+      "title": "Al-Hijr — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          582
+        ],
+        [
+          2,
+          582,
+          1414
+        ],
+        [
+          3,
+          1414,
+          2511
+        ],
+        [
+          4,
+          2511,
+          5862
+        ]
+      ],
+      "filename": "015000.mp3",
+      "path": "audio/albums/015-al-hijr/015000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015000.mp3",
+      "sizeBytes": 147457,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 15,
+      "ayah": 2,
+      "verseKey": "15:2",
+      "title": "Al-Hijr — Verse 2",
+      "arabicText": "الٓر ۚ تِلْكَ ءَايَٰتُ ٱلْكِتَٰبِ وَقُرْءَانٍۢ مُّبِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          5440
+        ],
+        [
+          2,
+          5440,
+          5990
+        ],
+        [
+          3,
+          5990,
+          6960
+        ],
+        [
+          4,
+          6960,
+          7910
+        ],
+        [
+          5,
+          7910,
+          9050
+        ],
+        [
+          6,
+          9050,
+          12255
+        ]
+      ],
+      "filename": "015001.mp3",
+      "path": "audio/albums/015-al-hijr/015001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015001.mp3",
+      "sizeBytes": 196985,
+      "durationSeconds": 12.278,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 15,
+      "ayah": 3,
+      "verseKey": "15:3",
+      "title": "Al-Hijr — Verse 3",
+      "arabicText": "رُّبَمَا يَوَدُّ ٱلَّذِينَ كَفَرُوا۟ لَوْ كَانُوا۟ مُسْلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1635
+        ],
+        [
+          3,
+          1635,
+          2685
+        ],
+        [
+          4,
+          2685,
+          3465
+        ],
+        [
+          5,
+          3465,
+          3815
+        ],
+        [
+          6,
+          3815,
+          4715
+        ],
+        [
+          7,
+          4715,
+          6720
+        ]
+      ],
+      "filename": "015002.mp3",
+      "path": "audio/albums/015-al-hijr/015002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015002.mp3",
+      "sizeBytes": 108796,
+      "durationSeconds": 6.766,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 15,
+      "ayah": 4,
+      "verseKey": "15:4",
+      "title": "Al-Hijr — Verse 4",
+      "arabicText": "ذَرْهُمْ يَأْكُلُوا۟ وَيَتَمَتَّعُوا۟ وَيُلْهِهِمُ ٱلْأَمَلُ ۖ فَسَوْفَ يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1875
+        ],
+        [
+          3,
+          1875,
+          3475
+        ],
+        [
+          4,
+          3475,
+          4585
+        ],
+        [
+          5,
+          4585,
+          5385
+        ],
+        [
+          6,
+          5385,
+          6235
+        ],
+        [
+          7,
+          6235,
+          8690
+        ]
+      ],
+      "filename": "015003.mp3",
+      "path": "audio/albums/015-al-hijr/015003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015003.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 15,
+      "ayah": 5,
+      "verseKey": "15:5",
+      "title": "Al-Hijr — Verse 5",
+      "arabicText": "وَمَآ أَهْلَكْنَا مِن قَرْيَةٍ إِلَّا وَلَهَا كِتَابٌۭ مَّعْلُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1995
+        ],
+        [
+          2,
+          1995,
+          3075
+        ],
+        [
+          3,
+          3075,
+          4105
+        ],
+        [
+          4,
+          4105,
+          5125
+        ],
+        [
+          5,
+          5125,
+          5905
+        ],
+        [
+          6,
+          5905,
+          6685
+        ],
+        [
+          7,
+          6685,
+          7585
+        ],
+        [
+          8,
+          7585,
+          10400
+        ]
+      ],
+      "filename": "015004.mp3",
+      "path": "audio/albums/015-al-hijr/015004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015004.mp3",
+      "sizeBytes": 170236,
+      "durationSeconds": 10.606,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 15,
+      "ayah": 6,
+      "verseKey": "15:6",
+      "title": "Al-Hijr — Verse 6",
+      "arabicText": "مَّا تَسْبِقُ مِنْ أُمَّةٍ أَجَلَهَا وَمَا يَسْتَـْٔخِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          1225
+        ],
+        [
+          3,
+          1225,
+          1585
+        ],
+        [
+          4,
+          1585,
+          3265
+        ],
+        [
+          5,
+          3265,
+          4255
+        ],
+        [
+          6,
+          4255,
+          4865
+        ],
+        [
+          7,
+          4865,
+          7840
+        ]
+      ],
+      "filename": "015005.mp3",
+      "path": "audio/albums/015-al-hijr/015005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015005.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 15,
+      "ayah": 7,
+      "verseKey": "15:7",
+      "title": "Al-Hijr — Verse 7",
+      "arabicText": "وَقَالُوا۟ يَٰٓأَيُّهَا ٱلَّذِى نُزِّلَ عَلَيْهِ ٱلذِّكْرُ إِنَّكَ لَمَجْنُونٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          3325
+        ],
+        [
+          3,
+          3325,
+          4195
+        ],
+        [
+          4,
+          4195,
+          5025
+        ],
+        [
+          5,
+          5025,
+          5815
+        ],
+        [
+          6,
+          5815,
+          6535
+        ],
+        [
+          7,
+          6535,
+          7975
+        ],
+        [
+          8,
+          7975,
+          10700
+        ]
+      ],
+      "filename": "015006.mp3",
+      "path": "audio/albums/015-al-hijr/015006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015006.mp3",
+      "sizeBytes": 173580,
+      "durationSeconds": 10.815,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 15,
+      "ayah": 8,
+      "verseKey": "15:8",
+      "title": "Al-Hijr — Verse 8",
+      "arabicText": "لَّوْ مَا تَأْتِينَا بِٱلْمَلَٰٓئِكَةِ إِن كُنتَ مِنَ ٱلصَّٰدِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          715
+        ],
+        [
+          3,
+          715,
+          1965
+        ],
+        [
+          4,
+          1965,
+          4995
+        ],
+        [
+          5,
+          4995,
+          5835
+        ],
+        [
+          6,
+          5835,
+          6945
+        ],
+        [
+          7,
+          6945,
+          7275
+        ],
+        [
+          8,
+          7275,
+          10160
+        ]
+      ],
+      "filename": "015007.mp3",
+      "path": "audio/albums/015-al-hijr/015007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015007.mp3",
+      "sizeBytes": 164802,
+      "durationSeconds": 10.266,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 15,
+      "ayah": 9,
+      "verseKey": "15:9",
+      "title": "Al-Hijr — Verse 9",
+      "arabicText": "مَا نُنَزِّلُ ٱلْمَلَٰٓئِكَةَ إِلَّا بِٱلْحَقِّ وَمَا كَانُوٓا۟ إِذًۭا مُّنظَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1305
+        ],
+        [
+          3,
+          1305,
+          4095
+        ],
+        [
+          4,
+          4095,
+          4795
+        ],
+        [
+          5,
+          4795,
+          5795
+        ],
+        [
+          6,
+          5795,
+          6325
+        ],
+        [
+          7,
+          6325,
+          8295
+        ],
+        [
+          8,
+          8295,
+          8685
+        ],
+        [
+          9,
+          8685,
+          12980
+        ]
+      ],
+      "filename": "015008.mp3",
+      "path": "audio/albums/015-al-hijr/015008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015008.mp3",
+      "sizeBytes": 209524,
+      "durationSeconds": 13.061,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 15,
+      "ayah": 10,
+      "verseKey": "15:10",
+      "title": "Al-Hijr — Verse 10",
+      "arabicText": "إِنَّا نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          1965
+        ],
+        [
+          3,
+          1965,
+          3005
+        ],
+        [
+          4,
+          3005,
+          3905
+        ],
+        [
+          5,
+          3905,
+          5245
+        ],
+        [
+          6,
+          5245,
+          5865
+        ],
+        [
+          7,
+          5865,
+          8990
+        ]
+      ],
+      "filename": "015009.mp3",
+      "path": "audio/albums/015-al-hijr/015009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015009.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 15,
+      "ayah": 11,
+      "verseKey": "15:11",
+      "title": "Al-Hijr — Verse 11",
+      "arabicText": "وَلَقَدْ أَرْسَلْنَا مِن قَبْلِكَ فِى شِيَعِ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          1935
+        ],
+        [
+          3,
+          1935,
+          2715
+        ],
+        [
+          4,
+          2715,
+          3555
+        ],
+        [
+          5,
+          3555,
+          3915
+        ],
+        [
+          6,
+          3915,
+          4615
+        ],
+        [
+          7,
+          4615,
+          7160
+        ]
+      ],
+      "filename": "015010.mp3",
+      "path": "audio/albums/015-al-hijr/015010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015010.mp3",
+      "sizeBytes": 115901,
+      "durationSeconds": 7.21,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 15,
+      "ayah": 12,
+      "verseKey": "15:12",
+      "title": "Al-Hijr — Verse 12",
+      "arabicText": "وَمَا يَأْتِيهِم مِّن رَّسُولٍ إِلَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          1745
+        ],
+        [
+          3,
+          1745,
+          2515
+        ],
+        [
+          4,
+          2515,
+          3805
+        ],
+        [
+          5,
+          3805,
+          4535
+        ],
+        [
+          6,
+          4535,
+          5375
+        ],
+        [
+          7,
+          5375,
+          6075
+        ],
+        [
+          8,
+          6075,
+          9010
+        ]
+      ],
+      "filename": "015011.mp3",
+      "path": "audio/albums/015-al-hijr/015011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015011.mp3",
+      "sizeBytes": 145994,
+      "durationSeconds": 9.091,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 15,
+      "ayah": 13,
+      "verseKey": "15:13",
+      "title": "Al-Hijr — Verse 13",
+      "arabicText": "كَذَٰلِكَ نَسْلُكُهُۥ فِى قُلُوبِ ٱلْمُجْرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2085
+        ],
+        [
+          3,
+          2085,
+          2445
+        ],
+        [
+          4,
+          2445,
+          3355
+        ],
+        [
+          5,
+          3355,
+          6130
+        ]
+      ],
+      "filename": "015012.mp3",
+      "path": "audio/albums/015-al-hijr/015012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015012.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 15,
+      "ayah": 14,
+      "verseKey": "15:14",
+      "title": "Al-Hijr — Verse 14",
+      "arabicText": "لَا يُؤْمِنُونَ بِهِۦ ۖ وَقَدْ خَلَتْ سُنَّةُ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2205
+        ],
+        [
+          4,
+          2205,
+          2825
+        ],
+        [
+          5,
+          2825,
+          3475
+        ],
+        [
+          6,
+          3475,
+          4795
+        ],
+        [
+          7,
+          4795,
+          7540
+        ]
+      ],
+      "filename": "015013.mp3",
+      "path": "audio/albums/015-al-hijr/015013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015013.mp3",
+      "sizeBytes": 123007,
+      "durationSeconds": 7.654,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 15,
+      "ayah": 15,
+      "verseKey": "15:15",
+      "title": "Al-Hijr — Verse 15",
+      "arabicText": "وَلَوْ فَتَحْنَا عَلَيْهِم بَابًۭا مِّنَ ٱلسَّمَآءِ فَظَلُّوا۟ فِيهِ يَعْرُجُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1615
+        ],
+        [
+          3,
+          1615,
+          2915
+        ],
+        [
+          4,
+          2915,
+          3795
+        ],
+        [
+          5,
+          3795,
+          4805
+        ],
+        [
+          6,
+          4805,
+          6965
+        ],
+        [
+          7,
+          6965,
+          8005
+        ],
+        [
+          8,
+          8005,
+          8765
+        ],
+        [
+          9,
+          8765,
+          11620
+        ]
+      ],
+      "filename": "015014.mp3",
+      "path": "audio/albums/015-al-hijr/015014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015014.mp3",
+      "sizeBytes": 188208,
+      "durationSeconds": 11.729,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 15,
+      "ayah": 16,
+      "verseKey": "15:16",
+      "title": "Al-Hijr — Verse 16",
+      "arabicText": "لَقَالُوٓا۟ إِنَّمَا سُكِّرَتْ أَبْصَٰرُنَا بَلْ نَحْنُ قَوْمٌۭ مَّسْحُورُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2355
+        ],
+        [
+          2,
+          2355,
+          3805
+        ],
+        [
+          3,
+          3805,
+          4875
+        ],
+        [
+          4,
+          4875,
+          6345
+        ],
+        [
+          5,
+          6345,
+          6745
+        ],
+        [
+          6,
+          6745,
+          7355
+        ],
+        [
+          7,
+          7355,
+          7965
+        ],
+        [
+          8,
+          7965,
+          11810
+        ]
+      ],
+      "filename": "015015.mp3",
+      "path": "audio/albums/015-al-hijr/015015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015015.mp3",
+      "sizeBytes": 191134,
+      "durationSeconds": 11.912,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 15,
+      "ayah": 17,
+      "verseKey": "15:17",
+      "title": "Al-Hijr — Verse 17",
+      "arabicText": "وَلَقَدْ جَعَلْنَا فِى ٱلسَّمَآءِ بُرُوجًۭا وَزَيَّنَّٰهَا لِلنَّٰظِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2035
+        ],
+        [
+          4,
+          2035,
+          4395
+        ],
+        [
+          5,
+          4395,
+          5325
+        ],
+        [
+          5,
+          5325,
+          6065
+        ],
+        [
+          6,
+          6065,
+          8325
+        ],
+        [
+          7,
+          8325,
+          11560
+        ]
+      ],
+      "filename": "015016.mp3",
+      "path": "audio/albums/015-al-hijr/015016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015016.mp3",
+      "sizeBytes": 186954,
+      "durationSeconds": 11.651,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 15,
+      "ayah": 18,
+      "verseKey": "15:18",
+      "title": "Al-Hijr — Verse 18",
+      "arabicText": "وَحَفِظْنَٰهَا مِن كُلِّ شَيْطَٰنٍۢ رَّجِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1605
+        ],
+        [
+          2,
+          1605,
+          2675
+        ],
+        [
+          3,
+          2675,
+          3195
+        ],
+        [
+          4,
+          3195,
+          4255
+        ],
+        [
+          5,
+          4255,
+          6540
+        ]
+      ],
+      "filename": "015017.mp3",
+      "path": "audio/albums/015-al-hijr/015017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015017.mp3",
+      "sizeBytes": 106706,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 15,
+      "ayah": 19,
+      "verseKey": "15:19",
+      "title": "Al-Hijr — Verse 19",
+      "arabicText": "إِلَّا مَنِ ٱسْتَرَقَ ٱلسَّمْعَ فَأَتْبَعَهُۥ شِهَابٌۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1185
+        ],
+        [
+          3,
+          1185,
+          2015
+        ],
+        [
+          4,
+          2015,
+          2895
+        ],
+        [
+          5,
+          2895,
+          4195
+        ],
+        [
+          6,
+          4195,
+          5415
+        ],
+        [
+          7,
+          5415,
+          8270
+        ]
+      ],
+      "filename": "015018.mp3",
+      "path": "audio/albums/015-al-hijr/015018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015018.mp3",
+      "sizeBytes": 134709,
+      "durationSeconds": 8.385,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 15,
+      "ayah": 20,
+      "verseKey": "15:20",
+      "title": "Al-Hijr — Verse 20",
+      "arabicText": "وَٱلْأَرْضَ مَدَدْنَٰهَا وَأَلْقَيْنَا فِيهَا رَوَٰسِىَ وَأَنۢبَتْنَا فِيهَا مِن كُلِّ شَىْءٍۢ مَّوْزُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          2365
+        ],
+        [
+          3,
+          2365,
+          3785
+        ],
+        [
+          4,
+          3785,
+          4585
+        ],
+        [
+          5,
+          4585,
+          5645
+        ],
+        [
+          6,
+          5645,
+          7715
+        ],
+        [
+          6,
+          7715,
+          10185
+        ],
+        [
+          7,
+          10185,
+          11005
+        ],
+        [
+          8,
+          11005,
+          11935
+        ],
+        [
+          9,
+          11935,
+          12555
+        ],
+        [
+          10,
+          12555,
+          13335
+        ],
+        [
+          11,
+          13335,
+          16670
+        ]
+      ],
+      "filename": "015019.mp3",
+      "path": "audio/albums/015-al-hijr/015019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015019.mp3",
+      "sizeBytes": 269292,
+      "durationSeconds": 16.797,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 15,
+      "ayah": 21,
+      "verseKey": "15:21",
+      "title": "Al-Hijr — Verse 21",
+      "arabicText": "وَجَعَلْنَا لَكُمْ فِيهَا مَعَٰيِشَ وَمَن لَّسْتُمْ لَهُۥ بِرَٰزِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          1875
+        ],
+        [
+          3,
+          1875,
+          2745
+        ],
+        [
+          4,
+          2745,
+          3845
+        ],
+        [
+          5,
+          3845,
+          4225
+        ],
+        [
+          6,
+          4225,
+          5155
+        ],
+        [
+          7,
+          5155,
+          5755
+        ],
+        [
+          8,
+          5755,
+          9160
+        ]
+      ],
+      "filename": "015020.mp3",
+      "path": "audio/albums/015-al-hijr/015020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015020.mp3",
+      "sizeBytes": 148920,
+      "durationSeconds": 9.273,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 15,
+      "ayah": 22,
+      "verseKey": "15:22",
+      "title": "Al-Hijr — Verse 22",
+      "arabicText": "وَإِن مِّن شَىْءٍ إِلَّا عِندَنَا خَزَآئِنُهُۥ وَمَا نُنَزِّلُهُۥٓ إِلَّا بِقَدَرٍۢ مَّعْلُومٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1575
+        ],
+        [
+          3,
+          1575,
+          3095
+        ],
+        [
+          4,
+          3095,
+          3955
+        ],
+        [
+          5,
+          3955,
+          5415
+        ],
+        [
+          6,
+          5415,
+          8255
+        ],
+        [
+          7,
+          8255,
+          8855
+        ],
+        [
+          8,
+          8855,
+          11355
+        ],
+        [
+          9,
+          11355,
+          12195
+        ],
+        [
+          10,
+          12195,
+          12975
+        ],
+        [
+          11,
+          12975,
+          16170
+        ]
+      ],
+      "filename": "015021.mp3",
+      "path": "audio/albums/015-al-hijr/015021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015021.mp3",
+      "sizeBytes": 260933,
+      "durationSeconds": 16.274,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 15,
+      "ayah": 23,
+      "verseKey": "15:23",
+      "title": "Al-Hijr — Verse 23",
+      "arabicText": "وَأَرْسَلْنَا ٱلرِّيَٰحَ لَوَٰقِحَ فَأَنزَلْنَا مِنَ ٱلسَّمَآءِ مَآءًۭ فَأَسْقَيْنَٰكُمُوهُ وَمَآ أَنتُمْ لَهُۥ بِخَٰزِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          2335
+        ],
+        [
+          3,
+          2335,
+          3385
+        ],
+        [
+          4,
+          3385,
+          5635
+        ],
+        [
+          5,
+          5635,
+          5995
+        ],
+        [
+          6,
+          5995,
+          8325
+        ],
+        [
+          7,
+          8325,
+          10605
+        ],
+        [
+          8,
+          10605,
+          14875
+        ],
+        [
+          8,
+          14875,
+          17135
+        ],
+        [
+          9,
+          17135,
+          18905
+        ],
+        [
+          10,
+          18905,
+          20505
+        ],
+        [
+          11,
+          20505,
+          21135
+        ],
+        [
+          12,
+          21135,
+          23760
+        ]
+      ],
+      "filename": "015022.mp3",
+      "path": "audio/albums/015-al-hijr/015022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015022.mp3",
+      "sizeBytes": 382141,
+      "durationSeconds": 23.85,
+      "durationFormatted": "0:24"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 15,
+      "ayah": 24,
+      "verseKey": "15:24",
+      "title": "Al-Hijr — Verse 24",
+      "arabicText": "وَإِنَّا لَنَحْنُ نُحْىِۦ وَنُمِيتُ وَنَحْنُ ٱلْوَٰرِثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          2155
+        ],
+        [
+          3,
+          2155,
+          2955
+        ],
+        [
+          4,
+          2955,
+          4065
+        ],
+        [
+          5,
+          4065,
+          4775
+        ],
+        [
+          6,
+          4775,
+          7550
+        ]
+      ],
+      "filename": "015023.mp3",
+      "path": "audio/albums/015-al-hijr/015023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015023.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 15,
+      "ayah": 25,
+      "verseKey": "15:25",
+      "title": "Al-Hijr — Verse 25",
+      "arabicText": "وَلَقَدْ عَلِمْنَا ٱلْمُسْتَقْدِمِينَ مِنكُمْ وَلَقَدْ عَلِمْنَا ٱلْمُسْتَـْٔخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1525
+        ],
+        [
+          3,
+          1525,
+          3405
+        ],
+        [
+          4,
+          3405,
+          5055
+        ],
+        [
+          5,
+          5055,
+          5765
+        ],
+        [
+          6,
+          5765,
+          6585
+        ],
+        [
+          7,
+          6585,
+          10010
+        ]
+      ],
+      "filename": "015024.mp3",
+      "path": "audio/albums/015-al-hijr/015024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015024.mp3",
+      "sizeBytes": 161459,
+      "durationSeconds": 10.057,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 15,
+      "ayah": 26,
+      "verseKey": "15:26",
+      "title": "Al-Hijr — Verse 26",
+      "arabicText": "وَإِنَّ رَبَّكَ هُوَ يَحْشُرُهُمْ ۚ إِنَّهُۥ حَكِيمٌ عَلِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          1995
+        ],
+        [
+          3,
+          1995,
+          2285
+        ],
+        [
+          4,
+          2285,
+          3615
+        ],
+        [
+          5,
+          3615,
+          5525
+        ],
+        [
+          6,
+          5525,
+          6835
+        ],
+        [
+          7,
+          6835,
+          9770
+        ]
+      ],
+      "filename": "015025.mp3",
+      "path": "audio/albums/015-al-hijr/015025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015025.mp3",
+      "sizeBytes": 158533,
+      "durationSeconds": 9.874,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 15,
+      "ayah": 27,
+      "verseKey": "15:27",
+      "title": "Al-Hijr — Verse 27",
+      "arabicText": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ مِن صَلْصَٰلٍۢ مِّنْ حَمَإٍۢ مَّسْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1485
+        ],
+        [
+          3,
+          1485,
+          3465
+        ],
+        [
+          4,
+          3465,
+          4805
+        ],
+        [
+          5,
+          4805,
+          5975
+        ],
+        [
+          6,
+          5975,
+          7155
+        ],
+        [
+          7,
+          7155,
+          7925
+        ],
+        [
+          8,
+          7925,
+          11400
+        ]
+      ],
+      "filename": "015026.mp3",
+      "path": "audio/albums/015-al-hijr/015026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015026.mp3",
+      "sizeBytes": 184865,
+      "durationSeconds": 11.52,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 15,
+      "ayah": 28,
+      "verseKey": "15:28",
+      "title": "Al-Hijr — Verse 28",
+      "arabicText": "وَٱلْجَآنَّ خَلَقْنَٰهُ مِن قَبْلُ مِن نَّارِ ٱلسَّمُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          5075
+        ],
+        [
+          2,
+          5075,
+          6365
+        ],
+        [
+          3,
+          6365,
+          7295
+        ],
+        [
+          4,
+          7295,
+          7965
+        ],
+        [
+          5,
+          7965,
+          8235
+        ],
+        [
+          6,
+          8235,
+          9555
+        ],
+        [
+          7,
+          9555,
+          12220
+        ]
+      ],
+      "filename": "015027.mp3",
+      "path": "audio/albums/015-al-hijr/015027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015027.mp3",
+      "sizeBytes": 196985,
+      "durationSeconds": 12.278,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 15,
+      "ayah": 29,
+      "verseKey": "15:29",
+      "title": "Al-Hijr — Verse 29",
+      "arabicText": "وَإِذْ قَالَ رَبُّكَ لِلْمَلَٰٓئِكَةِ إِنِّى خَٰلِقٌۢ بَشَرًۭا مِّن صَلْصَٰلٍۢ مِّنْ حَمَإٍۢ مَّسْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1305
+        ],
+        [
+          3,
+          1305,
+          2085
+        ],
+        [
+          4,
+          2085,
+          4925
+        ],
+        [
+          5,
+          4925,
+          6095
+        ],
+        [
+          6,
+          6095,
+          7725
+        ],
+        [
+          7,
+          7725,
+          8335
+        ],
+        [
+          8,
+          8335,
+          10215
+        ],
+        [
+          9,
+          10215,
+          11455
+        ],
+        [
+          10,
+          11455,
+          12425
+        ],
+        [
+          11,
+          12425,
+          13135
+        ],
+        [
+          12,
+          13135,
+          16100
+        ]
+      ],
+      "filename": "015028.mp3",
+      "path": "audio/albums/015-al-hijr/015028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015028.mp3",
+      "sizeBytes": 259261,
+      "durationSeconds": 16.17,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 15,
+      "ayah": 30,
+      "verseKey": "15:30",
+      "title": "Al-Hijr — Verse 30",
+      "arabicText": "فَإِذَا سَوَّيْتُهُۥ وَنَفَخْتُ فِيهِ مِن رُّوحِى فَقَعُوا۟ لَهُۥ سَٰجِدِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          2365
+        ],
+        [
+          3,
+          2365,
+          3365
+        ],
+        [
+          4,
+          3365,
+          4045
+        ],
+        [
+          5,
+          4045,
+          4225
+        ],
+        [
+          6,
+          4225,
+          5255
+        ],
+        [
+          7,
+          5255,
+          6155
+        ],
+        [
+          8,
+          6155,
+          6715
+        ],
+        [
+          9,
+          6715,
+          9500
+        ]
+      ],
+      "filename": "015029.mp3",
+      "path": "audio/albums/015-al-hijr/015029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015029.mp3",
+      "sizeBytes": 154354,
+      "durationSeconds": 9.613,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 15,
+      "ayah": 31,
+      "verseKey": "15:31",
+      "title": "Al-Hijr — Verse 31",
+      "arabicText": "فَسَجَدَ ٱلْمَلَٰٓئِكَةُ كُلُّهُمْ أَجْمَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          3355
+        ],
+        [
+          3,
+          3355,
+          4385
+        ],
+        [
+          4,
+          4385,
+          7250
+        ]
+      ],
+      "filename": "015030.mp3",
+      "path": "audio/albums/015-al-hijr/015030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015030.mp3",
+      "sizeBytes": 117991,
+      "durationSeconds": 7.34,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 15,
+      "ayah": 32,
+      "verseKey": "15:32",
+      "title": "Al-Hijr — Verse 32",
+      "arabicText": "إِلَّآ إِبْلِيسَ أَبَىٰٓ أَن يَكُونَ مَعَ ٱلسَّٰجِدِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1885
+        ],
+        [
+          2,
+          1885,
+          3025
+        ],
+        [
+          3,
+          3025,
+          4765
+        ],
+        [
+          4,
+          4765,
+          5075
+        ],
+        [
+          5,
+          5075,
+          6465
+        ],
+        [
+          6,
+          6465,
+          6865
+        ],
+        [
+          7,
+          6865,
+          10030
+        ]
+      ],
+      "filename": "015031.mp3",
+      "path": "audio/albums/015-al-hijr/015031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015031.mp3",
+      "sizeBytes": 161877,
+      "durationSeconds": 10.083,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 15,
+      "ayah": 33,
+      "verseKey": "15:33",
+      "title": "Al-Hijr — Verse 33",
+      "arabicText": "قَالَ يَٰٓإِبْلِيسُ مَا لَكَ أَلَّا تَكُونَ مَعَ ٱلسَّٰجِدِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          3024
+        ],
+        [
+          3,
+          3025,
+          3395
+        ],
+        [
+          4,
+          3395,
+          3855
+        ],
+        [
+          5,
+          3855,
+          4585
+        ],
+        [
+          6,
+          4585,
+          5395
+        ],
+        [
+          7,
+          5395,
+          5895
+        ],
+        [
+          8,
+          5895,
+          9380
+        ]
+      ],
+      "filename": "015032.mp3",
+      "path": "audio/albums/015-al-hijr/015032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015032.mp3",
+      "sizeBytes": 151846,
+      "durationSeconds": 9.456,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 15,
+      "ayah": 34,
+      "verseKey": "15:34",
+      "title": "Al-Hijr — Verse 34",
+      "arabicText": "قَالَ لَمْ أَكُن لِّأَسْجُدَ لِبَشَرٍ خَلَقْتَهُۥ مِن صَلْصَٰلٍۢ مِّنْ حَمَإٍۢ مَّسْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          805
+        ],
+        [
+          3,
+          805,
+          1345
+        ],
+        [
+          4,
+          1345,
+          2575
+        ],
+        [
+          5,
+          2575,
+          3355
+        ],
+        [
+          6,
+          3355,
+          4725
+        ],
+        [
+          7,
+          4725,
+          5635
+        ],
+        [
+          8,
+          5635,
+          6835
+        ],
+        [
+          9,
+          6835,
+          7805
+        ],
+        [
+          10,
+          7805,
+          8525
+        ],
+        [
+          11,
+          8525,
+          11990
+        ]
+      ],
+      "filename": "015033.mp3",
+      "path": "audio/albums/015-al-hijr/015033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015033.mp3",
+      "sizeBytes": 194060,
+      "durationSeconds": 12.095,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 15,
+      "ayah": 35,
+      "verseKey": "15:35",
+      "title": "Al-Hijr — Verse 35",
+      "arabicText": "قَالَ فَٱخْرُجْ مِنْهَا فَإِنَّكَ رَجِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1425
+        ],
+        [
+          3,
+          1425,
+          2145
+        ],
+        [
+          4,
+          2145,
+          3825
+        ],
+        [
+          5,
+          3825,
+          6610
+        ]
+      ],
+      "filename": "015034.mp3",
+      "path": "audio/albums/015-al-hijr/015034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015034.mp3",
+      "sizeBytes": 107542,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 15,
+      "ayah": 36,
+      "verseKey": "15:36",
+      "title": "Al-Hijr — Verse 36",
+      "arabicText": "وَإِنَّ عَلَيْكَ ٱللَّعْنَةَ إِلَىٰ يَوْمِ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1465
+        ],
+        [
+          2,
+          1465,
+          2285
+        ],
+        [
+          3,
+          2285,
+          3405
+        ],
+        [
+          4,
+          3405,
+          4125
+        ],
+        [
+          5,
+          4125,
+          4625
+        ],
+        [
+          6,
+          4625,
+          7810
+        ]
+      ],
+      "filename": "015035.mp3",
+      "path": "audio/albums/015-al-hijr/015035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015035.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 15,
+      "ayah": 37,
+      "verseKey": "15:37",
+      "title": "Al-Hijr — Verse 37",
+      "arabicText": "قَالَ رَبِّ فَأَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1175
+        ],
+        [
+          3,
+          1175,
+          4715
+        ],
+        [
+          4,
+          4715,
+          5295
+        ],
+        [
+          5,
+          5295,
+          5945
+        ],
+        [
+          6,
+          5945,
+          8910
+        ]
+      ],
+      "filename": "015036.mp3",
+      "path": "audio/albums/015-al-hijr/015036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015036.mp3",
+      "sizeBytes": 143905,
+      "durationSeconds": 8.96,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 15,
+      "ayah": 38,
+      "verseKey": "15:38",
+      "title": "Al-Hijr — Verse 38",
+      "arabicText": "قَالَ فَإِنَّكَ مِنَ ٱلْمُنظَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          2215
+        ],
+        [
+          3,
+          2215,
+          2565
+        ],
+        [
+          4,
+          2565,
+          6320
+        ]
+      ],
+      "filename": "015037.mp3",
+      "path": "audio/albums/015-al-hijr/015037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015037.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 15,
+      "ayah": 39,
+      "verseKey": "15:39",
+      "title": "Al-Hijr — Verse 39",
+      "arabicText": "إِلَىٰ يَوْمِ ٱلْوَقْتِ ٱلْمَعْلُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1185
+        ],
+        [
+          3,
+          1185,
+          2145
+        ],
+        [
+          4,
+          2145,
+          5040
+        ]
+      ],
+      "filename": "015038.mp3",
+      "path": "audio/albums/015-al-hijr/015038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015038.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 15,
+      "ayah": 40,
+      "verseKey": "15:40",
+      "title": "Al-Hijr — Verse 40",
+      "arabicText": "قَالَ رَبِّ بِمَآ أَغْوَيْتَنِى لَأُزَيِّنَنَّ لَهُمْ فِى ٱلْأَرْضِ وَلَأُغْوِيَنَّهُمْ أَجْمَعِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          1235
+        ],
+        [
+          3,
+          1235,
+          2795
+        ],
+        [
+          4,
+          2795,
+          4255
+        ],
+        [
+          5,
+          4255,
+          6525
+        ],
+        [
+          6,
+          6525,
+          7045
+        ],
+        [
+          7,
+          7045,
+          7285
+        ],
+        [
+          8,
+          7285,
+          8245
+        ],
+        [
+          9,
+          8245,
+          11155
+        ],
+        [
+          10,
+          11155,
+          13910
+        ]
+      ],
+      "filename": "015039.mp3",
+      "path": "audio/albums/015-al-hijr/015039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015039.mp3",
+      "sizeBytes": 224571,
+      "durationSeconds": 14.002,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 15,
+      "ayah": 41,
+      "verseKey": "15:41",
+      "title": "Al-Hijr — Verse 41",
+      "arabicText": "إِلَّا عِبَادَكَ مِنْهُمُ ٱلْمُخْلَصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2595
+        ],
+        [
+          4,
+          2595,
+          5630
+        ]
+      ],
+      "filename": "015040.mp3",
+      "path": "audio/albums/015-al-hijr/015040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015040.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 15,
+      "ayah": 42,
+      "verseKey": "15:42",
+      "title": "Al-Hijr — Verse 42",
+      "arabicText": "قَالَ هَٰذَا صِرَٰطٌ عَلَىَّ مُسْتَقِيمٌ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1345
+        ],
+        [
+          3,
+          1345,
+          2445
+        ],
+        [
+          4,
+          2445,
+          3375
+        ],
+        [
+          5,
+          3375,
+          6350
+        ]
+      ],
+      "filename": "015041.mp3",
+      "path": "audio/albums/015-al-hijr/015041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015041.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 15,
+      "ayah": 43,
+      "verseKey": "15:43",
+      "title": "Al-Hijr — Verse 43",
+      "arabicText": "إِنَّ عِبَادِى لَيْسَ لَكَ عَلَيْهِمْ سُلْطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلْغَاوِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1375
+        ],
+        [
+          2,
+          1375,
+          2405
+        ],
+        [
+          3,
+          2405,
+          3105
+        ],
+        [
+          4,
+          3105,
+          3445
+        ],
+        [
+          5,
+          3445,
+          4485
+        ],
+        [
+          6,
+          4485,
+          5795
+        ],
+        [
+          7,
+          5795,
+          6725
+        ],
+        [
+          8,
+          6725,
+          7185
+        ],
+        [
+          9,
+          7185,
+          8205
+        ],
+        [
+          10,
+          8205,
+          8525
+        ],
+        [
+          11,
+          8525,
+          11260
+        ]
+      ],
+      "filename": "015042.mp3",
+      "path": "audio/albums/015-al-hijr/015042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015042.mp3",
+      "sizeBytes": 181521,
+      "durationSeconds": 11.311,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 15,
+      "ayah": 44,
+      "verseKey": "15:44",
+      "title": "Al-Hijr — Verse 44",
+      "arabicText": "وَإِنَّ جَهَنَّمَ لَمَوْعِدُهُمْ أَجْمَعِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1365
+        ],
+        [
+          2,
+          1365,
+          3255
+        ],
+        [
+          3,
+          3255,
+          4665
+        ],
+        [
+          4,
+          4665,
+          7420
+        ]
+      ],
+      "filename": "015043.mp3",
+      "path": "audio/albums/015-al-hijr/015043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015043.mp3",
+      "sizeBytes": 120499,
+      "durationSeconds": 7.497,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 15,
+      "ayah": 45,
+      "verseKey": "15:45",
+      "title": "Al-Hijr — Verse 45",
+      "arabicText": "لَهَا سَبْعَةُ أَبْوَٰبٍۢ لِّكُلِّ بَابٍۢ مِّنْهُمْ جُزْءٌۭ مَّقْسُومٌ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1495
+        ],
+        [
+          3,
+          1495,
+          2605
+        ],
+        [
+          4,
+          2605,
+          3665
+        ],
+        [
+          5,
+          3665,
+          4395
+        ],
+        [
+          6,
+          4395,
+          6065
+        ],
+        [
+          7,
+          6065,
+          6775
+        ],
+        [
+          8,
+          6775,
+          11900
+        ]
+      ],
+      "filename": "015044.mp3",
+      "path": "audio/albums/015-al-hijr/015044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015044.mp3",
+      "sizeBytes": 199911,
+      "durationSeconds": 12.46,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 15,
+      "ayah": 46,
+      "verseKey": "15:46",
+      "title": "Al-Hijr — Verse 46",
+      "arabicText": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّٰتٍۢ وَعُيُونٍ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          2225
+        ],
+        [
+          3,
+          2225,
+          2705
+        ],
+        [
+          4,
+          2705,
+          5195
+        ],
+        [
+          5,
+          5195,
+          7950
+        ]
+      ],
+      "filename": "015045.mp3",
+      "path": "audio/albums/015-al-hijr/015045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015045.mp3",
+      "sizeBytes": 136799,
+      "durationSeconds": 8.516,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 15,
+      "ayah": 47,
+      "verseKey": "15:47",
+      "title": "Al-Hijr — Verse 47",
+      "arabicText": "ٱدْخُلُوهَا بِسَلَٰمٍ ءَامِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2735
+        ],
+        [
+          3,
+          2735,
+          6020
+        ]
+      ],
+      "filename": "015046.mp3",
+      "path": "audio/albums/015-al-hijr/015046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015046.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 15,
+      "ayah": 48,
+      "verseKey": "15:48",
+      "title": "Al-Hijr — Verse 48",
+      "arabicText": "وَنَزَعْنَا مَا فِى صُدُورِهِم مِّنْ غِلٍّ إِخْوَٰنًا عَلَىٰ سُرُرٍۢ مُّتَقَٰبِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          1705
+        ],
+        [
+          3,
+          1705,
+          2095
+        ],
+        [
+          4,
+          2095,
+          3325
+        ],
+        [
+          5,
+          3325,
+          4295
+        ],
+        [
+          6,
+          4295,
+          5265
+        ],
+        [
+          7,
+          5265,
+          6445
+        ],
+        [
+          8,
+          6445,
+          7125
+        ],
+        [
+          9,
+          7125,
+          7835
+        ],
+        [
+          10,
+          7835,
+          11360
+        ]
+      ],
+      "filename": "015047.mp3",
+      "path": "audio/albums/015-al-hijr/015047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015047.mp3",
+      "sizeBytes": 183611,
+      "durationSeconds": 11.442,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 15,
+      "ayah": 49,
+      "verseKey": "15:49",
+      "title": "Al-Hijr — Verse 49",
+      "arabicText": "لَا يَمَسُّهُمْ فِيهَا نَصَبٌۭ وَمَا هُم مِّنْهَا بِمُخْرَجِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2625
+        ],
+        [
+          4,
+          2625,
+          4055
+        ],
+        [
+          5,
+          4055,
+          4585
+        ],
+        [
+          6,
+          4585,
+          5075
+        ],
+        [
+          7,
+          5075,
+          6465
+        ],
+        [
+          8,
+          6465,
+          10020
+        ]
+      ],
+      "filename": "015048.mp3",
+      "path": "audio/albums/015-al-hijr/015048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015048.mp3",
+      "sizeBytes": 162713,
+      "durationSeconds": 10.136,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 15,
+      "ayah": 50,
+      "verseKey": "15:50",
+      "title": "Al-Hijr — Verse 50",
+      "arabicText": "۞ نَبِّئْ عِبَادِىٓ أَنِّىٓ أَنَا ٱلْغَفُورُ ٱلرَّحِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          3505
+        ],
+        [
+          3,
+          3505,
+          6285
+        ],
+        [
+          4,
+          6285,
+          6675
+        ],
+        [
+          5,
+          6675,
+          7375
+        ],
+        [
+          6,
+          7375,
+          11480
+        ]
+      ],
+      "filename": "015049.mp3",
+      "path": "audio/albums/015-al-hijr/015049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015049.mp3",
+      "sizeBytes": 186118,
+      "durationSeconds": 11.598,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 15,
+      "ayah": 51,
+      "verseKey": "15:51",
+      "title": "Al-Hijr — Verse 51",
+      "arabicText": "وَأَنَّ عَذَابِى هُوَ ٱلْعَذَابُ ٱلْأَلِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          1405
+        ],
+        [
+          2,
+          1405,
+          2525
+        ],
+        [
+          3,
+          2525,
+          2915
+        ],
+        [
+          4,
+          2915,
+          4065
+        ],
+        [
+          5,
+          4065,
+          7460
+        ]
+      ],
+      "filename": "015050.mp3",
+      "path": "audio/albums/015-al-hijr/015050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015050.mp3",
+      "sizeBytes": 121335,
+      "durationSeconds": 7.549,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 15,
+      "ayah": 52,
+      "verseKey": "15:52",
+      "title": "Al-Hijr — Verse 52",
+      "arabicText": "وَنَبِّئْهُمْ عَن ضَيْفِ إِبْرَٰهِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1405
+        ],
+        [
+          2,
+          1405,
+          2405
+        ],
+        [
+          3,
+          2405,
+          3265
+        ],
+        [
+          4,
+          3265,
+          6940
+        ]
+      ],
+      "filename": "015051.mp3",
+      "path": "audio/albums/015-al-hijr/015051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015051.mp3",
+      "sizeBytes": 112558,
+      "durationSeconds": 7.001,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 15,
+      "ayah": 53,
+      "verseKey": "15:53",
+      "title": "Al-Hijr — Verse 53",
+      "arabicText": "إِذْ دَخَلُوا۟ عَلَيْهِ فَقَالُوا۟ سَلَٰمًۭا قَالَ إِنَّا مِنكُمْ وَجِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          1275
+        ],
+        [
+          3,
+          1275,
+          2145
+        ],
+        [
+          4,
+          2145,
+          3235
+        ],
+        [
+          5,
+          3235,
+          5135
+        ],
+        [
+          6,
+          5135,
+          5715
+        ],
+        [
+          7,
+          5715,
+          7065
+        ],
+        [
+          8,
+          7065,
+          8485
+        ],
+        [
+          9,
+          8485,
+          11150
+        ]
+      ],
+      "filename": "015052.mp3",
+      "path": "audio/albums/015-al-hijr/015052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015052.mp3",
+      "sizeBytes": 180267,
+      "durationSeconds": 11.233,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 15,
+      "ayah": 54,
+      "verseKey": "15:54",
+      "title": "Al-Hijr — Verse 54",
+      "arabicText": "قَالُوا۟ لَا تَوْجَلْ إِنَّا نُبَشِّرُكَ بِغُلَٰمٍ عَلِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1285
+        ],
+        [
+          3,
+          1285,
+          2155
+        ],
+        [
+          4,
+          2155,
+          3565
+        ],
+        [
+          5,
+          3565,
+          4885
+        ],
+        [
+          6,
+          4885,
+          6135
+        ],
+        [
+          7,
+          6135,
+          8720
+        ]
+      ],
+      "filename": "015053.mp3",
+      "path": "audio/albums/015-al-hijr/015053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015053.mp3",
+      "sizeBytes": 141397,
+      "durationSeconds": 8.803,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 15,
+      "ayah": 55,
+      "verseKey": "15:55",
+      "title": "Al-Hijr — Verse 55",
+      "arabicText": "قَالَ أَبَشَّرْتُمُونِى عَلَىٰٓ أَن مَّسَّنِىَ ٱلْكِبَرُ فَبِمَ تُبَشِّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          2685
+        ],
+        [
+          3,
+          2685,
+          4524
+        ],
+        [
+          4,
+          4525,
+          4815
+        ],
+        [
+          5,
+          4815,
+          6405
+        ],
+        [
+          6,
+          6405,
+          7275
+        ],
+        [
+          7,
+          7275,
+          7875
+        ],
+        [
+          8,
+          7875,
+          10970
+        ]
+      ],
+      "filename": "015054.mp3",
+      "path": "audio/albums/015-al-hijr/015054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015054.mp3",
+      "sizeBytes": 176923,
+      "durationSeconds": 11.024,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 15,
+      "ayah": 56,
+      "verseKey": "15:56",
+      "title": "Al-Hijr — Verse 56",
+      "arabicText": "قَالُوا۟ بَشَّرْنَٰكَ بِٱلْحَقِّ فَلَا تَكُن مِّنَ ٱلْقَٰنِطِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          2385
+        ],
+        [
+          3,
+          2385,
+          3455
+        ],
+        [
+          4,
+          3455,
+          4065
+        ],
+        [
+          5,
+          4065,
+          4545
+        ],
+        [
+          6,
+          4545,
+          5875
+        ],
+        [
+          7,
+          5875,
+          8790
+        ]
+      ],
+      "filename": "015055.mp3",
+      "path": "audio/albums/015-al-hijr/015055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015055.mp3",
+      "sizeBytes": 142651,
+      "durationSeconds": 8.882,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 15,
+      "ayah": 57,
+      "verseKey": "15:57",
+      "title": "Al-Hijr — Verse 57",
+      "arabicText": "قَالَ وَمَن يَقْنَطُ مِن رَّحْمَةِ رَبِّهِۦٓ إِلَّا ٱلضَّآلُّونَ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          1215
+        ],
+        [
+          3,
+          1215,
+          2725
+        ],
+        [
+          4,
+          2725,
+          2845
+        ],
+        [
+          5,
+          2845,
+          3985
+        ],
+        [
+          6,
+          3985,
+          4875
+        ],
+        [
+          7,
+          4875,
+          7175
+        ],
+        [
+          8,
+          7175,
+          13260
+        ]
+      ],
+      "filename": "015056.mp3",
+      "path": "audio/albums/015-al-hijr/015056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015056.mp3",
+      "sizeBytes": 214540,
+      "durationSeconds": 13.375,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 15,
+      "ayah": 58,
+      "verseKey": "15:58",
+      "title": "Al-Hijr — Verse 58",
+      "arabicText": "قَالَ فَمَا خَطْبُكُمْ أَيُّهَا ٱلْمُرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1235
+        ],
+        [
+          3,
+          1235,
+          2345
+        ],
+        [
+          4,
+          2345,
+          3195
+        ],
+        [
+          5,
+          3195,
+          6230
+        ]
+      ],
+      "filename": "015057.mp3",
+      "path": "audio/albums/015-al-hijr/015057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015057.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 15,
+      "ayah": 59,
+      "verseKey": "15:59",
+      "title": "Al-Hijr — Verse 59",
+      "arabicText": "قَالُوٓا۟ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمٍۢ مُّجْرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1865
+        ],
+        [
+          2,
+          1865,
+          4394
+        ],
+        [
+          3,
+          4395,
+          6275
+        ],
+        [
+          4,
+          6275,
+          7415
+        ],
+        [
+          5,
+          7415,
+          8195
+        ],
+        [
+          6,
+          8195,
+          11620
+        ]
+      ],
+      "filename": "015058.mp3",
+      "path": "audio/albums/015-al-hijr/015058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015058.mp3",
+      "sizeBytes": 188208,
+      "durationSeconds": 11.729,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 15,
+      "ayah": 60,
+      "verseKey": "15:60",
+      "title": "Al-Hijr — Verse 60",
+      "arabicText": "إِلَّآ ءَالَ لُوطٍ إِنَّا لَمُنَجُّوهُمْ أَجْمَعِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2225
+        ],
+        [
+          2,
+          2225,
+          2915
+        ],
+        [
+          3,
+          2915,
+          3655
+        ],
+        [
+          4,
+          3655,
+          5075
+        ],
+        [
+          5,
+          5075,
+          6735
+        ],
+        [
+          6,
+          6735,
+          9350
+        ]
+      ],
+      "filename": "015059.mp3",
+      "path": "audio/albums/015-al-hijr/015059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015059.mp3",
+      "sizeBytes": 151846,
+      "durationSeconds": 9.456,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 15,
+      "ayah": 61,
+      "verseKey": "15:61",
+      "title": "Al-Hijr — Verse 61",
+      "arabicText": "إِلَّا ٱمْرَأَتَهُۥ قَدَّرْنَآ ۙ إِنَّهَا لَمِنَ ٱلْغَٰبِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1815
+        ],
+        [
+          3,
+          1815,
+          4415
+        ],
+        [
+          4,
+          4415,
+          6035
+        ],
+        [
+          5,
+          6035,
+          6545
+        ],
+        [
+          6,
+          6545,
+          9500
+        ]
+      ],
+      "filename": "015060.mp3",
+      "path": "audio/albums/015-al-hijr/015060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015060.mp3",
+      "sizeBytes": 153936,
+      "durationSeconds": 9.587,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 15,
+      "ayah": 62,
+      "verseKey": "15:62",
+      "title": "Al-Hijr — Verse 62",
+      "arabicText": "فَلَمَّا جَآءَ ءَالَ لُوطٍ ٱلْمُرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1505
+        ],
+        [
+          2,
+          1505,
+          3535
+        ],
+        [
+          3,
+          3535,
+          4175
+        ],
+        [
+          4,
+          4175,
+          5025
+        ],
+        [
+          5,
+          5025,
+          8160
+        ]
+      ],
+      "filename": "015061.mp3",
+      "path": "audio/albums/015-al-hijr/015061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015061.mp3",
+      "sizeBytes": 132202,
+      "durationSeconds": 8.229,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 15,
+      "ayah": 63,
+      "verseKey": "15:63",
+      "title": "Al-Hijr — Verse 63",
+      "arabicText": "قَالَ إِنَّكُمْ قَوْمٌۭ مُّنكَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          2085
+        ],
+        [
+          3,
+          2085,
+          2705
+        ],
+        [
+          4,
+          2705,
+          7190
+        ]
+      ],
+      "filename": "015062.mp3",
+      "path": "audio/albums/015-al-hijr/015062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015062.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 15,
+      "ayah": 64,
+      "verseKey": "15:64",
+      "title": "Al-Hijr — Verse 64",
+      "arabicText": "قَالُوا۟ بَلْ جِئْنَٰكَ بِمَا كَانُوا۟ فِيهِ يَمْتَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1245
+        ],
+        [
+          3,
+          1245,
+          2445
+        ],
+        [
+          4,
+          2445,
+          3065
+        ],
+        [
+          5,
+          3065,
+          3975
+        ],
+        [
+          6,
+          3975,
+          4765
+        ],
+        [
+          7,
+          4765,
+          7770
+        ]
+      ],
+      "filename": "015063.mp3",
+      "path": "audio/albums/015-al-hijr/015063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015063.mp3",
+      "sizeBytes": 125932,
+      "durationSeconds": 7.837,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 15,
+      "ayah": 65,
+      "verseKey": "15:65",
+      "title": "Al-Hijr — Verse 65",
+      "arabicText": "وَأَتَيْنَٰكَ بِٱلْحَقِّ وَإِنَّا لَصَٰدِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1525
+        ],
+        [
+          2,
+          1525,
+          2665
+        ],
+        [
+          3,
+          2665,
+          4305
+        ],
+        [
+          4,
+          4305,
+          7390
+        ]
+      ],
+      "filename": "015064.mp3",
+      "path": "audio/albums/015-al-hijr/015064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015064.mp3",
+      "sizeBytes": 120081,
+      "durationSeconds": 7.471,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 15,
+      "ayah": 66,
+      "verseKey": "15:66",
+      "title": "Al-Hijr — Verse 66",
+      "arabicText": "فَأَسْرِ بِأَهْلِكَ بِقِطْعٍۢ مِّنَ ٱلَّيْلِ وَٱتَّبِعْ أَدْبَٰرَهُمْ وَلَا يَلْتَفِتْ مِنكُمْ أَحَدٌۭ وَٱمْضُوا۟ حَيْثُ تُؤْمَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1865
+        ],
+        [
+          3,
+          1865,
+          2795
+        ],
+        [
+          4,
+          2795,
+          3675
+        ],
+        [
+          5,
+          3675,
+          4635
+        ],
+        [
+          6,
+          4635,
+          5685
+        ],
+        [
+          7,
+          5685,
+          7185
+        ],
+        [
+          8,
+          7185,
+          7835
+        ],
+        [
+          9,
+          7835,
+          8835
+        ],
+        [
+          10,
+          8835,
+          10355
+        ],
+        [
+          11,
+          10355,
+          11725
+        ],
+        [
+          12,
+          11725,
+          12485
+        ],
+        [
+          13,
+          12485,
+          13185
+        ],
+        [
+          14,
+          13185,
+          15920
+        ]
+      ],
+      "filename": "015065.mp3",
+      "path": "audio/albums/015-al-hijr/015065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015065.mp3",
+      "sizeBytes": 256754,
+      "durationSeconds": 16.013,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 15,
+      "ayah": 67,
+      "verseKey": "15:67",
+      "title": "Al-Hijr — Verse 67",
+      "arabicText": "وَقَضَيْنَآ إِلَيْهِ ذَٰلِكَ ٱلْأَمْرَ أَنَّ دَابِرَ هَٰٓؤُلَآءِ مَقْطُوعٌۭ مُّصْبِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2855
+        ],
+        [
+          2,
+          2855,
+          3775
+        ],
+        [
+          3,
+          3775,
+          4615
+        ],
+        [
+          4,
+          4615,
+          5455
+        ],
+        [
+          5,
+          5455,
+          6615
+        ],
+        [
+          6,
+          6615,
+          7575
+        ],
+        [
+          7,
+          7575,
+          11385
+        ],
+        [
+          8,
+          11385,
+          12475
+        ],
+        [
+          9,
+          12475,
+          16530
+        ]
+      ],
+      "filename": "015066.mp3",
+      "path": "audio/albums/015-al-hijr/015066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015066.mp3",
+      "sizeBytes": 266367,
+      "durationSeconds": 16.614,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 15,
+      "ayah": 68,
+      "verseKey": "15:68",
+      "title": "Al-Hijr — Verse 68",
+      "arabicText": "وَجَآءَ أَهْلُ ٱلْمَدِينَةِ يَسْتَبْشِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2345
+        ],
+        [
+          2,
+          2345,
+          2775
+        ],
+        [
+          3,
+          2775,
+          4135
+        ],
+        [
+          4,
+          4135,
+          7470
+        ]
+      ],
+      "filename": "015067.mp3",
+      "path": "audio/albums/015-al-hijr/015067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015067.mp3",
+      "sizeBytes": 120917,
+      "durationSeconds": 7.523,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 15,
+      "ayah": 69,
+      "verseKey": "15:69",
+      "title": "Al-Hijr — Verse 69",
+      "arabicText": "قَالَ إِنَّ هَٰٓؤُلَآءِ ضَيْفِى فَلَا تَفْضَحُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1715
+        ],
+        [
+          3,
+          1715,
+          5485
+        ],
+        [
+          4,
+          5485,
+          6355
+        ],
+        [
+          5,
+          6355,
+          6995
+        ],
+        [
+          6,
+          6995,
+          10000
+        ]
+      ],
+      "filename": "015068.mp3",
+      "path": "audio/albums/015-al-hijr/015068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015068.mp3",
+      "sizeBytes": 161459,
+      "durationSeconds": 10.057,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 15,
+      "ayah": 70,
+      "verseKey": "15:70",
+      "title": "Al-Hijr — Verse 70",
+      "arabicText": "وَٱتَّقُوا۟ ٱللَّهَ وَلَا تُخْزُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1755
+        ],
+        [
+          3,
+          1755,
+          2345
+        ],
+        [
+          4,
+          2345,
+          5060
+        ]
+      ],
+      "filename": "015069.mp3",
+      "path": "audio/albums/015-al-hijr/015069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015069.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 15,
+      "ayah": 71,
+      "verseKey": "15:71",
+      "title": "Al-Hijr — Verse 71",
+      "arabicText": "قَالُوٓا۟ أَوَلَمْ نَنْهَكَ عَنِ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2415
+        ],
+        [
+          2,
+          2415,
+          3265
+        ],
+        [
+          3,
+          3265,
+          4075
+        ],
+        [
+          4,
+          4075,
+          4535
+        ],
+        [
+          5,
+          4535,
+          7370
+        ]
+      ],
+      "filename": "015070.mp3",
+      "path": "audio/albums/015-al-hijr/015070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015070.mp3",
+      "sizeBytes": 119663,
+      "durationSeconds": 7.445,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 15,
+      "ayah": 72,
+      "verseKey": "15:72",
+      "title": "Al-Hijr — Verse 72",
+      "arabicText": "قَالَ هَٰٓؤُلَآءِ بَنَاتِىٓ إِن كُنتُمْ فَٰعِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          4485
+        ],
+        [
+          3,
+          4485,
+          6215
+        ],
+        [
+          4,
+          6215,
+          8055
+        ],
+        [
+          5,
+          8055,
+          9405
+        ],
+        [
+          6,
+          9405,
+          11960
+        ]
+      ],
+      "filename": "015071.mp3",
+      "path": "audio/albums/015-al-hijr/015071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015071.mp3",
+      "sizeBytes": 193224,
+      "durationSeconds": 12.042,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 15,
+      "ayah": 73,
+      "verseKey": "15:73",
+      "title": "Al-Hijr — Verse 73",
+      "arabicText": "لَعَمْرُكَ إِنَّهُمْ لَفِى سَكْرَتِهِمْ يَعْمَهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          2745
+        ],
+        [
+          3,
+          2745,
+          3365
+        ],
+        [
+          4,
+          3365,
+          4725
+        ],
+        [
+          5,
+          4725,
+          7290
+        ]
+      ],
+      "filename": "015072.mp3",
+      "path": "audio/albums/015-al-hijr/015072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015072.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 15,
+      "ayah": 74,
+      "verseKey": "15:74",
+      "title": "Al-Hijr — Verse 74",
+      "arabicText": "فَأَخَذَتْهُمُ ٱلصَّيْحَةُ مُشْرِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2435
+        ],
+        [
+          3,
+          2435,
+          5360
+        ]
+      ],
+      "filename": "015073.mp3",
+      "path": "audio/albums/015-al-hijr/015073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015073.mp3",
+      "sizeBytes": 88316,
+      "durationSeconds": 5.486,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 15,
+      "ayah": 75,
+      "verseKey": "15:75",
+      "title": "Al-Hijr — Verse 75",
+      "arabicText": "فَجَعَلْنَا عَٰلِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهِمْ حِجَارَةًۭ مِّن سِجِّيلٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2585
+        ],
+        [
+          3,
+          2585,
+          3875
+        ],
+        [
+          4,
+          3875,
+          5385
+        ],
+        [
+          5,
+          5385,
+          6435
+        ],
+        [
+          6,
+          6435,
+          8015
+        ],
+        [
+          4,
+          8015,
+          9475
+        ],
+        [
+          5,
+          9475,
+          10495
+        ],
+        [
+          6,
+          10495,
+          11835
+        ],
+        [
+          7,
+          11835,
+          12965
+        ],
+        [
+          8,
+          12965,
+          16470
+        ]
+      ],
+      "filename": "015074.mp3",
+      "path": "audio/albums/015-al-hijr/015074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015074.mp3",
+      "sizeBytes": 265113,
+      "durationSeconds": 16.536,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 15,
+      "ayah": 76,
+      "verseKey": "15:76",
+      "title": "Al-Hijr — Verse 76",
+      "arabicText": "إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّلْمُتَوَسِّمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1225
+        ],
+        [
+          2,
+          1225,
+          1695
+        ],
+        [
+          3,
+          1695,
+          2565
+        ],
+        [
+          4,
+          2565,
+          3855
+        ],
+        [
+          5,
+          3855,
+          7580
+        ]
+      ],
+      "filename": "015075.mp3",
+      "path": "audio/albums/015-al-hijr/015075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015075.mp3",
+      "sizeBytes": 123007,
+      "durationSeconds": 7.654,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 15,
+      "ayah": 77,
+      "verseKey": "15:77",
+      "title": "Al-Hijr — Verse 77",
+      "arabicText": "وَإِنَّهَا لَبِسَبِيلٍۢ مُّقِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1715
+        ],
+        [
+          2,
+          1715,
+          2995
+        ],
+        [
+          3,
+          2995,
+          6610
+        ]
+      ],
+      "filename": "015076.mp3",
+      "path": "audio/albums/015-al-hijr/015076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015076.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 15,
+      "ayah": 78,
+      "verseKey": "15:78",
+      "title": "Al-Hijr — Verse 78",
+      "arabicText": "إِنَّ فِى ذَٰلِكَ لَءَايَةًۭ لِّلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2305
+        ],
+        [
+          4,
+          2305,
+          3395
+        ],
+        [
+          5,
+          3395,
+          7550
+        ]
+      ],
+      "filename": "015077.mp3",
+      "path": "audio/albums/015-al-hijr/015077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015077.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 15,
+      "ayah": 79,
+      "verseKey": "15:79",
+      "title": "Al-Hijr — Verse 79",
+      "arabicText": "وَإِن كَانَ أَصْحَٰبُ ٱلْأَيْكَةِ لَظَٰلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          1925
+        ],
+        [
+          3,
+          1925,
+          3085
+        ],
+        [
+          4,
+          3085,
+          4215
+        ],
+        [
+          5,
+          4215,
+          7570
+        ]
+      ],
+      "filename": "015078.mp3",
+      "path": "audio/albums/015-al-hijr/015078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015078.mp3",
+      "sizeBytes": 123007,
+      "durationSeconds": 7.654,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 80,
+      "surah": 15,
+      "ayah": 80,
+      "verseKey": "15:80",
+      "title": "Al-Hijr — Verse 80",
+      "arabicText": "فَٱنتَقَمْنَا مِنْهُمْ وَإِنَّهُمَا لَبِإِمَامٍۢ مُّبِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2135
+        ],
+        [
+          2,
+          2135,
+          2995
+        ],
+        [
+          3,
+          2995,
+          5235
+        ],
+        [
+          4,
+          5235,
+          6815
+        ],
+        [
+          5,
+          6815,
+          10640
+        ]
+      ],
+      "filename": "015079.mp3",
+      "path": "audio/albums/015-al-hijr/015079.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015079.mp3",
+      "sizeBytes": 172326,
+      "durationSeconds": 10.736,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 81,
+      "surah": 15,
+      "ayah": 81,
+      "verseKey": "15:81",
+      "title": "Al-Hijr — Verse 81",
+      "arabicText": "وَلَقَدْ كَذَّبَ أَصْحَٰبُ ٱلْحِجْرِ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1645
+        ],
+        [
+          3,
+          1645,
+          2725
+        ],
+        [
+          4,
+          2725,
+          3665
+        ],
+        [
+          5,
+          3665,
+          6590
+        ]
+      ],
+      "filename": "015080.mp3",
+      "path": "audio/albums/015-al-hijr/015080.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015080.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 82,
+      "surah": 15,
+      "ayah": 82,
+      "verseKey": "15:82",
+      "title": "Al-Hijr — Verse 82",
+      "arabicText": "وَءَاتَيْنَٰهُمْ ءَايَٰتِنَا فَكَانُوا۟ عَنْهَا مُعْرِضِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2095
+        ],
+        [
+          2,
+          2095,
+          3595
+        ],
+        [
+          3,
+          3595,
+          4715
+        ],
+        [
+          4,
+          4715,
+          5595
+        ],
+        [
+          5,
+          5595,
+          8310
+        ]
+      ],
+      "filename": "015081.mp3",
+      "path": "audio/albums/015-al-hijr/015081.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015081.mp3",
+      "sizeBytes": 134291,
+      "durationSeconds": 8.359,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 83,
+      "surah": 15,
+      "ayah": 83,
+      "verseKey": "15:83",
+      "title": "Al-Hijr — Verse 83",
+      "arabicText": "وَكَانُوا۟ يَنْحِتُونَ مِنَ ٱلْجِبَالِ بُيُوتًا ءَامِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2415
+        ],
+        [
+          3,
+          2415,
+          2855
+        ],
+        [
+          4,
+          2855,
+          4055
+        ],
+        [
+          5,
+          4055,
+          5155
+        ],
+        [
+          6,
+          5155,
+          7870
+        ]
+      ],
+      "filename": "015082.mp3",
+      "path": "audio/albums/015-al-hijr/015082.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015082.mp3",
+      "sizeBytes": 127604,
+      "durationSeconds": 7.941,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 84,
+      "surah": 15,
+      "ayah": 84,
+      "verseKey": "15:84",
+      "title": "Al-Hijr — Verse 84",
+      "arabicText": "فَأَخَذَتْهُمُ ٱلصَّيْحَةُ مُصْبِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2615
+        ],
+        [
+          3,
+          2615,
+          5190
+        ]
+      ],
+      "filename": "015083.mp3",
+      "path": "audio/albums/015-al-hijr/015083.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015083.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 85,
+      "surah": 15,
+      "ayah": 85,
+      "verseKey": "15:85",
+      "title": "Al-Hijr — Verse 85",
+      "arabicText": "فَمَآ أَغْنَىٰ عَنْهُم مَّا كَانُوا۟ يَكْسِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2415
+        ],
+        [
+          2,
+          2415,
+          3385
+        ],
+        [
+          3,
+          3385,
+          4225
+        ],
+        [
+          4,
+          4225,
+          5225
+        ],
+        [
+          5,
+          5225,
+          6235
+        ],
+        [
+          6,
+          6235,
+          9030
+        ]
+      ],
+      "filename": "015084.mp3",
+      "path": "audio/albums/015-al-hijr/015084.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015084.mp3",
+      "sizeBytes": 146412,
+      "durationSeconds": 9.117,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 86,
+      "surah": 15,
+      "ayah": 86,
+      "verseKey": "15:86",
+      "title": "Al-Hijr — Verse 86",
+      "arabicText": "وَمَا خَلَقْنَا ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَآ إِلَّا بِٱلْحَقِّ ۗ وَإِنَّ ٱلسَّاعَةَ لَءَاتِيَةٌۭ ۖ فَٱصْفَحِ ٱلصَّفْحَ ٱلْجَمِيلَ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1515
+        ],
+        [
+          3,
+          1515,
+          3265
+        ],
+        [
+          4,
+          3265,
+          4315
+        ],
+        [
+          5,
+          4315,
+          4905
+        ],
+        [
+          6,
+          4905,
+          7745
+        ],
+        [
+          7,
+          7745,
+          8635
+        ],
+        [
+          8,
+          8635,
+          10115
+        ],
+        [
+          9,
+          10115,
+          11345
+        ],
+        [
+          10,
+          11345,
+          12625
+        ],
+        [
+          11,
+          12625,
+          14855
+        ],
+        [
+          12,
+          14855,
+          15755
+        ],
+        [
+          13,
+          15755,
+          16605
+        ],
+        [
+          14,
+          16605,
+          19070
+        ]
+      ],
+      "filename": "015085.mp3",
+      "path": "audio/albums/015-al-hijr/015085.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015085.mp3",
+      "sizeBytes": 311506,
+      "durationSeconds": 19.435,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 87,
+      "surah": 15,
+      "ayah": 87,
+      "verseKey": "15:87",
+      "title": "Al-Hijr — Verse 87",
+      "arabicText": "إِنَّ رَبَّكَ هُوَ ٱلْخَلَّٰقُ ٱلْعَلِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          945
+        ],
+        [
+          2,
+          945,
+          1935
+        ],
+        [
+          3,
+          1935,
+          2265
+        ],
+        [
+          4,
+          2265,
+          3675
+        ],
+        [
+          5,
+          3675,
+          6260
+        ]
+      ],
+      "filename": "015086.mp3",
+      "path": "audio/albums/015-al-hijr/015086.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015086.mp3",
+      "sizeBytes": 106288,
+      "durationSeconds": 6.609,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 88,
+      "surah": 15,
+      "ayah": 88,
+      "verseKey": "15:88",
+      "title": "Al-Hijr — Verse 88",
+      "arabicText": "وَلَقَدْ ءَاتَيْنَٰكَ سَبْعًۭا مِّنَ ٱلْمَثَانِى وَٱلْقُرْءَانَ ٱلْعَظِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          2395
+        ],
+        [
+          3,
+          2395,
+          3145
+        ],
+        [
+          4,
+          3145,
+          4365
+        ],
+        [
+          5,
+          4365,
+          5745
+        ],
+        [
+          6,
+          5745,
+          7265
+        ],
+        [
+          7,
+          7265,
+          10350
+        ]
+      ],
+      "filename": "015087.mp3",
+      "path": "audio/albums/015-al-hijr/015087.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015087.mp3",
+      "sizeBytes": 166892,
+      "durationSeconds": 10.397,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 89,
+      "surah": 15,
+      "ayah": 89,
+      "verseKey": "15:89",
+      "title": "Al-Hijr — Verse 89",
+      "arabicText": "لَا تَمُدَّنَّ عَيْنَيْكَ إِلَىٰ مَا مَتَّعْنَا بِهِۦٓ أَزْوَٰجًۭا مِّنْهُمْ وَلَا تَحْزَنْ عَلَيْهِمْ وَٱخْفِضْ جَنَاحَكَ لِلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          2585
+        ],
+        [
+          3,
+          2585,
+          3695
+        ],
+        [
+          4,
+          3695,
+          4375
+        ],
+        [
+          5,
+          4375,
+          4825
+        ],
+        [
+          6,
+          4825,
+          6055
+        ],
+        [
+          7,
+          6055,
+          7895
+        ],
+        [
+          8,
+          7895,
+          9115
+        ],
+        [
+          9,
+          9115,
+          10645
+        ],
+        [
+          10,
+          10645,
+          11205
+        ],
+        [
+          11,
+          11205,
+          12105
+        ],
+        [
+          12,
+          12105,
+          13675
+        ],
+        [
+          10,
+          13675,
+          14295
+        ],
+        [
+          11,
+          14295,
+          15215
+        ],
+        [
+          12,
+          15215,
+          16385
+        ],
+        [
+          13,
+          16385,
+          17265
+        ],
+        [
+          14,
+          17265,
+          18425
+        ],
+        [
+          15,
+          18425,
+          21740
+        ]
+      ],
+      "filename": "015088.mp3",
+      "path": "audio/albums/015-al-hijr/015088.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015088.mp3",
+      "sizeBytes": 349122,
+      "durationSeconds": 21.786,
+      "durationFormatted": "0:22"
+    },
+    {
+      "trackNumber": 90,
+      "surah": 15,
+      "ayah": 90,
+      "verseKey": "15:90",
+      "title": "Al-Hijr — Verse 90",
+      "arabicText": "وَقُلْ إِنِّىٓ أَنَا ٱلنَّذِيرُ ٱلْمُبِينُ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          3605
+        ],
+        [
+          3,
+          3605,
+          4045
+        ],
+        [
+          4,
+          4045,
+          5605
+        ],
+        [
+          5,
+          5605,
+          8970
+        ]
+      ],
+      "filename": "015089.mp3",
+      "path": "audio/albums/015-al-hijr/015089.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015089.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 91,
+      "surah": 15,
+      "ayah": 91,
+      "verseKey": "15:91",
+      "title": "Al-Hijr — Verse 91",
+      "arabicText": "كَمَآ أَنزَلْنَا عَلَى ٱلْمُقْتَسِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2055
+        ],
+        [
+          2,
+          2055,
+          4125
+        ],
+        [
+          3,
+          4125,
+          4525
+        ],
+        [
+          4,
+          4525,
+          8630
+        ]
+      ],
+      "filename": "015090.mp3",
+      "path": "audio/albums/015-al-hijr/015090.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015090.mp3",
+      "sizeBytes": 140143,
+      "durationSeconds": 8.725,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 92,
+      "surah": 15,
+      "ayah": 92,
+      "verseKey": "15:92",
+      "title": "Al-Hijr — Verse 92",
+      "arabicText": "ٱلَّذِينَ جَعَلُوا۟ ٱلْقُرْءَانَ عِضِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          2035
+        ],
+        [
+          3,
+          2035,
+          3405
+        ],
+        [
+          4,
+          3405,
+          6190
+        ]
+      ],
+      "filename": "015091.mp3",
+      "path": "audio/albums/015-al-hijr/015091.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015091.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 93,
+      "surah": 15,
+      "ayah": 93,
+      "verseKey": "15:93",
+      "title": "Al-Hijr — Verse 93",
+      "arabicText": "فَوَرَبِّكَ لَنَسْـَٔلَنَّهُمْ أَجْمَعِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          3935
+        ],
+        [
+          3,
+          3935,
+          6480
+        ]
+      ],
+      "filename": "015092.mp3",
+      "path": "audio/albums/015-al-hijr/015092.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015092.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 94,
+      "surah": 15,
+      "ayah": 94,
+      "verseKey": "15:94",
+      "title": "Al-Hijr — Verse 94",
+      "arabicText": "عَمَّا كَانُوا۟ يَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          2495
+        ],
+        [
+          3,
+          2495,
+          5480
+        ]
+      ],
+      "filename": "015093.mp3",
+      "path": "audio/albums/015-al-hijr/015093.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015093.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 95,
+      "surah": 15,
+      "ayah": 95,
+      "verseKey": "15:95",
+      "title": "Al-Hijr — Verse 95",
+      "arabicText": "فَٱصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ ٱلْمُشْرِكِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1395
+        ],
+        [
+          3,
+          1395,
+          2455
+        ],
+        [
+          4,
+          2455,
+          3445
+        ],
+        [
+          5,
+          3445,
+          4055
+        ],
+        [
+          6,
+          4055,
+          7050
+        ]
+      ],
+      "filename": "015094.mp3",
+      "path": "audio/albums/015-al-hijr/015094.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015094.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 96,
+      "surah": 15,
+      "ayah": 96,
+      "verseKey": "15:96",
+      "title": "Al-Hijr — Verse 96",
+      "arabicText": "إِنَّا كَفَيْنَٰكَ ٱلْمُسْتَهْزِءِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1565
+        ],
+        [
+          2,
+          1565,
+          2915
+        ],
+        [
+          3,
+          2915,
+          6490
+        ]
+      ],
+      "filename": "015095.mp3",
+      "path": "audio/albums/015-al-hijr/015095.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015095.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 97,
+      "surah": 15,
+      "ayah": 97,
+      "verseKey": "15:97",
+      "title": "Al-Hijr — Verse 97",
+      "arabicText": "ٱلَّذِينَ يَجْعَلُونَ مَعَ ٱللَّهِ إِلَٰهًا ءَاخَرَ ۚ فَسَوْفَ يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          2635
+        ],
+        [
+          3,
+          2635,
+          3155
+        ],
+        [
+          4,
+          3155,
+          4115
+        ],
+        [
+          5,
+          4115,
+          5175
+        ],
+        [
+          6,
+          5175,
+          6415
+        ],
+        [
+          7,
+          6415,
+          7325
+        ],
+        [
+          8,
+          7325,
+          10790
+        ]
+      ],
+      "filename": "015096.mp3",
+      "path": "audio/albums/015-al-hijr/015096.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015096.mp3",
+      "sizeBytes": 173998,
+      "durationSeconds": 10.841,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 98,
+      "surah": 15,
+      "ayah": 98,
+      "verseKey": "15:98",
+      "title": "Al-Hijr — Verse 98",
+      "arabicText": "وَلَقَدْ نَعْلَمُ أَنَّكَ يَضِيقُ صَدْرُكَ بِمَا يَقُولُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1755
+        ],
+        [
+          3,
+          1755,
+          2985
+        ],
+        [
+          4,
+          2985,
+          3885
+        ],
+        [
+          5,
+          3885,
+          4815
+        ],
+        [
+          6,
+          4815,
+          5415
+        ],
+        [
+          7,
+          5415,
+          8140
+        ]
+      ],
+      "filename": "015097.mp3",
+      "path": "audio/albums/015-al-hijr/015097.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015097.mp3",
+      "sizeBytes": 131784,
+      "durationSeconds": 8.202,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 99,
+      "surah": 15,
+      "ayah": 99,
+      "verseKey": "15:99",
+      "title": "Al-Hijr — Verse 99",
+      "arabicText": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَكُن مِّنَ ٱلسَّٰجِدِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          1895
+        ],
+        [
+          3,
+          1895,
+          2775
+        ],
+        [
+          4,
+          2775,
+          3765
+        ],
+        [
+          5,
+          3765,
+          4375
+        ],
+        [
+          6,
+          4375,
+          8040
+        ]
+      ],
+      "filename": "015098.mp3",
+      "path": "audio/albums/015-al-hijr/015098.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015098.mp3",
+      "sizeBytes": 130530,
+      "durationSeconds": 8.124,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 100,
+      "surah": 15,
+      "ayah": 100,
+      "verseKey": "15:100",
+      "title": "Al-Hijr — Verse 100",
+      "arabicText": "وَٱعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ ٱلْيَقِينُ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1865
+        ],
+        [
+          3,
+          1865,
+          2835
+        ],
+        [
+          4,
+          2835,
+          4055
+        ],
+        [
+          5,
+          4055,
+          8510
+        ]
+      ],
+      "filename": "015099.mp3",
+      "path": "audio/albums/015-al-hijr/015099.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/015099.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    }
+  ]
+}

@@ -1,0 +1,7295 @@
+{
+  "id": "037",
+  "number": 37,
+  "slug": "037-as-saffat",
+  "name": "As-Saffat",
+  "arabicName": "الصافات",
+  "englishTitle": "Those Who Set the Ranks",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 183,
+  "totalDurationSeconds": 1456.09,
+  "totalDurationFormatted": "24:16",
+  "totalSizeBytes": 23504460,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 37,
+      "ayah": 1,
+      "verseKey": "37:1",
+      "title": "As-Saffat — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          639
+        ],
+        [
+          2,
+          639,
+          1553
+        ],
+        [
+          3,
+          1553,
+          2758
+        ],
+        [
+          4,
+          2758,
+          6437
+        ]
+      ],
+      "filename": "037000.mp3",
+      "path": "audio/albums/037-as-saffat/037000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037000.mp3",
+      "sizeBytes": 161877,
+      "durationSeconds": 6.713,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 37,
+      "ayah": 2,
+      "verseKey": "37:2",
+      "title": "As-Saffat — Verse 2",
+      "arabicText": "وَٱلصَّٰٓفَّٰتِ صَفًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          5099
+        ],
+        [
+          2,
+          5100,
+          6855
+        ]
+      ],
+      "filename": "037001.mp3",
+      "path": "audio/albums/037-as-saffat/037001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037001.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 37,
+      "ayah": 3,
+      "verseKey": "37:3",
+      "title": "As-Saffat — Verse 3",
+      "arabicText": "فَٱلزَّٰجِرَٰتِ زَجْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2164
+        ],
+        [
+          2,
+          2164,
+          3179
+        ]
+      ],
+      "filename": "037002.mp3",
+      "path": "audio/albums/037-as-saffat/037002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037002.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 37,
+      "ayah": 4,
+      "verseKey": "37:4",
+      "title": "As-Saffat — Verse 4",
+      "arabicText": "فَٱلتَّٰلِيَٰتِ ذِكْرًا",
+      "segments": [
+        [
+          1,
+          0,
+          1825
+        ],
+        [
+          2,
+          1825,
+          3250
+        ]
+      ],
+      "filename": "037003.mp3",
+      "path": "audio/albums/037-as-saffat/037003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037003.mp3",
+      "sizeBytes": 54043,
+      "durationSeconds": 3.344,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 37,
+      "ayah": 5,
+      "verseKey": "37:5",
+      "title": "As-Saffat — Verse 5",
+      "arabicText": "إِنَّ إِلَٰهَكُمْ لَوَٰحِدٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2655
+        ],
+        [
+          3,
+          2655,
+          4140
+        ]
+      ],
+      "filename": "037004.mp3",
+      "path": "audio/albums/037-as-saffat/037004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037004.mp3",
+      "sizeBytes": 68254,
+      "durationSeconds": 4.232,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 37,
+      "ayah": 6,
+      "verseKey": "37:6",
+      "title": "As-Saffat — Verse 6",
+      "arabicText": "رَّبُّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا وَرَبُّ ٱلْمَشَٰرِقِ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          2335
+        ],
+        [
+          3,
+          2335,
+          3425
+        ],
+        [
+          4,
+          3425,
+          3895
+        ],
+        [
+          5,
+          3895,
+          5355
+        ],
+        [
+          6,
+          5355,
+          6245
+        ],
+        [
+          7,
+          6245,
+          8070
+        ]
+      ],
+      "filename": "037005.mp3",
+      "path": "audio/albums/037-as-saffat/037005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037005.mp3",
+      "sizeBytes": 131784,
+      "durationSeconds": 8.202,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 37,
+      "ayah": 7,
+      "verseKey": "37:7",
+      "title": "As-Saffat — Verse 7",
+      "arabicText": "إِنَّا زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنْيَا بِزِينَةٍ ٱلْكَوَاكِبِ",
+      "segments": [
+        [
+          1,
+          0,
+          1475
+        ],
+        [
+          2,
+          1475,
+          3175
+        ],
+        [
+          3,
+          3175,
+          5375
+        ],
+        [
+          4,
+          5375,
+          6635
+        ],
+        [
+          5,
+          6635,
+          8045
+        ],
+        [
+          6,
+          8045,
+          9790
+        ]
+      ],
+      "filename": "037006.mp3",
+      "path": "audio/albums/037-as-saffat/037006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037006.mp3",
+      "sizeBytes": 159369,
+      "durationSeconds": 9.927,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 37,
+      "ayah": 8,
+      "verseKey": "37:8",
+      "title": "As-Saffat — Verse 8",
+      "arabicText": "وَحِفْظًۭا مِّن كُلِّ شَيْطَٰنٍۢ مَّارِدٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          2745
+        ],
+        [
+          3,
+          2745,
+          3305
+        ],
+        [
+          4,
+          3305,
+          4585
+        ],
+        [
+          5,
+          4585,
+          6920
+        ]
+      ],
+      "filename": "037007.mp3",
+      "path": "audio/albums/037-as-saffat/037007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037007.mp3",
+      "sizeBytes": 112976,
+      "durationSeconds": 7.027,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 37,
+      "ayah": 9,
+      "verseKey": "37:9",
+      "title": "As-Saffat — Verse 9",
+      "arabicText": "لَّا يَسَّمَّعُونَ إِلَى ٱلْمَلَإِ ٱلْأَعْلَىٰ وَيُقْذَفُونَ مِن كُلِّ جَانِبٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          475
+        ],
+        [
+          2,
+          475,
+          2825
+        ],
+        [
+          3,
+          2825,
+          3215
+        ],
+        [
+          4,
+          3215,
+          4095
+        ],
+        [
+          5,
+          4095,
+          5175
+        ],
+        [
+          6,
+          5175,
+          6765
+        ],
+        [
+          7,
+          6765,
+          7765
+        ],
+        [
+          8,
+          7765,
+          8425
+        ],
+        [
+          9,
+          8425,
+          9740
+        ]
+      ],
+      "filename": "037008.mp3",
+      "path": "audio/albums/037-as-saffat/037008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037008.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 9.848,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 37,
+      "ayah": 10,
+      "verseKey": "37:10",
+      "title": "As-Saffat — Verse 10",
+      "arabicText": "دُحُورًۭا ۖ وَلَهُمْ عَذَابٌۭ وَاصِبٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2435
+        ],
+        [
+          3,
+          2435,
+          4615
+        ],
+        [
+          4,
+          4615,
+          5860
+        ]
+      ],
+      "filename": "037009.mp3",
+      "path": "audio/albums/037-as-saffat/037009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037009.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 37,
+      "ayah": 11,
+      "verseKey": "37:11",
+      "title": "As-Saffat — Verse 11",
+      "arabicText": "إِلَّا مَنْ خَطِفَ ٱلْخَطْفَةَ فَأَتْبَعَهُۥ شِهَابٌۭ ثَاقِبٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1125
+        ],
+        [
+          3,
+          1125,
+          1835
+        ],
+        [
+          4,
+          1835,
+          2975
+        ],
+        [
+          5,
+          2975,
+          4305
+        ],
+        [
+          6,
+          4305,
+          5735
+        ],
+        [
+          7,
+          5735,
+          7770
+        ]
+      ],
+      "filename": "037010.mp3",
+      "path": "audio/albums/037-as-saffat/037010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037010.mp3",
+      "sizeBytes": 127186,
+      "durationSeconds": 7.915,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 37,
+      "ayah": 12,
+      "verseKey": "37:12",
+      "title": "As-Saffat — Verse 12",
+      "arabicText": "فَٱسْتَفْتِهِمْ أَهُمْ أَشَدُّ خَلْقًا أَم مَّنْ خَلَقْنَآ ۚ إِنَّا خَلَقْنَٰهُم مِّن طِينٍۢ لَّازِبٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2065
+        ],
+        [
+          3,
+          2065,
+          2915
+        ],
+        [
+          4,
+          2915,
+          3735
+        ],
+        [
+          5,
+          3735,
+          4075
+        ],
+        [
+          6,
+          4075,
+          5335
+        ],
+        [
+          7,
+          5335,
+          6555
+        ],
+        [
+          8,
+          6555,
+          8495
+        ],
+        [
+          9,
+          8495,
+          10125
+        ],
+        [
+          10,
+          10125,
+          11925
+        ],
+        [
+          11,
+          11925,
+          12845
+        ],
+        [
+          12,
+          12845,
+          13830
+        ]
+      ],
+      "filename": "037011.mp3",
+      "path": "audio/albums/037-as-saffat/037011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037011.mp3",
+      "sizeBytes": 228750,
+      "durationSeconds": 14.263,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 37,
+      "ayah": 13,
+      "verseKey": "37:13",
+      "title": "As-Saffat — Verse 13",
+      "arabicText": "بَلْ عَجِبْتَ وَيَسْخَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          45
+        ],
+        [
+          2,
+          45,
+          975
+        ],
+        [
+          3,
+          975,
+          4400
+        ]
+      ],
+      "filename": "037012.mp3",
+      "path": "audio/albums/037-as-saffat/037012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037012.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 37,
+      "ayah": 14,
+      "verseKey": "37:14",
+      "title": "As-Saffat — Verse 14",
+      "arabicText": "وَإِذَا ذُكِّرُوا۟ لَا يَذْكُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1845
+        ],
+        [
+          3,
+          1845,
+          2235
+        ],
+        [
+          4,
+          2235,
+          5570
+        ]
+      ],
+      "filename": "037013.mp3",
+      "path": "audio/albums/037-as-saffat/037013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037013.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 37,
+      "ayah": 15,
+      "verseKey": "37:15",
+      "title": "As-Saffat — Verse 15",
+      "arabicText": "وَإِذَا رَأَوْا۟ ءَايَةًۭ يَسْتَسْخِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1056
+        ],
+        [
+          2,
+          1056,
+          1595
+        ],
+        [
+          3,
+          1595,
+          3157
+        ],
+        [
+          4,
+          3157,
+          6138
+        ]
+      ],
+      "filename": "037014.mp3",
+      "path": "audio/albums/037-as-saffat/037014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037014.mp3",
+      "sizeBytes": 106288,
+      "durationSeconds": 6.609,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 37,
+      "ayah": 16,
+      "verseKey": "37:16",
+      "title": "As-Saffat — Verse 16",
+      "arabicText": "وَقَالُوٓا۟ إِنْ هَٰذَآ إِلَّا سِحْرٌۭ مُّبِينٌ",
+      "segments": [
+        [
+          1,
+          0,
+          2725
+        ],
+        [
+          2,
+          2725,
+          3110
+        ],
+        [
+          3,
+          3110,
+          5655
+        ],
+        [
+          4,
+          5655,
+          6198
+        ],
+        [
+          5,
+          6198,
+          8065
+        ],
+        [
+          6,
+          8065,
+          10198
+        ]
+      ],
+      "filename": "037015.mp3",
+      "path": "audio/albums/037-as-saffat/037015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037015.mp3",
+      "sizeBytes": 174416,
+      "durationSeconds": 10.867,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 37,
+      "ayah": 17,
+      "verseKey": "37:17",
+      "title": "As-Saffat — Verse 17",
+      "arabicText": "أَءِذَا مِتْنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَبْعُوثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1765
+        ],
+        [
+          3,
+          1765,
+          3465
+        ],
+        [
+          4,
+          3465,
+          5245
+        ],
+        [
+          5,
+          5245,
+          6465
+        ],
+        [
+          6,
+          6465,
+          8025
+        ],
+        [
+          7,
+          8025,
+          12230
+        ]
+      ],
+      "filename": "037016.mp3",
+      "path": "audio/albums/037-as-saffat/037016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037016.mp3",
+      "sizeBytes": 198657,
+      "durationSeconds": 12.382,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 37,
+      "ayah": 18,
+      "verseKey": "37:18",
+      "title": "As-Saffat — Verse 18",
+      "arabicText": "أَوَءَابَآؤُنَا ٱلْأَوَّلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          3333
+        ],
+        [
+          2,
+          3333,
+          6361
+        ]
+      ],
+      "filename": "037017.mp3",
+      "path": "audio/albums/037-as-saffat/037017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037017.mp3",
+      "sizeBytes": 114647,
+      "durationSeconds": 7.131,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 37,
+      "ayah": 19,
+      "verseKey": "37:19",
+      "title": "As-Saffat — Verse 19",
+      "arabicText": "قُلْ نَعَمْ وَأَنتُمْ دَٰخِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          436
+        ],
+        [
+          2,
+          436,
+          1202
+        ],
+        [
+          3,
+          1202,
+          3136
+        ],
+        [
+          4,
+          3136,
+          6290
+        ]
+      ],
+      "filename": "037018.mp3",
+      "path": "audio/albums/037-as-saffat/037018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037018.mp3",
+      "sizeBytes": 110468,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 37,
+      "ayah": 20,
+      "verseKey": "37:20",
+      "title": "As-Saffat — Verse 20",
+      "arabicText": "فَإِنَّمَا هِىَ زَجْرَةٌۭ وَٰحِدَةٌۭ فَإِذَا هُمْ يَنظُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2045
+        ],
+        [
+          2,
+          2045,
+          2465
+        ],
+        [
+          3,
+          2465,
+          4165
+        ],
+        [
+          4,
+          4165,
+          5655
+        ],
+        [
+          5,
+          5656,
+          6965
+        ],
+        [
+          6,
+          6965,
+          7425
+        ],
+        [
+          7,
+          7425,
+          11690
+        ]
+      ],
+      "filename": "037019.mp3",
+      "path": "audio/albums/037-as-saffat/037019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037019.mp3",
+      "sizeBytes": 189880,
+      "durationSeconds": 11.833,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 37,
+      "ayah": 21,
+      "verseKey": "37:21",
+      "title": "As-Saffat — Verse 21",
+      "arabicText": "وَقَالُوا۟ يَٰوَيْلَنَا هَٰذَا يَوْمُ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2705
+        ],
+        [
+          3,
+          2705,
+          3565
+        ],
+        [
+          4,
+          3565,
+          4165
+        ],
+        [
+          5,
+          4165,
+          7690
+        ]
+      ],
+      "filename": "037020.mp3",
+      "path": "audio/albums/037-as-saffat/037020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037020.mp3",
+      "sizeBytes": 125932,
+      "durationSeconds": 7.837,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 37,
+      "ayah": 22,
+      "verseKey": "37:22",
+      "title": "As-Saffat — Verse 22",
+      "arabicText": "هَٰذَا يَوْمُ ٱلْفَصْلِ ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          905
+        ],
+        [
+          2,
+          905,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2395
+        ],
+        [
+          4,
+          2395,
+          3205
+        ],
+        [
+          5,
+          3205,
+          5745
+        ],
+        [
+          6,
+          5745,
+          6345
+        ],
+        [
+          7,
+          6345,
+          10180
+        ]
+      ],
+      "filename": "037021.mp3",
+      "path": "audio/albums/037-as-saffat/037021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037021.mp3",
+      "sizeBytes": 166056,
+      "durationSeconds": 10.344,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 37,
+      "ayah": 23,
+      "verseKey": "37:23",
+      "title": "As-Saffat — Verse 23",
+      "arabicText": "۞ ٱحْشُرُوا۟ ٱلَّذِينَ ظَلَمُوا۟ وَأَزْوَٰجَهُمْ وَمَا كَانُوا۟ يَعْبُدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2695
+        ],
+        [
+          4,
+          2695,
+          4395
+        ],
+        [
+          5,
+          4395,
+          5005
+        ],
+        [
+          6,
+          5005,
+          5905
+        ],
+        [
+          7,
+          5905,
+          9690
+        ]
+      ],
+      "filename": "037022.mp3",
+      "path": "audio/albums/037-as-saffat/037022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037022.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 9.848,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 37,
+      "ayah": 24,
+      "verseKey": "37:24",
+      "title": "As-Saffat — Verse 24",
+      "arabicText": "مِن دُونِ ٱللَّهِ فَٱهْدُوهُمْ إِلَىٰ صِرَٰطِ ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          2035
+        ],
+        [
+          3,
+          2035,
+          2865
+        ],
+        [
+          4,
+          2865,
+          4165
+        ],
+        [
+          5,
+          4165,
+          4695
+        ],
+        [
+          6,
+          4695,
+          5625
+        ],
+        [
+          7,
+          5625,
+          9280
+        ]
+      ],
+      "filename": "037023.mp3",
+      "path": "audio/albums/037-as-saffat/037023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037023.mp3",
+      "sizeBytes": 151428,
+      "durationSeconds": 9.43,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 37,
+      "ayah": 25,
+      "verseKey": "37:25",
+      "title": "As-Saffat — Verse 25",
+      "arabicText": "وَقِفُوهُمْ ۖ إِنَّهُم مَّسْـُٔولُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1815
+        ],
+        [
+          2,
+          1815,
+          3585
+        ],
+        [
+          3,
+          3585,
+          8120
+        ]
+      ],
+      "filename": "037024.mp3",
+      "path": "audio/albums/037-as-saffat/037024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037024.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 37,
+      "ayah": 26,
+      "verseKey": "37:26",
+      "title": "As-Saffat — Verse 26",
+      "arabicText": "مَا لَكُمْ لَا تَنَاصَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          955
+        ],
+        [
+          3,
+          955,
+          1475
+        ],
+        [
+          4,
+          1475,
+          5560
+        ]
+      ],
+      "filename": "037025.mp3",
+      "path": "audio/albums/037-as-saffat/037025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037025.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 37,
+      "ayah": 27,
+      "verseKey": "37:27",
+      "title": "As-Saffat — Verse 27",
+      "arabicText": "بَلْ هُمُ ٱلْيَوْمَ مُسْتَسْلِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          875
+        ],
+        [
+          3,
+          875,
+          1815
+        ],
+        [
+          4,
+          1815,
+          6860
+        ]
+      ],
+      "filename": "037026.mp3",
+      "path": "audio/albums/037-as-saffat/037026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037026.mp3",
+      "sizeBytes": 112558,
+      "durationSeconds": 7.001,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 37,
+      "ayah": 28,
+      "verseKey": "37:28",
+      "title": "As-Saffat — Verse 28",
+      "arabicText": "وَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍۢ يَتَسَآءَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2115
+        ],
+        [
+          3,
+          2115,
+          2745
+        ],
+        [
+          4,
+          2745,
+          4315
+        ],
+        [
+          5,
+          4315,
+          10380
+        ]
+      ],
+      "filename": "037027.mp3",
+      "path": "audio/albums/037-as-saffat/037027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037027.mp3",
+      "sizeBytes": 168982,
+      "durationSeconds": 10.527,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 37,
+      "ayah": 29,
+      "verseKey": "37:29",
+      "title": "As-Saffat — Verse 29",
+      "arabicText": "قَالُوٓا۟ إِنَّكُمْ كُنتُمْ تَأْتُونَنَا عَنِ ٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          2385
+        ],
+        [
+          2,
+          2385,
+          3925
+        ],
+        [
+          3,
+          3925,
+          5525
+        ],
+        [
+          4,
+          5525,
+          7005
+        ],
+        [
+          5,
+          7005,
+          7485
+        ],
+        [
+          6,
+          7485,
+          10450
+        ]
+      ],
+      "filename": "037028.mp3",
+      "path": "audio/albums/037-as-saffat/037028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037028.mp3",
+      "sizeBytes": 170236,
+      "durationSeconds": 10.606,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 37,
+      "ayah": 30,
+      "verseKey": "37:30",
+      "title": "As-Saffat — Verse 30",
+      "arabicText": "قَالُوا۟ بَل لَّمْ تَكُونُوا۟ مُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1095
+        ],
+        [
+          3,
+          1095,
+          1565
+        ],
+        [
+          4,
+          1565,
+          2735
+        ],
+        [
+          5,
+          2735,
+          6320
+        ]
+      ],
+      "filename": "037029.mp3",
+      "path": "audio/albums/037-as-saffat/037029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037029.mp3",
+      "sizeBytes": 104198,
+      "durationSeconds": 6.478,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 37,
+      "ayah": 31,
+      "verseKey": "37:31",
+      "title": "As-Saffat — Verse 31",
+      "arabicText": "وَمَا كَانَ لَنَا عَلَيْكُم مِّن سُلْطَٰنٍۭ ۖ بَلْ كُنتُمْ قَوْمًۭا طَٰغِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1215
+        ],
+        [
+          3,
+          1215,
+          1865
+        ],
+        [
+          4,
+          1865,
+          2855
+        ],
+        [
+          5,
+          2855,
+          4885
+        ],
+        [
+          6,
+          4885,
+          8895
+        ],
+        [
+          7,
+          8895,
+          9265
+        ],
+        [
+          8,
+          9265,
+          11185
+        ],
+        [
+          9,
+          11185,
+          12765
+        ],
+        [
+          10,
+          12765,
+          16330
+        ]
+      ],
+      "filename": "037030.mp3",
+      "path": "audio/albums/037-as-saffat/037030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037030.mp3",
+      "sizeBytes": 264695,
+      "durationSeconds": 16.509,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 37,
+      "ayah": 32,
+      "verseKey": "37:32",
+      "title": "As-Saffat — Verse 32",
+      "arabicText": "فَحَقَّ عَلَيْنَا قَوْلُ رَبِّنَآ ۖ إِنَّا لَذَآئِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          1805
+        ],
+        [
+          3,
+          1805,
+          2495
+        ],
+        [
+          4,
+          2495,
+          3655
+        ],
+        [
+          5,
+          3655,
+          5815
+        ],
+        [
+          6,
+          5815,
+          11420
+        ]
+      ],
+      "filename": "037031.mp3",
+      "path": "audio/albums/037-as-saffat/037031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037031.mp3",
+      "sizeBytes": 186118,
+      "durationSeconds": 11.598,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 37,
+      "ayah": 33,
+      "verseKey": "37:33",
+      "title": "As-Saffat — Verse 33",
+      "arabicText": "فَأَغْوَيْنَٰكُمْ إِنَّا كُنَّا غَٰوِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1915
+        ],
+        [
+          2,
+          1915,
+          3285
+        ],
+        [
+          3,
+          3285,
+          4845
+        ],
+        [
+          4,
+          4845,
+          8630
+        ]
+      ],
+      "filename": "037032.mp3",
+      "path": "audio/albums/037-as-saffat/037032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037032.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 37,
+      "ayah": 34,
+      "verseKey": "37:34",
+      "title": "As-Saffat — Verse 34",
+      "arabicText": "فَإِنَّهُمْ يَوْمَئِذٍۢ فِى ٱلْعَذَابِ مُشْتَرِكُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1765
+        ],
+        [
+          2,
+          1765,
+          2995
+        ],
+        [
+          3,
+          2995,
+          4035
+        ],
+        [
+          4,
+          4035,
+          5105
+        ],
+        [
+          5,
+          5105,
+          9000
+        ]
+      ],
+      "filename": "037033.mp3",
+      "path": "audio/albums/037-as-saffat/037033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037033.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 9.143,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 37,
+      "ayah": 35,
+      "verseKey": "37:35",
+      "title": "As-Saffat — Verse 35",
+      "arabicText": "إِنَّا كَذَٰلِكَ نَفْعَلُ بِٱلْمُجْرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3465
+        ],
+        [
+          4,
+          3465,
+          7460
+        ]
+      ],
+      "filename": "037034.mp3",
+      "path": "audio/albums/037-as-saffat/037034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037034.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 37,
+      "ayah": 36,
+      "verseKey": "37:36",
+      "title": "As-Saffat — Verse 36",
+      "arabicText": "إِنَّهُمْ كَانُوٓا۟ إِذَا قِيلَ لَهُمْ لَآ إِلَٰهَ إِلَّا ٱللَّهُ يَسْتَكْبِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1875
+        ],
+        [
+          2,
+          1875,
+          4455
+        ],
+        [
+          3,
+          4455,
+          5035
+        ],
+        [
+          4,
+          5035,
+          5785
+        ],
+        [
+          5,
+          5785,
+          6345
+        ],
+        [
+          6,
+          6345,
+          8445
+        ],
+        [
+          7,
+          8445,
+          9255
+        ],
+        [
+          8,
+          9255,
+          9875
+        ],
+        [
+          9,
+          9875,
+          10825
+        ],
+        [
+          10,
+          10825,
+          14980
+        ]
+      ],
+      "filename": "037035.mp3",
+      "path": "audio/albums/037-as-saffat/037035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037035.mp3",
+      "sizeBytes": 242961,
+      "durationSeconds": 15.151,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 37,
+      "ayah": 37,
+      "verseKey": "37:37",
+      "title": "As-Saffat — Verse 37",
+      "arabicText": "وَيَقُولُونَ أَئِنَّا لَتَارِكُوٓا۟ ءَالِهَتِنَا لِشَاعِرٍۢ مَّجْنُونٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1545
+        ],
+        [
+          2,
+          1545,
+          3045
+        ],
+        [
+          3,
+          3045,
+          5845
+        ],
+        [
+          4,
+          5845,
+          7245
+        ],
+        [
+          5,
+          7245,
+          8345
+        ],
+        [
+          6,
+          8345,
+          12960
+        ]
+      ],
+      "filename": "037036.mp3",
+      "path": "audio/albums/037-as-saffat/037036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037036.mp3",
+      "sizeBytes": 210778,
+      "durationSeconds": 13.14,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 37,
+      "ayah": 38,
+      "verseKey": "37:38",
+      "title": "As-Saffat — Verse 38",
+      "arabicText": "بَلْ جَآءَ بِٱلْحَقِّ وَصَدَّقَ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          3115
+        ],
+        [
+          3,
+          3115,
+          4095
+        ],
+        [
+          4,
+          4095,
+          5125
+        ],
+        [
+          5,
+          5125,
+          9210
+        ]
+      ],
+      "filename": "037037.mp3",
+      "path": "audio/albums/037-as-saffat/037037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037037.mp3",
+      "sizeBytes": 150592,
+      "durationSeconds": 9.378,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 37,
+      "ayah": 39,
+      "verseKey": "37:39",
+      "title": "As-Saffat — Verse 39",
+      "arabicText": "إِنَّكُمْ لَذَآئِقُوا۟ ٱلْعَذَابِ ٱلْأَلِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1665
+        ],
+        [
+          2,
+          1665,
+          4435
+        ],
+        [
+          3,
+          4435,
+          5595
+        ],
+        [
+          4,
+          5595,
+          8620
+        ]
+      ],
+      "filename": "037038.mp3",
+      "path": "audio/albums/037-as-saffat/037038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037038.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 37,
+      "ayah": 40,
+      "verseKey": "37:40",
+      "title": "As-Saffat — Verse 40",
+      "arabicText": "وَمَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2545
+        ],
+        [
+          4,
+          2545,
+          2875
+        ],
+        [
+          5,
+          2875,
+          4545
+        ],
+        [
+          6,
+          4545,
+          8050
+        ]
+      ],
+      "filename": "037039.mp3",
+      "path": "audio/albums/037-as-saffat/037039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037039.mp3",
+      "sizeBytes": 131784,
+      "durationSeconds": 8.202,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 37,
+      "ayah": 41,
+      "verseKey": "37:41",
+      "title": "As-Saffat — Verse 41",
+      "arabicText": "إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2505
+        ],
+        [
+          4,
+          2505,
+          6070
+        ]
+      ],
+      "filename": "037040.mp3",
+      "path": "audio/albums/037-as-saffat/037040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037040.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 37,
+      "ayah": 42,
+      "verseKey": "37:42",
+      "title": "As-Saffat — Verse 42",
+      "arabicText": "أُو۟لَٰٓئِكَ لَهُمْ رِزْقٌۭ مَّعْلُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2714
+        ],
+        [
+          2,
+          2715,
+          3245
+        ],
+        [
+          3,
+          3245,
+          3925
+        ],
+        [
+          4,
+          3925,
+          9050
+        ]
+      ],
+      "filename": "037041.mp3",
+      "path": "audio/albums/037-as-saffat/037041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037041.mp3",
+      "sizeBytes": 147666,
+      "durationSeconds": 9.195,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 37,
+      "ayah": 43,
+      "verseKey": "37:43",
+      "title": "As-Saffat — Verse 43",
+      "arabicText": "فَوَٰكِهُ ۖ وَهُم مُّكْرَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1665
+        ],
+        [
+          2,
+          1665,
+          2135
+        ],
+        [
+          3,
+          2135,
+          7020
+        ]
+      ],
+      "filename": "037042.mp3",
+      "path": "audio/albums/037-as-saffat/037042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037042.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 37,
+      "ayah": 44,
+      "verseKey": "37:44",
+      "title": "As-Saffat — Verse 44",
+      "arabicText": "فِى جَنَّٰتِ ٱلنَّعِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          2355
+        ],
+        [
+          3,
+          2355,
+          6570
+        ]
+      ],
+      "filename": "037043.mp3",
+      "path": "audio/albums/037-as-saffat/037043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037043.mp3",
+      "sizeBytes": 107542,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 37,
+      "ayah": 45,
+      "verseKey": "37:45",
+      "title": "As-Saffat — Verse 45",
+      "arabicText": "عَلَىٰ سُرُرٍۢ مُّتَقَٰبِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1335
+        ],
+        [
+          3,
+          1335,
+          6150
+        ]
+      ],
+      "filename": "037044.mp3",
+      "path": "audio/albums/037-as-saffat/037044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037044.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 37,
+      "ayah": 46,
+      "verseKey": "37:46",
+      "title": "As-Saffat — Verse 46",
+      "arabicText": "يُطَافُ عَلَيْهِم بِكَأْسٍۢ مِّن مَّعِينٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1805
+        ],
+        [
+          3,
+          1805,
+          3345
+        ],
+        [
+          4,
+          3345,
+          4725
+        ],
+        [
+          5,
+          4725,
+          8680
+        ]
+      ],
+      "filename": "037045.mp3",
+      "path": "audio/albums/037-as-saffat/037045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037045.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 37,
+      "ayah": 47,
+      "verseKey": "37:47",
+      "title": "As-Saffat — Verse 47",
+      "arabicText": "بَيْضَآءَ لَذَّةٍۢ لِّلشَّٰرِبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2825
+        ],
+        [
+          2,
+          2825,
+          3565
+        ],
+        [
+          3,
+          3565,
+          7770
+        ]
+      ],
+      "filename": "037046.mp3",
+      "path": "audio/albums/037-as-saffat/037046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037046.mp3",
+      "sizeBytes": 127186,
+      "durationSeconds": 7.915,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 37,
+      "ayah": 48,
+      "verseKey": "37:48",
+      "title": "As-Saffat — Verse 48",
+      "arabicText": "لَا فِيهَا غَوْلٌۭ وَلَا هُمْ عَنْهَا يُنزَفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          435
+        ],
+        [
+          2,
+          435,
+          1285
+        ],
+        [
+          3,
+          1285,
+          2995
+        ],
+        [
+          4,
+          2995,
+          3565
+        ],
+        [
+          5,
+          3565,
+          3965
+        ],
+        [
+          6,
+          3965,
+          4895
+        ],
+        [
+          7,
+          4895,
+          9200
+        ]
+      ],
+      "filename": "037047.mp3",
+      "path": "audio/albums/037-as-saffat/037047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037047.mp3",
+      "sizeBytes": 150174,
+      "durationSeconds": 9.352,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 37,
+      "ayah": 49,
+      "verseKey": "37:49",
+      "title": "As-Saffat — Verse 49",
+      "arabicText": "وَعِندَهُمْ قَٰصِرَٰتُ ٱلطَّرْفِ عِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1935
+        ],
+        [
+          2,
+          1935,
+          3235
+        ],
+        [
+          3,
+          3235,
+          4065
+        ],
+        [
+          4,
+          4065,
+          6820
+        ]
+      ],
+      "filename": "037048.mp3",
+      "path": "audio/albums/037-as-saffat/037048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037048.mp3",
+      "sizeBytes": 112140,
+      "durationSeconds": 6.975,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 37,
+      "ayah": 50,
+      "verseKey": "37:50",
+      "title": "As-Saffat — Verse 50",
+      "arabicText": "كَأَنَّهُنَّ بَيْضٌۭ مَّكْنُونٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          3094
+        ],
+        [
+          2,
+          3095,
+          3915
+        ],
+        [
+          3,
+          3915,
+          8980
+        ]
+      ],
+      "filename": "037049.mp3",
+      "path": "audio/albums/037-as-saffat/037049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037049.mp3",
+      "sizeBytes": 146412,
+      "durationSeconds": 9.117,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 37,
+      "ayah": 51,
+      "verseKey": "37:51",
+      "title": "As-Saffat — Verse 51",
+      "arabicText": "فَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍۢ يَتَسَآءَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2255
+        ],
+        [
+          3,
+          2255,
+          2915
+        ],
+        [
+          4,
+          2915,
+          4765
+        ],
+        [
+          5,
+          4765,
+          9830
+        ]
+      ],
+      "filename": "037050.mp3",
+      "path": "audio/albums/037-as-saffat/037050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037050.mp3",
+      "sizeBytes": 160205,
+      "durationSeconds": 9.979,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 37,
+      "ayah": 52,
+      "verseKey": "37:52",
+      "title": "As-Saffat — Verse 52",
+      "arabicText": "قَالَ قَآئِلٌۭ مِّنْهُمْ إِنِّى كَانَ لِى قَرِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          3055
+        ],
+        [
+          3,
+          3055,
+          4885
+        ],
+        [
+          4,
+          4885,
+          6415
+        ],
+        [
+          5,
+          6415,
+          7045
+        ],
+        [
+          6,
+          7045,
+          7605
+        ],
+        [
+          7,
+          7605,
+          10370
+        ]
+      ],
+      "filename": "037051.mp3",
+      "path": "audio/albums/037-as-saffat/037051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037051.mp3",
+      "sizeBytes": 168564,
+      "durationSeconds": 10.501,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 37,
+      "ayah": 53,
+      "verseKey": "37:53",
+      "title": "As-Saffat — Verse 53",
+      "arabicText": "يَقُولُ أَءِنَّكَ لَمِنَ ٱلْمُصَدِّقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          2645
+        ],
+        [
+          3,
+          2645,
+          3165
+        ],
+        [
+          4,
+          3165,
+          7490
+        ]
+      ],
+      "filename": "037052.mp3",
+      "path": "audio/albums/037-as-saffat/037052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037052.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 37,
+      "ayah": 54,
+      "verseKey": "37:54",
+      "title": "As-Saffat — Verse 54",
+      "arabicText": "أَءِذَا مِتْنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَدِينُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1725
+        ],
+        [
+          3,
+          1725,
+          3255
+        ],
+        [
+          4,
+          3255,
+          4905
+        ],
+        [
+          5,
+          4905,
+          6145
+        ],
+        [
+          6,
+          6145,
+          7705
+        ],
+        [
+          7,
+          7705,
+          11120
+        ]
+      ],
+      "filename": "037053.mp3",
+      "path": "audio/albums/037-as-saffat/037053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037053.mp3",
+      "sizeBytes": 180685,
+      "durationSeconds": 11.259,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 37,
+      "ayah": 55,
+      "verseKey": "37:55",
+      "title": "As-Saffat — Verse 55",
+      "arabicText": "قَالَ هَلْ أَنتُم مُّطَّلِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1065
+        ],
+        [
+          3,
+          1065,
+          2445
+        ],
+        [
+          4,
+          2445,
+          6840
+        ]
+      ],
+      "filename": "037054.mp3",
+      "path": "audio/albums/037-as-saffat/037054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037054.mp3",
+      "sizeBytes": 112140,
+      "durationSeconds": 6.975,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 37,
+      "ayah": 56,
+      "verseKey": "37:56",
+      "title": "As-Saffat — Verse 56",
+      "arabicText": "فَٱطَّلَعَ فَرَءَاهُ فِى سَوَآءِ ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2075
+        ],
+        [
+          3,
+          2075,
+          2445
+        ],
+        [
+          4,
+          2445,
+          4785
+        ],
+        [
+          5,
+          4785,
+          8040
+        ]
+      ],
+      "filename": "037055.mp3",
+      "path": "audio/albums/037-as-saffat/037055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037055.mp3",
+      "sizeBytes": 131366,
+      "durationSeconds": 8.176,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 37,
+      "ayah": 57,
+      "verseKey": "37:57",
+      "title": "As-Saffat — Verse 57",
+      "arabicText": "قَالَ تَٱللَّهِ إِن كِدتَّ لَتُرْدِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1775
+        ],
+        [
+          3,
+          1775,
+          2875
+        ],
+        [
+          4,
+          2875,
+          3595
+        ],
+        [
+          5,
+          3595,
+          7350
+        ]
+      ],
+      "filename": "037056.mp3",
+      "path": "audio/albums/037-as-saffat/037056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037056.mp3",
+      "sizeBytes": 120499,
+      "durationSeconds": 7.497,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 37,
+      "ayah": 58,
+      "verseKey": "37:58",
+      "title": "As-Saffat — Verse 58",
+      "arabicText": "وَلَوْلَا نِعْمَةُ رَبِّى لَكُنتُ مِنَ ٱلْمُحْضَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2705
+        ],
+        [
+          4,
+          2705,
+          4395
+        ],
+        [
+          5,
+          4395,
+          4705
+        ],
+        [
+          6,
+          4705,
+          8470
+        ]
+      ],
+      "filename": "037057.mp3",
+      "path": "audio/albums/037-as-saffat/037057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037057.mp3",
+      "sizeBytes": 138053,
+      "durationSeconds": 8.594,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 37,
+      "ayah": 59,
+      "verseKey": "37:59",
+      "title": "As-Saffat — Verse 59",
+      "arabicText": "أَفَمَا نَحْنُ بِمَيِّتِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1465
+        ],
+        [
+          3,
+          1465,
+          5170
+        ]
+      ],
+      "filename": "037058.mp3",
+      "path": "audio/albums/037-as-saffat/037058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037058.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 37,
+      "ayah": 60,
+      "verseKey": "37:60",
+      "title": "As-Saffat — Verse 60",
+      "arabicText": "إِلَّا مَوْتَتَنَا ٱلْأُولَىٰ وَمَا نَحْنُ بِمُعَذَّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1815
+        ],
+        [
+          3,
+          1815,
+          2865
+        ],
+        [
+          4,
+          2865,
+          3505
+        ],
+        [
+          5,
+          3505,
+          4165
+        ],
+        [
+          6,
+          4165,
+          7900
+        ]
+      ],
+      "filename": "037059.mp3",
+      "path": "audio/albums/037-as-saffat/037059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037059.mp3",
+      "sizeBytes": 128440,
+      "durationSeconds": 7.993,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 37,
+      "ayah": 61,
+      "verseKey": "37:61",
+      "title": "As-Saffat — Verse 61",
+      "arabicText": "إِنَّ هَٰذَا لَهُوَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          1405
+        ],
+        [
+          2,
+          1405,
+          2295
+        ],
+        [
+          3,
+          2295,
+          2865
+        ],
+        [
+          4,
+          2865,
+          3735
+        ],
+        [
+          5,
+          3735,
+          7150
+        ]
+      ],
+      "filename": "037060.mp3",
+      "path": "audio/albums/037-as-saffat/037060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037060.mp3",
+      "sizeBytes": 116319,
+      "durationSeconds": 7.236,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 37,
+      "ayah": 62,
+      "verseKey": "37:62",
+      "title": "As-Saffat — Verse 62",
+      "arabicText": "لِمِثْلِ هَٰذَا فَلْيَعْمَلِ ٱلْعَٰمِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          1735
+        ],
+        [
+          3,
+          1735,
+          3045
+        ],
+        [
+          4,
+          3045,
+          7070
+        ]
+      ],
+      "filename": "037061.mp3",
+      "path": "audio/albums/037-as-saffat/037061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037061.mp3",
+      "sizeBytes": 115483,
+      "durationSeconds": 7.184,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 37,
+      "ayah": 63,
+      "verseKey": "37:63",
+      "title": "As-Saffat — Verse 63",
+      "arabicText": "أَذَٰلِكَ خَيْرٌۭ نُّزُلًا أَمْ شَجَرَةُ ٱلزَّقُّومِ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1705
+        ],
+        [
+          3,
+          1705,
+          3425
+        ],
+        [
+          4,
+          3425,
+          3795
+        ],
+        [
+          5,
+          3795,
+          4675
+        ],
+        [
+          6,
+          4675,
+          8340
+        ]
+      ],
+      "filename": "037062.mp3",
+      "path": "audio/albums/037-as-saffat/037062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037062.mp3",
+      "sizeBytes": 135963,
+      "durationSeconds": 8.464,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 37,
+      "ayah": 64,
+      "verseKey": "37:64",
+      "title": "As-Saffat — Verse 64",
+      "arabicText": "إِنَّا جَعَلْنَٰهَا فِتْنَةًۭ لِّلظَّٰلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1525
+        ],
+        [
+          2,
+          1525,
+          3025
+        ],
+        [
+          3,
+          3025,
+          3965
+        ],
+        [
+          4,
+          3965,
+          7860
+        ]
+      ],
+      "filename": "037063.mp3",
+      "path": "audio/albums/037-as-saffat/037063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037063.mp3",
+      "sizeBytes": 128022,
+      "durationSeconds": 7.967,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 37,
+      "ayah": 65,
+      "verseKey": "37:65",
+      "title": "As-Saffat — Verse 65",
+      "arabicText": "إِنَّهَا شَجَرَةٌۭ تَخْرُجُ فِىٓ أَصْلِ ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1855
+        ],
+        [
+          2,
+          1855,
+          3375
+        ],
+        [
+          3,
+          3375,
+          4615
+        ],
+        [
+          4,
+          4615,
+          6234
+        ],
+        [
+          5,
+          6235,
+          6905
+        ],
+        [
+          6,
+          6905,
+          9860
+        ]
+      ],
+      "filename": "037064.mp3",
+      "path": "audio/albums/037-as-saffat/037064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037064.mp3",
+      "sizeBytes": 160205,
+      "durationSeconds": 9.979,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 37,
+      "ayah": 66,
+      "verseKey": "37:66",
+      "title": "As-Saffat — Verse 66",
+      "arabicText": "طَلْعُهَا كَأَنَّهُۥ رُءُوسُ ٱلشَّيَٰطِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          3005
+        ],
+        [
+          3,
+          3005,
+          3805
+        ],
+        [
+          4,
+          3805,
+          7180
+        ]
+      ],
+      "filename": "037065.mp3",
+      "path": "audio/albums/037-as-saffat/037065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037065.mp3",
+      "sizeBytes": 117573,
+      "durationSeconds": 7.314,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 37,
+      "ayah": 67,
+      "verseKey": "37:67",
+      "title": "As-Saffat — Verse 67",
+      "arabicText": "فَإِنَّهُمْ لَءَاكِلُونَ مِنْهَا فَمَالِـُٔونَ مِنْهَا ٱلْبُطُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1885
+        ],
+        [
+          2,
+          1885,
+          3295
+        ],
+        [
+          3,
+          3295,
+          4205
+        ],
+        [
+          4,
+          4205,
+          5585
+        ],
+        [
+          5,
+          5585,
+          6265
+        ],
+        [
+          6,
+          6265,
+          9810
+        ]
+      ],
+      "filename": "037066.mp3",
+      "path": "audio/albums/037-as-saffat/037066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037066.mp3",
+      "sizeBytes": 159787,
+      "durationSeconds": 9.953,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 37,
+      "ayah": 68,
+      "verseKey": "37:68",
+      "title": "As-Saffat — Verse 68",
+      "arabicText": "ثُمَّ إِنَّ لَهُمْ عَلَيْهَا لَشَوْبًۭا مِّنْ حَمِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2385
+        ],
+        [
+          3,
+          2385,
+          2975
+        ],
+        [
+          4,
+          2975,
+          4065
+        ],
+        [
+          5,
+          4065,
+          5445
+        ],
+        [
+          6,
+          5445,
+          6215
+        ],
+        [
+          7,
+          6215,
+          9910
+        ]
+      ],
+      "filename": "037067.mp3",
+      "path": "audio/albums/037-as-saffat/037067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037067.mp3",
+      "sizeBytes": 161459,
+      "durationSeconds": 10.057,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 37,
+      "ayah": 69,
+      "verseKey": "37:69",
+      "title": "As-Saffat — Verse 69",
+      "arabicText": "ثُمَّ إِنَّ مَرْجِعَهُمْ لَإِلَى ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1225
+        ],
+        [
+          2,
+          1225,
+          2585
+        ],
+        [
+          3,
+          2585,
+          3755
+        ],
+        [
+          4,
+          3755,
+          4435
+        ],
+        [
+          5,
+          4435,
+          8020
+        ]
+      ],
+      "filename": "037068.mp3",
+      "path": "audio/albums/037-as-saffat/037068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037068.mp3",
+      "sizeBytes": 130948,
+      "durationSeconds": 8.15,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 37,
+      "ayah": 70,
+      "verseKey": "37:70",
+      "title": "As-Saffat — Verse 70",
+      "arabicText": "إِنَّهُمْ أَلْفَوْا۟ ءَابَآءَهُمْ ضَآلِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1675
+        ],
+        [
+          2,
+          1675,
+          2555
+        ],
+        [
+          3,
+          2555,
+          5765
+        ],
+        [
+          4,
+          5765,
+          12510
+        ]
+      ],
+      "filename": "037069.mp3",
+      "path": "audio/albums/037-as-saffat/037069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037069.mp3",
+      "sizeBytes": 202837,
+      "durationSeconds": 12.643,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 37,
+      "ayah": 71,
+      "verseKey": "37:71",
+      "title": "As-Saffat — Verse 71",
+      "arabicText": "فَهُمْ عَلَىٰٓ ءَاثَٰرِهِمْ يُهْرَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          2615
+        ],
+        [
+          3,
+          2615,
+          4135
+        ],
+        [
+          4,
+          4135,
+          8000
+        ]
+      ],
+      "filename": "037070.mp3",
+      "path": "audio/albums/037-as-saffat/037070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037070.mp3",
+      "sizeBytes": 130948,
+      "durationSeconds": 8.15,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 37,
+      "ayah": 72,
+      "verseKey": "37:72",
+      "title": "As-Saffat — Verse 72",
+      "arabicText": "وَلَقَدْ ضَلَّ قَبْلَهُمْ أَكْثَرُ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1455
+        ],
+        [
+          3,
+          1455,
+          2445
+        ],
+        [
+          4,
+          2445,
+          3195
+        ],
+        [
+          5,
+          3195,
+          5980
+        ]
+      ],
+      "filename": "037071.mp3",
+      "path": "audio/albums/037-as-saffat/037071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037071.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 37,
+      "ayah": 73,
+      "verseKey": "37:73",
+      "title": "As-Saffat — Verse 73",
+      "arabicText": "وَلَقَدْ أَرْسَلْنَا فِيهِم مُّنذِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          2055
+        ],
+        [
+          3,
+          2055,
+          2795
+        ],
+        [
+          4,
+          2795,
+          7810
+        ]
+      ],
+      "filename": "037072.mp3",
+      "path": "audio/albums/037-as-saffat/037072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037072.mp3",
+      "sizeBytes": 127186,
+      "durationSeconds": 7.915,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 37,
+      "ayah": 74,
+      "verseKey": "37:74",
+      "title": "As-Saffat — Verse 74",
+      "arabicText": "فَٱنظُرْ كَيْفَ كَانَ عَٰقِبَةُ ٱلْمُنذَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1795
+        ],
+        [
+          2,
+          1795,
+          2535
+        ],
+        [
+          3,
+          2535,
+          3135
+        ],
+        [
+          4,
+          3135,
+          4245
+        ],
+        [
+          5,
+          4245,
+          8840
+        ]
+      ],
+      "filename": "037073.mp3",
+      "path": "audio/albums/037-as-saffat/037073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037073.mp3",
+      "sizeBytes": 144322,
+      "durationSeconds": 8.986,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 37,
+      "ayah": 75,
+      "verseKey": "37:75",
+      "title": "As-Saffat — Verse 75",
+      "arabicText": "إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1725
+        ],
+        [
+          3,
+          1725,
+          2845
+        ],
+        [
+          4,
+          2845,
+          7360
+        ]
+      ],
+      "filename": "037074.mp3",
+      "path": "audio/albums/037-as-saffat/037074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037074.mp3",
+      "sizeBytes": 120499,
+      "durationSeconds": 7.497,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 37,
+      "ayah": 76,
+      "verseKey": "37:76",
+      "title": "As-Saffat — Verse 76",
+      "arabicText": "وَلَقَدْ نَادَىٰنَا نُوحٌۭ فَلَنِعْمَ ٱلْمُجِيبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          2175
+        ],
+        [
+          3,
+          2175,
+          3815
+        ],
+        [
+          4,
+          3815,
+          4805
+        ],
+        [
+          5,
+          4805,
+          8610
+        ]
+      ],
+      "filename": "037075.mp3",
+      "path": "audio/albums/037-as-saffat/037075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037075.mp3",
+      "sizeBytes": 140143,
+      "durationSeconds": 8.725,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 37,
+      "ayah": 77,
+      "verseKey": "37:77",
+      "title": "As-Saffat — Verse 77",
+      "arabicText": "وَنَجَّيْنَٰهُ وَأَهْلَهُۥ مِنَ ٱلْكَرْبِ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1775
+        ],
+        [
+          2,
+          1775,
+          2905
+        ],
+        [
+          3,
+          2905,
+          3265
+        ],
+        [
+          4,
+          3265,
+          4155
+        ],
+        [
+          5,
+          4155,
+          7270
+        ]
+      ],
+      "filename": "037076.mp3",
+      "path": "audio/albums/037-as-saffat/037076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037076.mp3",
+      "sizeBytes": 118827,
+      "durationSeconds": 7.393,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 37,
+      "ayah": 78,
+      "verseKey": "37:78",
+      "title": "As-Saffat — Verse 78",
+      "arabicText": "وَجَعَلْنَا ذُرِّيَّتَهُۥ هُمُ ٱلْبَاقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2965
+        ],
+        [
+          3,
+          2965,
+          3335
+        ],
+        [
+          4,
+          3335,
+          6550
+        ]
+      ],
+      "filename": "037077.mp3",
+      "path": "audio/albums/037-as-saffat/037077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037077.mp3",
+      "sizeBytes": 107542,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 37,
+      "ayah": 79,
+      "verseKey": "37:79",
+      "title": "As-Saffat — Verse 79",
+      "arabicText": "وَتَرَكْنَا عَلَيْهِ فِى ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2015
+        ],
+        [
+          3,
+          2015,
+          2255
+        ],
+        [
+          4,
+          2255,
+          5820
+        ]
+      ],
+      "filename": "037078.mp3",
+      "path": "audio/albums/037-as-saffat/037078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037078.mp3",
+      "sizeBytes": 95839,
+      "durationSeconds": 5.956,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 80,
+      "surah": 37,
+      "ayah": 80,
+      "verseKey": "37:80",
+      "title": "As-Saffat — Verse 80",
+      "arabicText": "سَلَٰمٌ عَلَىٰ نُوحٍۢ فِى ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1715
+        ],
+        [
+          3,
+          1715,
+          3065
+        ],
+        [
+          4,
+          3065,
+          3335
+        ],
+        [
+          5,
+          3335,
+          6620
+        ]
+      ],
+      "filename": "037079.mp3",
+      "path": "audio/albums/037-as-saffat/037079.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037079.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 81,
+      "surah": 37,
+      "ayah": 81,
+      "verseKey": "37:81",
+      "title": "As-Saffat — Verse 81",
+      "arabicText": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3235
+        ],
+        [
+          4,
+          3235,
+          7040
+        ]
+      ],
+      "filename": "037080.mp3",
+      "path": "audio/albums/037-as-saffat/037080.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037080.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 82,
+      "surah": 37,
+      "ayah": 82,
+      "verseKey": "37:82",
+      "title": "As-Saffat — Verse 82",
+      "arabicText": "إِنَّهُۥ مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1715
+        ],
+        [
+          2,
+          1715,
+          2065
+        ],
+        [
+          3,
+          2065,
+          3125
+        ],
+        [
+          4,
+          3125,
+          6440
+        ]
+      ],
+      "filename": "037081.mp3",
+      "path": "audio/albums/037-as-saffat/037081.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037081.mp3",
+      "sizeBytes": 105870,
+      "durationSeconds": 6.583,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 83,
+      "surah": 37,
+      "ayah": 83,
+      "verseKey": "37:83",
+      "title": "As-Saffat — Verse 83",
+      "arabicText": "ثُمَّ أَغْرَقْنَا ٱلْءَاخَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1255
+        ],
+        [
+          2,
+          1255,
+          2345
+        ],
+        [
+          3,
+          2345,
+          6420
+        ]
+      ],
+      "filename": "037082.mp3",
+      "path": "audio/albums/037-as-saffat/037082.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037082.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 84,
+      "surah": 37,
+      "ayah": 84,
+      "verseKey": "37:84",
+      "title": "As-Saffat — Verse 84",
+      "arabicText": "۞ وَإِنَّ مِن شِيعَتِهِۦ لَإِبْرَٰهِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          1785
+        ],
+        [
+          3,
+          1785,
+          3735
+        ],
+        [
+          4,
+          3735,
+          7380
+        ]
+      ],
+      "filename": "037083.mp3",
+      "path": "audio/albums/037-as-saffat/037083.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037083.mp3",
+      "sizeBytes": 120499,
+      "durationSeconds": 7.497,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 85,
+      "surah": 37,
+      "ayah": 85,
+      "verseKey": "37:85",
+      "title": "As-Saffat — Verse 85",
+      "arabicText": "إِذْ جَآءَ رَبَّهُۥ بِقَلْبٍۢ سَلِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          2655
+        ],
+        [
+          3,
+          2655,
+          3645
+        ],
+        [
+          4,
+          3645,
+          5455
+        ],
+        [
+          5,
+          5455,
+          8640
+        ]
+      ],
+      "filename": "037084.mp3",
+      "path": "audio/albums/037-as-saffat/037084.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037084.mp3",
+      "sizeBytes": 140561,
+      "durationSeconds": 8.751,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 86,
+      "surah": 37,
+      "ayah": 86,
+      "verseKey": "37:86",
+      "title": "As-Saffat — Verse 86",
+      "arabicText": "إِذْ قَالَ لِأَبِيهِ وَقَوْمِهِۦ مَاذَا تَعْبُدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1085
+        ],
+        [
+          3,
+          1085,
+          2085
+        ],
+        [
+          4,
+          2085,
+          3395
+        ],
+        [
+          5,
+          3395,
+          4235
+        ],
+        [
+          6,
+          4235,
+          7950
+        ]
+      ],
+      "filename": "037085.mp3",
+      "path": "audio/albums/037-as-saffat/037085.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037085.mp3",
+      "sizeBytes": 129694,
+      "durationSeconds": 8.072,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 87,
+      "surah": 37,
+      "ayah": 87,
+      "verseKey": "37:87",
+      "title": "As-Saffat — Verse 87",
+      "arabicText": "أَئِفْكًا ءَالِهَةًۭ دُونَ ٱللَّهِ تُرِيدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          2885
+        ],
+        [
+          3,
+          2885,
+          3465
+        ],
+        [
+          4,
+          3465,
+          4425
+        ],
+        [
+          5,
+          4425,
+          7630
+        ]
+      ],
+      "filename": "037086.mp3",
+      "path": "audio/albums/037-as-saffat/037086.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037086.mp3",
+      "sizeBytes": 124678,
+      "durationSeconds": 7.758,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 88,
+      "surah": 37,
+      "ayah": 88,
+      "verseKey": "37:88",
+      "title": "As-Saffat — Verse 88",
+      "arabicText": "فَمَا ظَنُّكُم بِرَبِّ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          3205
+        ],
+        [
+          3,
+          3205,
+          3995
+        ],
+        [
+          4,
+          3995,
+          7490
+        ]
+      ],
+      "filename": "037087.mp3",
+      "path": "audio/albums/037-as-saffat/037087.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037087.mp3",
+      "sizeBytes": 122589,
+      "durationSeconds": 7.628,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 89,
+      "surah": 37,
+      "ayah": 89,
+      "verseKey": "37:89",
+      "title": "As-Saffat — Verse 89",
+      "arabicText": "فَنَظَرَ نَظْرَةًۭ فِى ٱلنُّجُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          2505
+        ],
+        [
+          3,
+          2505,
+          2795
+        ],
+        [
+          4,
+          2795,
+          6520
+        ]
+      ],
+      "filename": "037088.mp3",
+      "path": "audio/albums/037-as-saffat/037088.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037088.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 90,
+      "surah": 37,
+      "ayah": 90,
+      "verseKey": "37:90",
+      "title": "As-Saffat — Verse 90",
+      "arabicText": "فَقَالَ إِنِّى سَقِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          2215
+        ],
+        [
+          3,
+          2215,
+          5390
+        ]
+      ],
+      "filename": "037089.mp3",
+      "path": "audio/albums/037-as-saffat/037089.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037089.mp3",
+      "sizeBytes": 88734,
+      "durationSeconds": 5.512,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 91,
+      "surah": 37,
+      "ayah": 91,
+      "verseKey": "37:91",
+      "title": "As-Saffat — Verse 91",
+      "arabicText": "فَتَوَلَّوْا۟ عَنْهُ مُدْبِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          1815
+        ],
+        [
+          3,
+          1815,
+          4930
+        ]
+      ],
+      "filename": "037090.mp3",
+      "path": "audio/albums/037-as-saffat/037090.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037090.mp3",
+      "sizeBytes": 81629,
+      "durationSeconds": 5.068,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 92,
+      "surah": 37,
+      "ayah": 92,
+      "verseKey": "37:92",
+      "title": "As-Saffat — Verse 92",
+      "arabicText": "فَرَاغَ إِلَىٰٓ ءَالِهَتِهِمْ فَقَالَ أَلَا تَأْكُلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          2704
+        ],
+        [
+          3,
+          2705,
+          4055
+        ],
+        [
+          4,
+          4055,
+          4965
+        ],
+        [
+          5,
+          4965,
+          5515
+        ],
+        [
+          6,
+          5515,
+          8850
+        ]
+      ],
+      "filename": "037091.mp3",
+      "path": "audio/albums/037-as-saffat/037091.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037091.mp3",
+      "sizeBytes": 144740,
+      "durationSeconds": 9.012,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 93,
+      "surah": 37,
+      "ayah": 93,
+      "verseKey": "37:93",
+      "title": "As-Saffat — Verse 93",
+      "arabicText": "مَا لَكُمْ لَا تَنطِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          1045
+        ],
+        [
+          3,
+          1045,
+          1505
+        ],
+        [
+          4,
+          1505,
+          5960
+        ]
+      ],
+      "filename": "037092.mp3",
+      "path": "audio/albums/037-as-saffat/037092.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037092.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 94,
+      "surah": 37,
+      "ayah": 94,
+      "verseKey": "37:94",
+      "title": "As-Saffat — Verse 94",
+      "arabicText": "فَرَاغَ عَلَيْهِمْ ضَرْبًۢا بِٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1785
+        ],
+        [
+          3,
+          1785,
+          3535
+        ],
+        [
+          4,
+          3535,
+          6780
+        ]
+      ],
+      "filename": "037093.mp3",
+      "path": "audio/albums/037-as-saffat/037093.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037093.mp3",
+      "sizeBytes": 110886,
+      "durationSeconds": 6.896,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 95,
+      "surah": 37,
+      "ayah": 95,
+      "verseKey": "37:95",
+      "title": "As-Saffat — Verse 95",
+      "arabicText": "فَأَقْبَلُوٓا۟ إِلَيْهِ يَزِفُّونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2715
+        ],
+        [
+          2,
+          2715,
+          3475
+        ],
+        [
+          3,
+          3475,
+          6970
+        ]
+      ],
+      "filename": "037094.mp3",
+      "path": "audio/albums/037-as-saffat/037094.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037094.mp3",
+      "sizeBytes": 114229,
+      "durationSeconds": 7.105,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 96,
+      "surah": 37,
+      "ayah": 96,
+      "verseKey": "37:96",
+      "title": "As-Saffat — Verse 96",
+      "arabicText": "قَالَ أَتَعْبُدُونَ مَا تَنْحِتُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2395
+        ],
+        [
+          4,
+          2395,
+          5620
+        ]
+      ],
+      "filename": "037095.mp3",
+      "path": "audio/albums/037-as-saffat/037095.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037095.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 97,
+      "surah": 37,
+      "ayah": 97,
+      "verseKey": "37:97",
+      "title": "As-Saffat — Verse 97",
+      "arabicText": "وَٱللَّهُ خَلَقَكُمْ وَمَا تَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2085
+        ],
+        [
+          3,
+          2085,
+          2675
+        ],
+        [
+          4,
+          2675,
+          6160
+        ]
+      ],
+      "filename": "037096.mp3",
+      "path": "audio/albums/037-as-saffat/037096.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037096.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 98,
+      "surah": 37,
+      "ayah": 98,
+      "verseKey": "37:98",
+      "title": "As-Saffat — Verse 98",
+      "arabicText": "قَالُوا۟ ٱبْنُوا۟ لَهُۥ بُنْيَٰنًۭا فَأَلْقُوهُ فِى ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1235
+        ],
+        [
+          3,
+          1235,
+          1865
+        ],
+        [
+          4,
+          1865,
+          3745
+        ],
+        [
+          5,
+          3745,
+          5045
+        ],
+        [
+          6,
+          5045,
+          5295
+        ],
+        [
+          7,
+          5295,
+          8300
+        ]
+      ],
+      "filename": "037097.mp3",
+      "path": "audio/albums/037-as-saffat/037097.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037097.mp3",
+      "sizeBytes": 135127,
+      "durationSeconds": 8.411,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 99,
+      "surah": 37,
+      "ayah": 99,
+      "verseKey": "37:99",
+      "title": "As-Saffat — Verse 99",
+      "arabicText": "فَأَرَادُوا۟ بِهِۦ كَيْدًۭا فَجَعَلْنَٰهُمُ ٱلْأَسْفَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          1845
+        ],
+        [
+          3,
+          1845,
+          3195
+        ],
+        [
+          4,
+          3195,
+          4965
+        ],
+        [
+          5,
+          4965,
+          8550
+        ]
+      ],
+      "filename": "037098.mp3",
+      "path": "audio/albums/037-as-saffat/037098.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037098.mp3",
+      "sizeBytes": 139307,
+      "durationSeconds": 8.673,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 100,
+      "surah": 37,
+      "ayah": 100,
+      "verseKey": "37:100",
+      "title": "As-Saffat — Verse 100",
+      "arabicText": "وَقَالَ إِنِّى ذَاهِبٌ إِلَىٰ رَبِّى سَيَهْدِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          2155
+        ],
+        [
+          3,
+          2155,
+          3165
+        ],
+        [
+          4,
+          3165,
+          3735
+        ],
+        [
+          5,
+          3735,
+          4575
+        ],
+        [
+          6,
+          4575,
+          7910
+        ]
+      ],
+      "filename": "037099.mp3",
+      "path": "audio/albums/037-as-saffat/037099.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037099.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 101,
+      "surah": 37,
+      "ayah": 101,
+      "verseKey": "37:101",
+      "title": "As-Saffat — Verse 101",
+      "arabicText": "رَبِّ هَبْ لِى مِنَ ٱلصَّٰلِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1045
+        ],
+        [
+          3,
+          1045,
+          1425
+        ],
+        [
+          4,
+          1425,
+          1785
+        ],
+        [
+          5,
+          1785,
+          5190
+        ]
+      ],
+      "filename": "037100.mp3",
+      "path": "audio/albums/037-as-saffat/037100.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037100.mp3",
+      "sizeBytes": 85808,
+      "durationSeconds": 5.329,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 102,
+      "surah": 37,
+      "ayah": 102,
+      "verseKey": "37:102",
+      "title": "As-Saffat — Verse 102",
+      "arabicText": "فَبَشَّرْنَٰهُ بِغُلَٰمٍ حَلِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1645
+        ],
+        [
+          2,
+          1645,
+          2835
+        ],
+        [
+          3,
+          2835,
+          5810
+        ]
+      ],
+      "filename": "037101.mp3",
+      "path": "audio/albums/037-as-saffat/037101.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037101.mp3",
+      "sizeBytes": 95003,
+      "durationSeconds": 5.904,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 103,
+      "surah": 37,
+      "ayah": 103,
+      "verseKey": "37:103",
+      "title": "As-Saffat — Verse 103",
+      "arabicText": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعْىَ قَالَ يَٰبُنَىَّ إِنِّىٓ أَرَىٰ فِى ٱلْمَنَامِ أَنِّىٓ أَذْبَحُكَ فَٱنظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَٰٓأَبَتِ ٱفْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّٰبِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1945
+        ],
+        [
+          2,
+          1945,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3215
+        ],
+        [
+          4,
+          3215,
+          4115
+        ],
+        [
+          5,
+          4115,
+          4785
+        ],
+        [
+          6,
+          4785,
+          5965
+        ],
+        [
+          7,
+          5965,
+          9725
+        ],
+        [
+          8,
+          9725,
+          10305
+        ],
+        [
+          9,
+          10305,
+          10515
+        ],
+        [
+          10,
+          10515,
+          11555
+        ],
+        [
+          11,
+          11555,
+          14305
+        ],
+        [
+          12,
+          14305,
+          15305
+        ],
+        [
+          13,
+          15305,
+          16925
+        ],
+        [
+          14,
+          16925,
+          17755
+        ],
+        [
+          15,
+          17755,
+          19245
+        ],
+        [
+          16,
+          19245,
+          19835
+        ],
+        [
+          17,
+          19835,
+          22415
+        ],
+        [
+          18,
+          22415,
+          23135
+        ],
+        [
+          19,
+          23135,
+          23545
+        ],
+        [
+          20,
+          23545,
+          24825
+        ],
+        [
+          21,
+          24825,
+          27405
+        ],
+        [
+          22,
+          27405,
+          28505
+        ],
+        [
+          23,
+          28505,
+          30785
+        ],
+        [
+          24,
+          30785,
+          31735
+        ],
+        [
+          25,
+          31735,
+          32115
+        ],
+        [
+          26,
+          32115,
+          35670
+        ]
+      ],
+      "filename": "037102.mp3",
+      "path": "audio/albums/037-as-saffat/037102.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037102.mp3",
+      "sizeBytes": 572731,
+      "durationSeconds": 35.762,
+      "durationFormatted": "0:36"
+    },
+    {
+      "trackNumber": 104,
+      "surah": 37,
+      "ayah": 104,
+      "verseKey": "37:104",
+      "title": "As-Saffat — Verse 104",
+      "arabicText": "فَلَمَّآ أَسْلَمَا وَتَلَّهُۥ لِلْجَبِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          3085
+        ],
+        [
+          2,
+          3085,
+          4145
+        ],
+        [
+          3,
+          4145,
+          5455
+        ],
+        [
+          4,
+          5455,
+          9060
+        ]
+      ],
+      "filename": "037103.mp3",
+      "path": "audio/albums/037-as-saffat/037103.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037103.mp3",
+      "sizeBytes": 147666,
+      "durationSeconds": 9.195,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 105,
+      "surah": 37,
+      "ayah": 105,
+      "verseKey": "37:105",
+      "title": "As-Saffat — Verse 105",
+      "arabicText": "وَنَٰدَيْنَٰهُ أَن يَٰٓإِبْرَٰهِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          1735
+        ],
+        [
+          2,
+          1735,
+          2005
+        ],
+        [
+          3,
+          2005,
+          8830
+        ]
+      ],
+      "filename": "037104.mp3",
+      "path": "audio/albums/037-as-saffat/037104.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037104.mp3",
+      "sizeBytes": 143905,
+      "durationSeconds": 8.96,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 106,
+      "surah": 37,
+      "ayah": 106,
+      "verseKey": "37:106",
+      "title": "As-Saffat — Verse 106",
+      "arabicText": "قَدْ صَدَّقْتَ ٱلرُّءْيَآ ۚ إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2735
+        ],
+        [
+          4,
+          2735,
+          4585
+        ],
+        [
+          5,
+          4585,
+          5715
+        ],
+        [
+          6,
+          5715,
+          6325
+        ],
+        [
+          7,
+          6325,
+          10360
+        ]
+      ],
+      "filename": "037105.mp3",
+      "path": "audio/albums/037-as-saffat/037105.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037105.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 107,
+      "surah": 37,
+      "ayah": 107,
+      "verseKey": "37:107",
+      "title": "As-Saffat — Verse 107",
+      "arabicText": "إِنَّ هَٰذَا لَهُوَ ٱلْبَلَٰٓؤُا۟ ٱلْمُبِينُ",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          1985
+        ],
+        [
+          3,
+          1985,
+          2565
+        ],
+        [
+          4,
+          2565,
+          5075
+        ],
+        [
+          5,
+          5075,
+          8570
+        ]
+      ],
+      "filename": "037106.mp3",
+      "path": "audio/albums/037-as-saffat/037106.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037106.mp3",
+      "sizeBytes": 139725,
+      "durationSeconds": 8.699,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 108,
+      "surah": 37,
+      "ayah": 108,
+      "verseKey": "37:108",
+      "title": "As-Saffat — Verse 108",
+      "arabicText": "وَفَدَيْنَٰهُ بِذِبْحٍ عَظِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          2405
+        ],
+        [
+          3,
+          2405,
+          5620
+        ]
+      ],
+      "filename": "037107.mp3",
+      "path": "audio/albums/037-as-saffat/037107.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037107.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 109,
+      "surah": 37,
+      "ayah": 109,
+      "verseKey": "37:109",
+      "title": "As-Saffat — Verse 109",
+      "arabicText": "وَتَرَكْنَا عَلَيْهِ فِى ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2125
+        ],
+        [
+          3,
+          2125,
+          2375
+        ],
+        [
+          4,
+          2375,
+          6030
+        ]
+      ],
+      "filename": "037108.mp3",
+      "path": "audio/albums/037-as-saffat/037108.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037108.mp3",
+      "sizeBytes": 99183,
+      "durationSeconds": 6.165,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 110,
+      "surah": 37,
+      "ayah": 110,
+      "verseKey": "37:110",
+      "title": "As-Saffat — Verse 110",
+      "arabicText": "سَلَٰمٌ عَلَىٰٓ إِبْرَٰهِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          3375
+        ],
+        [
+          3,
+          3375,
+          7040
+        ]
+      ],
+      "filename": "037109.mp3",
+      "path": "audio/albums/037-as-saffat/037109.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037109.mp3",
+      "sizeBytes": 115483,
+      "durationSeconds": 7.184,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 111,
+      "surah": 37,
+      "ayah": 111,
+      "verseKey": "37:111",
+      "title": "As-Saffat — Verse 111",
+      "arabicText": "كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1605
+        ],
+        [
+          3,
+          1605,
+          5270
+        ]
+      ],
+      "filename": "037110.mp3",
+      "path": "audio/albums/037-as-saffat/037110.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037110.mp3",
+      "sizeBytes": 87062,
+      "durationSeconds": 5.407,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 112,
+      "surah": 37,
+      "ayah": 112,
+      "verseKey": "37:112",
+      "title": "As-Saffat — Verse 112",
+      "arabicText": "إِنَّهُۥ مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1785
+        ],
+        [
+          2,
+          1785,
+          2145
+        ],
+        [
+          3,
+          2145,
+          3205
+        ],
+        [
+          4,
+          3205,
+          6810
+        ]
+      ],
+      "filename": "037111.mp3",
+      "path": "audio/albums/037-as-saffat/037111.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037111.mp3",
+      "sizeBytes": 111722,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 113,
+      "surah": 37,
+      "ayah": 113,
+      "verseKey": "37:113",
+      "title": "As-Saffat — Verse 113",
+      "arabicText": "وَبَشَّرْنَٰهُ بِإِسْحَٰقَ نَبِيًّۭا مِّنَ ٱلصَّٰلِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1685
+        ],
+        [
+          2,
+          1685,
+          2925
+        ],
+        [
+          3,
+          2925,
+          3815
+        ],
+        [
+          4,
+          3815,
+          4975
+        ],
+        [
+          5,
+          4975,
+          8420
+        ]
+      ],
+      "filename": "037112.mp3",
+      "path": "audio/albums/037-as-saffat/037112.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037112.mp3",
+      "sizeBytes": 137217,
+      "durationSeconds": 8.542,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 114,
+      "surah": 37,
+      "ayah": 114,
+      "verseKey": "37:114",
+      "title": "As-Saffat — Verse 114",
+      "arabicText": "وَبَٰرَكْنَا عَلَيْهِ وَعَلَىٰٓ إِسْحَٰقَ ۚ وَمِن ذُرِّيَّتِهِمَا مُحْسِنٌۭ وَظَالِمٌۭ لِّنَفْسِهِۦ مُبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1445
+        ],
+        [
+          2,
+          1445,
+          2305
+        ],
+        [
+          3,
+          2305,
+          4535
+        ],
+        [
+          4,
+          4535,
+          8285
+        ],
+        [
+          5,
+          8285,
+          9765
+        ],
+        [
+          6,
+          9765,
+          11615
+        ],
+        [
+          7,
+          11615,
+          12465
+        ],
+        [
+          8,
+          12465,
+          14335
+        ],
+        [
+          9,
+          14335,
+          15855
+        ],
+        [
+          10,
+          15855,
+          18960
+        ]
+      ],
+      "filename": "037113.mp3",
+      "path": "audio/albums/037-as-saffat/037113.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037113.mp3",
+      "sizeBytes": 306073,
+      "durationSeconds": 19.096,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 115,
+      "surah": 37,
+      "ayah": 115,
+      "verseKey": "37:115",
+      "title": "As-Saffat — Verse 115",
+      "arabicText": "وَلَقَدْ مَنَنَّا عَلَىٰ مُوسَىٰ وَهَٰرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          2335
+        ],
+        [
+          3,
+          2335,
+          2945
+        ],
+        [
+          4,
+          2945,
+          3795
+        ],
+        [
+          5,
+          3795,
+          6760
+        ]
+      ],
+      "filename": "037114.mp3",
+      "path": "audio/albums/037-as-saffat/037114.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037114.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 116,
+      "surah": 37,
+      "ayah": 116,
+      "verseKey": "37:116",
+      "title": "As-Saffat — Verse 116",
+      "arabicText": "وَنَجَّيْنَٰهُمَا وَقَوْمَهُمَا مِنَ ٱلْكَرْبِ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1995
+        ],
+        [
+          2,
+          1995,
+          3465
+        ],
+        [
+          3,
+          3465,
+          3825
+        ],
+        [
+          4,
+          3825,
+          4695
+        ],
+        [
+          5,
+          4695,
+          8010
+        ]
+      ],
+      "filename": "037115.mp3",
+      "path": "audio/albums/037-as-saffat/037115.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037115.mp3",
+      "sizeBytes": 130948,
+      "durationSeconds": 8.15,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 117,
+      "surah": 37,
+      "ayah": 117,
+      "verseKey": "37:117",
+      "title": "As-Saffat — Verse 117",
+      "arabicText": "وَنَصَرْنَٰهُمْ فَكَانُوا۟ هُمُ ٱلْغَٰلِبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          2695
+        ],
+        [
+          3,
+          2695,
+          3065
+        ],
+        [
+          4,
+          3065,
+          6330
+        ]
+      ],
+      "filename": "037116.mp3",
+      "path": "audio/albums/037-as-saffat/037116.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037116.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 118,
+      "surah": 37,
+      "ayah": 118,
+      "verseKey": "37:118",
+      "title": "As-Saffat — Verse 118",
+      "arabicText": "وَءَاتَيْنَٰهُمَا ٱلْكِتَٰبَ ٱلْمُسْتَبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1905
+        ],
+        [
+          2,
+          1905,
+          2935
+        ],
+        [
+          3,
+          2935,
+          6420
+        ]
+      ],
+      "filename": "037117.mp3",
+      "path": "audio/albums/037-as-saffat/037117.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037117.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 119,
+      "surah": 37,
+      "ayah": 119,
+      "verseKey": "37:119",
+      "title": "As-Saffat — Verse 119",
+      "arabicText": "وَهَدَيْنَٰهُمَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1545
+        ],
+        [
+          2,
+          1545,
+          2555
+        ],
+        [
+          3,
+          2555,
+          6000
+        ]
+      ],
+      "filename": "037118.mp3",
+      "path": "audio/albums/037-as-saffat/037118.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037118.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 120,
+      "surah": 37,
+      "ayah": 120,
+      "verseKey": "37:120",
+      "title": "As-Saffat — Verse 120",
+      "arabicText": "وَتَرَكْنَا عَلَيْهِمَا فِى ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          2365
+        ],
+        [
+          3,
+          2365,
+          2565
+        ],
+        [
+          4,
+          2565,
+          6250
+        ]
+      ],
+      "filename": "037119.mp3",
+      "path": "audio/albums/037-as-saffat/037119.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037119.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 121,
+      "surah": 37,
+      "ayah": 121,
+      "verseKey": "37:121",
+      "title": "As-Saffat — Verse 121",
+      "arabicText": "سَلَٰمٌ عَلَىٰ مُوسَىٰ وَهَٰرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2415
+        ],
+        [
+          4,
+          2415,
+          6110
+        ]
+      ],
+      "filename": "037120.mp3",
+      "path": "audio/albums/037-as-saffat/037120.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037120.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 122,
+      "surah": 37,
+      "ayah": 122,
+      "verseKey": "37:122",
+      "title": "As-Saffat — Verse 122",
+      "arabicText": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1485
+        ],
+        [
+          2,
+          1485,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3235
+        ],
+        [
+          4,
+          3235,
+          7180
+        ]
+      ],
+      "filename": "037121.mp3",
+      "path": "audio/albums/037-as-saffat/037121.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037121.mp3",
+      "sizeBytes": 117573,
+      "durationSeconds": 7.314,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 123,
+      "surah": 37,
+      "ayah": 123,
+      "verseKey": "37:123",
+      "title": "As-Saffat — Verse 123",
+      "arabicText": "إِنَّهُمَا مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1915
+        ],
+        [
+          2,
+          1915,
+          2275
+        ],
+        [
+          3,
+          2275,
+          3405
+        ],
+        [
+          4,
+          3405,
+          7940
+        ]
+      ],
+      "filename": "037122.mp3",
+      "path": "audio/albums/037-as-saffat/037122.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037122.mp3",
+      "sizeBytes": 129694,
+      "durationSeconds": 8.072,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 124,
+      "surah": 37,
+      "ayah": 124,
+      "verseKey": "37:124",
+      "title": "As-Saffat — Verse 124",
+      "arabicText": "وَإِنَّ إِلْيَاسَ لَمِنَ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          2285
+        ],
+        [
+          3,
+          2285,
+          2735
+        ],
+        [
+          4,
+          2735,
+          6100
+        ]
+      ],
+      "filename": "037123.mp3",
+      "path": "audio/albums/037-as-saffat/037123.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037123.mp3",
+      "sizeBytes": 99601,
+      "durationSeconds": 6.191,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 125,
+      "surah": 37,
+      "ayah": 125,
+      "verseKey": "37:125",
+      "title": "As-Saffat — Verse 125",
+      "arabicText": "إِذْ قَالَ لِقَوْمِهِۦٓ أَلَا تَتَّقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          955
+        ],
+        [
+          3,
+          955,
+          3464
+        ],
+        [
+          4,
+          3465,
+          4015
+        ],
+        [
+          5,
+          4015,
+          7730
+        ]
+      ],
+      "filename": "037124.mp3",
+      "path": "audio/albums/037-as-saffat/037124.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037124.mp3",
+      "sizeBytes": 125932,
+      "durationSeconds": 7.837,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 126,
+      "surah": 37,
+      "ayah": 126,
+      "verseKey": "37:126",
+      "title": "As-Saffat — Verse 126",
+      "arabicText": "أَتَدْعُونَ بَعْلًۭا وَتَذَرُونَ أَحْسَنَ ٱلْخَٰلِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          2705
+        ],
+        [
+          3,
+          2705,
+          3835
+        ],
+        [
+          4,
+          3835,
+          4635
+        ],
+        [
+          5,
+          4635,
+          8030
+        ]
+      ],
+      "filename": "037125.mp3",
+      "path": "audio/albums/037-as-saffat/037125.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037125.mp3",
+      "sizeBytes": 131366,
+      "durationSeconds": 8.176,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 127,
+      "surah": 37,
+      "ayah": 127,
+      "verseKey": "37:127",
+      "title": "As-Saffat — Verse 127",
+      "arabicText": "ٱللَّهَ رَبَّكُمْ وَرَبَّ ءَابَآئِكُمُ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2735
+        ],
+        [
+          4,
+          2735,
+          5615
+        ],
+        [
+          5,
+          5615,
+          9340
+        ]
+      ],
+      "filename": "037126.mp3",
+      "path": "audio/albums/037-as-saffat/037126.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037126.mp3",
+      "sizeBytes": 152264,
+      "durationSeconds": 9.482,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 128,
+      "surah": 37,
+      "ayah": 128,
+      "verseKey": "37:128",
+      "title": "As-Saffat — Verse 128",
+      "arabicText": "فَكَذَّبُوهُ فَإِنَّهُمْ لَمُحْضَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1445
+        ],
+        [
+          2,
+          1445,
+          3335
+        ],
+        [
+          3,
+          3335,
+          7240
+        ]
+      ],
+      "filename": "037127.mp3",
+      "path": "audio/albums/037-as-saffat/037127.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037127.mp3",
+      "sizeBytes": 118409,
+      "durationSeconds": 7.367,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 129,
+      "surah": 37,
+      "ayah": 129,
+      "verseKey": "37:129",
+      "title": "As-Saffat — Verse 129",
+      "arabicText": "إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1555
+        ],
+        [
+          3,
+          1555,
+          2395
+        ],
+        [
+          4,
+          2395,
+          5430
+        ]
+      ],
+      "filename": "037128.mp3",
+      "path": "audio/albums/037-as-saffat/037128.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037128.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 130,
+      "surah": 37,
+      "ayah": 130,
+      "verseKey": "37:130",
+      "title": "As-Saffat — Verse 130",
+      "arabicText": "وَتَرَكْنَا عَلَيْهِ فِى ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          2055
+        ],
+        [
+          3,
+          2055,
+          2235
+        ],
+        [
+          4,
+          2235,
+          5330
+        ]
+      ],
+      "filename": "037129.mp3",
+      "path": "audio/albums/037-as-saffat/037129.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037129.mp3",
+      "sizeBytes": 87898,
+      "durationSeconds": 5.46,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 131,
+      "surah": 37,
+      "ayah": 131,
+      "verseKey": "37:131",
+      "title": "As-Saffat — Verse 131",
+      "arabicText": "سَلَٰمٌ عَلَىٰٓ إِلْ يَاسِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          3045
+        ],
+        [
+          3,
+          3045,
+          3405
+        ],
+        [
+          4,
+          3405,
+          6540
+        ]
+      ],
+      "filename": "037130.mp3",
+      "path": "audio/albums/037-as-saffat/037130.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037130.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 132,
+      "surah": 37,
+      "ayah": 132,
+      "verseKey": "37:132",
+      "title": "As-Saffat — Verse 132",
+      "arabicText": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          2635
+        ],
+        [
+          3,
+          2635,
+          3235
+        ],
+        [
+          4,
+          3235,
+          6380
+        ]
+      ],
+      "filename": "037131.mp3",
+      "path": "audio/albums/037-as-saffat/037131.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037131.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 133,
+      "surah": 37,
+      "ayah": 133,
+      "verseKey": "37:133",
+      "title": "As-Saffat — Verse 133",
+      "arabicText": "إِنَّهُۥ مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1645
+        ],
+        [
+          2,
+          1645,
+          2085
+        ],
+        [
+          3,
+          2085,
+          3095
+        ],
+        [
+          4,
+          3095,
+          6160
+        ]
+      ],
+      "filename": "037132.mp3",
+      "path": "audio/albums/037-as-saffat/037132.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037132.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 134,
+      "surah": 37,
+      "ayah": 134,
+      "verseKey": "37:134",
+      "title": "As-Saffat — Verse 134",
+      "arabicText": "وَإِنَّ لُوطًۭا لَّمِنَ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2005
+        ],
+        [
+          3,
+          2005,
+          2535
+        ],
+        [
+          4,
+          2535,
+          5870
+        ]
+      ],
+      "filename": "037133.mp3",
+      "path": "audio/albums/037-as-saffat/037133.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037133.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 135,
+      "surah": 37,
+      "ayah": 135,
+      "verseKey": "37:135",
+      "title": "As-Saffat — Verse 135",
+      "arabicText": "إِذْ نَجَّيْنَٰهُ وَأَهْلَهُۥٓ أَجْمَعِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          1885
+        ],
+        [
+          3,
+          1885,
+          4255
+        ],
+        [
+          4,
+          4255,
+          7900
+        ]
+      ],
+      "filename": "037134.mp3",
+      "path": "audio/albums/037-as-saffat/037134.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037134.mp3",
+      "sizeBytes": 128858,
+      "durationSeconds": 8.02,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 136,
+      "surah": 37,
+      "ayah": 136,
+      "verseKey": "37:136",
+      "title": "As-Saffat — Verse 136",
+      "arabicText": "إِلَّا عَجُوزًۭا فِى ٱلْغَٰبِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          2445
+        ],
+        [
+          3,
+          2445,
+          2635
+        ],
+        [
+          4,
+          2635,
+          6420
+        ]
+      ],
+      "filename": "037135.mp3",
+      "path": "audio/albums/037-as-saffat/037135.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037135.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 137,
+      "surah": 37,
+      "ayah": 137,
+      "verseKey": "37:137",
+      "title": "As-Saffat — Verse 137",
+      "arabicText": "ثُمَّ دَمَّرْنَا ٱلْءَاخَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          3045
+        ],
+        [
+          3,
+          3045,
+          6270
+        ]
+      ],
+      "filename": "037136.mp3",
+      "path": "audio/albums/037-as-saffat/037136.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037136.mp3",
+      "sizeBytes": 102945,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 138,
+      "surah": 37,
+      "ayah": 138,
+      "verseKey": "37:138",
+      "title": "As-Saffat — Verse 138",
+      "arabicText": "وَإِنَّكُمْ لَتَمُرُّونَ عَلَيْهِم مُّصْبِحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1715
+        ],
+        [
+          2,
+          1715,
+          3135
+        ],
+        [
+          3,
+          3135,
+          4475
+        ],
+        [
+          4,
+          4475,
+          8400
+        ]
+      ],
+      "filename": "037137.mp3",
+      "path": "audio/albums/037-as-saffat/037137.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037137.mp3",
+      "sizeBytes": 137217,
+      "durationSeconds": 8.542,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 139,
+      "surah": 37,
+      "ayah": 139,
+      "verseKey": "37:139",
+      "title": "As-Saffat — Verse 139",
+      "arabicText": "وَبِٱلَّيْلِ ۗ أَفَلَا تَعْقِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          3445
+        ],
+        [
+          2,
+          3445,
+          4325
+        ],
+        [
+          3,
+          4325,
+          7890
+        ]
+      ],
+      "filename": "037138.mp3",
+      "path": "audio/albums/037-as-saffat/037138.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037138.mp3",
+      "sizeBytes": 128858,
+      "durationSeconds": 8.02,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 140,
+      "surah": 37,
+      "ayah": 140,
+      "verseKey": "37:140",
+      "title": "As-Saffat — Verse 140",
+      "arabicText": "وَإِنَّ يُونُسَ لَمِنَ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          2325
+        ],
+        [
+          3,
+          2325,
+          2795
+        ],
+        [
+          4,
+          2795,
+          6150
+        ]
+      ],
+      "filename": "037139.mp3",
+      "path": "audio/albums/037-as-saffat/037139.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037139.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 141,
+      "surah": 37,
+      "ayah": 141,
+      "verseKey": "37:141",
+      "title": "As-Saffat — Verse 141",
+      "arabicText": "إِذْ أَبَقَ إِلَى ٱلْفُلْكِ ٱلْمَشْحُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          1085
+        ],
+        [
+          3,
+          1085,
+          1435
+        ],
+        [
+          4,
+          1435,
+          2325
+        ],
+        [
+          5,
+          2325,
+          5430
+        ]
+      ],
+      "filename": "037140.mp3",
+      "path": "audio/albums/037-as-saffat/037140.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037140.mp3",
+      "sizeBytes": 89152,
+      "durationSeconds": 5.538,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 142,
+      "surah": 37,
+      "ayah": 142,
+      "verseKey": "37:142",
+      "title": "As-Saffat — Verse 142",
+      "arabicText": "فَسَاهَمَ فَكَانَ مِنَ ٱلْمُدْحَضِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2215
+        ],
+        [
+          4,
+          2215,
+          5460
+        ]
+      ],
+      "filename": "037141.mp3",
+      "path": "audio/albums/037-as-saffat/037141.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037141.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 143,
+      "surah": 37,
+      "ayah": 143,
+      "verseKey": "37:143",
+      "title": "As-Saffat — Verse 143",
+      "arabicText": "فَٱلْتَقَمَهُ ٱلْحُوتُ وَهُوَ مُلِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          2135
+        ],
+        [
+          3,
+          2135,
+          2675
+        ],
+        [
+          4,
+          2675,
+          5480
+        ]
+      ],
+      "filename": "037142.mp3",
+      "path": "audio/albums/037-as-saffat/037142.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037142.mp3",
+      "sizeBytes": 90406,
+      "durationSeconds": 5.616,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 144,
+      "surah": 37,
+      "ayah": 144,
+      "verseKey": "37:144",
+      "title": "As-Saffat — Verse 144",
+      "arabicText": "فَلَوْلَآ أَنَّهُۥ كَانَ مِنَ ٱلْمُسَبِّحِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2304
+        ],
+        [
+          2,
+          2305,
+          3805
+        ],
+        [
+          3,
+          3805,
+          4505
+        ],
+        [
+          4,
+          4505,
+          4815
+        ],
+        [
+          5,
+          4815,
+          8530
+        ]
+      ],
+      "filename": "037143.mp3",
+      "path": "audio/albums/037-as-saffat/037143.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037143.mp3",
+      "sizeBytes": 138471,
+      "durationSeconds": 8.62,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 145,
+      "surah": 37,
+      "ayah": 145,
+      "verseKey": "37:145",
+      "title": "As-Saffat — Verse 145",
+      "arabicText": "لَلَبِثَ فِى بَطْنِهِۦٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1235
+        ],
+        [
+          3,
+          1235,
+          3555
+        ],
+        [
+          4,
+          3555,
+          4155
+        ],
+        [
+          5,
+          4155,
+          4695
+        ],
+        [
+          6,
+          4695,
+          8310
+        ]
+      ],
+      "filename": "037144.mp3",
+      "path": "audio/albums/037-as-saffat/037144.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037144.mp3",
+      "sizeBytes": 135127,
+      "durationSeconds": 8.411,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 146,
+      "surah": 37,
+      "ayah": 146,
+      "verseKey": "37:146",
+      "title": "As-Saffat — Verse 146",
+      "arabicText": "۞ فَنَبَذْنَٰهُ بِٱلْعَرَآءِ وَهُوَ سَقِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1475
+        ],
+        [
+          2,
+          1475,
+          4385
+        ],
+        [
+          3,
+          4385,
+          4925
+        ],
+        [
+          4,
+          4925,
+          8290
+        ]
+      ],
+      "filename": "037145.mp3",
+      "path": "audio/albums/037-as-saffat/037145.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037145.mp3",
+      "sizeBytes": 135545,
+      "durationSeconds": 8.438,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 147,
+      "surah": 37,
+      "ayah": 147,
+      "verseKey": "37:147",
+      "title": "As-Saffat — Verse 147",
+      "arabicText": "وَأَنۢبَتْنَا عَلَيْهِ شَجَرَةًۭ مِّن يَقْطِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2245
+        ],
+        [
+          2,
+          2245,
+          3025
+        ],
+        [
+          3,
+          3025,
+          4185
+        ],
+        [
+          4,
+          4185,
+          5305
+        ],
+        [
+          5,
+          5305,
+          9020
+        ]
+      ],
+      "filename": "037146.mp3",
+      "path": "audio/albums/037-as-saffat/037146.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037146.mp3",
+      "sizeBytes": 147248,
+      "durationSeconds": 9.169,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 148,
+      "surah": 37,
+      "ayah": 148,
+      "verseKey": "37:148",
+      "title": "As-Saffat — Verse 148",
+      "arabicText": "وَأَرْسَلْنَٰهُ إِلَىٰ مِا۟ئَةِ أَلْفٍ أَوْ يَزِيدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1625
+        ],
+        [
+          2,
+          1625,
+          2245
+        ],
+        [
+          3,
+          2245,
+          2885
+        ],
+        [
+          4,
+          2885,
+          3675
+        ],
+        [
+          5,
+          3675,
+          4045
+        ],
+        [
+          6,
+          4045,
+          7450
+        ]
+      ],
+      "filename": "037147.mp3",
+      "path": "audio/albums/037-as-saffat/037147.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037147.mp3",
+      "sizeBytes": 121753,
+      "durationSeconds": 7.576,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 149,
+      "surah": 37,
+      "ayah": 149,
+      "verseKey": "37:149",
+      "title": "As-Saffat — Verse 149",
+      "arabicText": "فَـَٔامَنُوا۟ فَمَتَّعْنَٰهُمْ إِلَىٰ حِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1285
+        ],
+        [
+          2,
+          1285,
+          3395
+        ],
+        [
+          3,
+          3395,
+          3955
+        ],
+        [
+          4,
+          3955,
+          7520
+        ]
+      ],
+      "filename": "037148.mp3",
+      "path": "audio/albums/037-as-saffat/037148.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037148.mp3",
+      "sizeBytes": 123007,
+      "durationSeconds": 7.654,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 150,
+      "surah": 37,
+      "ayah": 150,
+      "verseKey": "37:150",
+      "title": "As-Saffat — Verse 150",
+      "arabicText": "فَٱسْتَفْتِهِمْ أَلِرَبِّكَ ٱلْبَنَاتُ وَلَهُمُ ٱلْبَنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1405
+        ],
+        [
+          2,
+          1405,
+          2615
+        ],
+        [
+          3,
+          2615,
+          3805
+        ],
+        [
+          4,
+          3805,
+          4565
+        ],
+        [
+          5,
+          4565,
+          7650
+        ]
+      ],
+      "filename": "037149.mp3",
+      "path": "audio/albums/037-as-saffat/037149.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037149.mp3",
+      "sizeBytes": 125096,
+      "durationSeconds": 7.784,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 151,
+      "surah": 37,
+      "ayah": 151,
+      "verseKey": "37:151",
+      "title": "As-Saffat — Verse 151",
+      "arabicText": "أَمْ خَلَقْنَا ٱلْمَلَٰٓئِكَةَ إِنَٰثًۭا وَهُمْ شَٰهِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          1195
+        ],
+        [
+          3,
+          1195,
+          4235
+        ],
+        [
+          4,
+          4235,
+          5195
+        ],
+        [
+          5,
+          5195,
+          6085
+        ],
+        [
+          5,
+          6085,
+          6605
+        ],
+        [
+          6,
+          6605,
+          10010
+        ]
+      ],
+      "filename": "037150.mp3",
+      "path": "audio/albums/037-as-saffat/037150.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037150.mp3",
+      "sizeBytes": 162713,
+      "durationSeconds": 10.136,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 152,
+      "surah": 37,
+      "ayah": 152,
+      "verseKey": "37:152",
+      "title": "As-Saffat — Verse 152",
+      "arabicText": "أَلَآ إِنَّهُم مِّنْ إِفْكِهِمْ لَيَقُولُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2335
+        ],
+        [
+          2,
+          2335,
+          3865
+        ],
+        [
+          3,
+          3865,
+          5195
+        ],
+        [
+          4,
+          5195,
+          6145
+        ],
+        [
+          5,
+          6145,
+          9970
+        ]
+      ],
+      "filename": "037151.mp3",
+      "path": "audio/albums/037-as-saffat/037151.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037151.mp3",
+      "sizeBytes": 162295,
+      "durationSeconds": 10.109,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 153,
+      "surah": 37,
+      "ayah": 153,
+      "verseKey": "37:153",
+      "title": "As-Saffat — Verse 153",
+      "arabicText": "وَلَدَ ٱللَّهُ وَإِنَّهُمْ لَكَٰذِبُونَ",
+      "segments": [
+        [
+          2,
+          0,
+          2265
+        ],
+        [
+          3,
+          2265,
+          4125
+        ],
+        [
+          2,
+          4125,
+          6766
+        ],
+        [
+          3,
+          6766,
+          6766
+        ],
+        [
+          2,
+          6766,
+          6766
+        ],
+        [
+          3,
+          6766,
+          6766
+        ],
+        [
+          4,
+          6766,
+          6766
+        ]
+      ],
+      "filename": "037152.mp3",
+      "path": "audio/albums/037-as-saffat/037152.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037152.mp3",
+      "sizeBytes": 162225,
+      "durationSeconds": 6.766,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 154,
+      "surah": 37,
+      "ayah": 154,
+      "verseKey": "37:154",
+      "title": "As-Saffat — Verse 154",
+      "arabicText": "أَصْطَفَى ٱلْبَنَاتِ عَلَى ٱلْبَنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2125
+        ],
+        [
+          4,
+          2125,
+          5320
+        ]
+      ],
+      "filename": "037153.mp3",
+      "path": "audio/albums/037-as-saffat/037153.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037153.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 155,
+      "surah": 37,
+      "ayah": 155,
+      "verseKey": "37:155",
+      "title": "As-Saffat — Verse 155",
+      "arabicText": "مَا لَكُمْ كَيْفَ تَحْكُمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1105
+        ],
+        [
+          3,
+          1105,
+          1755
+        ],
+        [
+          4,
+          1755,
+          5170
+        ]
+      ],
+      "filename": "037154.mp3",
+      "path": "audio/albums/037-as-saffat/037154.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037154.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 156,
+      "surah": 37,
+      "ayah": 156,
+      "verseKey": "37:156",
+      "title": "As-Saffat — Verse 156",
+      "arabicText": "أَفَلَا تَذَكَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          4950
+        ]
+      ],
+      "filename": "037155.mp3",
+      "path": "audio/albums/037-as-saffat/037155.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037155.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 157,
+      "surah": 37,
+      "ayah": 157,
+      "verseKey": "37:157",
+      "title": "As-Saffat — Verse 157",
+      "arabicText": "أَمْ لَكُمْ سُلْطَٰنٌۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          935
+        ],
+        [
+          3,
+          935,
+          2235
+        ],
+        [
+          4,
+          2235,
+          5970
+        ]
+      ],
+      "filename": "037156.mp3",
+      "path": "audio/albums/037-as-saffat/037156.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037156.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 158,
+      "surah": 37,
+      "ayah": 158,
+      "verseKey": "37:158",
+      "title": "As-Saffat — Verse 158",
+      "arabicText": "فَأْتُوا۟ بِكِتَٰبِكُمْ إِن كُنتُمْ صَٰدِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          2245
+        ],
+        [
+          3,
+          2245,
+          2525
+        ],
+        [
+          4,
+          2525,
+          4545
+        ],
+        [
+          5,
+          4545,
+          8060
+        ]
+      ],
+      "filename": "037157.mp3",
+      "path": "audio/albums/037-as-saffat/037157.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037157.mp3",
+      "sizeBytes": 131784,
+      "durationSeconds": 8.202,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 159,
+      "surah": 37,
+      "ayah": 159,
+      "verseKey": "37:159",
+      "title": "As-Saffat — Verse 159",
+      "arabicText": "وَجَعَلُوا۟ بَيْنَهُۥ وَبَيْنَ ٱلْجِنَّةِ نَسَبًۭا ۚ وَلَقَدْ عَلِمَتِ ٱلْجِنَّةُ إِنَّهُمْ لَمُحْضَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          2085
+        ],
+        [
+          3,
+          2085,
+          2765
+        ],
+        [
+          4,
+          2765,
+          4715
+        ],
+        [
+          5,
+          4715,
+          5615
+        ],
+        [
+          6,
+          5615,
+          6775
+        ],
+        [
+          7,
+          6775,
+          7665
+        ],
+        [
+          8,
+          7665,
+          9165
+        ],
+        [
+          9,
+          9165,
+          10565
+        ],
+        [
+          10,
+          10565,
+          14110
+        ]
+      ],
+      "filename": "037158.mp3",
+      "path": "audio/albums/037-as-saffat/037158.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037158.mp3",
+      "sizeBytes": 228750,
+      "durationSeconds": 14.263,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 160,
+      "surah": 37,
+      "ayah": 160,
+      "verseKey": "37:160",
+      "title": "As-Saffat — Verse 160",
+      "arabicText": "سُبْحَٰنَ ٱللَّهِ عَمَّا يَصِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          1905
+        ],
+        [
+          3,
+          1905,
+          3295
+        ],
+        [
+          4,
+          3295,
+          6660
+        ]
+      ],
+      "filename": "037159.mp3",
+      "path": "audio/albums/037-as-saffat/037159.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037159.mp3",
+      "sizeBytes": 109632,
+      "durationSeconds": 6.818,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 161,
+      "surah": 37,
+      "ayah": 161,
+      "verseKey": "37:161",
+      "title": "As-Saffat — Verse 161",
+      "arabicText": "إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1605
+        ],
+        [
+          3,
+          1605,
+          2445
+        ],
+        [
+          4,
+          2445,
+          6090
+        ]
+      ],
+      "filename": "037160.mp3",
+      "path": "audio/albums/037-as-saffat/037160.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037160.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 162,
+      "surah": 37,
+      "ayah": 162,
+      "verseKey": "37:162",
+      "title": "As-Saffat — Verse 162",
+      "arabicText": "فَإِنَّكُمْ وَمَا تَعْبُدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1735
+        ],
+        [
+          2,
+          1735,
+          2315
+        ],
+        [
+          3,
+          2315,
+          5710
+        ]
+      ],
+      "filename": "037161.mp3",
+      "path": "audio/albums/037-as-saffat/037161.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037161.mp3",
+      "sizeBytes": 94167,
+      "durationSeconds": 5.851,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 163,
+      "surah": 37,
+      "ayah": 163,
+      "verseKey": "37:163",
+      "title": "As-Saffat — Verse 163",
+      "arabicText": "مَآ أَنتُمْ عَلَيْهِ بِفَٰتِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2075
+        ],
+        [
+          2,
+          2075,
+          3445
+        ],
+        [
+          3,
+          3445,
+          4355
+        ],
+        [
+          4,
+          4355,
+          7780
+        ]
+      ],
+      "filename": "037162.mp3",
+      "path": "audio/albums/037-as-saffat/037162.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037162.mp3",
+      "sizeBytes": 126768,
+      "durationSeconds": 7.889,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 164,
+      "surah": 37,
+      "ayah": 164,
+      "verseKey": "37:164",
+      "title": "As-Saffat — Verse 164",
+      "arabicText": "إِلَّا مَنْ هُوَ صَالِ ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1205
+        ],
+        [
+          3,
+          1205,
+          1655
+        ],
+        [
+          4,
+          1655,
+          2315
+        ],
+        [
+          5,
+          2315,
+          5560
+        ]
+      ],
+      "filename": "037163.mp3",
+      "path": "audio/albums/037-as-saffat/037163.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037163.mp3",
+      "sizeBytes": 91242,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 165,
+      "surah": 37,
+      "ayah": 165,
+      "verseKey": "37:165",
+      "title": "As-Saffat — Verse 165",
+      "arabicText": "وَمَا مِنَّآ إِلَّا لَهُۥ مَقَامٌۭ مَّعْلُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          3715
+        ],
+        [
+          3,
+          3715,
+          4595
+        ],
+        [
+          4,
+          4595,
+          5185
+        ],
+        [
+          5,
+          5185,
+          6045
+        ],
+        [
+          6,
+          6045,
+          10500
+        ]
+      ],
+      "filename": "037164.mp3",
+      "path": "audio/albums/037-as-saffat/037164.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037164.mp3",
+      "sizeBytes": 170654,
+      "durationSeconds": 10.632,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 166,
+      "surah": 37,
+      "ayah": 166,
+      "verseKey": "37:166",
+      "title": "As-Saffat — Verse 166",
+      "arabicText": "وَإِنَّا لَنَحْنُ ٱلصَّآفُّونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1775
+        ],
+        [
+          2,
+          1775,
+          2505
+        ],
+        [
+          3,
+          2505,
+          9720
+        ]
+      ],
+      "filename": "037165.mp3",
+      "path": "audio/albums/037-as-saffat/037165.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037165.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 9.848,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 167,
+      "surah": 37,
+      "ayah": 167,
+      "verseKey": "37:167",
+      "title": "As-Saffat — Verse 167",
+      "arabicText": "وَإِنَّا لَنَحْنُ ٱلْمُسَبِّحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1835
+        ],
+        [
+          2,
+          1835,
+          2575
+        ],
+        [
+          3,
+          2575,
+          6240
+        ]
+      ],
+      "filename": "037166.mp3",
+      "path": "audio/albums/037-as-saffat/037166.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037166.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 168,
+      "surah": 37,
+      "ayah": 168,
+      "verseKey": "37:168",
+      "title": "As-Saffat — Verse 168",
+      "arabicText": "وَإِن كَانُوا۟ لَيَقُولُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2365
+        ],
+        [
+          3,
+          2365,
+          5980
+        ]
+      ],
+      "filename": "037167.mp3",
+      "path": "audio/albums/037-as-saffat/037167.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037167.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 169,
+      "surah": 37,
+      "ayah": 169,
+      "verseKey": "37:169",
+      "title": "As-Saffat — Verse 169",
+      "arabicText": "لَوْ أَنَّ عِندَنَا ذِكْرًۭا مِّنَ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          1635
+        ],
+        [
+          3,
+          1635,
+          3165
+        ],
+        [
+          4,
+          3165,
+          3765
+        ],
+        [
+          5,
+          3765,
+          4995
+        ],
+        [
+          6,
+          4995,
+          8380
+        ]
+      ],
+      "filename": "037168.mp3",
+      "path": "audio/albums/037-as-saffat/037168.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037168.mp3",
+      "sizeBytes": 136799,
+      "durationSeconds": 8.516,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 170,
+      "surah": 37,
+      "ayah": 170,
+      "verseKey": "37:170",
+      "title": "As-Saffat — Verse 170",
+      "arabicText": "لَكُنَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1755
+        ],
+        [
+          2,
+          1755,
+          2615
+        ],
+        [
+          3,
+          2615,
+          3555
+        ],
+        [
+          4,
+          3555,
+          6930
+        ]
+      ],
+      "filename": "037169.mp3",
+      "path": "audio/albums/037-as-saffat/037169.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037169.mp3",
+      "sizeBytes": 113811,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 171,
+      "surah": 37,
+      "ayah": 171,
+      "verseKey": "37:171",
+      "title": "As-Saffat — Verse 171",
+      "arabicText": "فَكَفَرُوا۟ بِهِۦ ۖ فَسَوْفَ يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2735
+        ],
+        [
+          4,
+          2735,
+          6110
+        ]
+      ],
+      "filename": "037170.mp3",
+      "path": "audio/albums/037-as-saffat/037170.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037170.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 172,
+      "surah": 37,
+      "ayah": 172,
+      "verseKey": "37:172",
+      "title": "As-Saffat — Verse 172",
+      "arabicText": "وَلَقَدْ سَبَقَتْ كَلِمَتُنَا لِعِبَادِنَا ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1595
+        ],
+        [
+          3,
+          1595,
+          2805
+        ],
+        [
+          4,
+          2805,
+          3985
+        ],
+        [
+          5,
+          3985,
+          7260
+        ]
+      ],
+      "filename": "037171.mp3",
+      "path": "audio/albums/037-as-saffat/037171.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037171.mp3",
+      "sizeBytes": 118409,
+      "durationSeconds": 7.367,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 173,
+      "surah": 37,
+      "ayah": 173,
+      "verseKey": "37:173",
+      "title": "As-Saffat — Verse 173",
+      "arabicText": "إِنَّهُمْ لَهُمُ ٱلْمَنصُورُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1805
+        ],
+        [
+          2,
+          1805,
+          2475
+        ],
+        [
+          3,
+          2475,
+          6950
+        ]
+      ],
+      "filename": "037172.mp3",
+      "path": "audio/albums/037-as-saffat/037172.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037172.mp3",
+      "sizeBytes": 113811,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 174,
+      "surah": 37,
+      "ayah": 174,
+      "verseKey": "37:174",
+      "title": "As-Saffat — Verse 174",
+      "arabicText": "وَإِنَّ جُندَنَا لَهُمُ ٱلْغَٰلِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          3205
+        ],
+        [
+          3,
+          3205,
+          3745
+        ],
+        [
+          4,
+          3745,
+          7130
+        ]
+      ],
+      "filename": "037173.mp3",
+      "path": "audio/albums/037-as-saffat/037173.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037173.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 175,
+      "surah": 37,
+      "ayah": 175,
+      "verseKey": "37:175",
+      "title": "As-Saffat — Verse 175",
+      "arabicText": "فَتَوَلَّ عَنْهُمْ حَتَّىٰ حِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          945
+        ],
+        [
+          2,
+          945,
+          1795
+        ],
+        [
+          3,
+          1795,
+          2615
+        ],
+        [
+          4,
+          2615,
+          5450
+        ]
+      ],
+      "filename": "037174.mp3",
+      "path": "audio/albums/037-as-saffat/037174.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037174.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 176,
+      "surah": 37,
+      "ayah": 176,
+      "verseKey": "37:176",
+      "title": "As-Saffat — Verse 176",
+      "arabicText": "وَأَبْصِرْهُمْ فَسَوْفَ يُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1455
+        ],
+        [
+          2,
+          1455,
+          2305
+        ],
+        [
+          3,
+          2305,
+          5650
+        ]
+      ],
+      "filename": "037175.mp3",
+      "path": "audio/albums/037-as-saffat/037175.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037175.mp3",
+      "sizeBytes": 92914,
+      "durationSeconds": 5.773,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 177,
+      "surah": 37,
+      "ayah": 177,
+      "verseKey": "37:177",
+      "title": "As-Saffat — Verse 177",
+      "arabicText": "أَفَبِعَذَابِنَا يَسْتَعْجِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1825
+        ],
+        [
+          2,
+          1825,
+          6100
+        ]
+      ],
+      "filename": "037176.mp3",
+      "path": "audio/albums/037-as-saffat/037176.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037176.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 178,
+      "surah": 37,
+      "ayah": 178,
+      "verseKey": "37:178",
+      "title": "As-Saffat — Verse 178",
+      "arabicText": "فَإِذَا نَزَلَ بِسَاحَتِهِمْ فَسَآءَ صَبَاحُ ٱلْمُنذَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1345
+        ],
+        [
+          3,
+          1345,
+          2735
+        ],
+        [
+          4,
+          2735,
+          5005
+        ],
+        [
+          5,
+          5005,
+          5905
+        ],
+        [
+          6,
+          5905,
+          10170
+        ]
+      ],
+      "filename": "037177.mp3",
+      "path": "audio/albums/037-as-saffat/037177.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037177.mp3",
+      "sizeBytes": 165220,
+      "durationSeconds": 10.292,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 179,
+      "surah": 37,
+      "ayah": 179,
+      "verseKey": "37:179",
+      "title": "As-Saffat — Verse 179",
+      "arabicText": "وَتَوَلَّ عَنْهُمْ حَتَّىٰ حِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2755
+        ],
+        [
+          4,
+          2755,
+          5770
+        ]
+      ],
+      "filename": "037178.mp3",
+      "path": "audio/albums/037-as-saffat/037178.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037178.mp3",
+      "sizeBytes": 94167,
+      "durationSeconds": 5.851,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 180,
+      "surah": 37,
+      "ayah": 180,
+      "verseKey": "37:180",
+      "title": "As-Saffat — Verse 180",
+      "arabicText": "وَأَبْصِرْ فَسَوْفَ يُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1985
+        ],
+        [
+          3,
+          1985,
+          5430
+        ]
+      ],
+      "filename": "037179.mp3",
+      "path": "audio/albums/037-as-saffat/037179.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037179.mp3",
+      "sizeBytes": 88734,
+      "durationSeconds": 5.512,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 181,
+      "surah": 37,
+      "ayah": 181,
+      "verseKey": "37:181",
+      "title": "As-Saffat — Verse 181",
+      "arabicText": "سُبْحَٰنَ رَبِّكَ رَبِّ ٱلْعِزَّةِ عَمَّا يَصِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2475
+        ],
+        [
+          4,
+          2475,
+          3505
+        ],
+        [
+          5,
+          3505,
+          5055
+        ],
+        [
+          6,
+          5055,
+          7820
+        ]
+      ],
+      "filename": "037180.mp3",
+      "path": "audio/albums/037-as-saffat/037180.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037180.mp3",
+      "sizeBytes": 127604,
+      "durationSeconds": 7.941,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 182,
+      "surah": 37,
+      "ayah": 182,
+      "verseKey": "37:182",
+      "title": "As-Saffat — Verse 182",
+      "arabicText": "وَسَلَٰمٌ عَلَى ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          1675
+        ],
+        [
+          3,
+          1675,
+          5250
+        ]
+      ],
+      "filename": "037181.mp3",
+      "path": "audio/albums/037-as-saffat/037181.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037181.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 183,
+      "surah": 37,
+      "ayah": 183,
+      "verseKey": "37:183",
+      "title": "As-Saffat — Verse 183",
+      "arabicText": "وَٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          2135
+        ],
+        [
+          3,
+          2135,
+          2945
+        ],
+        [
+          4,
+          2945,
+          6570
+        ]
+      ],
+      "filename": "037182.mp3",
+      "path": "audio/albums/037-as-saffat/037182.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/037182.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    }
+  ]
+}

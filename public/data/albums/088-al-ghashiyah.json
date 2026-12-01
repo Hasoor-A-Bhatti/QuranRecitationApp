@@ -1,0 +1,934 @@
+{
+  "id": "088",
+  "number": 88,
+  "slug": "088-al-ghashiyah",
+  "name": "Al-Ghashiyah",
+  "arabicName": "الغاشية",
+  "englishTitle": "The Overwhelming",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 27,
+  "totalDurationSeconds": 127.244,
+  "totalDurationFormatted": "2:07",
+  "totalSizeBytes": 2096140,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 88,
+      "ayah": 1,
+      "verseKey": "88:1",
+      "title": "Al-Ghashiyah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          540
+        ],
+        [
+          2,
+          540,
+          1312
+        ],
+        [
+          3,
+          1312,
+          2329
+        ],
+        [
+          4,
+          2329,
+          5436
+        ]
+      ],
+      "filename": "088000.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088000.mp3",
+      "sizeBytes": 136799,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 88,
+      "ayah": 2,
+      "verseKey": "88:2",
+      "title": "Al-Ghashiyah — Verse 2",
+      "arabicText": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَٰشِيَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          400
+        ],
+        [
+          2,
+          400,
+          1200
+        ],
+        [
+          3,
+          1200,
+          2050
+        ],
+        [
+          4,
+          2050,
+          3925
+        ]
+      ],
+      "filename": "088001.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088001.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 88,
+      "ayah": 3,
+      "verseKey": "88:3",
+      "title": "Al-Ghashiyah — Verse 3",
+      "arabicText": "وُجُوهٌۭ يَوْمَئِذٍ خَٰشِعَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          3065
+        ],
+        [
+          3,
+          3065,
+          4870
+        ]
+      ],
+      "filename": "088002.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088002.mp3",
+      "sizeBytes": 80793,
+      "durationSeconds": 5.016,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 88,
+      "ayah": 4,
+      "verseKey": "88:4",
+      "title": "Al-Ghashiyah — Verse 4",
+      "arabicText": "عَامِلَةٌۭ نَّاصِبَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          3930
+        ]
+      ],
+      "filename": "088003.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088003.mp3",
+      "sizeBytes": 65328,
+      "durationSeconds": 4.049,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 88,
+      "ayah": 5,
+      "verseKey": "88:5",
+      "title": "Al-Ghashiyah — Verse 5",
+      "arabicText": "تَصْلَىٰ نَارًا حَامِيَةًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          1565
+        ],
+        [
+          3,
+          1565,
+          3290
+        ]
+      ],
+      "filename": "088004.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088004.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 88,
+      "ayah": 6,
+      "verseKey": "88:6",
+      "title": "Al-Ghashiyah — Verse 6",
+      "arabicText": "تُسْقَىٰ مِنْ عَيْنٍ ءَانِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1025
+        ],
+        [
+          3,
+          1025,
+          2005
+        ],
+        [
+          4,
+          2005,
+          3650
+        ]
+      ],
+      "filename": "088005.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088005.mp3",
+      "sizeBytes": 61985,
+      "durationSeconds": 3.84,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 88,
+      "ayah": 7,
+      "verseKey": "88:7",
+      "title": "Al-Ghashiyah — Verse 7",
+      "arabicText": "لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1075
+        ],
+        [
+          3,
+          1075,
+          2125
+        ],
+        [
+          4,
+          2125,
+          3055
+        ],
+        [
+          5,
+          3055,
+          4385
+        ],
+        [
+          6,
+          4385,
+          7160
+        ]
+      ],
+      "filename": "088006.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088006.mp3",
+      "sizeBytes": 117991,
+      "durationSeconds": 7.34,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 88,
+      "ayah": 8,
+      "verseKey": "88:8",
+      "title": "Al-Ghashiyah — Verse 8",
+      "arabicText": "لَّا يُسْمِنُ وَلَا يُغْنِى مِن جُوعٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          1275
+        ],
+        [
+          3,
+          1275,
+          1805
+        ],
+        [
+          4,
+          1805,
+          2695
+        ],
+        [
+          5,
+          2695,
+          3035
+        ],
+        [
+          6,
+          3035,
+          6300
+        ]
+      ],
+      "filename": "088007.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088007.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 88,
+      "ayah": 9,
+      "verseKey": "88:9",
+      "title": "Al-Ghashiyah — Verse 9",
+      "arabicText": "وُجُوهٌۭ يَوْمَئِذٍۢ نَّاعِمَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          2355
+        ],
+        [
+          3,
+          2355,
+          5560
+        ]
+      ],
+      "filename": "088008.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088008.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 88,
+      "ayah": 10,
+      "verseKey": "88:10",
+      "title": "Al-Ghashiyah — Verse 10",
+      "arabicText": "لِّسَعْيِهَا رَاضِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2900
+        ]
+      ],
+      "filename": "088009.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088009.mp3",
+      "sizeBytes": 49446,
+      "durationSeconds": 3.056,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 88,
+      "ayah": 11,
+      "verseKey": "88:11",
+      "title": "Al-Ghashiyah — Verse 11",
+      "arabicText": "فِى جَنَّةٍ عَالِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          305
+        ],
+        [
+          2,
+          305,
+          2105
+        ],
+        [
+          3,
+          2105,
+          3630
+        ]
+      ],
+      "filename": "088010.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088010.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 88,
+      "ayah": 12,
+      "verseKey": "88:12",
+      "title": "Al-Ghashiyah — Verse 12",
+      "arabicText": "لَّا تَسْمَعُ فِيهَا لَٰغِيَةًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          1245
+        ],
+        [
+          3,
+          1245,
+          2195
+        ],
+        [
+          4,
+          2195,
+          3890
+        ]
+      ],
+      "filename": "088011.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088011.mp3",
+      "sizeBytes": 65328,
+      "durationSeconds": 4.049,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 88,
+      "ayah": 13,
+      "verseKey": "88:13",
+      "title": "Al-Ghashiyah — Verse 13",
+      "arabicText": "فِيهَا عَيْنٌۭ جَارِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          2325
+        ],
+        [
+          3,
+          2326,
+          4100
+        ]
+      ],
+      "filename": "088012.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088012.mp3",
+      "sizeBytes": 68254,
+      "durationSeconds": 4.232,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 88,
+      "ayah": 14,
+      "verseKey": "88:14",
+      "title": "Al-Ghashiyah — Verse 14",
+      "arabicText": "فِيهَا سُرُرٌۭ مَّرْفُوعَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1485
+        ],
+        [
+          3,
+          1485,
+          4260
+        ]
+      ],
+      "filename": "088013.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088013.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 88,
+      "ayah": 15,
+      "verseKey": "88:15",
+      "title": "Al-Ghashiyah — Verse 15",
+      "arabicText": "وَأَكْوَابٌۭ مَّوْضُوعَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          3930
+        ]
+      ],
+      "filename": "088014.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088014.mp3",
+      "sizeBytes": 65746,
+      "durationSeconds": 4.075,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 88,
+      "ayah": 16,
+      "verseKey": "88:16",
+      "title": "Al-Ghashiyah — Verse 16",
+      "arabicText": "وَنَمَارِقُ مَصْفُوفَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2930
+        ]
+      ],
+      "filename": "088015.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088015.mp3",
+      "sizeBytes": 49864,
+      "durationSeconds": 3.082,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 88,
+      "ayah": 17,
+      "verseKey": "88:17",
+      "title": "Al-Ghashiyah — Verse 17",
+      "arabicText": "وَزَرَابِىُّ مَبْثُوثَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1455
+        ],
+        [
+          2,
+          1455,
+          3400
+        ]
+      ],
+      "filename": "088016.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088016.mp3",
+      "sizeBytes": 57387,
+      "durationSeconds": 3.553,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 88,
+      "ayah": 18,
+      "verseKey": "88:18",
+      "title": "Al-Ghashiyah — Verse 18",
+      "arabicText": "أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          2665
+        ],
+        [
+          3,
+          2665,
+          3055
+        ],
+        [
+          4,
+          3055,
+          3975
+        ],
+        [
+          5,
+          3975,
+          4595
+        ],
+        [
+          6,
+          4595,
+          5920
+        ]
+      ],
+      "filename": "088017.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088017.mp3",
+      "sizeBytes": 97093,
+      "durationSeconds": 6.034,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 88,
+      "ayah": 19,
+      "verseKey": "88:19",
+      "title": "Al-Ghashiyah — Verse 19",
+      "arabicText": "وَإِلَى ٱلسَّمَآءِ كَيْفَ رُفِعَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          3195
+        ],
+        [
+          3,
+          3195,
+          3765
+        ],
+        [
+          4,
+          3765,
+          5130
+        ]
+      ],
+      "filename": "088018.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088018.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 88,
+      "ayah": 20,
+      "verseKey": "88:20",
+      "title": "Al-Ghashiyah — Verse 20",
+      "arabicText": "وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1645
+        ],
+        [
+          3,
+          1645,
+          2255
+        ],
+        [
+          4,
+          2255,
+          3510
+        ]
+      ],
+      "filename": "088019.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088019.mp3",
+      "sizeBytes": 58641,
+      "durationSeconds": 3.631,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 88,
+      "ayah": 21,
+      "verseKey": "88:21",
+      "title": "Al-Ghashiyah — Verse 21",
+      "arabicText": "وَإِلَى ٱلْأَرْضِ كَيْفَ سُطِحَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1485
+        ],
+        [
+          3,
+          1485,
+          2025
+        ],
+        [
+          4,
+          2025,
+          3330
+        ]
+      ],
+      "filename": "088020.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088020.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 88,
+      "ayah": 22,
+      "verseKey": "88:22",
+      "title": "Al-Ghashiyah — Verse 22",
+      "arabicText": "فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          3975
+        ],
+        [
+          3,
+          3975,
+          5195
+        ],
+        [
+          4,
+          5195,
+          6570
+        ]
+      ],
+      "filename": "088021.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088021.mp3",
+      "sizeBytes": 107542,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 88,
+      "ayah": 23,
+      "verseKey": "88:23",
+      "title": "Al-Ghashiyah — Verse 23",
+      "arabicText": "لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          2235
+        ],
+        [
+          3,
+          2235,
+          3870
+        ]
+      ],
+      "filename": "088022.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088022.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 88,
+      "ayah": 24,
+      "verseKey": "88:24",
+      "title": "Al-Ghashiyah — Verse 24",
+      "arabicText": "إِلَّا مَن تَوَلَّىٰ وَكَفَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1815
+        ],
+        [
+          3,
+          1815,
+          2945
+        ],
+        [
+          4,
+          2945,
+          4220
+        ]
+      ],
+      "filename": "088023.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088023.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 88,
+      "ayah": 25,
+      "verseKey": "88:25",
+      "title": "Al-Ghashiyah — Verse 25",
+      "arabicText": "فَيُعَذِّبُهُ ٱللَّهُ ٱلْعَذَابَ ٱلْأَكْبَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          1355
+        ],
+        [
+          2,
+          1355,
+          2185
+        ],
+        [
+          3,
+          2185,
+          3255
+        ],
+        [
+          4,
+          3255,
+          4880
+        ]
+      ],
+      "filename": "088024.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088024.mp3",
+      "sizeBytes": 82047,
+      "durationSeconds": 5.094,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 88,
+      "ayah": 26,
+      "verseKey": "88:26",
+      "title": "Al-Ghashiyah — Verse 26",
+      "arabicText": "إِنَّ إِلَيْنَآ إِيَابَهُمْ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          3705
+        ],
+        [
+          3,
+          3705,
+          5510
+        ]
+      ],
+      "filename": "088025.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088025.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 88,
+      "ayah": 27,
+      "verseKey": "88:27",
+      "title": "Al-Ghashiyah — Verse 27",
+      "arabicText": "ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3785
+        ],
+        [
+          4,
+          3785,
+          7040
+        ]
+      ],
+      "filename": "088026.mp3",
+      "path": "audio/albums/088-al-ghashiyah/088026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/088026.mp3",
+      "sizeBytes": 116319,
+      "durationSeconds": 7.236,
+      "durationFormatted": "0:07"
+    }
+  ]
+}

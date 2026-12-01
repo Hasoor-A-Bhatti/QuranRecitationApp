@@ -1,0 +1,1769 @@
+{
+  "id": "076",
+  "number": 76,
+  "slug": "076-al-insan",
+  "name": "Al-Insan",
+  "arabicName": "الإنسان",
+  "englishTitle": "The Man",
+  "revelationType": "Medinan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 32,
+  "totalDurationSeconds": 317.282,
+  "totalDurationFormatted": "5:17",
+  "totalSizeBytes": 5139306,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 76,
+      "ayah": 1,
+      "verseKey": "76:1",
+      "title": "Al-Insan — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          537
+        ],
+        [
+          2,
+          537,
+          1305
+        ],
+        [
+          3,
+          1305,
+          2318
+        ],
+        [
+          4,
+          2318,
+          5410
+        ]
+      ],
+      "filename": "076000.mp3",
+      "path": "audio/albums/076-al-insan/076000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076000.mp3",
+      "sizeBytes": 136172,
+      "durationSeconds": 5.642,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 76,
+      "ayah": 2,
+      "verseKey": "76:2",
+      "title": "Al-Insan — Verse 2",
+      "arabicText": "هَلْ أَتَىٰ عَلَى ٱلْإِنسَٰنِ حِينٌۭ مِّنَ ٱلدَّهْرِ لَمْ يَكُن شَيْـًۭٔا مَّذْكُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          400
+        ],
+        [
+          2,
+          400,
+          940
+        ],
+        [
+          3,
+          940,
+          1380
+        ],
+        [
+          4,
+          1380,
+          3180
+        ],
+        [
+          5,
+          3180,
+          3870
+        ],
+        [
+          6,
+          3870,
+          4970
+        ],
+        [
+          7,
+          4970,
+          5830
+        ],
+        [
+          8,
+          5830,
+          6160
+        ],
+        [
+          9,
+          6160,
+          7320
+        ],
+        [
+          10,
+          7320,
+          8020
+        ],
+        [
+          11,
+          8020,
+          10475
+        ]
+      ],
+      "filename": "076001.mp3",
+      "path": "audio/albums/076-al-insan/076001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076001.mp3",
+      "sizeBytes": 168564,
+      "durationSeconds": 10.501,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 76,
+      "ayah": 3,
+      "verseKey": "76:3",
+      "title": "Al-Insan — Verse 3",
+      "arabicText": "إِنَّا خَلَقْنَا ٱلْإِنسَٰنَ مِن نُّطْفَةٍ أَمْشَاجٍۢ نَّبْتَلِيهِ فَجَعَلْنَٰهُ سَمِيعًۢا بَصِيرًا",
+      "segments": [
+        [
+          1,
+          0,
+          1475
+        ],
+        [
+          2,
+          1475,
+          2295
+        ],
+        [
+          3,
+          2295,
+          4085
+        ],
+        [
+          4,
+          4085,
+          4415
+        ],
+        [
+          5,
+          4415,
+          5925
+        ],
+        [
+          6,
+          5925,
+          6925
+        ],
+        [
+          7,
+          6925,
+          8855
+        ],
+        [
+          8,
+          8855,
+          10205
+        ],
+        [
+          9,
+          10205,
+          11805
+        ],
+        [
+          10,
+          11805,
+          13610
+        ]
+      ],
+      "filename": "076002.mp3",
+      "path": "audio/albums/076-al-insan/076002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076002.mp3",
+      "sizeBytes": 219137,
+      "durationSeconds": 13.662,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 76,
+      "ayah": 4,
+      "verseKey": "76:4",
+      "title": "Al-Insan — Verse 4",
+      "arabicText": "إِنَّا هَدَيْنَٰهُ ٱلسَّبِيلَ إِمَّا شَاكِرًۭا وَإِمَّا كَفُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          1445
+        ],
+        [
+          2,
+          1445,
+          2555
+        ],
+        [
+          3,
+          2555,
+          3545
+        ],
+        [
+          4,
+          3545,
+          5155
+        ],
+        [
+          5,
+          5155,
+          6805
+        ],
+        [
+          6,
+          6805,
+          8415
+        ],
+        [
+          7,
+          8415,
+          10190
+        ]
+      ],
+      "filename": "076003.mp3",
+      "path": "audio/albums/076-al-insan/076003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076003.mp3",
+      "sizeBytes": 164802,
+      "durationSeconds": 10.266,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 76,
+      "ayah": 5,
+      "verseKey": "76:5",
+      "title": "Al-Insan — Verse 5",
+      "arabicText": "إِنَّآ أَعْتَدْنَا لِلْكَٰفِرِينَ سَلَٰسِلَا۟ وَأَغْلَٰلًۭا وَسَعِيرًا",
+      "segments": [
+        [
+          1,
+          0,
+          2435
+        ],
+        [
+          2,
+          2435,
+          3585
+        ],
+        [
+          3,
+          3585,
+          5065
+        ],
+        [
+          4,
+          5065,
+          6185
+        ],
+        [
+          5,
+          6185,
+          8095
+        ],
+        [
+          6,
+          8095,
+          10040
+        ]
+      ],
+      "filename": "076004.mp3",
+      "path": "audio/albums/076-al-insan/076004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076004.mp3",
+      "sizeBytes": 162713,
+      "durationSeconds": 10.136,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 76,
+      "ayah": 6,
+      "verseKey": "76:6",
+      "title": "Al-Insan — Verse 6",
+      "arabicText": "إِنَّ ٱلْأَبْرَارَ يَشْرَبُونَ مِن كَأْسٍۢ كَانَ مِزَاجُهَا كَافُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          1175
+        ],
+        [
+          2,
+          1175,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3535
+        ],
+        [
+          4,
+          3535,
+          4565
+        ],
+        [
+          5,
+          4565,
+          6035
+        ],
+        [
+          6,
+          6035,
+          6565
+        ],
+        [
+          7,
+          6565,
+          7785
+        ],
+        [
+          8,
+          7785,
+          9770
+        ]
+      ],
+      "filename": "076005.mp3",
+      "path": "audio/albums/076-al-insan/076005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076005.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 9.848,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 76,
+      "ayah": 7,
+      "verseKey": "76:7",
+      "title": "Al-Insan — Verse 7",
+      "arabicText": "عَيْنًۭا يَشْرَبُ بِهَا عِبَادُ ٱللَّهِ يُفَجِّرُونَهَا تَفْجِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          2345
+        ],
+        [
+          3,
+          2345,
+          2945
+        ],
+        [
+          4,
+          2945,
+          3755
+        ],
+        [
+          5,
+          3755,
+          4395
+        ],
+        [
+          6,
+          4395,
+          6355
+        ],
+        [
+          7,
+          6355,
+          8140
+        ]
+      ],
+      "filename": "076006.mp3",
+      "path": "audio/albums/076-al-insan/076006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076006.mp3",
+      "sizeBytes": 131784,
+      "durationSeconds": 8.202,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 76,
+      "ayah": 8,
+      "verseKey": "76:8",
+      "title": "Al-Insan — Verse 8",
+      "arabicText": "يُوفُونَ بِٱلنَّذْرِ وَيَخَافُونَ يَوْمًۭا كَانَ شَرُّهُۥ مُسْتَطِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3875
+        ],
+        [
+          4,
+          3875,
+          5475
+        ],
+        [
+          5,
+          5475,
+          6075
+        ],
+        [
+          6,
+          6075,
+          7105
+        ],
+        [
+          7,
+          7105,
+          9050
+        ]
+      ],
+      "filename": "076007.mp3",
+      "path": "audio/albums/076-al-insan/076007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076007.mp3",
+      "sizeBytes": 146412,
+      "durationSeconds": 9.117,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 76,
+      "ayah": 9,
+      "verseKey": "76:9",
+      "title": "Al-Insan — Verse 9",
+      "arabicText": "وَيُطْعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسْكِينًۭا وَيَتِيمًۭا وَأَسِيرًا",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2275
+        ],
+        [
+          3,
+          2275,
+          2885
+        ],
+        [
+          4,
+          2885,
+          3905
+        ],
+        [
+          5,
+          3905,
+          5185
+        ],
+        [
+          6,
+          5185,
+          7045
+        ],
+        [
+          7,
+          7045,
+          9570
+        ]
+      ],
+      "filename": "076008.mp3",
+      "path": "audio/albums/076-al-insan/076008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076008.mp3",
+      "sizeBytes": 154771,
+      "durationSeconds": 9.639,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 76,
+      "ayah": 10,
+      "verseKey": "76:10",
+      "title": "Al-Insan — Verse 10",
+      "arabicText": "إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ ٱللَّهِ لَا نُرِيدُ مِنكُمْ جَزَآءًۭ وَلَا شُكُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2725
+        ],
+        [
+          3,
+          2725,
+          3595
+        ],
+        [
+          4,
+          3595,
+          4405
+        ],
+        [
+          5,
+          4405,
+          4755
+        ],
+        [
+          6,
+          4755,
+          5525
+        ],
+        [
+          7,
+          5525,
+          6825
+        ],
+        [
+          8,
+          6825,
+          9535
+        ],
+        [
+          9,
+          9535,
+          10025
+        ],
+        [
+          10,
+          10025,
+          11890
+        ]
+      ],
+      "filename": "076009.mp3",
+      "path": "audio/albums/076-al-insan/076009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076009.mp3",
+      "sizeBytes": 191970,
+      "durationSeconds": 11.964,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 76,
+      "ayah": 11,
+      "verseKey": "76:11",
+      "title": "Al-Insan — Verse 11",
+      "arabicText": "إِنَّا نَخَافُ مِن رَّبِّنَا يَوْمًا عَبُوسًۭا قَمْطَرِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2115
+        ],
+        [
+          3,
+          2115,
+          2245
+        ],
+        [
+          4,
+          2245,
+          3435
+        ],
+        [
+          5,
+          3435,
+          4145
+        ],
+        [
+          6,
+          4145,
+          5155
+        ],
+        [
+          7,
+          5155,
+          7760
+        ]
+      ],
+      "filename": "076010.mp3",
+      "path": "audio/albums/076-al-insan/076010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076010.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 76,
+      "ayah": 12,
+      "verseKey": "76:12",
+      "title": "Al-Insan — Verse 12",
+      "arabicText": "فَوَقَىٰهُمُ ٱللَّهُ شَرَّ ذَٰلِكَ ٱلْيَوْمِ وَلَقَّىٰهُمْ نَضْرَةًۭ وَسُرُورًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1825
+        ],
+        [
+          3,
+          1825,
+          2395
+        ],
+        [
+          4,
+          2395,
+          3325
+        ],
+        [
+          5,
+          3325,
+          4135
+        ],
+        [
+          6,
+          4135,
+          5495
+        ],
+        [
+          7,
+          5495,
+          6495
+        ],
+        [
+          8,
+          6495,
+          9050
+        ]
+      ],
+      "filename": "076011.mp3",
+      "path": "audio/albums/076-al-insan/076011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076011.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 9.143,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 76,
+      "ayah": 13,
+      "verseKey": "76:13",
+      "title": "Al-Insan — Verse 13",
+      "arabicText": "وَجَزَىٰهُم بِمَا صَبَرُوا۟ جَنَّةًۭ وَحَرِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          2135
+        ],
+        [
+          3,
+          2135,
+          2915
+        ],
+        [
+          4,
+          2915,
+          4545
+        ],
+        [
+          5,
+          4545,
+          6750
+        ]
+      ],
+      "filename": "076012.mp3",
+      "path": "audio/albums/076-al-insan/076012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076012.mp3",
+      "sizeBytes": 110468,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 76,
+      "ayah": 14,
+      "verseKey": "76:14",
+      "title": "Al-Insan — Verse 14",
+      "arabicText": "مُّتَّكِـِٔينَ فِيهَا عَلَى ٱلْأَرَآئِكِ ۖ لَا يَرَوْنَ فِيهَا شَمْسًۭا وَلَا زَمْهَرِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          1985
+        ],
+        [
+          3,
+          1985,
+          2375
+        ],
+        [
+          4,
+          2375,
+          5415
+        ],
+        [
+          5,
+          5415,
+          5825
+        ],
+        [
+          6,
+          5825,
+          6545
+        ],
+        [
+          7,
+          6545,
+          7225
+        ],
+        [
+          8,
+          7225,
+          8645
+        ],
+        [
+          9,
+          8645,
+          9145
+        ],
+        [
+          10,
+          9145,
+          11050
+        ]
+      ],
+      "filename": "076013.mp3",
+      "path": "audio/albums/076-al-insan/076013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076013.mp3",
+      "sizeBytes": 179849,
+      "durationSeconds": 11.207,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 76,
+      "ayah": 15,
+      "verseKey": "76:15",
+      "title": "Al-Insan — Verse 15",
+      "arabicText": "وَدَانِيَةً عَلَيْهِمْ ظِلَٰلُهَا وَذُلِّلَتْ قُطُوفُهَا تَذْلِيلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2205
+        ],
+        [
+          3,
+          2205,
+          3435
+        ],
+        [
+          4,
+          3435,
+          4575
+        ],
+        [
+          5,
+          4575,
+          5705
+        ],
+        [
+          6,
+          5705,
+          7060
+        ]
+      ],
+      "filename": "076014.mp3",
+      "path": "audio/albums/076-al-insan/076014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076014.mp3",
+      "sizeBytes": 120917,
+      "durationSeconds": 7.523,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 76,
+      "ayah": 16,
+      "verseKey": "76:16",
+      "title": "Al-Insan — Verse 16",
+      "arabicText": "وَيُطَافُ عَلَيْهِم بِـَٔانِيَةٍۢ مِّن فِضَّةٍۢ وَأَكْوَابٍۢ كَانَتْ قَوَارِيرَا۠",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          2365
+        ],
+        [
+          3,
+          2365,
+          3575
+        ],
+        [
+          4,
+          3575,
+          4615
+        ],
+        [
+          5,
+          4615,
+          6595
+        ],
+        [
+          6,
+          6595,
+          8285
+        ],
+        [
+          7,
+          8285,
+          9105
+        ],
+        [
+          8,
+          9105,
+          11170
+        ]
+      ],
+      "filename": "076015.mp3",
+      "path": "audio/albums/076-al-insan/076015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076015.mp3",
+      "sizeBytes": 185700,
+      "durationSeconds": 11.572,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 76,
+      "ayah": 17,
+      "verseKey": "76:17",
+      "title": "Al-Insan — Verse 17",
+      "arabicText": "قَوَارِيرَا۟ مِن فِضَّةٍۢ قَدَّرُوهَا تَقْدِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          1815
+        ],
+        [
+          3,
+          1815,
+          4005
+        ],
+        [
+          4,
+          4005,
+          5255
+        ],
+        [
+          5,
+          5255,
+          7190
+        ]
+      ],
+      "filename": "076016.mp3",
+      "path": "audio/albums/076-al-insan/076016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076016.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 76,
+      "ayah": 18,
+      "verseKey": "76:18",
+      "title": "Al-Insan — Verse 18",
+      "arabicText": "وَيُسْقَوْنَ فِيهَا كَأْسًۭا كَانَ مِزَاجُهَا زَنجَبِيلًا",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1885
+        ],
+        [
+          3,
+          1885,
+          3185
+        ],
+        [
+          4,
+          3185,
+          3855
+        ],
+        [
+          5,
+          3855,
+          5075
+        ],
+        [
+          6,
+          5075,
+          7600
+        ]
+      ],
+      "filename": "076017.mp3",
+      "path": "audio/albums/076-al-insan/076017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076017.mp3",
+      "sizeBytes": 123425,
+      "durationSeconds": 7.68,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 76,
+      "ayah": 19,
+      "verseKey": "76:19",
+      "title": "Al-Insan — Verse 19",
+      "arabicText": "عَيْنًۭا فِيهَا تُسَمَّىٰ سَلْسَبِيلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1505
+        ],
+        [
+          2,
+          1505,
+          2295
+        ],
+        [
+          3,
+          2295,
+          3695
+        ],
+        [
+          4,
+          3695,
+          5600
+        ]
+      ],
+      "filename": "076018.mp3",
+      "path": "audio/albums/076-al-insan/076018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076018.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 76,
+      "ayah": 20,
+      "verseKey": "76:20",
+      "title": "Al-Insan — Verse 20",
+      "arabicText": "۞ وَيَطُوفُ عَلَيْهِمْ وِلْدَٰنٌۭ مُّخَلَّدُونَ إِذَا رَأَيْتَهُمْ حَسِبْتَهُمْ لُؤْلُؤًۭا مَّنثُورًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          1865
+        ],
+        [
+          3,
+          1865,
+          2995
+        ],
+        [
+          4,
+          2995,
+          4915
+        ],
+        [
+          5,
+          4915,
+          5515
+        ],
+        [
+          6,
+          5515,
+          6555
+        ],
+        [
+          7,
+          6555,
+          7695
+        ],
+        [
+          8,
+          7695,
+          8575
+        ],
+        [
+          9,
+          8575,
+          11700
+        ]
+      ],
+      "filename": "076019.mp3",
+      "path": "audio/albums/076-al-insan/076019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076019.mp3",
+      "sizeBytes": 189462,
+      "durationSeconds": 11.807,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 76,
+      "ayah": 21,
+      "verseKey": "76:21",
+      "title": "Al-Insan — Verse 21",
+      "arabicText": "وَإِذَا رَأَيْتَ ثَمَّ رَأَيْتَ نَعِيمًۭا وَمُلْكًۭا كَبِيرًا",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          1495
+        ],
+        [
+          3,
+          1495,
+          2625
+        ],
+        [
+          4,
+          2625,
+          3335
+        ],
+        [
+          5,
+          3335,
+          4205
+        ],
+        [
+          6,
+          4205,
+          5545
+        ],
+        [
+          7,
+          5545,
+          7760
+        ]
+      ],
+      "filename": "076020.mp3",
+      "path": "audio/albums/076-al-insan/076020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076020.mp3",
+      "sizeBytes": 125932,
+      "durationSeconds": 7.837,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 76,
+      "ayah": 22,
+      "verseKey": "76:22",
+      "title": "Al-Insan — Verse 22",
+      "arabicText": "عَٰلِيَهُمْ ثِيَابُ سُندُسٍ خُضْرٌۭ وَإِسْتَبْرَقٌۭ ۖ وَحُلُّوٓا۟ أَسَاوِرَ مِن فِضَّةٍۢ وَسَقَىٰهُمْ رَبُّهُمْ شَرَابًۭا طَهُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          1845
+        ],
+        [
+          3,
+          1845,
+          3495
+        ],
+        [
+          4,
+          3495,
+          5065
+        ],
+        [
+          5,
+          5065,
+          6855
+        ],
+        [
+          6,
+          6855,
+          9225
+        ],
+        [
+          7,
+          9225,
+          10205
+        ],
+        [
+          8,
+          10205,
+          10505
+        ],
+        [
+          9,
+          10505,
+          11925
+        ],
+        [
+          10,
+          11925,
+          13705
+        ],
+        [
+          11,
+          13705,
+          14645
+        ],
+        [
+          12,
+          14645,
+          16235
+        ],
+        [
+          13,
+          16235,
+          18130
+        ]
+      ],
+      "filename": "076021.mp3",
+      "path": "audio/albums/076-al-insan/076021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076021.mp3",
+      "sizeBytes": 291862,
+      "durationSeconds": 18.207,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 76,
+      "ayah": 23,
+      "verseKey": "76:23",
+      "title": "Al-Insan — Verse 23",
+      "arabicText": "إِنَّ هَٰذَا كَانَ لَكُمْ جَزَآءًۭ وَكَانَ سَعْيُكُم مَّشْكُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          2015
+        ],
+        [
+          3,
+          2015,
+          2535
+        ],
+        [
+          4,
+          2535,
+          3235
+        ],
+        [
+          5,
+          3235,
+          6604
+        ],
+        [
+          6,
+          6605,
+          7355
+        ],
+        [
+          7,
+          7355,
+          8365
+        ],
+        [
+          8,
+          8365,
+          10750
+        ]
+      ],
+      "filename": "076022.mp3",
+      "path": "audio/albums/076-al-insan/076022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076022.mp3",
+      "sizeBytes": 173998,
+      "durationSeconds": 10.841,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 76,
+      "ayah": 24,
+      "verseKey": "76:24",
+      "title": "Al-Insan — Verse 24",
+      "arabicText": "إِنَّا نَحْنُ نَزَّلْنَا عَلَيْكَ ٱلْقُرْءَانَ تَنزِيلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          1675
+        ],
+        [
+          3,
+          1675,
+          2815
+        ],
+        [
+          4,
+          2815,
+          3585
+        ],
+        [
+          5,
+          3585,
+          4705
+        ],
+        [
+          6,
+          4705,
+          6940
+        ]
+      ],
+      "filename": "076023.mp3",
+      "path": "audio/albums/076-al-insan/076023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076023.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 76,
+      "ayah": 25,
+      "verseKey": "76:25",
+      "title": "Al-Insan — Verse 25",
+      "arabicText": "فَٱصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تُطِعْ مِنْهُمْ ءَاثِمًا أَوْ كَفُورًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1345
+        ],
+        [
+          3,
+          1345,
+          2225
+        ],
+        [
+          4,
+          2225,
+          2695
+        ],
+        [
+          5,
+          2695,
+          3235
+        ],
+        [
+          6,
+          3235,
+          3985
+        ],
+        [
+          7,
+          3985,
+          5005
+        ],
+        [
+          8,
+          5005,
+          5305
+        ],
+        [
+          9,
+          5305,
+          6860
+        ]
+      ],
+      "filename": "076024.mp3",
+      "path": "audio/albums/076-al-insan/076024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076024.mp3",
+      "sizeBytes": 111722,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 76,
+      "ayah": 26,
+      "verseKey": "76:26",
+      "title": "Al-Insan — Verse 26",
+      "arabicText": "وَٱذْكُرِ ٱسْمَ رَبِّكَ بُكْرَةًۭ وَأَصِيلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          1135
+        ],
+        [
+          3,
+          1135,
+          1895
+        ],
+        [
+          4,
+          1895,
+          3155
+        ],
+        [
+          5,
+          3155,
+          5270
+        ]
+      ],
+      "filename": "076025.mp3",
+      "path": "audio/albums/076-al-insan/076025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076025.mp3",
+      "sizeBytes": 86226,
+      "durationSeconds": 5.355,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 76,
+      "ayah": 27,
+      "verseKey": "76:27",
+      "title": "Al-Insan — Verse 27",
+      "arabicText": "وَمِنَ ٱلَّيْلِ فَٱسْجُدْ لَهُۥ وَسَبِّحْهُ لَيْلًۭا طَوِيلًا",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          1255
+        ],
+        [
+          3,
+          1255,
+          2025
+        ],
+        [
+          4,
+          2025,
+          2595
+        ],
+        [
+          5,
+          2595,
+          3645
+        ],
+        [
+          6,
+          3645,
+          5105
+        ],
+        [
+          7,
+          5105,
+          6700
+        ]
+      ],
+      "filename": "076026.mp3",
+      "path": "audio/albums/076-al-insan/076026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076026.mp3",
+      "sizeBytes": 109632,
+      "durationSeconds": 6.818,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 76,
+      "ayah": 28,
+      "verseKey": "76:28",
+      "title": "Al-Insan — Verse 28",
+      "arabicText": "إِنَّ هَٰٓؤُلَآءِ يُحِبُّونَ ٱلْعَاجِلَةَ وَيَذَرُونَ وَرَآءَهُمْ يَوْمًۭا ثَقِيلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          5195
+        ],
+        [
+          3,
+          5195,
+          6235
+        ],
+        [
+          4,
+          6235,
+          7465
+        ],
+        [
+          5,
+          7465,
+          8535
+        ],
+        [
+          6,
+          8535,
+          11295
+        ],
+        [
+          7,
+          11295,
+          12465
+        ],
+        [
+          8,
+          12465,
+          14050
+        ]
+      ],
+      "filename": "076027.mp3",
+      "path": "audio/albums/076-al-insan/076027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076027.mp3",
+      "sizeBytes": 227914,
+      "durationSeconds": 14.211,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 76,
+      "ayah": 29,
+      "verseKey": "76:29",
+      "title": "Al-Insan — Verse 29",
+      "arabicText": "نَّحْنُ خَلَقْنَٰهُمْ وَشَدَدْنَآ أَسْرَهُمْ ۖ وَإِذَا شِئْنَا بَدَّلْنَآ أَمْثَٰلَهُمْ تَبْدِيلًا",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1855
+        ],
+        [
+          3,
+          1855,
+          4585
+        ],
+        [
+          4,
+          4585,
+          6085
+        ],
+        [
+          5,
+          6085,
+          6675
+        ],
+        [
+          6,
+          6675,
+          7615
+        ],
+        [
+          7,
+          7615,
+          10115
+        ],
+        [
+          8,
+          10115,
+          11575
+        ],
+        [
+          9,
+          11575,
+          13200
+        ]
+      ],
+      "filename": "076028.mp3",
+      "path": "audio/albums/076-al-insan/076028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076028.mp3",
+      "sizeBytes": 215794,
+      "durationSeconds": 13.453,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 76,
+      "ayah": 30,
+      "verseKey": "76:30",
+      "title": "Al-Insan — Verse 30",
+      "arabicText": "إِنَّ هَٰذِهِۦ تَذْكِرَةٌۭ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ سَبِيلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2045
+        ],
+        [
+          3,
+          2045,
+          3465
+        ],
+        [
+          4,
+          3465,
+          4665
+        ],
+        [
+          5,
+          4665,
+          6565
+        ],
+        [
+          6,
+          6565,
+          7335
+        ],
+        [
+          7,
+          7335,
+          7875
+        ],
+        [
+          8,
+          7875,
+          8805
+        ],
+        [
+          9,
+          8805,
+          10300
+        ]
+      ],
+      "filename": "076029.mp3",
+      "path": "audio/albums/076-al-insan/076029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076029.mp3",
+      "sizeBytes": 169400,
+      "durationSeconds": 10.553,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 76,
+      "ayah": 31,
+      "verseKey": "76:31",
+      "title": "Al-Insan — Verse 31",
+      "arabicText": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          2935
+        ],
+        [
+          3,
+          2935,
+          5255
+        ],
+        [
+          4,
+          5255,
+          5625
+        ],
+        [
+          5,
+          5625,
+          8565
+        ],
+        [
+          6,
+          8565,
+          10995
+        ],
+        [
+          7,
+          10995,
+          11865
+        ],
+        [
+          8,
+          11865,
+          12685
+        ],
+        [
+          9,
+          12685,
+          13275
+        ],
+        [
+          10,
+          13275,
+          14235
+        ],
+        [
+          11,
+          14235,
+          15720
+        ]
+      ],
+      "filename": "076030.mp3",
+      "path": "audio/albums/076-al-insan/076030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076030.mp3",
+      "sizeBytes": 254664,
+      "durationSeconds": 15.882,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 76,
+      "ayah": 32,
+      "verseKey": "76:32",
+      "title": "Al-Insan — Verse 32",
+      "arabicText": "يُدْخِلُ مَن يَشَآءُ فِى رَحْمَتِهِۦ ۚ وَٱلظَّٰلِمِينَ أَعَدَّ لَهُمْ عَذَابًا أَلِيمًۢا",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          865
+        ],
+        [
+          3,
+          865,
+          3654
+        ],
+        [
+          4,
+          3655,
+          3995
+        ],
+        [
+          5,
+          3995,
+          5505
+        ],
+        [
+          6,
+          5505,
+          7165
+        ],
+        [
+          7,
+          7165,
+          8175
+        ],
+        [
+          8,
+          8175,
+          8645
+        ],
+        [
+          9,
+          8645,
+          10055
+        ],
+        [
+          10,
+          10055,
+          11500
+        ]
+      ],
+      "filename": "076031.mp3",
+      "path": "audio/albums/076-al-insan/076031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/076031.mp3",
+      "sizeBytes": 232930,
+      "durationSeconds": 14.524,
+      "durationFormatted": "0:15"
+    }
+  ]
+}

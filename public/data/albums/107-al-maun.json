@@ -1,0 +1,295 @@
+{
+  "id": "107",
+  "number": 107,
+  "slug": "107-al-maun",
+  "name": "Al-Ma'un",
+  "arabicName": "الماعون",
+  "englishTitle": "The Small Kindnesses",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 8,
+  "totalDurationSeconds": 54.57,
+  "totalDurationFormatted": "0:55",
+  "totalSizeBytes": 928883,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 107,
+      "ayah": 1,
+      "verseKey": "107:1",
+      "title": "Al-Ma'un — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          610
+        ],
+        [
+          2,
+          610,
+          1481
+        ],
+        [
+          3,
+          1481,
+          2629
+        ],
+        [
+          4,
+          2629,
+          6137
+        ]
+      ],
+      "filename": "107000.mp3",
+      "path": "audio/albums/107-al-maun/107000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107000.mp3",
+      "sizeBytes": 154354,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 107,
+      "ayah": 2,
+      "verseKey": "107:2",
+      "title": "Al-Ma'un — Verse 2",
+      "arabicText": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1010
+        ],
+        [
+          2,
+          1010,
+          1670
+        ],
+        [
+          3,
+          1670,
+          2990
+        ],
+        [
+          4,
+          2990,
+          6185
+        ]
+      ],
+      "filename": "107001.mp3",
+      "path": "audio/albums/107-al-maun/107001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107001.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 107,
+      "ayah": 3,
+      "verseKey": "107:3",
+      "title": "Al-Ma'un — Verse 3",
+      "arabicText": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          1915
+        ],
+        [
+          3,
+          1915,
+          2685
+        ],
+        [
+          4,
+          2685,
+          6350
+        ]
+      ],
+      "filename": "107002.mp3",
+      "path": "audio/albums/107-al-maun/107002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107002.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 107,
+      "ayah": 4,
+      "verseKey": "107:4",
+      "title": "Al-Ma'un — Verse 4",
+      "arabicText": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1635
+        ],
+        [
+          3,
+          1635,
+          2145
+        ],
+        [
+          4,
+          2145,
+          3055
+        ],
+        [
+          5,
+          3055,
+          7050
+        ]
+      ],
+      "filename": "107003.mp3",
+      "path": "audio/albums/107-al-maun/107003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107003.mp3",
+      "sizeBytes": 115901,
+      "durationSeconds": 7.21,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 107,
+      "ayah": 5,
+      "verseKey": "107:5",
+      "title": "Al-Ma'un — Verse 5",
+      "arabicText": "فَوَيْلٌۭ لِّلْمُصَلِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          5300
+        ]
+      ],
+      "filename": "107004.mp3",
+      "path": "audio/albums/107-al-maun/107004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107004.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 107,
+      "ayah": 6,
+      "verseKey": "107:6",
+      "title": "Al-Ma'un — Verse 6",
+      "arabicText": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          1325
+        ],
+        [
+          3,
+          1325,
+          2075
+        ],
+        [
+          4,
+          2075,
+          3735
+        ],
+        [
+          5,
+          3735,
+          7120
+        ]
+      ],
+      "filename": "107005.mp3",
+      "path": "audio/albums/107-al-maun/107005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107005.mp3",
+      "sizeBytes": 121335,
+      "durationSeconds": 7.549,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 107,
+      "ayah": 7,
+      "verseKey": "107:7",
+      "title": "Al-Ma'un — Verse 7",
+      "arabicText": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          1615
+        ],
+        [
+          3,
+          1615,
+          7380
+        ]
+      ],
+      "filename": "107006.mp3",
+      "path": "audio/albums/107-al-maun/107006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107006.mp3",
+      "sizeBytes": 122589,
+      "durationSeconds": 7.628,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 107,
+      "ayah": 8,
+      "verseKey": "107:8",
+      "title": "Al-Ma'un — Verse 8",
+      "arabicText": "وَيَمْنَعُونَ ٱلْمَاعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          6350
+        ]
+      ],
+      "filename": "107007.mp3",
+      "path": "audio/albums/107-al-maun/107007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/107007.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    }
+  ]
+}

@@ -1,0 +1,1400 @@
+{
+  "id": "080",
+  "number": 80,
+  "slug": "080-abasa",
+  "name": "'Abasa",
+  "arabicName": "عبس",
+  "englishTitle": "He Frowned",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 43,
+  "totalDurationSeconds": 209.214,
+  "totalDurationFormatted": "3:29",
+  "totalSizeBytes": 3424557,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 80,
+      "ayah": 1,
+      "verseKey": "80:1",
+      "title": "'Abasa — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          637
+        ],
+        [
+          2,
+          637,
+          1547
+        ],
+        [
+          3,
+          1547,
+          2747
+        ],
+        [
+          4,
+          2747,
+          6412
+        ]
+      ],
+      "filename": "080000.mp3",
+      "path": "audio/albums/080-abasa/080000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080000.mp3",
+      "sizeBytes": 161250,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 80,
+      "ayah": 2,
+      "verseKey": "80:2",
+      "title": "'Abasa — Verse 2",
+      "arabicText": "عَبَسَ وَتَوَلَّىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          790
+        ],
+        [
+          2,
+          790,
+          2185
+        ]
+      ],
+      "filename": "080001.mp3",
+      "path": "audio/albums/080-abasa/080001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080001.mp3",
+      "sizeBytes": 47356,
+      "durationSeconds": 2.926,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 80,
+      "ayah": 3,
+      "verseKey": "80:3",
+      "title": "'Abasa — Verse 3",
+      "arabicText": "أَن جَآءَهُ ٱلْأَعْمَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2785
+        ],
+        [
+          3,
+          2785,
+          3830
+        ]
+      ],
+      "filename": "080002.mp3",
+      "path": "audio/albums/080-abasa/080002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080002.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 80,
+      "ayah": 4,
+      "verseKey": "80:4",
+      "title": "'Abasa — Verse 4",
+      "arabicText": "وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          965
+        ],
+        [
+          3,
+          965,
+          2175
+        ],
+        [
+          4,
+          2175,
+          3660
+        ]
+      ],
+      "filename": "080003.mp3",
+      "path": "audio/albums/080-abasa/080003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080003.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 80,
+      "ayah": 5,
+      "verseKey": "80:5",
+      "title": "'Abasa — Verse 5",
+      "arabicText": "أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1095
+        ],
+        [
+          3,
+          1095,
+          3015
+        ],
+        [
+          4,
+          3015,
+          4690
+        ]
+      ],
+      "filename": "080004.mp3",
+      "path": "audio/albums/080-abasa/080004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080004.mp3",
+      "sizeBytes": 85808,
+      "durationSeconds": 5.329,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 80,
+      "ayah": 6,
+      "verseKey": "80:6",
+      "title": "'Abasa — Verse 6",
+      "arabicText": "أَمَّا مَنِ ٱسْتَغْنَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1395
+        ],
+        [
+          2,
+          1395,
+          1785
+        ],
+        [
+          3,
+          1785,
+          2930
+        ]
+      ],
+      "filename": "080005.mp3",
+      "path": "audio/albums/080-abasa/080005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080005.mp3",
+      "sizeBytes": 57805,
+      "durationSeconds": 3.579,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 80,
+      "ayah": 7,
+      "verseKey": "80:7",
+      "title": "'Abasa — Verse 7",
+      "arabicText": "فَأَنتَ لَهُۥ تَصَدَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          1485
+        ],
+        [
+          3,
+          1485,
+          2800
+        ]
+      ],
+      "filename": "080006.mp3",
+      "path": "audio/albums/080-abasa/080006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080006.mp3",
+      "sizeBytes": 62402,
+      "durationSeconds": 3.866,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 80,
+      "ayah": 8,
+      "verseKey": "80:8",
+      "title": "'Abasa — Verse 8",
+      "arabicText": "وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          165
+        ],
+        [
+          2,
+          165,
+          1065
+        ],
+        [
+          3,
+          1065,
+          1965
+        ],
+        [
+          4,
+          1965,
+          3400
+        ]
+      ],
+      "filename": "080007.mp3",
+      "path": "audio/albums/080-abasa/080007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080007.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 80,
+      "ayah": 9,
+      "verseKey": "80:9",
+      "title": "'Abasa — Verse 9",
+      "arabicText": "وَأَمَّا مَن جَآءَكَ يَسْعَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1285
+        ],
+        [
+          2,
+          1285,
+          2405
+        ],
+        [
+          3,
+          2405,
+          4555
+        ],
+        [
+          4,
+          4555,
+          5630
+        ]
+      ],
+      "filename": "080008.mp3",
+      "path": "audio/albums/080-abasa/080008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080008.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 80,
+      "ayah": 10,
+      "verseKey": "80:10",
+      "title": "'Abasa — Verse 10",
+      "arabicText": "وَهُوَ يَخْشَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          145
+        ],
+        [
+          2,
+          145,
+          1210
+        ]
+      ],
+      "filename": "080009.mp3",
+      "path": "audio/albums/080-abasa/080009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080009.mp3",
+      "sizeBytes": 33563,
+      "durationSeconds": 2.064,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 80,
+      "ayah": 11,
+      "verseKey": "80:11",
+      "title": "'Abasa — Verse 11",
+      "arabicText": "فَأَنتَ عَنْهُ تَلَهَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          1515
+        ],
+        [
+          3,
+          1515,
+          2710
+        ]
+      ],
+      "filename": "080010.mp3",
+      "path": "audio/albums/080-abasa/080010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080010.mp3",
+      "sizeBytes": 56969,
+      "durationSeconds": 3.527,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 80,
+      "ayah": 12,
+      "verseKey": "80:12",
+      "title": "'Abasa — Verse 12",
+      "arabicText": "كَلَّآ إِنَّهَا تَذْكِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2304
+        ],
+        [
+          2,
+          2305,
+          3875
+        ],
+        [
+          3,
+          3875,
+          5410
+        ]
+      ],
+      "filename": "080011.mp3",
+      "path": "audio/albums/080-abasa/080011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080011.mp3",
+      "sizeBytes": 94585,
+      "durationSeconds": 5.878,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 80,
+      "ayah": 13,
+      "verseKey": "80:13",
+      "title": "'Abasa — Verse 13",
+      "arabicText": "فَمَن شَآءَ ذَكَرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          3295
+        ],
+        [
+          3,
+          3295,
+          4460
+        ]
+      ],
+      "filename": "080012.mp3",
+      "path": "audio/albums/080-abasa/080012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080012.mp3",
+      "sizeBytes": 73687,
+      "durationSeconds": 4.571,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 80,
+      "ayah": 14,
+      "verseKey": "80:14",
+      "title": "'Abasa — Verse 14",
+      "arabicText": "فِى صُحُفٍۢ مُّكَرَّمَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          1125
+        ],
+        [
+          3,
+          1125,
+          3390
+        ]
+      ],
+      "filename": "080013.mp3",
+      "path": "audio/albums/080-abasa/080013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080013.mp3",
+      "sizeBytes": 56133,
+      "durationSeconds": 3.474,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 80,
+      "ayah": 15,
+      "verseKey": "80:15",
+      "title": "'Abasa — Verse 15",
+      "arabicText": "مَّرْفُوعَةٍۢ مُّطَهَّرَةٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1355
+        ],
+        [
+          2,
+          1355,
+          3740
+        ]
+      ],
+      "filename": "080014.mp3",
+      "path": "audio/albums/080-abasa/080014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080014.mp3",
+      "sizeBytes": 61985,
+      "durationSeconds": 3.84,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 80,
+      "ayah": 16,
+      "verseKey": "80:16",
+      "title": "'Abasa — Verse 16",
+      "arabicText": "بِأَيْدِى سَفَرَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          2080
+        ]
+      ],
+      "filename": "080015.mp3",
+      "path": "audio/albums/080-abasa/080015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080015.mp3",
+      "sizeBytes": 36071,
+      "durationSeconds": 2.22,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 80,
+      "ayah": 17,
+      "verseKey": "80:17",
+      "title": "'Abasa — Verse 17",
+      "arabicText": "كِرَامٍۭ بَرَرَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2690
+        ]
+      ],
+      "filename": "080016.mp3",
+      "path": "audio/albums/080-abasa/080016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080016.mp3",
+      "sizeBytes": 46938,
+      "durationSeconds": 2.9,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 80,
+      "ayah": 18,
+      "verseKey": "80:18",
+      "title": "'Abasa — Verse 18",
+      "arabicText": "قُتِلَ ٱلْإِنسَٰنُ مَآ أَكْفَرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          2655
+        ],
+        [
+          3,
+          2655,
+          4425
+        ],
+        [
+          4,
+          4425,
+          5790
+        ]
+      ],
+      "filename": "080017.mp3",
+      "path": "audio/albums/080-abasa/080017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080017.mp3",
+      "sizeBytes": 95839,
+      "durationSeconds": 5.956,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 80,
+      "ayah": 19,
+      "verseKey": "80:19",
+      "title": "'Abasa — Verse 19",
+      "arabicText": "مِنْ أَىِّ شَىْءٍ خَلَقَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          1015
+        ],
+        [
+          3,
+          1015,
+          1885
+        ],
+        [
+          4,
+          1885,
+          3170
+        ]
+      ],
+      "filename": "080018.mp3",
+      "path": "audio/albums/080-abasa/080018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080018.mp3",
+      "sizeBytes": 53207,
+      "durationSeconds": 3.291,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 80,
+      "ayah": 20,
+      "verseKey": "80:20",
+      "title": "'Abasa — Verse 20",
+      "arabicText": "مِن نُّطْفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          275
+        ],
+        [
+          2,
+          275,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3495
+        ],
+        [
+          4,
+          3495,
+          5260
+        ]
+      ],
+      "filename": "080019.mp3",
+      "path": "audio/albums/080-abasa/080019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080019.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 80,
+      "ayah": 21,
+      "verseKey": "80:21",
+      "title": "'Abasa — Verse 21",
+      "arabicText": "ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1295
+        ],
+        [
+          2,
+          1295,
+          2475
+        ],
+        [
+          3,
+          2475,
+          4000
+        ]
+      ],
+      "filename": "080020.mp3",
+      "path": "audio/albums/080-abasa/080020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080020.mp3",
+      "sizeBytes": 67000,
+      "durationSeconds": 4.153,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 80,
+      "ayah": 22,
+      "verseKey": "80:22",
+      "title": "'Abasa — Verse 22",
+      "arabicText": "ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2545
+        ],
+        [
+          3,
+          2545,
+          4340
+        ]
+      ],
+      "filename": "080021.mp3",
+      "path": "audio/albums/080-abasa/080021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080021.mp3",
+      "sizeBytes": 72434,
+      "durationSeconds": 4.493,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 80,
+      "ayah": 23,
+      "verseKey": "80:23",
+      "title": "'Abasa — Verse 23",
+      "arabicText": "ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          2015
+        ],
+        [
+          3,
+          2015,
+          4285
+        ],
+        [
+          4,
+          4285,
+          6380
+        ]
+      ],
+      "filename": "080022.mp3",
+      "path": "audio/albums/080-abasa/080022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080022.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 80,
+      "ayah": 24,
+      "verseKey": "80:24",
+      "title": "'Abasa — Verse 24",
+      "arabicText": "كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          2335
+        ],
+        [
+          3,
+          2335,
+          3095
+        ],
+        [
+          4,
+          3095,
+          5025
+        ],
+        [
+          5,
+          5025,
+          6360
+        ]
+      ],
+      "filename": "080023.mp3",
+      "path": "audio/albums/080-abasa/080023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080023.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 80,
+      "ayah": 25,
+      "verseKey": "80:25",
+      "title": "'Abasa — Verse 25",
+      "arabicText": "فَلْيَنظُرِ ٱلْإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ",
+      "segments": [
+        [
+          1,
+          0,
+          1915
+        ],
+        [
+          2,
+          1915,
+          3855
+        ],
+        [
+          3,
+          3855,
+          4435
+        ],
+        [
+          4,
+          4435,
+          6110
+        ]
+      ],
+      "filename": "080024.mp3",
+      "path": "audio/albums/080-abasa/080024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080024.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 80,
+      "ayah": 26,
+      "verseKey": "80:26",
+      "title": "'Abasa — Verse 26",
+      "arabicText": "أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2445
+        ],
+        [
+          3,
+          2445,
+          4765
+        ],
+        [
+          4,
+          4765,
+          5850
+        ]
+      ],
+      "filename": "080025.mp3",
+      "path": "audio/albums/080-abasa/080025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080025.mp3",
+      "sizeBytes": 102945,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 80,
+      "ayah": 27,
+      "verseKey": "80:27",
+      "title": "'Abasa — Verse 27",
+      "arabicText": "ثُمَّ شَقَقْنَا ٱلْأَرْضَ شَقًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          2055
+        ],
+        [
+          3,
+          2055,
+          2945
+        ],
+        [
+          4,
+          2945,
+          4270
+        ]
+      ],
+      "filename": "080026.mp3",
+      "path": "audio/albums/080-abasa/080026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080026.mp3",
+      "sizeBytes": 76613,
+      "durationSeconds": 4.754,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 80,
+      "ayah": 28,
+      "verseKey": "80:28",
+      "title": "'Abasa — Verse 28",
+      "arabicText": "فَأَنۢبَتْنَا فِيهَا حَبًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2265
+        ],
+        [
+          2,
+          2265,
+          3165
+        ],
+        [
+          3,
+          3165,
+          4220
+        ]
+      ],
+      "filename": "080027.mp3",
+      "path": "audio/albums/080-abasa/080027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080027.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 80,
+      "ayah": 29,
+      "verseKey": "80:29",
+      "title": "'Abasa — Verse 29",
+      "arabicText": "وَعِنَبًۭا وَقَضْبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          2720
+        ]
+      ],
+      "filename": "080028.mp3",
+      "path": "audio/albums/080-abasa/080028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080028.mp3",
+      "sizeBytes": 57387,
+      "durationSeconds": 3.553,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 80,
+      "ayah": 30,
+      "verseKey": "80:30",
+      "title": "'Abasa — Verse 30",
+      "arabicText": "وَزَيْتُونًۭا وَنَخْلًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          3730
+        ]
+      ],
+      "filename": "080029.mp3",
+      "path": "audio/albums/080-abasa/080029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080029.mp3",
+      "sizeBytes": 67836,
+      "durationSeconds": 4.206,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 80,
+      "ayah": 31,
+      "verseKey": "80:31",
+      "title": "'Abasa — Verse 31",
+      "arabicText": "وَحَدَآئِقَ غُلْبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2675
+        ],
+        [
+          2,
+          2675,
+          3610
+        ]
+      ],
+      "filename": "080030.mp3",
+      "path": "audio/albums/080-abasa/080030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080030.mp3",
+      "sizeBytes": 64492,
+      "durationSeconds": 3.997,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 80,
+      "ayah": 32,
+      "verseKey": "80:32",
+      "title": "'Abasa — Verse 32",
+      "arabicText": "وَفَٰكِهَةًۭ وَأَبًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          3010
+        ]
+      ],
+      "filename": "080031.mp3",
+      "path": "audio/albums/080-abasa/080031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080031.mp3",
+      "sizeBytes": 60731,
+      "durationSeconds": 3.762,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 80,
+      "ayah": 33,
+      "verseKey": "80:33",
+      "title": "'Abasa — Verse 33",
+      "arabicText": "مَّتَٰعًۭا لَّكُمْ وَلِأَنْعَٰمِكُمْ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1445
+        ],
+        [
+          3,
+          1445,
+          3750
+        ]
+      ],
+      "filename": "080032.mp3",
+      "path": "audio/albums/080-abasa/080032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080032.mp3",
+      "sizeBytes": 69090,
+      "durationSeconds": 4.284,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 80,
+      "ayah": 34,
+      "verseKey": "80:34",
+      "title": "'Abasa — Verse 34",
+      "arabicText": "فَإِذَا جَآءَتِ ٱلصَّآخَّةُ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          3174
+        ],
+        [
+          3,
+          3175,
+          7260
+        ]
+      ],
+      "filename": "080033.mp3",
+      "path": "audio/albums/080-abasa/080033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080033.mp3",
+      "sizeBytes": 121335,
+      "durationSeconds": 7.549,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 80,
+      "ayah": 35,
+      "verseKey": "80:35",
+      "title": "'Abasa — Verse 35",
+      "arabicText": "يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2345
+        ],
+        [
+          4,
+          2345,
+          2635
+        ],
+        [
+          5,
+          2635,
+          5220
+        ]
+      ],
+      "filename": "080034.mp3",
+      "path": "audio/albums/080-abasa/080034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080034.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 80,
+      "ayah": 36,
+      "verseKey": "80:36",
+      "title": "'Abasa — Verse 36",
+      "arabicText": "وَأُمِّهِۦ وَأَبِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          1955
+        ],
+        [
+          2,
+          1955,
+          4930
+        ]
+      ],
+      "filename": "080035.mp3",
+      "path": "audio/albums/080-abasa/080035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080035.mp3",
+      "sizeBytes": 89152,
+      "durationSeconds": 5.538,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 80,
+      "ayah": 37,
+      "verseKey": "80:37",
+      "title": "'Abasa — Verse 37",
+      "arabicText": "وَصَٰحِبَتِهِۦ وَبَنِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          1475
+        ],
+        [
+          2,
+          1475,
+          4010
+        ]
+      ],
+      "filename": "080036.mp3",
+      "path": "audio/albums/080-abasa/080036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080036.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 80,
+      "ayah": 38,
+      "verseKey": "80:38",
+      "title": "'Abasa — Verse 38",
+      "arabicText": "لِكُلِّ ٱمْرِئٍۢ مِّنْهُمْ يَوْمَئِذٍۢ شَأْنٌۭ يُغْنِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          1515
+        ],
+        [
+          3,
+          1515,
+          3715
+        ],
+        [
+          4,
+          3715,
+          4645
+        ],
+        [
+          4,
+          4645,
+          5715
+        ],
+        [
+          5,
+          5715,
+          6385
+        ],
+        [
+          6,
+          6385,
+          10400
+        ]
+      ],
+      "filename": "080037.mp3",
+      "path": "audio/albums/080-abasa/080037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080037.mp3",
+      "sizeBytes": 169818,
+      "durationSeconds": 10.58,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 80,
+      "ayah": 39,
+      "verseKey": "80:39",
+      "title": "'Abasa — Verse 39",
+      "arabicText": "وُجُوهٌۭ يَوْمَئِذٍۢ مُّسْفِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          3015
+        ],
+        [
+          3,
+          3015,
+          5420
+        ]
+      ],
+      "filename": "080038.mp3",
+      "path": "audio/albums/080-abasa/080038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080038.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 80,
+      "ayah": 40,
+      "verseKey": "80:40",
+      "title": "'Abasa — Verse 40",
+      "arabicText": "ضَاحِكَةٌۭ مُّسْتَبْشِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          3820
+        ]
+      ],
+      "filename": "080039.mp3",
+      "path": "audio/albums/080-abasa/080039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080039.mp3",
+      "sizeBytes": 64074,
+      "durationSeconds": 3.971,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 80,
+      "ayah": 41,
+      "verseKey": "80:41",
+      "title": "'Abasa — Verse 41",
+      "arabicText": "وَوُجُوهٌۭ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1175
+        ],
+        [
+          2,
+          1176,
+          3435
+        ],
+        [
+          3,
+          3435,
+          4615
+        ],
+        [
+          4,
+          4615,
+          5820
+        ]
+      ],
+      "filename": "080040.mp3",
+      "path": "audio/albums/080-abasa/080040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080040.mp3",
+      "sizeBytes": 95839,
+      "durationSeconds": 5.956,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 80,
+      "ayah": 42,
+      "verseKey": "80:42",
+      "title": "'Abasa — Verse 42",
+      "arabicText": "تَرْهَقُهَا قَتَرَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2510
+        ]
+      ],
+      "filename": "080041.mp3",
+      "path": "audio/albums/080-abasa/080041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080041.mp3",
+      "sizeBytes": 42758,
+      "durationSeconds": 2.638,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 80,
+      "ayah": 43,
+      "verseKey": "80:43",
+      "title": "'Abasa — Verse 43",
+      "arabicText": "أُو۟لَٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          2605
+        ],
+        [
+          2,
+          2605,
+          3035
+        ],
+        [
+          3,
+          3035,
+          4225
+        ],
+        [
+          4,
+          4225,
+          6730
+        ]
+      ],
+      "filename": "080042.mp3",
+      "path": "audio/albums/080-abasa/080042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/080042.mp3",
+      "sizeBytes": 112976,
+      "durationSeconds": 7.027,
+      "durationFormatted": "0:07"
+    }
+  ]
+}

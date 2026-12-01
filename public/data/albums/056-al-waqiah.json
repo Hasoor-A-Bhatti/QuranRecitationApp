@@ -1,0 +1,3489 @@
+{
+  "id": "056",
+  "number": 56,
+  "slug": "056-al-waqiah",
+  "name": "Al-Waqi'ah",
+  "arabicName": "الواقعة",
+  "englishTitle": "The Inevitable",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 97,
+  "totalDurationSeconds": 736.656,
+  "totalDurationFormatted": "12:17",
+  "totalSizeBytes": 11891726,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 56,
+      "ayah": 1,
+      "verseKey": "56:1",
+      "title": "Al-Waqi'ah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          622
+        ],
+        [
+          2,
+          622,
+          1511
+        ],
+        [
+          3,
+          1511,
+          2683
+        ],
+        [
+          4,
+          2683,
+          6263
+        ]
+      ],
+      "filename": "056000.mp3",
+      "path": "audio/albums/056-al-waqiah/056000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056000.mp3",
+      "sizeBytes": 157488,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 56,
+      "ayah": 2,
+      "verseKey": "56:2",
+      "title": "Al-Waqi'ah — Verse 2",
+      "arabicText": "إِذَا وَقَعَتِ ٱلْوَاقِعَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          670
+        ],
+        [
+          2,
+          670,
+          1660
+        ],
+        [
+          3,
+          1660,
+          3485
+        ]
+      ],
+      "filename": "056001.mp3",
+      "path": "audio/albums/056-al-waqiah/056001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056001.mp3",
+      "sizeBytes": 57387,
+      "durationSeconds": 3.553,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 56,
+      "ayah": 3,
+      "verseKey": "56:3",
+      "title": "Al-Waqi'ah — Verse 3",
+      "arabicText": "لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          2275
+        ],
+        [
+          3,
+          2275,
+          3960
+        ]
+      ],
+      "filename": "056002.mp3",
+      "path": "audio/albums/056-al-waqiah/056002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056002.mp3",
+      "sizeBytes": 66582,
+      "durationSeconds": 4.127,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 56,
+      "ayah": 4,
+      "verseKey": "56:4",
+      "title": "Al-Waqi'ah — Verse 4",
+      "arabicText": "خَافِضَةٌۭ رَّافِعَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          3050
+        ]
+      ],
+      "filename": "056003.mp3",
+      "path": "audio/albums/056-al-waqiah/056003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056003.mp3",
+      "sizeBytes": 52371,
+      "durationSeconds": 3.239,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 56,
+      "ayah": 5,
+      "verseKey": "56:5",
+      "title": "Al-Waqi'ah — Verse 5",
+      "arabicText": "إِذَا رُجَّتِ ٱلْأَرْضُ رَجًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          1525
+        ],
+        [
+          3,
+          1525,
+          2425
+        ],
+        [
+          4,
+          2425,
+          3480
+        ]
+      ],
+      "filename": "056004.mp3",
+      "path": "audio/albums/056-al-waqiah/056004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056004.mp3",
+      "sizeBytes": 66582,
+      "durationSeconds": 4.127,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 56,
+      "ayah": 6,
+      "verseKey": "56:6",
+      "title": "Al-Waqi'ah — Verse 6",
+      "arabicText": "وَبُسَّتِ ٱلْجِبَالُ بَسًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1785
+        ],
+        [
+          3,
+          1785,
+          2970
+        ]
+      ],
+      "filename": "056005.mp3",
+      "path": "audio/albums/056-al-waqiah/056005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056005.mp3",
+      "sizeBytes": 64492,
+      "durationSeconds": 3.997,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 56,
+      "ayah": 7,
+      "verseKey": "56:7",
+      "title": "Al-Waqi'ah — Verse 7",
+      "arabicText": "فَكَانَتْ هَبَآءًۭ مُّنۢبَثًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          3005
+        ],
+        [
+          3,
+          3005,
+          6360
+        ]
+      ],
+      "filename": "056006.mp3",
+      "path": "audio/albums/056-al-waqiah/056006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056006.mp3",
+      "sizeBytes": 118409,
+      "durationSeconds": 7.367,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 56,
+      "ayah": 8,
+      "verseKey": "56:8",
+      "title": "Al-Waqi'ah — Verse 8",
+      "arabicText": "وَكُنتُمْ أَزْوَٰجًۭا ثَلَٰثَةًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1435
+        ],
+        [
+          2,
+          1435,
+          3645
+        ],
+        [
+          3,
+          3645,
+          5350
+        ]
+      ],
+      "filename": "056007.mp3",
+      "path": "audio/albums/056-al-waqiah/056007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056007.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 56,
+      "ayah": 9,
+      "verseKey": "56:9",
+      "title": "Al-Waqi'ah — Verse 9",
+      "arabicText": "فَأَصْحَٰبُ ٱلْمَيْمَنَةِ مَآ أَصْحَٰبُ ٱلْمَيْمَنَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2655
+        ],
+        [
+          3,
+          2655,
+          4285
+        ],
+        [
+          4,
+          4285,
+          5425
+        ],
+        [
+          5,
+          5425,
+          7440
+        ]
+      ],
+      "filename": "056008.mp3",
+      "path": "audio/albums/056-al-waqiah/056008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056008.mp3",
+      "sizeBytes": 122589,
+      "durationSeconds": 7.628,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 56,
+      "ayah": 10,
+      "verseKey": "56:10",
+      "title": "Al-Waqi'ah — Verse 10",
+      "arabicText": "وَأَصْحَٰبُ ٱلْمَشْـَٔمَةِ مَآ أَصْحَٰبُ ٱلْمَشْـَٔمَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2785
+        ],
+        [
+          3,
+          2785,
+          4755
+        ],
+        [
+          4,
+          4755,
+          5895
+        ],
+        [
+          5,
+          5895,
+          7500
+        ]
+      ],
+      "filename": "056009.mp3",
+      "path": "audio/albums/056-al-waqiah/056009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056009.mp3",
+      "sizeBytes": 128022,
+      "durationSeconds": 7.967,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 56,
+      "ayah": 11,
+      "verseKey": "56:11",
+      "title": "Al-Waqi'ah — Verse 11",
+      "arabicText": "وَٱلسَّٰبِقُونَ ٱلسَّٰبِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1435
+        ],
+        [
+          2,
+          1435,
+          5540
+        ]
+      ],
+      "filename": "056010.mp3",
+      "path": "audio/albums/056-al-waqiah/056010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056010.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 56,
+      "ayah": 12,
+      "verseKey": "56:12",
+      "title": "Al-Waqi'ah — Verse 12",
+      "arabicText": "أُو۟لَٰٓئِكَ ٱلْمُقَرَّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2475
+        ],
+        [
+          2,
+          2475,
+          6600
+        ]
+      ],
+      "filename": "056011.mp3",
+      "path": "audio/albums/056-al-waqiah/056011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056011.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 56,
+      "ayah": 13,
+      "verseKey": "56:13",
+      "title": "Al-Waqi'ah — Verse 13",
+      "arabicText": "فِى جَنَّٰتِ ٱلنَّعِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          2445
+        ],
+        [
+          3,
+          2445,
+          6620
+        ]
+      ],
+      "filename": "056012.mp3",
+      "path": "audio/albums/056-al-waqiah/056012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056012.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 56,
+      "ayah": 14,
+      "verseKey": "56:14",
+      "title": "Al-Waqi'ah — Verse 14",
+      "arabicText": "ثُلَّةٌۭ مِّنَ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2495
+        ],
+        [
+          3,
+          2495,
+          6140
+        ]
+      ],
+      "filename": "056013.mp3",
+      "path": "audio/albums/056-al-waqiah/056013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056013.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 56,
+      "ayah": 15,
+      "verseKey": "56:15",
+      "title": "Al-Waqi'ah — Verse 15",
+      "arabicText": "وَقَلِيلٌۭ مِّنَ ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          2695
+        ],
+        [
+          3,
+          2695,
+          6650
+        ]
+      ],
+      "filename": "056014.mp3",
+      "path": "audio/albums/056-al-waqiah/056014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056014.mp3",
+      "sizeBytes": 108796,
+      "durationSeconds": 6.766,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 56,
+      "ayah": 16,
+      "verseKey": "56:16",
+      "title": "Al-Waqi'ah — Verse 16",
+      "arabicText": "عَلَىٰ سُرُرٍۢ مَّوْضُونَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1305
+        ],
+        [
+          3,
+          1305,
+          4150
+        ]
+      ],
+      "filename": "056015.mp3",
+      "path": "audio/albums/056-al-waqiah/056015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056015.mp3",
+      "sizeBytes": 69090,
+      "durationSeconds": 4.284,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 56,
+      "ayah": 17,
+      "verseKey": "56:17",
+      "title": "Al-Waqi'ah — Verse 17",
+      "arabicText": "مُّتَّكِـِٔينَ عَلَيْهَا مُتَقَٰبِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          2765
+        ],
+        [
+          3,
+          2765,
+          6880
+        ]
+      ],
+      "filename": "056016.mp3",
+      "path": "audio/albums/056-al-waqiah/056016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056016.mp3",
+      "sizeBytes": 112558,
+      "durationSeconds": 7.001,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 56,
+      "ayah": 18,
+      "verseKey": "56:18",
+      "title": "Al-Waqi'ah — Verse 18",
+      "arabicText": "يَطُوفُ عَلَيْهِمْ وِلْدَٰنٌۭ مُّخَلَّدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          2155
+        ],
+        [
+          3,
+          2155,
+          3635
+        ],
+        [
+          4,
+          3635,
+          7920
+        ]
+      ],
+      "filename": "056017.mp3",
+      "path": "audio/albums/056-al-waqiah/056017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056017.mp3",
+      "sizeBytes": 130112,
+      "durationSeconds": 8.098,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 56,
+      "ayah": 19,
+      "verseKey": "56:19",
+      "title": "Al-Waqi'ah — Verse 19",
+      "arabicText": "بِأَكْوَابٍۢ وَأَبَارِيقَ وَكَأْسٍۢ مِّن مَّعِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2295
+        ],
+        [
+          2,
+          2295,
+          3975
+        ],
+        [
+          3,
+          3975,
+          5185
+        ],
+        [
+          4,
+          5185,
+          6205
+        ],
+        [
+          5,
+          6205,
+          10120
+        ]
+      ],
+      "filename": "056018.mp3",
+      "path": "audio/albums/056-al-waqiah/056018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056018.mp3",
+      "sizeBytes": 166056,
+      "durationSeconds": 10.344,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 56,
+      "ayah": 20,
+      "verseKey": "56:20",
+      "title": "Al-Waqi'ah — Verse 20",
+      "arabicText": "لَّا يُصَدَّعُونَ عَنْهَا وَلَا يُنزِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          2035
+        ],
+        [
+          3,
+          2035,
+          2925
+        ],
+        [
+          4,
+          2925,
+          3635
+        ],
+        [
+          5,
+          3635,
+          8110
+        ]
+      ],
+      "filename": "056019.mp3",
+      "path": "audio/albums/056-al-waqiah/056019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056019.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 56,
+      "ayah": 21,
+      "verseKey": "56:21",
+      "title": "Al-Waqi'ah — Verse 21",
+      "arabicText": "وَفَٰكِهَةٍۢ مِّمَّا يَتَخَيَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          3905
+        ],
+        [
+          3,
+          3905,
+          8160
+        ]
+      ],
+      "filename": "056020.mp3",
+      "path": "audio/albums/056-al-waqiah/056020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056020.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 56,
+      "ayah": 22,
+      "verseKey": "56:22",
+      "title": "Al-Waqi'ah — Verse 22",
+      "arabicText": "وَلَحْمِ طَيْرٍۢ مِّمَّا يَشْتَهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1525
+        ],
+        [
+          3,
+          1525,
+          4655
+        ],
+        [
+          4,
+          4655,
+          8350
+        ]
+      ],
+      "filename": "056021.mp3",
+      "path": "audio/albums/056-al-waqiah/056021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056021.mp3",
+      "sizeBytes": 136381,
+      "durationSeconds": 8.49,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 56,
+      "ayah": 23,
+      "verseKey": "56:23",
+      "title": "Al-Waqi'ah — Verse 23",
+      "arabicText": "وَحُورٌ عِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          4160
+        ]
+      ],
+      "filename": "056022.mp3",
+      "path": "audio/albums/056-al-waqiah/056022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056022.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 56,
+      "ayah": 24,
+      "verseKey": "56:24",
+      "title": "Al-Waqi'ah — Verse 24",
+      "arabicText": "كَأَمْثَٰلِ ٱللُّؤْلُؤِ ٱلْمَكْنُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2385
+        ],
+        [
+          3,
+          2385,
+          5950
+        ]
+      ],
+      "filename": "056023.mp3",
+      "path": "audio/albums/056-al-waqiah/056023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056023.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 56,
+      "ayah": 25,
+      "verseKey": "56:25",
+      "title": "Al-Waqi'ah — Verse 25",
+      "arabicText": "جَزَآءًۢ بِمَا كَانُوا۟ يَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          3504
+        ],
+        [
+          2,
+          3505,
+          3955
+        ],
+        [
+          3,
+          3955,
+          5285
+        ],
+        [
+          4,
+          5285,
+          8760
+        ]
+      ],
+      "filename": "056024.mp3",
+      "path": "audio/albums/056-al-waqiah/056024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056024.mp3",
+      "sizeBytes": 144322,
+      "durationSeconds": 8.986,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 56,
+      "ayah": 26,
+      "verseKey": "56:26",
+      "title": "Al-Waqi'ah — Verse 26",
+      "arabicText": "لَا يَسْمَعُونَ فِيهَا لَغْوًۭا وَلَا تَأْثِيمًا",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1805
+        ],
+        [
+          3,
+          1805,
+          2815
+        ],
+        [
+          4,
+          2815,
+          3615
+        ],
+        [
+          5,
+          3615,
+          5145
+        ],
+        [
+          6,
+          5145,
+          6780
+        ]
+      ],
+      "filename": "056025.mp3",
+      "path": "audio/albums/056-al-waqiah/056025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056025.mp3",
+      "sizeBytes": 120081,
+      "durationSeconds": 7.471,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 56,
+      "ayah": 27,
+      "verseKey": "56:27",
+      "title": "Al-Waqi'ah — Verse 27",
+      "arabicText": "إِلَّا قِيلًۭا سَلَٰمًۭا سَلَٰمًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          315
+        ],
+        [
+          2,
+          315,
+          1885
+        ],
+        [
+          3,
+          1885,
+          3395
+        ],
+        [
+          4,
+          3395,
+          5810
+        ]
+      ],
+      "filename": "056026.mp3",
+      "path": "audio/albums/056-al-waqiah/056026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056026.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 56,
+      "ayah": 28,
+      "verseKey": "56:28",
+      "title": "Al-Waqi'ah — Verse 28",
+      "arabicText": "وَأَصْحَٰبُ ٱلْيَمِينِ مَآ أَصْحَٰبُ ٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2605
+        ],
+        [
+          3,
+          2605,
+          4475
+        ],
+        [
+          4,
+          4475,
+          5645
+        ],
+        [
+          5,
+          5645,
+          8920
+        ]
+      ],
+      "filename": "056027.mp3",
+      "path": "audio/albums/056-al-waqiah/056027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056027.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 56,
+      "ayah": 29,
+      "verseKey": "56:29",
+      "title": "Al-Waqi'ah — Verse 29",
+      "arabicText": "فِى سِدْرٍۢ مَّخْضُودٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1105
+        ],
+        [
+          3,
+          1105,
+          5330
+        ]
+      ],
+      "filename": "056028.mp3",
+      "path": "audio/albums/056-al-waqiah/056028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056028.mp3",
+      "sizeBytes": 87898,
+      "durationSeconds": 5.46,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 56,
+      "ayah": 30,
+      "verseKey": "56:30",
+      "title": "Al-Waqi'ah — Verse 30",
+      "arabicText": "وَطَلْحٍۢ مَّنضُودٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          5590
+        ]
+      ],
+      "filename": "056029.mp3",
+      "path": "audio/albums/056-al-waqiah/056029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056029.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 56,
+      "ayah": 31,
+      "verseKey": "56:31",
+      "title": "Al-Waqi'ah — Verse 31",
+      "arabicText": "وَظِلٍّۢ مَّمْدُودٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          5280
+        ]
+      ],
+      "filename": "056030.mp3",
+      "path": "audio/albums/056-al-waqiah/056030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056030.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 56,
+      "ayah": 32,
+      "verseKey": "56:32",
+      "title": "Al-Waqi'ah — Verse 32",
+      "arabicText": "وَمَآءٍۢ مَّسْكُوبٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2425
+        ],
+        [
+          2,
+          2425,
+          6670
+        ]
+      ],
+      "filename": "056031.mp3",
+      "path": "audio/albums/056-al-waqiah/056031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056031.mp3",
+      "sizeBytes": 109632,
+      "durationSeconds": 6.818,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 56,
+      "ayah": 33,
+      "verseKey": "56:33",
+      "title": "Al-Waqi'ah — Verse 33",
+      "arabicText": "وَفَٰكِهَةٍۢ كَثِيرَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2485
+        ],
+        [
+          2,
+          2485,
+          4070
+        ]
+      ],
+      "filename": "056032.mp3",
+      "path": "audio/albums/056-al-waqiah/056032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056032.mp3",
+      "sizeBytes": 67418,
+      "durationSeconds": 4.18,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 56,
+      "ayah": 34,
+      "verseKey": "56:34",
+      "title": "Al-Waqi'ah — Verse 34",
+      "arabicText": "لَّا مَقْطُوعَةٍۢ وَلَا مَمْنُوعَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          2845
+        ],
+        [
+          3,
+          2845,
+          3495
+        ],
+        [
+          4,
+          3495,
+          5120
+        ]
+      ],
+      "filename": "056033.mp3",
+      "path": "audio/albums/056-al-waqiah/056033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056033.mp3",
+      "sizeBytes": 84136,
+      "durationSeconds": 5.224,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 56,
+      "ayah": 35,
+      "verseKey": "56:35",
+      "title": "Al-Waqi'ah — Verse 35",
+      "arabicText": "وَفُرُشٍۢ مَّرْفُوعَةٍ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          3470
+        ]
+      ],
+      "filename": "056034.mp3",
+      "path": "audio/albums/056-al-waqiah/056034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056034.mp3",
+      "sizeBytes": 57805,
+      "durationSeconds": 3.579,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 56,
+      "ayah": 36,
+      "verseKey": "56:36",
+      "title": "Al-Waqi'ah — Verse 36",
+      "arabicText": "إِنَّآ أَنشَأْنَٰهُنَّ إِنشَآءًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2745
+        ],
+        [
+          2,
+          2745,
+          6305
+        ],
+        [
+          3,
+          6305,
+          11060
+        ]
+      ],
+      "filename": "056035.mp3",
+      "path": "audio/albums/056-al-waqiah/056035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056035.mp3",
+      "sizeBytes": 179431,
+      "durationSeconds": 11.18,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 56,
+      "ayah": 37,
+      "verseKey": "56:37",
+      "title": "Al-Waqi'ah — Verse 37",
+      "arabicText": "فَجَعَلْنَٰهُنَّ أَبْكَارًا",
+      "segments": [
+        [
+          1,
+          0,
+          2635
+        ],
+        [
+          2,
+          2635,
+          4810
+        ]
+      ],
+      "filename": "056036.mp3",
+      "path": "audio/albums/056-al-waqiah/056036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056036.mp3",
+      "sizeBytes": 79539,
+      "durationSeconds": 4.937,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 56,
+      "ayah": 38,
+      "verseKey": "56:38",
+      "title": "Al-Waqi'ah — Verse 38",
+      "arabicText": "عُرُبًا أَتْرَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2860
+        ]
+      ],
+      "filename": "056037.mp3",
+      "path": "audio/albums/056-al-waqiah/056037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056037.mp3",
+      "sizeBytes": 48192,
+      "durationSeconds": 2.978,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 56,
+      "ayah": 39,
+      "verseKey": "56:39",
+      "title": "Al-Waqi'ah — Verse 39",
+      "arabicText": "لِّأَصْحَٰبِ ٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          4460
+        ]
+      ],
+      "filename": "056038.mp3",
+      "path": "audio/albums/056-al-waqiah/056038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056038.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 56,
+      "ayah": 40,
+      "verseKey": "56:40",
+      "title": "Al-Waqi'ah — Verse 40",
+      "arabicText": "ثُلَّةٌۭ مِّنَ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          2005
+        ],
+        [
+          3,
+          2005,
+          5790
+        ]
+      ],
+      "filename": "056039.mp3",
+      "path": "audio/albums/056-al-waqiah/056039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056039.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 56,
+      "ayah": 41,
+      "verseKey": "56:41",
+      "title": "Al-Waqi'ah — Verse 41",
+      "arabicText": "وَثُلَّةٌۭ مِّنَ ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1565
+        ],
+        [
+          2,
+          1565,
+          2345
+        ],
+        [
+          3,
+          2345,
+          6260
+        ]
+      ],
+      "filename": "056040.mp3",
+      "path": "audio/albums/056-al-waqiah/056040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056040.mp3",
+      "sizeBytes": 102945,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 56,
+      "ayah": 42,
+      "verseKey": "56:42",
+      "title": "Al-Waqi'ah — Verse 42",
+      "arabicText": "وَأَصْحَٰبُ ٱلشِّمَالِ مَآ أَصْحَٰبُ ٱلشِّمَالِ",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          2395
+        ],
+        [
+          3,
+          2395,
+          4435
+        ],
+        [
+          4,
+          4435,
+          5515
+        ],
+        [
+          5,
+          5515,
+          8260
+        ]
+      ],
+      "filename": "056041.mp3",
+      "path": "audio/albums/056-al-waqiah/056041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056041.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 56,
+      "ayah": 43,
+      "verseKey": "56:43",
+      "title": "Al-Waqi'ah — Verse 43",
+      "arabicText": "فِى سَمُومٍۢ وَحَمِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1685
+        ],
+        [
+          3,
+          1685,
+          5530
+        ]
+      ],
+      "filename": "056042.mp3",
+      "path": "audio/albums/056-al-waqiah/056042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056042.mp3",
+      "sizeBytes": 97511,
+      "durationSeconds": 6.06,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 56,
+      "ayah": 44,
+      "verseKey": "56:44",
+      "title": "Al-Waqi'ah — Verse 44",
+      "arabicText": "وَظِلٍّۢ مِّن يَحْمُومٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2945
+        ],
+        [
+          3,
+          2945,
+          5930
+        ]
+      ],
+      "filename": "056043.mp3",
+      "path": "audio/albums/056-al-waqiah/056043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056043.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 56,
+      "ayah": 45,
+      "verseKey": "56:45",
+      "title": "Al-Waqi'ah — Verse 45",
+      "arabicText": "لَّا بَارِدٍۢ وَلَا كَرِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          435
+        ],
+        [
+          2,
+          435,
+          2395
+        ],
+        [
+          3,
+          2395,
+          2995
+        ],
+        [
+          4,
+          2995,
+          6230
+        ]
+      ],
+      "filename": "056044.mp3",
+      "path": "audio/albums/056-al-waqiah/056044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056044.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 56,
+      "ayah": 46,
+      "verseKey": "56:46",
+      "title": "Al-Waqi'ah — Verse 46",
+      "arabicText": "إِنَّهُمْ كَانُوا۟ قَبْلَ ذَٰلِكَ مُتْرَفِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1855
+        ],
+        [
+          2,
+          1855,
+          2795
+        ],
+        [
+          3,
+          2795,
+          3625
+        ],
+        [
+          4,
+          3625,
+          4525
+        ],
+        [
+          5,
+          4525,
+          7980
+        ]
+      ],
+      "filename": "056045.mp3",
+      "path": "audio/albums/056-al-waqiah/056045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056045.mp3",
+      "sizeBytes": 131366,
+      "durationSeconds": 8.176,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 56,
+      "ayah": 47,
+      "verseKey": "56:47",
+      "title": "Al-Waqi'ah — Verse 47",
+      "arabicText": "وَكَانُوا۟ يُصِرُّونَ عَلَى ٱلْحِنثِ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          2415
+        ],
+        [
+          3,
+          2415,
+          2965
+        ],
+        [
+          4,
+          2965,
+          4735
+        ],
+        [
+          5,
+          4735,
+          7910
+        ]
+      ],
+      "filename": "056046.mp3",
+      "path": "audio/albums/056-al-waqiah/056046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056046.mp3",
+      "sizeBytes": 130530,
+      "durationSeconds": 8.124,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 56,
+      "ayah": 48,
+      "verseKey": "56:48",
+      "title": "Al-Waqi'ah — Verse 48",
+      "arabicText": "وَكَانُوا۟ يَقُولُونَ أَئِذَا مِتْنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَبْعُوثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2425
+        ],
+        [
+          3,
+          2425,
+          3405
+        ],
+        [
+          4,
+          3405,
+          4325
+        ],
+        [
+          5,
+          4325,
+          6015
+        ],
+        [
+          6,
+          6015,
+          7575
+        ],
+        [
+          7,
+          7575,
+          9265
+        ],
+        [
+          8,
+          9265,
+          11275
+        ],
+        [
+          9,
+          11275,
+          15020
+        ]
+      ],
+      "filename": "056047.mp3",
+      "path": "audio/albums/056-al-waqiah/056047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056047.mp3",
+      "sizeBytes": 244215,
+      "durationSeconds": 15.229,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 56,
+      "ayah": 49,
+      "verseKey": "56:49",
+      "title": "Al-Waqi'ah — Verse 49",
+      "arabicText": "أَوَءَابَآؤُنَا ٱلْأَوَّلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          3155
+        ],
+        [
+          2,
+          3155,
+          6690
+        ]
+      ],
+      "filename": "056048.mp3",
+      "path": "audio/albums/056-al-waqiah/056048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056048.mp3",
+      "sizeBytes": 110468,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 56,
+      "ayah": 50,
+      "verseKey": "56:50",
+      "title": "Al-Waqi'ah — Verse 50",
+      "arabicText": "قُلْ إِنَّ ٱلْأَوَّلِينَ وَٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          315
+        ],
+        [
+          2,
+          315,
+          1625
+        ],
+        [
+          3,
+          1625,
+          3335
+        ],
+        [
+          4,
+          3335,
+          7370
+        ]
+      ],
+      "filename": "056049.mp3",
+      "path": "audio/albums/056-al-waqiah/056049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056049.mp3",
+      "sizeBytes": 120917,
+      "durationSeconds": 7.523,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 56,
+      "ayah": 51,
+      "verseKey": "56:51",
+      "title": "Al-Waqi'ah — Verse 51",
+      "arabicText": "لَمَجْمُوعُونَ إِلَىٰ مِيقَٰتِ يَوْمٍۢ مَّعْلُومٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1725
+        ],
+        [
+          2,
+          1725,
+          2505
+        ],
+        [
+          3,
+          2505,
+          3795
+        ],
+        [
+          4,
+          3795,
+          4455
+        ],
+        [
+          5,
+          4455,
+          8950
+        ]
+      ],
+      "filename": "056050.mp3",
+      "path": "audio/albums/056-al-waqiah/056050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056050.mp3",
+      "sizeBytes": 148502,
+      "durationSeconds": 9.247,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 56,
+      "ayah": 52,
+      "verseKey": "56:52",
+      "title": "Al-Waqi'ah — Verse 52",
+      "arabicText": "ثُمَّ إِنَّكُمْ أَيُّهَا ٱلضَّآلُّونَ ٱلْمُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1295
+        ],
+        [
+          2,
+          1295,
+          3215
+        ],
+        [
+          3,
+          3215,
+          4185
+        ],
+        [
+          4,
+          4185,
+          8595
+        ],
+        [
+          5,
+          8595,
+          12410
+        ]
+      ],
+      "filename": "056051.mp3",
+      "path": "audio/albums/056-al-waqiah/056051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056051.mp3",
+      "sizeBytes": 203673,
+      "durationSeconds": 12.696,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 56,
+      "ayah": 53,
+      "verseKey": "56:53",
+      "title": "Al-Waqi'ah — Verse 53",
+      "arabicText": "لَءَاكِلُونَ مِن شَجَرٍۢ مِّن زَقُّومٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1505
+        ],
+        [
+          2,
+          1505,
+          1965
+        ],
+        [
+          3,
+          1965,
+          3775
+        ],
+        [
+          4,
+          3775,
+          6375
+        ],
+        [
+          5,
+          6375,
+          9560
+        ]
+      ],
+      "filename": "056052.mp3",
+      "path": "audio/albums/056-al-waqiah/056052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056052.mp3",
+      "sizeBytes": 157697,
+      "durationSeconds": 9.822,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 56,
+      "ayah": 54,
+      "verseKey": "56:54",
+      "title": "Al-Waqi'ah — Verse 54",
+      "arabicText": "فَمَالِـُٔونَ مِنْهَا ٱلْبُطُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1445
+        ],
+        [
+          2,
+          1445,
+          2105
+        ],
+        [
+          3,
+          2105,
+          5480
+        ]
+      ],
+      "filename": "056053.mp3",
+      "path": "audio/albums/056-al-waqiah/056053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056053.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 56,
+      "ayah": 55,
+      "verseKey": "56:55",
+      "title": "Al-Waqi'ah — Verse 55",
+      "arabicText": "فَشَٰرِبُونَ عَلَيْهِ مِنَ ٱلْحَمِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1485
+        ],
+        [
+          2,
+          1485,
+          2475
+        ],
+        [
+          3,
+          2475,
+          2855
+        ],
+        [
+          4,
+          2855,
+          6570
+        ]
+      ],
+      "filename": "056054.mp3",
+      "path": "audio/albums/056-al-waqiah/056054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056054.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 56,
+      "ayah": 56,
+      "verseKey": "56:56",
+      "title": "Al-Waqi'ah — Verse 56",
+      "arabicText": "فَشَٰرِبُونَ شُرْبَ ٱلْهِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1375
+        ],
+        [
+          2,
+          1375,
+          2045
+        ],
+        [
+          3,
+          2045,
+          5630
+        ]
+      ],
+      "filename": "056055.mp3",
+      "path": "audio/albums/056-al-waqiah/056055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056055.mp3",
+      "sizeBytes": 92914,
+      "durationSeconds": 5.773,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 56,
+      "ayah": 57,
+      "verseKey": "56:57",
+      "title": "Al-Waqi'ah — Verse 57",
+      "arabicText": "هَٰذَا نُزُلُهُمْ يَوْمَ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          925
+        ],
+        [
+          2,
+          925,
+          2095
+        ],
+        [
+          3,
+          2095,
+          2645
+        ],
+        [
+          4,
+          2645,
+          5970
+        ]
+      ],
+      "filename": "056056.mp3",
+      "path": "audio/albums/056-al-waqiah/056056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056056.mp3",
+      "sizeBytes": 98765,
+      "durationSeconds": 6.139,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 56,
+      "ayah": 58,
+      "verseKey": "56:58",
+      "title": "Al-Waqi'ah — Verse 58",
+      "arabicText": "نَحْنُ خَلَقْنَٰكُمْ فَلَوْلَا تُصَدِّقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          2205
+        ],
+        [
+          3,
+          2205,
+          3335
+        ],
+        [
+          4,
+          3335,
+          7210
+        ]
+      ],
+      "filename": "056057.mp3",
+      "path": "audio/albums/056-al-waqiah/056057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056057.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 56,
+      "ayah": 59,
+      "verseKey": "56:59",
+      "title": "Al-Waqi'ah — Verse 59",
+      "arabicText": "أَفَرَءَيْتُم مَّا تُمْنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1355
+        ],
+        [
+          2,
+          1355,
+          3085
+        ],
+        [
+          3,
+          3085,
+          6350
+        ]
+      ],
+      "filename": "056058.mp3",
+      "path": "audio/albums/056-al-waqiah/056058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056058.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 56,
+      "ayah": 60,
+      "verseKey": "56:60",
+      "title": "Al-Waqi'ah — Verse 60",
+      "arabicText": "ءَأَنتُمْ تَخْلُقُونَهُۥٓ أَمْ نَحْنُ ٱلْخَٰلِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1725
+        ],
+        [
+          2,
+          1725,
+          4885
+        ],
+        [
+          3,
+          4885,
+          5415
+        ],
+        [
+          4,
+          5415,
+          6015
+        ],
+        [
+          5,
+          6015,
+          9740
+        ]
+      ],
+      "filename": "056059.mp3",
+      "path": "audio/albums/056-al-waqiah/056059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056059.mp3",
+      "sizeBytes": 158951,
+      "durationSeconds": 9.9,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 56,
+      "ayah": 61,
+      "verseKey": "56:61",
+      "title": "Al-Waqi'ah — Verse 61",
+      "arabicText": "نَحْنُ قَدَّرْنَا بَيْنَكُمُ ٱلْمَوْتَ وَمَا نَحْنُ بِمَسْبُوقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          2025
+        ],
+        [
+          3,
+          2025,
+          3125
+        ],
+        [
+          4,
+          3125,
+          4105
+        ],
+        [
+          5,
+          4105,
+          4785
+        ],
+        [
+          6,
+          4785,
+          5475
+        ],
+        [
+          7,
+          5475,
+          9400
+        ]
+      ],
+      "filename": "056060.mp3",
+      "path": "audio/albums/056-al-waqiah/056060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056060.mp3",
+      "sizeBytes": 152682,
+      "durationSeconds": 9.509,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 56,
+      "ayah": 62,
+      "verseKey": "56:62",
+      "title": "Al-Waqi'ah — Verse 62",
+      "arabicText": "عَلَىٰٓ أَن نُّبَدِّلَ أَمْثَٰلَكُمْ وَنُنشِئَكُمْ فِى مَا لَا تَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2345
+        ],
+        [
+          2,
+          2345,
+          2625
+        ],
+        [
+          3,
+          2625,
+          4605
+        ],
+        [
+          4,
+          4605,
+          6185
+        ],
+        [
+          5,
+          6185,
+          8445
+        ],
+        [
+          6,
+          8445,
+          8875
+        ],
+        [
+          7,
+          8875,
+          9365
+        ],
+        [
+          8,
+          9365,
+          9765
+        ],
+        [
+          9,
+          9765,
+          13130
+        ]
+      ],
+      "filename": "056061.mp3",
+      "path": "audio/albums/056-al-waqiah/056061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056061.mp3",
+      "sizeBytes": 213286,
+      "durationSeconds": 13.296,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 56,
+      "ayah": 63,
+      "verseKey": "56:63",
+      "title": "Al-Waqi'ah — Verse 63",
+      "arabicText": "وَلَقَدْ عَلِمْتُمُ ٱلنَّشْأَةَ ٱلْأُولَىٰ فَلَوْلَا تَذَكَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          1885
+        ],
+        [
+          3,
+          1885,
+          3645
+        ],
+        [
+          4,
+          3645,
+          4755
+        ],
+        [
+          5,
+          4755,
+          5855
+        ],
+        [
+          6,
+          5855,
+          9480
+        ]
+      ],
+      "filename": "056062.mp3",
+      "path": "audio/albums/056-al-waqiah/056062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056062.mp3",
+      "sizeBytes": 154771,
+      "durationSeconds": 9.639,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 56,
+      "ayah": 64,
+      "verseKey": "56:64",
+      "title": "Al-Waqi'ah — Verse 64",
+      "arabicText": "أَفَرَءَيْتُم مَّا تَحْرُثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2755
+        ],
+        [
+          3,
+          2755,
+          6790
+        ]
+      ],
+      "filename": "056063.mp3",
+      "path": "audio/albums/056-al-waqiah/056063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056063.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 56,
+      "ayah": 65,
+      "verseKey": "56:65",
+      "title": "Al-Waqi'ah — Verse 65",
+      "arabicText": "ءَأَنتُمْ تَزْرَعُونَهُۥٓ أَمْ نَحْنُ ٱلزَّٰرِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1845
+        ],
+        [
+          2,
+          1845,
+          4885
+        ],
+        [
+          3,
+          4885,
+          5375
+        ],
+        [
+          4,
+          5375,
+          5985
+        ],
+        [
+          5,
+          5985,
+          9550
+        ]
+      ],
+      "filename": "056064.mp3",
+      "path": "audio/albums/056-al-waqiah/056064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056064.mp3",
+      "sizeBytes": 156025,
+      "durationSeconds": 9.718,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 56,
+      "ayah": 66,
+      "verseKey": "56:66",
+      "title": "Al-Waqi'ah — Verse 66",
+      "arabicText": "لَوْ نَشَآءُ لَجَعَلْنَٰهُ حُطَٰمًۭا فَظَلْتُمْ تَفَكَّهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          265
+        ],
+        [
+          2,
+          265,
+          3195
+        ],
+        [
+          3,
+          3195,
+          4685
+        ],
+        [
+          4,
+          4685,
+          6295
+        ],
+        [
+          5,
+          6295,
+          7605
+        ],
+        [
+          6,
+          7605,
+          11700
+        ]
+      ],
+      "filename": "056065.mp3",
+      "path": "audio/albums/056-al-waqiah/056065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056065.mp3",
+      "sizeBytes": 190716,
+      "durationSeconds": 11.886,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 56,
+      "ayah": 67,
+      "verseKey": "56:67",
+      "title": "Al-Waqi'ah — Verse 67",
+      "arabicText": "إِنَّا لَمُغْرَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          5370
+        ]
+      ],
+      "filename": "056066.mp3",
+      "path": "audio/albums/056-al-waqiah/056066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056066.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 56,
+      "ayah": 68,
+      "verseKey": "56:68",
+      "title": "Al-Waqi'ah — Verse 68",
+      "arabicText": "بَلْ نَحْنُ مَحْرُومُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1065
+        ],
+        [
+          3,
+          1065,
+          5130
+        ]
+      ],
+      "filename": "056067.mp3",
+      "path": "audio/albums/056-al-waqiah/056067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056067.mp3",
+      "sizeBytes": 85808,
+      "durationSeconds": 5.329,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 56,
+      "ayah": 69,
+      "verseKey": "56:69",
+      "title": "Al-Waqi'ah — Verse 69",
+      "arabicText": "أَفَرَءَيْتُمُ ٱلْمَآءَ ٱلَّذِى تَشْرَبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1365
+        ],
+        [
+          2,
+          1365,
+          4085
+        ],
+        [
+          3,
+          4085,
+          5025
+        ],
+        [
+          4,
+          5025,
+          8920
+        ]
+      ],
+      "filename": "056068.mp3",
+      "path": "audio/albums/056-al-waqiah/056068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056068.mp3",
+      "sizeBytes": 145994,
+      "durationSeconds": 9.091,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 56,
+      "ayah": 70,
+      "verseKey": "56:70",
+      "title": "Al-Waqi'ah — Verse 70",
+      "arabicText": "ءَأَنتُمْ أَنزَلْتُمُوهُ مِنَ ٱلْمُزْنِ أَمْ نَحْنُ ٱلْمُنزِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1895
+        ],
+        [
+          2,
+          1895,
+          4555
+        ],
+        [
+          3,
+          4555,
+          4915
+        ],
+        [
+          4,
+          4915,
+          5955
+        ],
+        [
+          5,
+          5955,
+          6425
+        ],
+        [
+          6,
+          6425,
+          7075
+        ],
+        [
+          7,
+          7075,
+          11890
+        ]
+      ],
+      "filename": "056069.mp3",
+      "path": "audio/albums/056-al-waqiah/056069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056069.mp3",
+      "sizeBytes": 193224,
+      "durationSeconds": 12.042,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 56,
+      "ayah": 71,
+      "verseKey": "56:71",
+      "title": "Al-Waqi'ah — Verse 71",
+      "arabicText": "لَوْ نَشَآءُ جَعَلْنَٰهُ أُجَاجًۭا فَلَوْلَا تَشْكُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          2935
+        ],
+        [
+          3,
+          2935,
+          4335
+        ],
+        [
+          4,
+          4335,
+          6035
+        ],
+        [
+          5,
+          6035,
+          7085
+        ],
+        [
+          6,
+          7085,
+          10670
+        ]
+      ],
+      "filename": "056070.mp3",
+      "path": "audio/albums/056-al-waqiah/056070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056070.mp3",
+      "sizeBytes": 173998,
+      "durationSeconds": 10.841,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 56,
+      "ayah": 72,
+      "verseKey": "56:72",
+      "title": "Al-Waqi'ah — Verse 72",
+      "arabicText": "أَفَرَءَيْتُمُ ٱلنَّارَ ٱلَّتِى تُورُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1405
+        ],
+        [
+          2,
+          1405,
+          3255
+        ],
+        [
+          3,
+          3255,
+          4215
+        ],
+        [
+          4,
+          4215,
+          8140
+        ]
+      ],
+      "filename": "056071.mp3",
+      "path": "audio/albums/056-al-waqiah/056071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056071.mp3",
+      "sizeBytes": 133874,
+      "durationSeconds": 8.333,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 56,
+      "ayah": 73,
+      "verseKey": "56:73",
+      "title": "Al-Waqi'ah — Verse 73",
+      "arabicText": "ءَأَنتُمْ أَنشَأْتُمْ شَجَرَتَهَآ أَمْ نَحْنُ ٱلْمُنشِـُٔونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1745
+        ],
+        [
+          2,
+          1745,
+          4115
+        ],
+        [
+          3,
+          4115,
+          7075
+        ],
+        [
+          4,
+          7075,
+          7475
+        ],
+        [
+          5,
+          7475,
+          8185
+        ],
+        [
+          6,
+          8185,
+          13230
+        ]
+      ],
+      "filename": "056072.mp3",
+      "path": "audio/albums/056-al-waqiah/056072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056072.mp3",
+      "sizeBytes": 214958,
+      "durationSeconds": 13.401,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 56,
+      "ayah": 74,
+      "verseKey": "56:74",
+      "title": "Al-Waqi'ah — Verse 74",
+      "arabicText": "نَحْنُ جَعَلْنَٰهَا تَذْكِرَةًۭ وَمَتَٰعًۭا لِّلْمُقْوِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          2165
+        ],
+        [
+          3,
+          2165,
+          3915
+        ],
+        [
+          4,
+          3915,
+          5675
+        ],
+        [
+          5,
+          5675,
+          9680
+        ]
+      ],
+      "filename": "056073.mp3",
+      "path": "audio/albums/056-al-waqiah/056073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056073.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 9.848,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 56,
+      "ayah": 75,
+      "verseKey": "56:75",
+      "title": "Al-Waqi'ah — Verse 75",
+      "arabicText": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          1595
+        ],
+        [
+          3,
+          1595,
+          2485
+        ],
+        [
+          4,
+          2485,
+          5680
+        ]
+      ],
+      "filename": "056074.mp3",
+      "path": "audio/albums/056-al-waqiah/056074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056074.mp3",
+      "sizeBytes": 95003,
+      "durationSeconds": 5.904,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 56,
+      "ayah": 76,
+      "verseKey": "56:76",
+      "title": "Al-Waqi'ah — Verse 76",
+      "arabicText": "۞ فَلَآ أُقْسِمُ بِمَوَٰقِعِ ٱلنُّجُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          1775
+        ],
+        [
+          2,
+          1775,
+          2665
+        ],
+        [
+          3,
+          2665,
+          3955
+        ],
+        [
+          4,
+          3955,
+          8250
+        ]
+      ],
+      "filename": "056075.mp3",
+      "path": "audio/albums/056-al-waqiah/056075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056075.mp3",
+      "sizeBytes": 136381,
+      "durationSeconds": 8.49,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 56,
+      "ayah": 77,
+      "verseKey": "56:77",
+      "title": "Al-Waqi'ah — Verse 77",
+      "arabicText": "وَإِنَّهُۥ لَقَسَمٌۭ لَّوْ تَعْلَمُونَ عَظِيمٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1835
+        ],
+        [
+          2,
+          1835,
+          2775
+        ],
+        [
+          3,
+          2775,
+          3475
+        ],
+        [
+          4,
+          3475,
+          4795
+        ],
+        [
+          5,
+          4795,
+          8500
+        ]
+      ],
+      "filename": "056076.mp3",
+      "path": "audio/albums/056-al-waqiah/056076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056076.mp3",
+      "sizeBytes": 139307,
+      "durationSeconds": 8.673,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 56,
+      "ayah": 78,
+      "verseKey": "56:78",
+      "title": "Al-Waqi'ah — Verse 78",
+      "arabicText": "إِنَّهُۥ لَقُرْءَانٌۭ كَرِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1955
+        ],
+        [
+          2,
+          1955,
+          4375
+        ],
+        [
+          3,
+          4375,
+          7570
+        ]
+      ],
+      "filename": "056077.mp3",
+      "path": "audio/albums/056-al-waqiah/056077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056077.mp3",
+      "sizeBytes": 123842,
+      "durationSeconds": 7.706,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 56,
+      "ayah": 79,
+      "verseKey": "56:79",
+      "title": "Al-Waqi'ah — Verse 79",
+      "arabicText": "فِى كِتَٰبٍۢ مَّكْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          1475
+        ],
+        [
+          3,
+          1475,
+          5450
+        ]
+      ],
+      "filename": "056078.mp3",
+      "path": "audio/albums/056-al-waqiah/056078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056078.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 80,
+      "surah": 56,
+      "ayah": 80,
+      "verseKey": "56:80",
+      "title": "Al-Waqi'ah — Verse 80",
+      "arabicText": "لَّا يَمَسُّهُۥٓ إِلَّا ٱلْمُطَهَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          3125
+        ],
+        [
+          3,
+          3125,
+          3755
+        ],
+        [
+          4,
+          3755,
+          7770
+        ]
+      ],
+      "filename": "056079.mp3",
+      "path": "audio/albums/056-al-waqiah/056079.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056079.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 81,
+      "surah": 56,
+      "ayah": 81,
+      "verseKey": "56:81",
+      "title": "Al-Waqi'ah — Verse 81",
+      "arabicText": "تَنزِيلٌۭ مِّن رَّبِّ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2575
+        ],
+        [
+          2,
+          2575,
+          3395
+        ],
+        [
+          3,
+          3395,
+          4335
+        ],
+        [
+          4,
+          4335,
+          7880
+        ]
+      ],
+      "filename": "056080.mp3",
+      "path": "audio/albums/056-al-waqiah/056080.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056080.mp3",
+      "sizeBytes": 130112,
+      "durationSeconds": 8.098,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 82,
+      "surah": 56,
+      "ayah": 82,
+      "verseKey": "56:82",
+      "title": "Al-Waqi'ah — Verse 82",
+      "arabicText": "أَفَبِهَٰذَا ٱلْحَدِيثِ أَنتُم مُّدْهِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2395
+        ],
+        [
+          3,
+          2395,
+          3825
+        ],
+        [
+          4,
+          3825,
+          7870
+        ]
+      ],
+      "filename": "056081.mp3",
+      "path": "audio/albums/056-al-waqiah/056081.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056081.mp3",
+      "sizeBytes": 129694,
+      "durationSeconds": 8.072,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 83,
+      "surah": 56,
+      "ayah": 83,
+      "verseKey": "56:83",
+      "title": "Al-Waqi'ah — Verse 83",
+      "arabicText": "وَتَجْعَلُونَ رِزْقَكُمْ أَنَّكُمْ تُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          2545
+        ],
+        [
+          3,
+          2545,
+          4345
+        ],
+        [
+          4,
+          4345,
+          8110
+        ]
+      ],
+      "filename": "056082.mp3",
+      "path": "audio/albums/056-al-waqiah/056082.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056082.mp3",
+      "sizeBytes": 133874,
+      "durationSeconds": 8.333,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 84,
+      "surah": 56,
+      "ayah": 84,
+      "verseKey": "56:84",
+      "title": "Al-Waqi'ah — Verse 84",
+      "arabicText": "فَلَوْلَآ إِذَا بَلَغَتِ ٱلْحُلْقُومَ",
+      "segments": [
+        [
+          1,
+          0,
+          2445
+        ],
+        [
+          2,
+          2445,
+          3115
+        ],
+        [
+          3,
+          3115,
+          4065
+        ],
+        [
+          4,
+          4065,
+          7350
+        ]
+      ],
+      "filename": "056083.mp3",
+      "path": "audio/albums/056-al-waqiah/056083.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056083.mp3",
+      "sizeBytes": 121753,
+      "durationSeconds": 7.576,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 85,
+      "surah": 56,
+      "ayah": 85,
+      "verseKey": "56:85",
+      "title": "Al-Waqi'ah — Verse 85",
+      "arabicText": "وَأَنتُمْ حِينَئِذٍۢ تَنظُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2265
+        ],
+        [
+          2,
+          2265,
+          3855
+        ],
+        [
+          3,
+          3856,
+          9160
+        ]
+      ],
+      "filename": "056084.mp3",
+      "path": "audio/albums/056-al-waqiah/056084.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056084.mp3",
+      "sizeBytes": 150592,
+      "durationSeconds": 9.378,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 86,
+      "surah": 56,
+      "ayah": 86,
+      "verseKey": "56:86",
+      "title": "Al-Waqi'ah — Verse 86",
+      "arabicText": "وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنكُمْ وَلَٰكِن لَّا تُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2535
+        ],
+        [
+          4,
+          2535,
+          4395
+        ],
+        [
+          5,
+          4395,
+          5325
+        ],
+        [
+          6,
+          5325,
+          5895
+        ],
+        [
+          7,
+          5895,
+          9280
+        ]
+      ],
+      "filename": "056085.mp3",
+      "path": "audio/albums/056-al-waqiah/056085.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056085.mp3",
+      "sizeBytes": 152682,
+      "durationSeconds": 9.509,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 87,
+      "surah": 56,
+      "ayah": 87,
+      "verseKey": "56:87",
+      "title": "Al-Waqi'ah — Verse 87",
+      "arabicText": "فَلَوْلَآ إِن كُنتُمْ غَيْرَ مَدِينِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2694
+        ],
+        [
+          2,
+          2694,
+          4015
+        ],
+        [
+          3,
+          4015,
+          5705
+        ],
+        [
+          4,
+          5705,
+          6435
+        ],
+        [
+          5,
+          6435,
+          9670
+        ]
+      ],
+      "filename": "056086.mp3",
+      "path": "audio/albums/056-al-waqiah/056086.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056086.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 9.848,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 88,
+      "surah": 56,
+      "ayah": 88,
+      "verseKey": "56:88",
+      "title": "Al-Waqi'ah — Verse 88",
+      "arabicText": "تَرْجِعُونَهَآ إِن كُنتُمْ صَٰدِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          3425
+        ],
+        [
+          2,
+          3425,
+          4575
+        ],
+        [
+          3,
+          4575,
+          6325
+        ],
+        [
+          4,
+          6325,
+          9790
+        ]
+      ],
+      "filename": "056087.mp3",
+      "path": "audio/albums/056-al-waqiah/056087.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056087.mp3",
+      "sizeBytes": 159369,
+      "durationSeconds": 9.927,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 89,
+      "surah": 56,
+      "ayah": 89,
+      "verseKey": "56:89",
+      "title": "Al-Waqi'ah — Verse 89",
+      "arabicText": "فَأَمَّآ إِن كَانَ مِنَ ٱلْمُقَرَّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          3345
+        ],
+        [
+          2,
+          3345,
+          4525
+        ],
+        [
+          3,
+          4525,
+          5195
+        ],
+        [
+          4,
+          5195,
+          5555
+        ],
+        [
+          5,
+          5555,
+          9660
+        ]
+      ],
+      "filename": "056088.mp3",
+      "path": "audio/albums/056-al-waqiah/056088.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056088.mp3",
+      "sizeBytes": 157279,
+      "durationSeconds": 9.796,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 90,
+      "surah": 56,
+      "ayah": 90,
+      "verseKey": "56:90",
+      "title": "Al-Waqi'ah — Verse 90",
+      "arabicText": "فَرَوْحٌۭ وَرَيْحَانٌۭ وَجَنَّتُ نَعِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1645
+        ],
+        [
+          2,
+          1645,
+          3825
+        ],
+        [
+          3,
+          3825,
+          5775
+        ],
+        [
+          4,
+          5775,
+          8980
+        ]
+      ],
+      "filename": "056089.mp3",
+      "path": "audio/albums/056-al-waqiah/056089.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056089.mp3",
+      "sizeBytes": 145994,
+      "durationSeconds": 9.091,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 91,
+      "surah": 56,
+      "ayah": 91,
+      "verseKey": "56:91",
+      "title": "Al-Waqi'ah — Verse 91",
+      "arabicText": "وَأَمَّآ إِن كَانَ مِنْ أَصْحَٰبِ ٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          3565
+        ],
+        [
+          2,
+          3565,
+          4565
+        ],
+        [
+          3,
+          4565,
+          5155
+        ],
+        [
+          4,
+          5155,
+          5715
+        ],
+        [
+          5,
+          5715,
+          6785
+        ],
+        [
+          6,
+          6785,
+          10130
+        ]
+      ],
+      "filename": "056090.mp3",
+      "path": "audio/albums/056-al-waqiah/056090.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056090.mp3",
+      "sizeBytes": 164385,
+      "durationSeconds": 10.24,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 92,
+      "surah": 56,
+      "ayah": 92,
+      "verseKey": "56:92",
+      "title": "Al-Waqi'ah — Verse 92",
+      "arabicText": "فَسَلَٰمٌۭ لَّكَ مِنْ أَصْحَٰبِ ٱلْيَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          1775
+        ],
+        [
+          3,
+          1775,
+          2185
+        ],
+        [
+          4,
+          2185,
+          3255
+        ],
+        [
+          5,
+          3255,
+          6750
+        ]
+      ],
+      "filename": "056091.mp3",
+      "path": "audio/albums/056-al-waqiah/056091.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056091.mp3",
+      "sizeBytes": 110468,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 93,
+      "surah": 56,
+      "ayah": 93,
+      "verseKey": "56:93",
+      "title": "Al-Waqi'ah — Verse 93",
+      "arabicText": "وَأَمَّآ إِن كَانَ مِنَ ٱلْمُكَذِّبِينَ ٱلضَّآلِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          3285
+        ],
+        [
+          2,
+          3285,
+          4415
+        ],
+        [
+          3,
+          4415,
+          5125
+        ],
+        [
+          4,
+          5125,
+          5555
+        ],
+        [
+          5,
+          5555,
+          7355
+        ],
+        [
+          6,
+          7355,
+          13860
+        ]
+      ],
+      "filename": "056092.mp3",
+      "path": "audio/albums/056-al-waqiah/056092.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056092.mp3",
+      "sizeBytes": 224571,
+      "durationSeconds": 14.002,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 94,
+      "surah": 56,
+      "ayah": 94,
+      "verseKey": "56:94",
+      "title": "Al-Waqi'ah — Verse 94",
+      "arabicText": "فَنُزُلٌۭ مِّنْ حَمِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          2335
+        ],
+        [
+          3,
+          2335,
+          5460
+        ]
+      ],
+      "filename": "056093.mp3",
+      "path": "audio/albums/056-al-waqiah/056093.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056093.mp3",
+      "sizeBytes": 90406,
+      "durationSeconds": 5.616,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 95,
+      "surah": 56,
+      "ayah": 95,
+      "verseKey": "56:95",
+      "title": "Al-Waqi'ah — Verse 95",
+      "arabicText": "وَتَصْلِيَةُ جَحِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          4490
+        ]
+      ],
+      "filename": "056094.mp3",
+      "path": "audio/albums/056-al-waqiah/056094.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056094.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 96,
+      "surah": 56,
+      "ayah": 96,
+      "verseKey": "56:96",
+      "title": "Al-Waqi'ah — Verse 96",
+      "arabicText": "إِنَّ هَٰذَا لَهُوَ حَقُّ ٱلْيَقِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1365
+        ],
+        [
+          2,
+          1365,
+          2285
+        ],
+        [
+          3,
+          2285,
+          2895
+        ],
+        [
+          4,
+          2895,
+          3625
+        ],
+        [
+          5,
+          3625,
+          6900
+        ]
+      ],
+      "filename": "056095.mp3",
+      "path": "audio/albums/056-al-waqiah/056095.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056095.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 97,
+      "surah": 56,
+      "ayah": 97,
+      "verseKey": "56:97",
+      "title": "Al-Waqi'ah — Verse 97",
+      "arabicText": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          1595
+        ],
+        [
+          3,
+          1595,
+          2565
+        ],
+        [
+          4,
+          2565,
+          8100
+        ]
+      ],
+      "filename": "056096.mp3",
+      "path": "audio/albums/056-al-waqiah/056096.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/056096.mp3",
+      "sizeBytes": 134709,
+      "durationSeconds": 8.385,
+      "durationFormatted": "0:08"
+    }
+  ]
+}

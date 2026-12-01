@@ -1,0 +1,253 @@
+{
+  "id": "111",
+  "number": 111,
+  "slug": "111-al-masad",
+  "name": "Al-Masad",
+  "arabicName": "المسد",
+  "englishTitle": "The Palm Fiber",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 6,
+  "totalDurationSeconds": 38.4,
+  "totalDurationFormatted": "0:38",
+  "totalSizeBytes": 670956,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 111,
+      "ayah": 1,
+      "verseKey": "111:1",
+      "title": "Al-Masad — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          632
+        ],
+        [
+          2,
+          632,
+          1535
+        ],
+        [
+          3,
+          1535,
+          2726
+        ],
+        [
+          4,
+          2726,
+          6363
+        ]
+      ],
+      "filename": "111000.mp3",
+      "path": "audio/albums/111-al-masad/111000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/111000.mp3",
+      "sizeBytes": 159996,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 111,
+      "ayah": 2,
+      "verseKey": "111:2",
+      "title": "Al-Masad — Verse 2",
+      "arabicText": "تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ",
+      "segments": [
+        [
+          1,
+          0,
+          830
+        ],
+        [
+          2,
+          830,
+          3270
+        ],
+        [
+          3,
+          3270,
+          3910
+        ],
+        [
+          4,
+          3910,
+          5620
+        ],
+        [
+          5,
+          5620,
+          6805
+        ]
+      ],
+      "filename": "111001.mp3",
+      "path": "audio/albums/111-al-masad/111001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/111001.mp3",
+      "sizeBytes": 118827,
+      "durationSeconds": 7.393,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 111,
+      "ayah": 3,
+      "verseKey": "111:3",
+      "title": "Al-Masad — Verse 3",
+      "arabicText": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+      "segments": [
+        [
+          1,
+          0,
+          1795
+        ],
+        [
+          2,
+          1795,
+          2455
+        ],
+        [
+          3,
+          2455,
+          3275
+        ],
+        [
+          4,
+          3275,
+          4425
+        ],
+        [
+          5,
+          4425,
+          4865
+        ],
+        [
+          6,
+          4865,
+          5720
+        ]
+      ],
+      "filename": "111002.mp3",
+      "path": "audio/albums/111-al-masad/111002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/111002.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 111,
+      "ayah": 4,
+      "verseKey": "111:4",
+      "title": "Al-Masad — Verse 4",
+      "arabicText": "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          265
+        ],
+        [
+          2,
+          265,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2755
+        ],
+        [
+          4,
+          2755,
+          4030
+        ]
+      ],
+      "filename": "111003.mp3",
+      "path": "audio/albums/111-al-masad/111003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/111003.mp3",
+      "sizeBytes": 83300,
+      "durationSeconds": 5.172,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 111,
+      "ayah": 5,
+      "verseKey": "111:5",
+      "title": "Al-Masad — Verse 5",
+      "arabicText": "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          3595
+        ],
+        [
+          3,
+          3595,
+          4520
+        ]
+      ],
+      "filename": "111004.mp3",
+      "path": "audio/albums/111-al-masad/111004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/111004.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 111,
+      "ayah": 6,
+      "verseKey": "111:6",
+      "title": "Al-Masad — Verse 6",
+      "arabicText": "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          745
+        ],
+        [
+          3,
+          745,
+          2325
+        ],
+        [
+          4,
+          2325,
+          2885
+        ],
+        [
+          5,
+          2885,
+          5500
+        ]
+      ],
+      "filename": "111005.mp3",
+      "path": "audio/albums/111-al-masad/111005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/111005.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    }
+  ]
+}

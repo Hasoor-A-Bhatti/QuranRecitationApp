@@ -1,0 +1,1518 @@
+{
+  "id": "075",
+  "number": 75,
+  "slug": "075-al-qiyamah",
+  "name": "Al-Qiyamah",
+  "arabicName": "القيامة",
+  "englishTitle": "The Resurrection",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 41,
+  "totalDurationSeconds": 214.13,
+  "totalDurationFormatted": "3:34",
+  "totalSizeBytes": 3497867,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 75,
+      "ayah": 1,
+      "verseKey": "75:1",
+      "title": "Al-Qiyamah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          587
+        ],
+        [
+          2,
+          587,
+          1426
+        ],
+        [
+          3,
+          1426,
+          2533
+        ],
+        [
+          4,
+          2533,
+          5912
+        ]
+      ],
+      "filename": "075000.mp3",
+      "path": "audio/albums/075-al-qiyamah/075000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075000.mp3",
+      "sizeBytes": 148711,
+      "durationSeconds": 6.165,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 75,
+      "ayah": 2,
+      "verseKey": "75:2",
+      "title": "Al-Qiyamah — Verse 2",
+      "arabicText": "لَآ أُقْسِمُ بِيَوْمِ ٱلْقِيَٰمَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          2540
+        ],
+        [
+          2,
+          2540,
+          3370
+        ],
+        [
+          3,
+          3370,
+          4250
+        ],
+        [
+          4,
+          4250,
+          6015
+        ]
+      ],
+      "filename": "075001.mp3",
+      "path": "audio/albums/075-al-qiyamah/075001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075001.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 75,
+      "ayah": 3,
+      "verseKey": "75:3",
+      "title": "Al-Qiyamah — Verse 3",
+      "arabicText": "وَلَآ أُقْسِمُ بِٱلنَّفْسِ ٱللَّوَّامَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          2345
+        ],
+        [
+          2,
+          2345,
+          3185
+        ],
+        [
+          3,
+          3185,
+          5205
+        ],
+        [
+          4,
+          5205,
+          7320
+        ]
+      ],
+      "filename": "075002.mp3",
+      "path": "audio/albums/075-al-qiyamah/075002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075002.mp3",
+      "sizeBytes": 120081,
+      "durationSeconds": 7.471,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 75,
+      "ayah": 4,
+      "verseKey": "75:4",
+      "title": "Al-Qiyamah — Verse 4",
+      "arabicText": "أَيَحْسَبُ ٱلْإِنسَٰنُ أَلَّن نَّجْمَعَ عِظَامَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          3115
+        ],
+        [
+          3,
+          3115,
+          3795
+        ],
+        [
+          4,
+          3795,
+          5455
+        ],
+        [
+          5,
+          5455,
+          7100
+        ]
+      ],
+      "filename": "075003.mp3",
+      "path": "audio/albums/075-al-qiyamah/075003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075003.mp3",
+      "sizeBytes": 115901,
+      "durationSeconds": 7.21,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 75,
+      "ayah": 5,
+      "verseKey": "75:5",
+      "title": "Al-Qiyamah — Verse 5",
+      "arabicText": "بَلَىٰ قَٰدِرِينَ عَلَىٰٓ أَن نُّسَوِّىَ بَنَانَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          1905
+        ],
+        [
+          3,
+          1905,
+          3735
+        ],
+        [
+          4,
+          3735,
+          4025
+        ],
+        [
+          5,
+          4025,
+          5715
+        ],
+        [
+          6,
+          5715,
+          7340
+        ]
+      ],
+      "filename": "075004.mp3",
+      "path": "audio/albums/075-al-qiyamah/075004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075004.mp3",
+      "sizeBytes": 120081,
+      "durationSeconds": 7.471,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 75,
+      "ayah": 6,
+      "verseKey": "75:6",
+      "title": "Al-Qiyamah — Verse 6",
+      "arabicText": "بَلْ يُرِيدُ ٱلْإِنسَٰنُ لِيَفْجُرَ أَمَامَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1155
+        ],
+        [
+          3,
+          1155,
+          3045
+        ],
+        [
+          4,
+          3045,
+          4095
+        ],
+        [
+          5,
+          4095,
+          5560
+        ]
+      ],
+      "filename": "075005.mp3",
+      "path": "audio/albums/075-al-qiyamah/075005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075005.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 75,
+      "ayah": 7,
+      "verseKey": "75:7",
+      "title": "Al-Qiyamah — Verse 7",
+      "arabicText": "يَسْـَٔلُ أَيَّانَ يَوْمُ ٱلْقِيَٰمَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1805
+        ],
+        [
+          3,
+          1805,
+          2475
+        ],
+        [
+          4,
+          2475,
+          4330
+        ]
+      ],
+      "filename": "075006.mp3",
+      "path": "audio/albums/075-al-qiyamah/075006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075006.mp3",
+      "sizeBytes": 72016,
+      "durationSeconds": 4.467,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 75,
+      "ayah": 8,
+      "verseKey": "75:8",
+      "title": "Al-Qiyamah — Verse 8",
+      "arabicText": "فَإِذَا بَرِقَ ٱلْبَصَرُ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2600
+        ]
+      ],
+      "filename": "075007.mp3",
+      "path": "audio/albums/075-al-qiyamah/075007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075007.mp3",
+      "sizeBytes": 44012,
+      "durationSeconds": 2.717,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 75,
+      "ayah": 9,
+      "verseKey": "75:9",
+      "title": "Al-Qiyamah — Verse 9",
+      "arabicText": "وَخَسَفَ ٱلْقَمَرُ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1960
+        ]
+      ],
+      "filename": "075008.mp3",
+      "path": "audio/albums/075-al-qiyamah/075008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075008.mp3",
+      "sizeBytes": 33563,
+      "durationSeconds": 2.064,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 75,
+      "ayah": 10,
+      "verseKey": "75:10",
+      "title": "Al-Qiyamah — Verse 10",
+      "arabicText": "وَجُمِعَ ٱلشَّمْسُ وَٱلْقَمَرُ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1685
+        ],
+        [
+          3,
+          1685,
+          3020
+        ]
+      ],
+      "filename": "075009.mp3",
+      "path": "audio/albums/075-al-qiyamah/075009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075009.mp3",
+      "sizeBytes": 50700,
+      "durationSeconds": 3.135,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 75,
+      "ayah": 11,
+      "verseKey": "75:11",
+      "title": "Al-Qiyamah — Verse 11",
+      "arabicText": "يَقُولُ ٱلْإِنسَٰنُ يَوْمَئِذٍ أَيْنَ ٱلْمَفَرُّ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          2805
+        ],
+        [
+          3,
+          2805,
+          4035
+        ],
+        [
+          4,
+          4035,
+          4595
+        ],
+        [
+          5,
+          4595,
+          6160
+        ]
+      ],
+      "filename": "075010.mp3",
+      "path": "audio/albums/075-al-qiyamah/075010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075010.mp3",
+      "sizeBytes": 101273,
+      "durationSeconds": 6.296,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 75,
+      "ayah": 12,
+      "verseKey": "75:12",
+      "title": "Al-Qiyamah — Verse 12",
+      "arabicText": "كَلَّا لَا وَزَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          1755
+        ],
+        [
+          3,
+          1755,
+          2790
+        ]
+      ],
+      "filename": "075011.mp3",
+      "path": "audio/albums/075-al-qiyamah/075011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075011.mp3",
+      "sizeBytes": 47356,
+      "durationSeconds": 2.926,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 75,
+      "ayah": 13,
+      "verseKey": "75:13",
+      "title": "Al-Qiyamah — Verse 13",
+      "arabicText": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمُسْتَقَرُّ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1385
+        ],
+        [
+          3,
+          1385,
+          2715
+        ],
+        [
+          4,
+          2715,
+          4560
+        ]
+      ],
+      "filename": "075012.mp3",
+      "path": "audio/albums/075-al-qiyamah/075012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075012.mp3",
+      "sizeBytes": 75359,
+      "durationSeconds": 4.676,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 75,
+      "ayah": 14,
+      "verseKey": "75:14",
+      "title": "Al-Qiyamah — Verse 14",
+      "arabicText": "يُنَبَّؤُا۟ ٱلْإِنسَٰنُ يَوْمَئِذٍۭ بِمَا قَدَّمَ وَأَخَّرَ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          2935
+        ],
+        [
+          3,
+          2935,
+          4495
+        ],
+        [
+          4,
+          4495,
+          5435
+        ],
+        [
+          5,
+          5435,
+          6305
+        ],
+        [
+          6,
+          6305,
+          7860
+        ]
+      ],
+      "filename": "075013.mp3",
+      "path": "audio/albums/075-al-qiyamah/075013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075013.mp3",
+      "sizeBytes": 128440,
+      "durationSeconds": 7.993,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 75,
+      "ayah": 15,
+      "verseKey": "75:15",
+      "title": "Al-Qiyamah — Verse 15",
+      "arabicText": "بَلِ ٱلْإِنسَٰنُ عَلَىٰ نَفْسِهِۦ بَصِيرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          365
+        ],
+        [
+          2,
+          365,
+          2245
+        ],
+        [
+          3,
+          2245,
+          2865
+        ],
+        [
+          4,
+          2865,
+          3835
+        ],
+        [
+          5,
+          3835,
+          5230
+        ]
+      ],
+      "filename": "075014.mp3",
+      "path": "audio/albums/075-al-qiyamah/075014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075014.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 75,
+      "ayah": 16,
+      "verseKey": "75:16",
+      "title": "Al-Qiyamah — Verse 16",
+      "arabicText": "وَلَوْ أَلْقَىٰ مَعَاذِيرَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          1375
+        ],
+        [
+          3,
+          1375,
+          3330
+        ]
+      ],
+      "filename": "075015.mp3",
+      "path": "audio/albums/075-al-qiyamah/075015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075015.mp3",
+      "sizeBytes": 56551,
+      "durationSeconds": 3.5,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 75,
+      "ayah": 17,
+      "verseKey": "75:17",
+      "title": "Al-Qiyamah — Verse 17",
+      "arabicText": "لَا تُحَرِّكْ بِهِۦ لِسَانَكَ لِتَعْجَلَ بِهِۦٓ",
+      "segments": [
+        [
+          1,
+          0,
+          305
+        ],
+        [
+          2,
+          305,
+          1365
+        ],
+        [
+          3,
+          1365,
+          1955
+        ],
+        [
+          4,
+          1955,
+          2995
+        ],
+        [
+          5,
+          2995,
+          4015
+        ],
+        [
+          6,
+          4015,
+          4890
+        ]
+      ],
+      "filename": "075016.mp3",
+      "path": "audio/albums/075-al-qiyamah/075016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075016.mp3",
+      "sizeBytes": 82047,
+      "durationSeconds": 5.094,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 75,
+      "ayah": 18,
+      "verseKey": "75:18",
+      "title": "Al-Qiyamah — Verse 18",
+      "arabicText": "إِنَّ عَلَيْنَا جَمْعَهُۥ وَقُرْءَانَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          2195
+        ],
+        [
+          3,
+          2195,
+          3285
+        ],
+        [
+          4,
+          3285,
+          5180
+        ]
+      ],
+      "filename": "075017.mp3",
+      "path": "audio/albums/075-al-qiyamah/075017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075017.mp3",
+      "sizeBytes": 86226,
+      "durationSeconds": 5.355,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 75,
+      "ayah": 19,
+      "verseKey": "75:19",
+      "title": "Al-Qiyamah — Verse 19",
+      "arabicText": "فَإِذَا قَرَأْنَٰهُ فَٱتَّبِعْ قُرْءَانَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          2005
+        ],
+        [
+          3,
+          2005,
+          2935
+        ],
+        [
+          4,
+          2935,
+          4540
+        ]
+      ],
+      "filename": "075018.mp3",
+      "path": "audio/albums/075-al-qiyamah/075018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075018.mp3",
+      "sizeBytes": 77449,
+      "durationSeconds": 4.807,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 75,
+      "ayah": 20,
+      "verseKey": "75:20",
+      "title": "Al-Qiyamah — Verse 20",
+      "arabicText": "ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          2125
+        ],
+        [
+          3,
+          2125,
+          3155
+        ],
+        [
+          4,
+          3155,
+          4670
+        ]
+      ],
+      "filename": "075019.mp3",
+      "path": "audio/albums/075-al-qiyamah/075019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075019.mp3",
+      "sizeBytes": 79121,
+      "durationSeconds": 4.911,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 75,
+      "ayah": 21,
+      "verseKey": "75:21",
+      "title": "Al-Qiyamah — Verse 21",
+      "arabicText": "كَلَّا بَلْ تُحِبُّونَ ٱلْعَاجِلَةَ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1145
+        ],
+        [
+          3,
+          1145,
+          2335
+        ],
+        [
+          4,
+          2335,
+          3860
+        ]
+      ],
+      "filename": "075020.mp3",
+      "path": "audio/albums/075-al-qiyamah/075020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075020.mp3",
+      "sizeBytes": 64492,
+      "durationSeconds": 3.997,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 75,
+      "ayah": 22,
+      "verseKey": "75:22",
+      "title": "Al-Qiyamah — Verse 22",
+      "arabicText": "وَتَذَرُونَ ٱلْءَاخِرَةَ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2710
+        ]
+      ],
+      "filename": "075021.mp3",
+      "path": "audio/albums/075-al-qiyamah/075021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075021.mp3",
+      "sizeBytes": 46520,
+      "durationSeconds": 2.873,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 75,
+      "ayah": 23,
+      "verseKey": "75:23",
+      "title": "Al-Qiyamah — Verse 23",
+      "arabicText": "وُجُوهٌۭ يَوْمَئِذٍۢ نَّاضِرَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1675
+        ],
+        [
+          3,
+          1675,
+          4670
+        ]
+      ],
+      "filename": "075022.mp3",
+      "path": "audio/albums/075-al-qiyamah/075022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075022.mp3",
+      "sizeBytes": 77449,
+      "durationSeconds": 4.807,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 75,
+      "ayah": 24,
+      "verseKey": "75:24",
+      "title": "Al-Qiyamah — Verse 24",
+      "arabicText": "إِلَىٰ رَبِّهَا نَاظِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1545
+        ],
+        [
+          3,
+          1545,
+          2990
+        ]
+      ],
+      "filename": "075023.mp3",
+      "path": "audio/albums/075-al-qiyamah/075023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075023.mp3",
+      "sizeBytes": 50700,
+      "durationSeconds": 3.135,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 75,
+      "ayah": 25,
+      "verseKey": "75:25",
+      "title": "Al-Qiyamah — Verse 25",
+      "arabicText": "وَوُجُوهٌۭ يَوْمَئِذٍۭ بَاسِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          3765
+        ],
+        [
+          3,
+          3765,
+          5210
+        ]
+      ],
+      "filename": "075024.mp3",
+      "path": "audio/albums/075-al-qiyamah/075024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075024.mp3",
+      "sizeBytes": 86226,
+      "durationSeconds": 5.355,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 75,
+      "ayah": 26,
+      "verseKey": "75:26",
+      "title": "Al-Qiyamah — Verse 26",
+      "arabicText": "تَظُنُّ أَن يُفْعَلَ بِهَا فَاقِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1595
+        ],
+        [
+          2,
+          1595,
+          1895
+        ],
+        [
+          3,
+          1895,
+          3475
+        ],
+        [
+          4,
+          3475,
+          4045
+        ],
+        [
+          5,
+          4045,
+          5580
+        ]
+      ],
+      "filename": "075025.mp3",
+      "path": "audio/albums/075-al-qiyamah/075025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075025.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 75,
+      "ayah": 27,
+      "verseKey": "75:27",
+      "title": "Al-Qiyamah — Verse 27",
+      "arabicText": "كَلَّآ إِذَا بَلَغَتِ ٱلتَّرَاقِىَ",
+      "segments": [
+        [
+          1,
+          0,
+          2165
+        ],
+        [
+          2,
+          2165,
+          2755
+        ],
+        [
+          3,
+          2755,
+          3695
+        ],
+        [
+          4,
+          3695,
+          5100
+        ]
+      ],
+      "filename": "075026.mp3",
+      "path": "audio/albums/075-al-qiyamah/075026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075026.mp3",
+      "sizeBytes": 89152,
+      "durationSeconds": 5.538,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 75,
+      "ayah": 28,
+      "verseKey": "75:28",
+      "title": "Al-Qiyamah — Verse 28",
+      "arabicText": "وَقِيلَ مَنْ ۜ رَاقٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          915
+        ],
+        [
+          3,
+          915,
+          4670
+        ]
+      ],
+      "filename": "075027.mp3",
+      "path": "audio/albums/075-al-qiyamah/075027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075027.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 75,
+      "ayah": 29,
+      "verseKey": "75:29",
+      "title": "Al-Qiyamah — Verse 29",
+      "arabicText": "وَظَنَّ أَنَّهُ ٱلْفِرَاقُ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2425
+        ],
+        [
+          3,
+          2425,
+          5230
+        ]
+      ],
+      "filename": "075028.mp3",
+      "path": "audio/albums/075-al-qiyamah/075028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075028.mp3",
+      "sizeBytes": 93331,
+      "durationSeconds": 5.799,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 75,
+      "ayah": 30,
+      "verseKey": "75:30",
+      "title": "Al-Qiyamah — Verse 30",
+      "arabicText": "وَٱلْتَفَّتِ ٱلسَّاقُ بِٱلسَّاقِ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          1955
+        ],
+        [
+          3,
+          1955,
+          4670
+        ]
+      ],
+      "filename": "075029.mp3",
+      "path": "audio/albums/075-al-qiyamah/075029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075029.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 75,
+      "ayah": 31,
+      "verseKey": "75:31",
+      "title": "Al-Qiyamah — Verse 31",
+      "arabicText": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمَسَاقُ",
+      "segments": [
+        [
+          1,
+          0,
+          305
+        ],
+        [
+          2,
+          305,
+          1115
+        ],
+        [
+          3,
+          1115,
+          2355
+        ],
+        [
+          4,
+          2355,
+          5810
+        ]
+      ],
+      "filename": "075030.mp3",
+      "path": "audio/albums/075-al-qiyamah/075030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075030.mp3",
+      "sizeBytes": 98765,
+      "durationSeconds": 6.139,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 75,
+      "ayah": 32,
+      "verseKey": "75:32",
+      "title": "Al-Qiyamah — Verse 32",
+      "arabicText": "فَلَا صَدَّقَ وَلَا صَلَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1435
+        ],
+        [
+          3,
+          1435,
+          1915
+        ],
+        [
+          4,
+          1915,
+          2980
+        ]
+      ],
+      "filename": "075031.mp3",
+      "path": "audio/albums/075-al-qiyamah/075031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075031.mp3",
+      "sizeBytes": 54461,
+      "durationSeconds": 3.37,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 75,
+      "ayah": 33,
+      "verseKey": "75:33",
+      "title": "Al-Qiyamah — Verse 33",
+      "arabicText": "وَلَٰكِن كَذَّبَ وَتَوَلَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          2215
+        ],
+        [
+          3,
+          2215,
+          3490
+        ]
+      ],
+      "filename": "075032.mp3",
+      "path": "audio/albums/075-al-qiyamah/075032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075032.mp3",
+      "sizeBytes": 68254,
+      "durationSeconds": 4.232,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 75,
+      "ayah": 34,
+      "verseKey": "75:34",
+      "title": "Al-Qiyamah — Verse 34",
+      "arabicText": "ثُمَّ ذَهَبَ إِلَىٰٓ أَهْلِهِۦ يَتَمَطَّىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1495
+        ],
+        [
+          3,
+          1495,
+          3045
+        ],
+        [
+          4,
+          3045,
+          4115
+        ],
+        [
+          5,
+          4115,
+          5830
+        ]
+      ],
+      "filename": "075033.mp3",
+      "path": "audio/albums/075-al-qiyamah/075033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075033.mp3",
+      "sizeBytes": 101273,
+      "durationSeconds": 6.296,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 75,
+      "ayah": 35,
+      "verseKey": "75:35",
+      "title": "Al-Qiyamah — Verse 35",
+      "arabicText": "أَوْلَىٰ لَكَ فَأَوْلَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1125
+        ],
+        [
+          3,
+          1125,
+          2280
+        ]
+      ],
+      "filename": "075034.mp3",
+      "path": "audio/albums/075-al-qiyamah/075034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075034.mp3",
+      "sizeBytes": 44012,
+      "durationSeconds": 2.717,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 75,
+      "ayah": 36,
+      "verseKey": "75:36",
+      "title": "Al-Qiyamah — Verse 36",
+      "arabicText": "ثُمَّ أَوْلَىٰ لَكَ فَأَوْلَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1705
+        ],
+        [
+          3,
+          1705,
+          2035
+        ],
+        [
+          4,
+          2035,
+          3210
+        ]
+      ],
+      "filename": "075035.mp3",
+      "path": "audio/albums/075-al-qiyamah/075035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075035.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 75,
+      "ayah": 37,
+      "verseKey": "75:37",
+      "title": "Al-Qiyamah — Verse 37",
+      "arabicText": "أَيَحْسَبُ ٱلْإِنسَٰنُ أَن يُتْرَكَ سُدًى",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          2805
+        ],
+        [
+          3,
+          2805,
+          3175
+        ],
+        [
+          4,
+          3175,
+          4685
+        ],
+        [
+          5,
+          4685,
+          5540
+        ]
+      ],
+      "filename": "075036.mp3",
+      "path": "audio/albums/075-al-qiyamah/075036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075036.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 75,
+      "ayah": 38,
+      "verseKey": "75:38",
+      "title": "Al-Qiyamah — Verse 38",
+      "arabicText": "أَلَمْ يَكُ نُطْفَةًۭ مِّن مَّنِىٍّۢ يُمْنَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          145
+        ],
+        [
+          2,
+          145,
+          645
+        ],
+        [
+          3,
+          645,
+          1555
+        ],
+        [
+          4,
+          1555,
+          2465
+        ],
+        [
+          5,
+          2465,
+          4875
+        ],
+        [
+          6,
+          4875,
+          5830
+        ]
+      ],
+      "filename": "075037.mp3",
+      "path": "audio/albums/075-al-qiyamah/075037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075037.mp3",
+      "sizeBytes": 111722,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 75,
+      "ayah": 39,
+      "verseKey": "75:39",
+      "title": "Al-Qiyamah — Verse 39",
+      "arabicText": "ثُمَّ كَانَ عَلَقَةًۭ فَخَلَقَ فَسَوَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1315
+        ],
+        [
+          3,
+          1315,
+          2835
+        ],
+        [
+          4,
+          2835,
+          3695
+        ],
+        [
+          5,
+          3695,
+          4880
+        ]
+      ],
+      "filename": "075038.mp3",
+      "path": "audio/albums/075-al-qiyamah/075038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075038.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 75,
+      "ayah": 40,
+      "verseKey": "75:40",
+      "title": "Al-Qiyamah — Verse 40",
+      "arabicText": "فَجَعَلَ مِنْهُ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          175
+        ],
+        [
+          2,
+          175,
+          745
+        ],
+        [
+          3,
+          745,
+          2045
+        ],
+        [
+          4,
+          2045,
+          2865
+        ],
+        [
+          5,
+          2865,
+          5030
+        ]
+      ],
+      "filename": "075039.mp3",
+      "path": "audio/albums/075-al-qiyamah/075039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075039.mp3",
+      "sizeBytes": 99183,
+      "durationSeconds": 6.165,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 75,
+      "ayah": 41,
+      "verseKey": "75:41",
+      "title": "Al-Qiyamah — Verse 41",
+      "arabicText": "أَلَيْسَ ذَٰلِكَ بِقَٰدِرٍ عَلَىٰٓ أَن يُحْۦِىَ ٱلْمَوْتَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1145
+        ],
+        [
+          3,
+          1145,
+          2285
+        ],
+        [
+          4,
+          2285,
+          4034
+        ],
+        [
+          5,
+          4035,
+          4255
+        ],
+        [
+          6,
+          4255,
+          5305
+        ],
+        [
+          7,
+          5305,
+          7570
+        ]
+      ],
+      "filename": "075040.mp3",
+      "path": "audio/albums/075-al-qiyamah/075040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/075040.mp3",
+      "sizeBytes": 167310,
+      "durationSeconds": 10.423,
+      "durationFormatted": "0:10"
+    }
+  ]
+}

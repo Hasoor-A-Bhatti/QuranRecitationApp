@@ -1,0 +1,2653 @@
+{
+  "id": "054",
+  "number": 54,
+  "slug": "054-al-qamar",
+  "name": "Al-Qamar",
+  "arabicName": "القمر",
+  "englishTitle": "The Moon",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 56,
+  "totalDurationSeconds": 495.148,
+  "totalDurationFormatted": "8:15",
+  "totalSizeBytes": 8003899,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 54,
+      "ayah": 1,
+      "verseKey": "54:1",
+      "title": "Al-Qamar — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          1469
+        ],
+        [
+          3,
+          1469,
+          2608
+        ],
+        [
+          4,
+          2608,
+          6087
+        ]
+      ],
+      "filename": "054000.mp3",
+      "path": "audio/albums/054-al-qamar/054000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054000.mp3",
+      "sizeBytes": 153100,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 54,
+      "ayah": 2,
+      "verseKey": "54:2",
+      "title": "Al-Qamar — Verse 2",
+      "arabicText": "ٱقْتَرَبَتِ ٱلسَّاعَةُ وَٱنشَقَّ ٱلْقَمَرُ",
+      "segments": [
+        [
+          1,
+          0,
+          1370
+        ],
+        [
+          2,
+          1370,
+          2650
+        ],
+        [
+          3,
+          2650,
+          4410
+        ],
+        [
+          4,
+          4410,
+          5685
+        ]
+      ],
+      "filename": "054001.mp3",
+      "path": "audio/albums/054-al-qamar/054001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054001.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 54,
+      "ayah": 3,
+      "verseKey": "54:3",
+      "title": "Al-Qamar — Verse 3",
+      "arabicText": "وَإِن يَرَوْا۟ ءَايَةًۭ يُعْرِضُوا۟ وَيَقُولُوا۟ سِحْرٌۭ مُّسْتَمِرٌّۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          1755
+        ],
+        [
+          3,
+          1755,
+          2715
+        ],
+        [
+          4,
+          2715,
+          4645
+        ],
+        [
+          5,
+          4645,
+          5875
+        ],
+        [
+          6,
+          5875,
+          6645
+        ],
+        [
+          7,
+          6645,
+          9530
+        ]
+      ],
+      "filename": "054002.mp3",
+      "path": "audio/albums/054-al-qamar/054002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054002.mp3",
+      "sizeBytes": 155189,
+      "durationSeconds": 9.665,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 54,
+      "ayah": 4,
+      "verseKey": "54:4",
+      "title": "Al-Qamar — Verse 4",
+      "arabicText": "وَكَذَّبُوا۟ وَٱتَّبَعُوٓا۟ أَهْوَآءَهُمْ ۚ وَكُلُّ أَمْرٍۢ مُّسْتَقِرٌّۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          3765
+        ],
+        [
+          3,
+          3765,
+          7275
+        ],
+        [
+          4,
+          7275,
+          8145
+        ],
+        [
+          5,
+          8145,
+          8955
+        ],
+        [
+          6,
+          8955,
+          11720
+        ]
+      ],
+      "filename": "054003.mp3",
+      "path": "audio/albums/054-al-qamar/054003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054003.mp3",
+      "sizeBytes": 189880,
+      "durationSeconds": 11.833,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 54,
+      "ayah": 5,
+      "verseKey": "54:5",
+      "title": "Al-Qamar — Verse 5",
+      "arabicText": "وَلَقَدْ جَآءَهُم مِّنَ ٱلْأَنۢبَآءِ مَا فِيهِ مُزْدَجَرٌ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          3065
+        ],
+        [
+          3,
+          3065,
+          4155
+        ],
+        [
+          4,
+          4155,
+          8385
+        ],
+        [
+          5,
+          8385,
+          8735
+        ],
+        [
+          6,
+          8735,
+          9485
+        ],
+        [
+          7,
+          9485,
+          11110
+        ]
+      ],
+      "filename": "054004.mp3",
+      "path": "audio/albums/054-al-qamar/054004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054004.mp3",
+      "sizeBytes": 179849,
+      "durationSeconds": 11.207,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 54,
+      "ayah": 6,
+      "verseKey": "54:6",
+      "title": "Al-Qamar — Verse 6",
+      "arabicText": "حِكْمَةٌۢ بَٰلِغَةٌۭ ۖ فَمَا تُغْنِ ٱلنُّذُرُ",
+      "segments": [
+        [
+          1,
+          0,
+          2085
+        ],
+        [
+          2,
+          2085,
+          4425
+        ],
+        [
+          3,
+          4425,
+          5145
+        ],
+        [
+          4,
+          5145,
+          5875
+        ],
+        [
+          5,
+          5875,
+          7770
+        ]
+      ],
+      "filename": "054005.mp3",
+      "path": "audio/albums/054-al-qamar/054005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054005.mp3",
+      "sizeBytes": 127186,
+      "durationSeconds": 7.915,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 54,
+      "ayah": 7,
+      "verseKey": "54:7",
+      "title": "Al-Qamar — Verse 7",
+      "arabicText": "فَتَوَلَّ عَنْهُمْ ۘ يَوْمَ يَدْعُ ٱلدَّاعِ إِلَىٰ شَىْءٍۢ نُّكُرٍ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          2495
+        ],
+        [
+          3,
+          2495,
+          3105
+        ],
+        [
+          4,
+          3105,
+          3785
+        ],
+        [
+          5,
+          3785,
+          4765
+        ],
+        [
+          6,
+          4765,
+          5265
+        ],
+        [
+          7,
+          5265,
+          6055
+        ],
+        [
+          8,
+          6055,
+          8150
+        ]
+      ],
+      "filename": "054006.mp3",
+      "path": "audio/albums/054-al-qamar/054006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054006.mp3",
+      "sizeBytes": 133456,
+      "durationSeconds": 8.307,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 54,
+      "ayah": 8,
+      "verseKey": "54:8",
+      "title": "Al-Qamar — Verse 8",
+      "arabicText": "خُشَّعًا أَبْصَٰرُهُمْ يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌۭ مُّنتَشِرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          2535
+        ],
+        [
+          3,
+          2535,
+          3835
+        ],
+        [
+          4,
+          3835,
+          4265
+        ],
+        [
+          5,
+          4265,
+          5685
+        ],
+        [
+          6,
+          5685,
+          7775
+        ],
+        [
+          7,
+          7775,
+          8685
+        ],
+        [
+          8,
+          8685,
+          12060
+        ]
+      ],
+      "filename": "054007.mp3",
+      "path": "audio/albums/054-al-qamar/054007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054007.mp3",
+      "sizeBytes": 195731,
+      "durationSeconds": 12.199,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 54,
+      "ayah": 9,
+      "verseKey": "54:9",
+      "title": "Al-Qamar — Verse 9",
+      "arabicText": "مُّهْطِعِينَ إِلَى ٱلدَّاعِ ۖ يَقُولُ ٱلْكَٰفِرُونَ هَٰذَا يَوْمٌ عَسِرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          1595
+        ],
+        [
+          3,
+          1595,
+          3885
+        ],
+        [
+          4,
+          3885,
+          5325
+        ],
+        [
+          5,
+          5325,
+          6875
+        ],
+        [
+          6,
+          6875,
+          7855
+        ],
+        [
+          7,
+          7855,
+          8735
+        ],
+        [
+          8,
+          8735,
+          9860
+        ]
+      ],
+      "filename": "054008.mp3",
+      "path": "audio/albums/054-al-qamar/054008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054008.mp3",
+      "sizeBytes": 160623,
+      "durationSeconds": 10.005,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 54,
+      "ayah": 10,
+      "verseKey": "54:10",
+      "title": "Al-Qamar — Verse 10",
+      "arabicText": "۞ كَذَّبَتْ قَبْلَهُمْ قَوْمُ نُوحٍۢ فَكَذَّبُوا۟ عَبْدَنَا وَقَالُوا۟ مَجْنُونٌۭ وَٱزْدُجِرَ",
+      "segments": [
+        [
+          1,
+          0,
+          945
+        ],
+        [
+          2,
+          945,
+          2045
+        ],
+        [
+          3,
+          2045,
+          2645
+        ],
+        [
+          4,
+          2645,
+          3775
+        ],
+        [
+          5,
+          3775,
+          5495
+        ],
+        [
+          6,
+          5495,
+          6605
+        ],
+        [
+          7,
+          6605,
+          7705
+        ],
+        [
+          8,
+          7705,
+          9855
+        ],
+        [
+          9,
+          9855,
+          11210
+        ]
+      ],
+      "filename": "054009.mp3",
+      "path": "audio/albums/054-al-qamar/054009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054009.mp3",
+      "sizeBytes": 182357,
+      "durationSeconds": 11.363,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 54,
+      "ayah": 11,
+      "verseKey": "54:11",
+      "title": "Al-Qamar — Verse 11",
+      "arabicText": "فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌۭ فَٱنتَصِرْ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          3255
+        ],
+        [
+          3,
+          3255,
+          4825
+        ],
+        [
+          4,
+          4825,
+          6155
+        ],
+        [
+          5,
+          6155,
+          7260
+        ]
+      ],
+      "filename": "054010.mp3",
+      "path": "audio/albums/054-al-qamar/054010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054010.mp3",
+      "sizeBytes": 153518,
+      "durationSeconds": 9.561,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 54,
+      "ayah": 12,
+      "verseKey": "54:12",
+      "title": "Al-Qamar — Verse 12",
+      "arabicText": "فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍۢ مُّنْهَمِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1745
+        ],
+        [
+          3,
+          1745,
+          4424
+        ],
+        [
+          4,
+          4425,
+          7365
+        ],
+        [
+          5,
+          7365,
+          10050
+        ]
+      ],
+      "filename": "054011.mp3",
+      "path": "audio/albums/054-al-qamar/054011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054011.mp3",
+      "sizeBytes": 198239,
+      "durationSeconds": 12.356,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 54,
+      "ayah": 13,
+      "verseKey": "54:13",
+      "title": "Al-Qamar — Verse 13",
+      "arabicText": "وَفَجَّرْنَا ٱلْأَرْضَ عُيُونًۭا فَٱلْتَقَى ٱلْمَآءُ عَلَىٰٓ أَمْرٍۢ قَدْ قُدِرَ",
+      "segments": [
+        [
+          1,
+          0,
+          1175
+        ],
+        [
+          2,
+          1175,
+          2165
+        ],
+        [
+          3,
+          2165,
+          3965
+        ],
+        [
+          4,
+          3965,
+          4875
+        ],
+        [
+          5,
+          4875,
+          7095
+        ],
+        [
+          6,
+          7096,
+          9315
+        ],
+        [
+          7,
+          9315,
+          11345
+        ],
+        [
+          8,
+          11345,
+          11665
+        ],
+        [
+          9,
+          11665,
+          12930
+        ]
+      ],
+      "filename": "054012.mp3",
+      "path": "audio/albums/054-al-qamar/054012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054012.mp3",
+      "sizeBytes": 209524,
+      "durationSeconds": 13.061,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 54,
+      "ayah": 14,
+      "verseKey": "54:14",
+      "title": "Al-Qamar — Verse 14",
+      "arabicText": "وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ وَدُسُرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2225
+        ],
+        [
+          3,
+          2225,
+          3015
+        ],
+        [
+          4,
+          3015,
+          5175
+        ],
+        [
+          5,
+          5175,
+          6520
+        ]
+      ],
+      "filename": "054013.mp3",
+      "path": "audio/albums/054-al-qamar/054013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054013.mp3",
+      "sizeBytes": 106706,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 54,
+      "ayah": 15,
+      "verseKey": "54:15",
+      "title": "Al-Qamar — Verse 15",
+      "arabicText": "تَجْرِى بِأَعْيُنِنَا جَزَآءًۭ لِّمَن كَانَ كُفِرَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          2335
+        ],
+        [
+          3,
+          2335,
+          5245
+        ],
+        [
+          4,
+          5245,
+          6735
+        ],
+        [
+          5,
+          6735,
+          7495
+        ],
+        [
+          6,
+          7495,
+          8490
+        ]
+      ],
+      "filename": "054014.mp3",
+      "path": "audio/albums/054-al-qamar/054014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054014.mp3",
+      "sizeBytes": 138053,
+      "durationSeconds": 8.594,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 54,
+      "ayah": 16,
+      "verseKey": "54:16",
+      "title": "Al-Qamar — Verse 16",
+      "arabicText": "وَلَقَد تَّرَكْنَٰهَآ ءَايَةًۭ فَهَلْ مِن مُّدَّكِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          4215
+        ],
+        [
+          3,
+          4215,
+          5885
+        ],
+        [
+          4,
+          5885,
+          6595
+        ],
+        [
+          5,
+          6595,
+          6905
+        ],
+        [
+          6,
+          6905,
+          9460
+        ]
+      ],
+      "filename": "054015.mp3",
+      "path": "audio/albums/054-al-qamar/054015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054015.mp3",
+      "sizeBytes": 153936,
+      "durationSeconds": 9.587,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 54,
+      "ayah": 17,
+      "verseKey": "54:17",
+      "title": "Al-Qamar — Verse 17",
+      "arabicText": "فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2645
+        ],
+        [
+          4,
+          2645,
+          3870
+        ]
+      ],
+      "filename": "054016.mp3",
+      "path": "audio/albums/054-al-qamar/054016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054016.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 54,
+      "ayah": 18,
+      "verseKey": "54:18",
+      "title": "Al-Qamar — Verse 18",
+      "arabicText": "وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1945
+        ],
+        [
+          3,
+          1945,
+          3355
+        ],
+        [
+          4,
+          3355,
+          4425
+        ],
+        [
+          5,
+          4425,
+          5145
+        ],
+        [
+          6,
+          5145,
+          5465
+        ],
+        [
+          7,
+          5465,
+          8500
+        ]
+      ],
+      "filename": "054017.mp3",
+      "path": "audio/albums/054-al-qamar/054017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054017.mp3",
+      "sizeBytes": 138471,
+      "durationSeconds": 8.62,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 54,
+      "ayah": 19,
+      "verseKey": "54:19",
+      "title": "Al-Qamar — Verse 19",
+      "arabicText": "كَذَّبَتْ عَادٌۭ فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          2704
+        ],
+        [
+          3,
+          2705,
+          3615
+        ],
+        [
+          4,
+          3615,
+          4345
+        ],
+        [
+          5,
+          4345,
+          5455
+        ],
+        [
+          6,
+          5455,
+          6970
+        ]
+      ],
+      "filename": "054018.mp3",
+      "path": "audio/albums/054-al-qamar/054018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054018.mp3",
+      "sizeBytes": 113811,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 54,
+      "ayah": 20,
+      "verseKey": "54:20",
+      "title": "Al-Qamar — Verse 20",
+      "arabicText": "إِنَّآ أَرْسَلْنَا عَلَيْهِمْ رِيحًۭا صَرْصَرًۭا فِى يَوْمِ نَحْسٍۢ مُّسْتَمِرٍّۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2965
+        ],
+        [
+          2,
+          2965,
+          4245
+        ],
+        [
+          3,
+          4245,
+          5345
+        ],
+        [
+          4,
+          5345,
+          6825
+        ],
+        [
+          5,
+          6825,
+          8625
+        ],
+        [
+          6,
+          8625,
+          9155
+        ],
+        [
+          7,
+          9155,
+          9785
+        ],
+        [
+          8,
+          9785,
+          10465
+        ],
+        [
+          9,
+          10465,
+          13160
+        ]
+      ],
+      "filename": "054019.mp3",
+      "path": "audio/albums/054-al-qamar/054019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054019.mp3",
+      "sizeBytes": 212868,
+      "durationSeconds": 13.27,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 54,
+      "ayah": 21,
+      "verseKey": "54:21",
+      "title": "Al-Qamar — Verse 21",
+      "arabicText": "تَنزِعُ ٱلنَّاسَ كَأَنَّهُمْ أَعْجَازُ نَخْلٍۢ مُّنقَعِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          2985
+        ],
+        [
+          3,
+          2985,
+          4985
+        ],
+        [
+          4,
+          4985,
+          6075
+        ],
+        [
+          5,
+          6075,
+          6835
+        ],
+        [
+          6,
+          6835,
+          10080
+        ]
+      ],
+      "filename": "054020.mp3",
+      "path": "audio/albums/054-al-qamar/054020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054020.mp3",
+      "sizeBytes": 163967,
+      "durationSeconds": 10.214,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 54,
+      "ayah": 22,
+      "verseKey": "54:22",
+      "title": "Al-Qamar — Verse 22",
+      "arabicText": "فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2565
+        ],
+        [
+          4,
+          2565,
+          3820
+        ]
+      ],
+      "filename": "054021.mp3",
+      "path": "audio/albums/054-al-qamar/054021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054021.mp3",
+      "sizeBytes": 63656,
+      "durationSeconds": 3.944,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 54,
+      "ayah": 23,
+      "verseKey": "54:23",
+      "title": "Al-Qamar — Verse 23",
+      "arabicText": "وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1955
+        ],
+        [
+          3,
+          1955,
+          3375
+        ],
+        [
+          4,
+          3375,
+          4405
+        ],
+        [
+          5,
+          4405,
+          5045
+        ],
+        [
+          6,
+          5045,
+          5365
+        ],
+        [
+          7,
+          5365,
+          8320
+        ]
+      ],
+      "filename": "054022.mp3",
+      "path": "audio/albums/054-al-qamar/054022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054022.mp3",
+      "sizeBytes": 135963,
+      "durationSeconds": 8.464,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 54,
+      "ayah": 24,
+      "verseKey": "54:24",
+      "title": "Al-Qamar — Verse 24",
+      "arabicText": "كَذَّبَتْ ثَمُودُ بِٱلنُّذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          1925
+        ],
+        [
+          3,
+          1925,
+          4150
+        ]
+      ],
+      "filename": "054023.mp3",
+      "path": "audio/albums/054-al-qamar/054023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054023.mp3",
+      "sizeBytes": 70344,
+      "durationSeconds": 4.362,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 54,
+      "ayah": 25,
+      "verseKey": "54:25",
+      "title": "Al-Qamar — Verse 25",
+      "arabicText": "فَقَالُوٓا۟ أَبَشَرًۭا مِّنَّا وَٰحِدًۭا نَّتَّبِعُهُۥٓ إِنَّآ إِذًۭا لَّفِى ضَلَٰلٍۢ وَسُعُرٍ",
+      "segments": [
+        [
+          1,
+          0,
+          2115
+        ],
+        [
+          2,
+          2115,
+          2985
+        ],
+        [
+          3,
+          2985,
+          5155
+        ],
+        [
+          4,
+          5155,
+          6215
+        ],
+        [
+          5,
+          6215,
+          9915
+        ],
+        [
+          6,
+          9915,
+          12765
+        ],
+        [
+          7,
+          12765,
+          13195
+        ],
+        [
+          8,
+          13195,
+          14075
+        ],
+        [
+          9,
+          14075,
+          15965
+        ],
+        [
+          10,
+          15965,
+          17350
+        ]
+      ],
+      "filename": "054024.mp3",
+      "path": "audio/albums/054-al-qamar/054024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054024.mp3",
+      "sizeBytes": 280995,
+      "durationSeconds": 17.528,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 54,
+      "ayah": 26,
+      "verseKey": "54:26",
+      "title": "Al-Qamar — Verse 26",
+      "arabicText": "أَءُلْقِىَ ٱلذِّكْرُ عَلَيْهِ مِنۢ بَيْنِنَا بَلْ هُوَ كَذَّابٌ أَشِرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          1885
+        ],
+        [
+          3,
+          1885,
+          2735
+        ],
+        [
+          4,
+          2735,
+          3755
+        ],
+        [
+          5,
+          3755,
+          4935
+        ],
+        [
+          6,
+          4935,
+          5365
+        ],
+        [
+          7,
+          5365,
+          5875
+        ],
+        [
+          8,
+          5875,
+          7155
+        ],
+        [
+          9,
+          7155,
+          8320
+        ]
+      ],
+      "filename": "054025.mp3",
+      "path": "audio/albums/054-al-qamar/054025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054025.mp3",
+      "sizeBytes": 135127,
+      "durationSeconds": 8.411,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 54,
+      "ayah": 27,
+      "verseKey": "54:27",
+      "title": "Al-Qamar — Verse 27",
+      "arabicText": "سَيَعْلَمُونَ غَدًۭا مَّنِ ٱلْكَذَّابُ ٱلْأَشِرُ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          2215
+        ],
+        [
+          3,
+          2215,
+          3735
+        ],
+        [
+          4,
+          3735,
+          5075
+        ],
+        [
+          5,
+          5075,
+          6630
+        ]
+      ],
+      "filename": "054026.mp3",
+      "path": "audio/albums/054-al-qamar/054026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054026.mp3",
+      "sizeBytes": 107960,
+      "durationSeconds": 6.713,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 54,
+      "ayah": 28,
+      "verseKey": "54:28",
+      "title": "Al-Qamar — Verse 28",
+      "arabicText": "إِنَّا مُرْسِلُوا۟ ٱلنَّاقَةِ فِتْنَةًۭ لَّهُمْ فَٱرْتَقِبْهُمْ وَٱصْطَبِرْ",
+      "segments": [
+        [
+          1,
+          0,
+          1475
+        ],
+        [
+          2,
+          1475,
+          2315
+        ],
+        [
+          3,
+          2315,
+          4235
+        ],
+        [
+          4,
+          4235,
+          5255
+        ],
+        [
+          5,
+          5255,
+          6045
+        ],
+        [
+          6,
+          6045,
+          7535
+        ],
+        [
+          7,
+          7535,
+          9140
+        ]
+      ],
+      "filename": "054027.mp3",
+      "path": "audio/albums/054-al-qamar/054027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054027.mp3",
+      "sizeBytes": 148502,
+      "durationSeconds": 9.247,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 54,
+      "ayah": 29,
+      "verseKey": "54:29",
+      "title": "Al-Qamar — Verse 29",
+      "arabicText": "وَنَبِّئْهُمْ أَنَّ ٱلْمَآءَ قِسْمَةٌۢ بَيْنَهُمْ ۖ كُلُّ شِرْبٍۢ مُّحْتَضَرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          2845
+        ],
+        [
+          3,
+          2845,
+          5745
+        ],
+        [
+          4,
+          5745,
+          7575
+        ],
+        [
+          5,
+          7575,
+          8685
+        ],
+        [
+          6,
+          8685,
+          9335
+        ],
+        [
+          7,
+          9335,
+          10075
+        ],
+        [
+          8,
+          10075,
+          12700
+        ]
+      ],
+      "filename": "054028.mp3",
+      "path": "audio/albums/054-al-qamar/054028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054028.mp3",
+      "sizeBytes": 206180,
+      "durationSeconds": 12.852,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 54,
+      "ayah": 30,
+      "verseKey": "54:30",
+      "title": "Al-Qamar — Verse 30",
+      "arabicText": "فَنَادَوْا۟ صَاحِبَهُمْ فَتَعَاطَىٰ فَعَقَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          2375
+        ],
+        [
+          3,
+          2375,
+          3745
+        ],
+        [
+          4,
+          3745,
+          5070
+        ]
+      ],
+      "filename": "054029.mp3",
+      "path": "audio/albums/054-al-qamar/054029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054029.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 54,
+      "ayah": 31,
+      "verseKey": "54:31",
+      "title": "Al-Qamar — Verse 31",
+      "arabicText": "فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1345
+        ],
+        [
+          3,
+          1345,
+          2535
+        ],
+        [
+          4,
+          2535,
+          3940
+        ]
+      ],
+      "filename": "054030.mp3",
+      "path": "audio/albums/054-al-qamar/054030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054030.mp3",
+      "sizeBytes": 66164,
+      "durationSeconds": 4.101,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 54,
+      "ayah": 32,
+      "verseKey": "54:32",
+      "title": "Al-Qamar — Verse 32",
+      "arabicText": "إِنَّآ أَرْسَلْنَا عَلَيْهِمْ صَيْحَةًۭ وَٰحِدَةًۭ فَكَانُوا۟ كَهَشِيمِ ٱلْمُحْتَظِرِ",
+      "segments": [
+        [
+          1,
+          0,
+          3435
+        ],
+        [
+          2,
+          3435,
+          4705
+        ],
+        [
+          3,
+          4705,
+          5755
+        ],
+        [
+          4,
+          5755,
+          6895
+        ],
+        [
+          5,
+          6895,
+          9505
+        ],
+        [
+          6,
+          9505,
+          10915
+        ],
+        [
+          7,
+          10915,
+          12035
+        ],
+        [
+          8,
+          12035,
+          13930
+        ]
+      ],
+      "filename": "054031.mp3",
+      "path": "audio/albums/054-al-qamar/054031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054031.mp3",
+      "sizeBytes": 225407,
+      "durationSeconds": 14.054,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 54,
+      "ayah": 33,
+      "verseKey": "54:33",
+      "title": "Al-Qamar — Verse 33",
+      "arabicText": "وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1885
+        ],
+        [
+          3,
+          1885,
+          3315
+        ],
+        [
+          4,
+          3315,
+          4365
+        ],
+        [
+          5,
+          4365,
+          5045
+        ],
+        [
+          6,
+          5045,
+          5325
+        ],
+        [
+          7,
+          5325,
+          8210
+        ]
+      ],
+      "filename": "054032.mp3",
+      "path": "audio/albums/054-al-qamar/054032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054032.mp3",
+      "sizeBytes": 133874,
+      "durationSeconds": 8.333,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 54,
+      "ayah": 34,
+      "verseKey": "54:34",
+      "title": "Al-Qamar — Verse 34",
+      "arabicText": "كَذَّبَتْ قَوْمُ لُوطٍۭ بِٱلنُّذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1665
+        ],
+        [
+          3,
+          1665,
+          3165
+        ],
+        [
+          4,
+          3165,
+          5630
+        ]
+      ],
+      "filename": "054033.mp3",
+      "path": "audio/albums/054-al-qamar/054033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054033.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 54,
+      "ayah": 35,
+      "verseKey": "54:35",
+      "title": "Al-Qamar — Verse 35",
+      "arabicText": "إِنَّآ أَرْسَلْنَا عَلَيْهِمْ حَاصِبًا إِلَّآ ءَالَ لُوطٍۢ ۖ نَّجَّيْنَٰهُم بِسَحَرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          3435
+        ],
+        [
+          2,
+          3435,
+          4715
+        ],
+        [
+          3,
+          4715,
+          5785
+        ],
+        [
+          4,
+          5785,
+          6935
+        ],
+        [
+          5,
+          6935,
+          8545
+        ],
+        [
+          6,
+          8545,
+          9665
+        ],
+        [
+          6,
+          9665,
+          10365
+        ],
+        [
+          7,
+          10365,
+          10955
+        ],
+        [
+          8,
+          10955,
+          14595
+        ],
+        [
+          9,
+          14595,
+          15900
+        ]
+      ],
+      "filename": "054034.mp3",
+      "path": "audio/albums/054-al-qamar/054034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054034.mp3",
+      "sizeBytes": 257171,
+      "durationSeconds": 16.039,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 54,
+      "ayah": 36,
+      "verseKey": "54:36",
+      "title": "Al-Qamar — Verse 36",
+      "arabicText": "نِّعْمَةًۭ مِّنْ عِندِنَا ۚ كَذَٰلِكَ نَجْزِى مَن شَكَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          2055
+        ],
+        [
+          3,
+          2055,
+          4145
+        ],
+        [
+          4,
+          4145,
+          5755
+        ],
+        [
+          5,
+          5755,
+          6685
+        ],
+        [
+          6,
+          6685,
+          7915
+        ],
+        [
+          7,
+          7915,
+          9010
+        ]
+      ],
+      "filename": "054035.mp3",
+      "path": "audio/albums/054-al-qamar/054035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054035.mp3",
+      "sizeBytes": 150174,
+      "durationSeconds": 9.352,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 54,
+      "ayah": 37,
+      "verseKey": "54:37",
+      "title": "Al-Qamar — Verse 37",
+      "arabicText": "وَلَقَدْ أَنذَرَهُم بَطْشَتَنَا فَتَمَارَوْا۟ بِٱلنُّذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          3915
+        ],
+        [
+          3,
+          3915,
+          5255
+        ],
+        [
+          4,
+          5255,
+          6685
+        ],
+        [
+          5,
+          6685,
+          8910
+        ]
+      ],
+      "filename": "054036.mp3",
+      "path": "audio/albums/054-al-qamar/054036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054036.mp3",
+      "sizeBytes": 148084,
+      "durationSeconds": 9.221,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 54,
+      "ayah": 38,
+      "verseKey": "54:38",
+      "title": "Al-Qamar — Verse 38",
+      "arabicText": "وَلَقَدْ رَٰوَدُوهُ عَن ضَيْفِهِۦ فَطَمَسْنَآ أَعْيُنَهُمْ فَذُوقُوا۟ عَذَابِى وَنُذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          2295
+        ],
+        [
+          3,
+          2295,
+          3525
+        ],
+        [
+          4,
+          3525,
+          4685
+        ],
+        [
+          5,
+          4685,
+          7555
+        ],
+        [
+          6,
+          7555,
+          8865
+        ],
+        [
+          7,
+          8865,
+          10045
+        ],
+        [
+          8,
+          10045,
+          11205
+        ],
+        [
+          9,
+          11205,
+          12550
+        ]
+      ],
+      "filename": "054037.mp3",
+      "path": "audio/albums/054-al-qamar/054037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054037.mp3",
+      "sizeBytes": 203255,
+      "durationSeconds": 12.669,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 54,
+      "ayah": 39,
+      "verseKey": "54:39",
+      "title": "Al-Qamar — Verse 39",
+      "arabicText": "وَلَقَدْ صَبَّحَهُم بُكْرَةً عَذَابٌۭ مُّسْتَقِرٌّۭ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          3095
+        ],
+        [
+          3,
+          3095,
+          4055
+        ],
+        [
+          4,
+          4055,
+          5365
+        ],
+        [
+          5,
+          5365,
+          7750
+        ]
+      ],
+      "filename": "054038.mp3",
+      "path": "audio/albums/054-al-qamar/054038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054038.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 54,
+      "ayah": 40,
+      "verseKey": "54:40",
+      "title": "Al-Qamar — Verse 40",
+      "arabicText": "فَذُوقُوا۟ عَذَابِى وَنُذُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          2325
+        ],
+        [
+          3,
+          2325,
+          3580
+        ]
+      ],
+      "filename": "054039.mp3",
+      "path": "audio/albums/054-al-qamar/054039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054039.mp3",
+      "sizeBytes": 59477,
+      "durationSeconds": 3.683,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 54,
+      "ayah": 41,
+      "verseKey": "54:41",
+      "title": "Al-Qamar — Verse 41",
+      "arabicText": "وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1985
+        ],
+        [
+          3,
+          1985,
+          3485
+        ],
+        [
+          4,
+          3485,
+          4545
+        ],
+        [
+          5,
+          4545,
+          5195
+        ],
+        [
+          6,
+          5195,
+          5575
+        ],
+        [
+          7,
+          5575,
+          8570
+        ]
+      ],
+      "filename": "054040.mp3",
+      "path": "audio/albums/054-al-qamar/054040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054040.mp3",
+      "sizeBytes": 139307,
+      "durationSeconds": 8.673,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 54,
+      "ayah": 42,
+      "verseKey": "54:42",
+      "title": "Al-Qamar — Verse 42",
+      "arabicText": "وَلَقَدْ جَآءَ ءَالَ فِرْعَوْنَ ٱلنُّذُرُ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          2985
+        ],
+        [
+          3,
+          2985,
+          3715
+        ],
+        [
+          4,
+          3715,
+          4705
+        ],
+        [
+          5,
+          4705,
+          6850
+        ]
+      ],
+      "filename": "054041.mp3",
+      "path": "audio/albums/054-al-qamar/054041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054041.mp3",
+      "sizeBytes": 111722,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 54,
+      "ayah": 43,
+      "verseKey": "54:43",
+      "title": "Al-Qamar — Verse 43",
+      "arabicText": "كَذَّبُوا۟ بِـَٔايَٰتِنَا كُلِّهَا فَأَخَذْنَٰهُمْ أَخْذَ عَزِيزٍۢ مُّقْتَدِرٍ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2835
+        ],
+        [
+          3,
+          2835,
+          4005
+        ],
+        [
+          4,
+          4005,
+          5835
+        ],
+        [
+          5,
+          5835,
+          6515
+        ],
+        [
+          6,
+          6515,
+          7615
+        ],
+        [
+          7,
+          7615,
+          10360
+        ]
+      ],
+      "filename": "054042.mp3",
+      "path": "audio/albums/054-al-qamar/054042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054042.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 54,
+      "ayah": 44,
+      "verseKey": "54:44",
+      "title": "Al-Qamar — Verse 44",
+      "arabicText": "أَكُفَّارُكُمْ خَيْرٌۭ مِّنْ أُو۟لَٰٓئِكُمْ أَمْ لَكُم بَرَآءَةٌۭ فِى ٱلزُّبُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1635
+        ],
+        [
+          2,
+          1635,
+          2495
+        ],
+        [
+          3,
+          2495,
+          3914
+        ],
+        [
+          4,
+          3915,
+          6925
+        ],
+        [
+          5,
+          6925,
+          7375
+        ],
+        [
+          6,
+          7375,
+          8635
+        ],
+        [
+          7,
+          8635,
+          11885
+        ],
+        [
+          8,
+          11885,
+          12125
+        ],
+        [
+          9,
+          12125,
+          13510
+        ]
+      ],
+      "filename": "054043.mp3",
+      "path": "audio/albums/054-al-qamar/054043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054043.mp3",
+      "sizeBytes": 218719,
+      "durationSeconds": 13.636,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 54,
+      "ayah": 45,
+      "verseKey": "54:45",
+      "title": "Al-Qamar — Verse 45",
+      "arabicText": "أَمْ يَقُولُونَ نَحْنُ جَمِيعٌۭ مُّنتَصِرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1805
+        ],
+        [
+          3,
+          1805,
+          2475
+        ],
+        [
+          4,
+          2475,
+          3705
+        ],
+        [
+          5,
+          3705,
+          7010
+        ]
+      ],
+      "filename": "054044.mp3",
+      "path": "audio/albums/054-al-qamar/054044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054044.mp3",
+      "sizeBytes": 114647,
+      "durationSeconds": 7.131,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 54,
+      "ayah": 46,
+      "verseKey": "54:46",
+      "title": "Al-Qamar — Verse 46",
+      "arabicText": "سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ ٱلدُّبُرَ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          2015
+        ],
+        [
+          3,
+          2015,
+          3635
+        ],
+        [
+          4,
+          3635,
+          4970
+        ]
+      ],
+      "filename": "054045.mp3",
+      "path": "audio/albums/054-al-qamar/054045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054045.mp3",
+      "sizeBytes": 82047,
+      "durationSeconds": 5.094,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 54,
+      "ayah": 47,
+      "verseKey": "54:47",
+      "title": "Al-Qamar — Verse 47",
+      "arabicText": "بَلِ ٱلسَّاعَةُ مَوْعِدُهُمْ وَٱلسَّاعَةُ أَدْهَىٰ وَأَمَرُّ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          1585
+        ],
+        [
+          3,
+          1585,
+          2985
+        ],
+        [
+          4,
+          2985,
+          4425
+        ],
+        [
+          5,
+          4425,
+          5355
+        ],
+        [
+          6,
+          5355,
+          7080
+        ]
+      ],
+      "filename": "054046.mp3",
+      "path": "audio/albums/054-al-qamar/054046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054046.mp3",
+      "sizeBytes": 115901,
+      "durationSeconds": 7.21,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 54,
+      "ayah": 48,
+      "verseKey": "54:48",
+      "title": "Al-Qamar — Verse 48",
+      "arabicText": "إِنَّ ٱلْمُجْرِمِينَ فِى ضَلَٰلٍۢ وَسُعُرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          3105
+        ],
+        [
+          3,
+          3105,
+          3675
+        ],
+        [
+          4,
+          3675,
+          5815
+        ],
+        [
+          5,
+          5815,
+          7100
+        ]
+      ],
+      "filename": "054047.mp3",
+      "path": "audio/albums/054-al-qamar/054047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054047.mp3",
+      "sizeBytes": 116319,
+      "durationSeconds": 7.236,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 54,
+      "ayah": 49,
+      "verseKey": "54:49",
+      "title": "Al-Qamar — Verse 49",
+      "arabicText": "يَوْمَ يُسْحَبُونَ فِى ٱلنَّارِ عَلَىٰ وُجُوهِهِمْ ذُوقُوا۟ مَسَّ سَقَرَ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1965
+        ],
+        [
+          3,
+          1965,
+          2215
+        ],
+        [
+          4,
+          2215,
+          3855
+        ],
+        [
+          5,
+          3855,
+          4545
+        ],
+        [
+          6,
+          4545,
+          6015
+        ],
+        [
+          7,
+          6015,
+          6965
+        ],
+        [
+          8,
+          6965,
+          7615
+        ],
+        [
+          9,
+          7615,
+          8870
+        ]
+      ],
+      "filename": "054048.mp3",
+      "path": "audio/albums/054-al-qamar/054048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054048.mp3",
+      "sizeBytes": 144740,
+      "durationSeconds": 9.012,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 54,
+      "ayah": 50,
+      "verseKey": "54:50",
+      "title": "Al-Qamar — Verse 50",
+      "arabicText": "إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1715
+        ],
+        [
+          2,
+          1715,
+          2385
+        ],
+        [
+          3,
+          2385,
+          3345
+        ],
+        [
+          4,
+          3345,
+          4755
+        ],
+        [
+          5,
+          4755,
+          6030
+        ]
+      ],
+      "filename": "054049.mp3",
+      "path": "audio/albums/054-al-qamar/054049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054049.mp3",
+      "sizeBytes": 99183,
+      "durationSeconds": 6.165,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 54,
+      "ayah": 51,
+      "verseKey": "54:51",
+      "title": "Al-Qamar — Verse 51",
+      "arabicText": "وَمَآ أَمْرُنَآ إِلَّا وَٰحِدَةٌۭ كَلَمْحٍۭ بِٱلْبَصَرِ",
+      "segments": [
+        [
+          1,
+          0,
+          2015
+        ],
+        [
+          2,
+          2015,
+          4265
+        ],
+        [
+          3,
+          4265,
+          5125
+        ],
+        [
+          4,
+          5125,
+          7045
+        ],
+        [
+          5,
+          7045,
+          8635
+        ],
+        [
+          6,
+          8635,
+          10640
+        ]
+      ],
+      "filename": "054050.mp3",
+      "path": "audio/albums/054-al-qamar/054050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054050.mp3",
+      "sizeBytes": 173162,
+      "durationSeconds": 10.789,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 54,
+      "ayah": 52,
+      "verseKey": "54:52",
+      "title": "Al-Qamar — Verse 52",
+      "arabicText": "وَلَقَدْ أَهْلَكْنَآ أَشْيَاعَكُمْ فَهَلْ مِن مُّدَّكِرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          3265
+        ],
+        [
+          3,
+          3265,
+          4905
+        ],
+        [
+          4,
+          4905,
+          5485
+        ],
+        [
+          5,
+          5485,
+          5795
+        ],
+        [
+          6,
+          5795,
+          8360
+        ]
+      ],
+      "filename": "054051.mp3",
+      "path": "audio/albums/054-al-qamar/054051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054051.mp3",
+      "sizeBytes": 136381,
+      "durationSeconds": 8.49,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 54,
+      "ayah": 53,
+      "verseKey": "54:53",
+      "title": "Al-Qamar — Verse 53",
+      "arabicText": "وَكُلُّ شَىْءٍۢ فَعَلُوهُ فِى ٱلزُّبُرِ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1955
+        ],
+        [
+          3,
+          1955,
+          3595
+        ],
+        [
+          4,
+          3595,
+          3855
+        ],
+        [
+          5,
+          3855,
+          5150
+        ]
+      ],
+      "filename": "054052.mp3",
+      "path": "audio/albums/054-al-qamar/054052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054052.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 54,
+      "ayah": 54,
+      "verseKey": "54:54",
+      "title": "Al-Qamar — Verse 54",
+      "arabicText": "وَكُلُّ صَغِيرٍۢ وَكَبِيرٍۢ مُّسْتَطَرٌ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          2585
+        ],
+        [
+          3,
+          2585,
+          4525
+        ],
+        [
+          4,
+          4525,
+          6530
+        ]
+      ],
+      "filename": "054053.mp3",
+      "path": "audio/albums/054-al-qamar/054053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054053.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 54,
+      "ayah": 55,
+      "verseKey": "54:55",
+      "title": "Al-Qamar — Verse 55",
+      "arabicText": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّٰتٍۢ وَنَهَرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2795
+        ],
+        [
+          3,
+          2795,
+          3355
+        ],
+        [
+          4,
+          3355,
+          6395
+        ],
+        [
+          5,
+          6395,
+          7750
+        ]
+      ],
+      "filename": "054054.mp3",
+      "path": "audio/albums/054-al-qamar/054054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054054.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 54,
+      "ayah": 56,
+      "verseKey": "54:56",
+      "title": "Al-Qamar — Verse 56",
+      "arabicText": "فِى مَقْعَدِ صِدْقٍ عِندَ مَلِيكٍۢ مُّقْتَدِرٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          475
+        ],
+        [
+          2,
+          475,
+          1345
+        ],
+        [
+          3,
+          1345,
+          2325
+        ],
+        [
+          4,
+          2325,
+          3705
+        ],
+        [
+          5,
+          3705,
+          4765
+        ],
+        [
+          6,
+          4765,
+          6950
+        ]
+      ],
+      "filename": "054055.mp3",
+      "path": "audio/albums/054-al-qamar/054055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/054055.mp3",
+      "sizeBytes": 145576,
+      "durationSeconds": 9.064,
+      "durationFormatted": "0:09"
+    }
+  ]
+}

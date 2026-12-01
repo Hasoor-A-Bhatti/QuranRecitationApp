@@ -1,0 +1,414 @@
+{
+  "id": "101",
+  "number": 101,
+  "slug": "101-al-qariah",
+  "name": "Al-Qari'ah",
+  "arabicName": "القارعة",
+  "englishTitle": "The Calamity",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 12,
+  "totalDurationSeconds": 60.186,
+  "totalDurationFormatted": "1:00",
+  "totalSizeBytes": 1025102,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 101,
+      "ayah": 1,
+      "verseKey": "101:1",
+      "title": "Al-Qari'ah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          659
+        ],
+        [
+          2,
+          659,
+          1601
+        ],
+        [
+          3,
+          1601,
+          2844
+        ],
+        [
+          4,
+          2844,
+          6638
+        ]
+      ],
+      "filename": "101000.mp3",
+      "path": "audio/albums/101-al-qariah/101000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101000.mp3",
+      "sizeBytes": 166892,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 101,
+      "ayah": 2,
+      "verseKey": "101:2",
+      "title": "Al-Qari'ah — Verse 2",
+      "arabicText": "ٱلْقَارِعَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          2245
+        ]
+      ],
+      "filename": "101001.mp3",
+      "path": "audio/albums/101-al-qariah/101001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101001.mp3",
+      "sizeBytes": 37743,
+      "durationSeconds": 2.325,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 101,
+      "ayah": 3,
+      "verseKey": "101:3",
+      "title": "Al-Qari'ah — Verse 3",
+      "arabicText": "مَا ٱلْقَارِعَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          155
+        ],
+        [
+          2,
+          155,
+          2130
+        ]
+      ],
+      "filename": "101002.mp3",
+      "path": "audio/albums/101-al-qariah/101002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101002.mp3",
+      "sizeBytes": 37325,
+      "durationSeconds": 2.299,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 101,
+      "ayah": 4,
+      "verseKey": "101:4",
+      "title": "Al-Qari'ah — Verse 4",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          2104
+        ],
+        [
+          2,
+          2105,
+          3555
+        ],
+        [
+          3,
+          3555,
+          3675
+        ],
+        [
+          4,
+          3675,
+          5380
+        ]
+      ],
+      "filename": "101003.mp3",
+      "path": "audio/albums/101-al-qariah/101003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101003.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 101,
+      "ayah": 5,
+      "verseKey": "101:5",
+      "title": "Al-Qari'ah — Verse 5",
+      "arabicText": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          1455
+        ],
+        [
+          3,
+          1455,
+          3025
+        ],
+        [
+          4,
+          3025,
+          4345
+        ],
+        [
+          5,
+          4345,
+          7230
+        ]
+      ],
+      "filename": "101004.mp3",
+      "path": "audio/albums/101-al-qariah/101004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101004.mp3",
+      "sizeBytes": 125096,
+      "durationSeconds": 7.784,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 101,
+      "ayah": 6,
+      "verseKey": "101:6",
+      "title": "Al-Qari'ah — Verse 6",
+      "arabicText": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2925
+        ],
+        [
+          4,
+          2925,
+          7100
+        ]
+      ],
+      "filename": "101005.mp3",
+      "path": "audio/albums/101-al-qariah/101005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101005.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 101,
+      "ayah": 7,
+      "verseKey": "101:7",
+      "title": "Al-Qari'ah — Verse 7",
+      "arabicText": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1935
+        ],
+        [
+          2,
+          1935,
+          2905
+        ],
+        [
+          3,
+          2905,
+          3835
+        ],
+        [
+          4,
+          3835,
+          5590
+        ]
+      ],
+      "filename": "101006.mp3",
+      "path": "audio/albums/101-al-qariah/101006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101006.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 101,
+      "ayah": 8,
+      "verseKey": "101:8",
+      "title": "Al-Qari'ah — Verse 8",
+      "arabicText": "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1095
+        ],
+        [
+          3,
+          1095,
+          2175
+        ],
+        [
+          4,
+          2175,
+          3720
+        ]
+      ],
+      "filename": "101007.mp3",
+      "path": "audio/albums/101-al-qariah/101007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101007.mp3",
+      "sizeBytes": 62402,
+      "durationSeconds": 3.866,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 101,
+      "ayah": 9,
+      "verseKey": "101:9",
+      "title": "Al-Qari'ah — Verse 9",
+      "arabicText": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1815
+        ],
+        [
+          2,
+          1815,
+          2185
+        ],
+        [
+          3,
+          2185,
+          3075
+        ],
+        [
+          4,
+          3075,
+          4860
+        ]
+      ],
+      "filename": "101008.mp3",
+      "path": "audio/albums/101-al-qariah/101008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101008.mp3",
+      "sizeBytes": 81629,
+      "durationSeconds": 5.068,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 101,
+      "ayah": 10,
+      "verseKey": "101:10",
+      "title": "Al-Qari'ah — Verse 10",
+      "arabicText": "فَأُمُّهُۥ هَاوِيَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1805
+        ],
+        [
+          2,
+          1805,
+          3210
+        ]
+      ],
+      "filename": "101009.mp3",
+      "path": "audio/albums/101-al-qariah/101009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101009.mp3",
+      "sizeBytes": 56133,
+      "durationSeconds": 3.474,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 101,
+      "ayah": 11,
+      "verseKey": "101:11",
+      "title": "Al-Qari'ah — Verse 11",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا هِيَهْ",
+      "segments": [
+        [
+          1,
+          0,
+          1855
+        ],
+        [
+          2,
+          1855,
+          2915
+        ],
+        [
+          3,
+          2915,
+          3335
+        ],
+        [
+          4,
+          3335,
+          4270
+        ]
+      ],
+      "filename": "101010.mp3",
+      "path": "audio/albums/101-al-qariah/101010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101010.mp3",
+      "sizeBytes": 72434,
+      "durationSeconds": 4.493,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 101,
+      "ayah": 12,
+      "verseKey": "101:12",
+      "title": "Al-Qari'ah — Verse 12",
+      "arabicText": "نَارٌ حَامِيَةٌۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2425
+        ],
+        [
+          2,
+          2425,
+          4360
+        ]
+      ],
+      "filename": "101011.mp3",
+      "path": "audio/albums/101-al-qariah/101011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/101011.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    }
+  ]
+}

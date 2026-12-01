@@ -1,0 +1,279 @@
+{
+  "id": "001",
+  "number": 1,
+  "slug": "001-al-fatihah",
+  "name": "Al-Fatihah",
+  "arabicName": "الفاتحة",
+  "englishTitle": "The Opening",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 7,
+  "totalDurationSeconds": 46.498,
+  "totalDurationFormatted": "0:46",
+  "totalSizeBytes": 796680,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 1,
+      "ayah": 1,
+      "verseKey": "1:1",
+      "title": "Al-Fatihah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          580
+        ],
+        [
+          2,
+          580,
+          1409
+        ],
+        [
+          3,
+          1409,
+          2502
+        ],
+        [
+          4,
+          2502,
+          5840
+        ]
+      ],
+      "filename": "001001.mp3",
+      "path": "audio/albums/001-al-fatihah/001001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001001.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 1,
+      "ayah": 2,
+      "verseKey": "1:2",
+      "title": "Al-Fatihah — Verse 2",
+      "arabicText": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          1795
+        ],
+        [
+          3,
+          1795,
+          2425
+        ],
+        [
+          4,
+          2425,
+          5460
+        ]
+      ],
+      "filename": "001002.mp3",
+      "path": "audio/albums/001-al-fatihah/001002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001002.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 1,
+      "ayah": 3,
+      "verseKey": "1:3",
+      "title": "Al-Fatihah — Verse 3",
+      "arabicText": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1175
+        ],
+        [
+          2,
+          1175,
+          4500
+        ]
+      ],
+      "filename": "001003.mp3",
+      "path": "audio/albums/001-al-fatihah/001003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001003.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 1,
+      "ayah": 4,
+      "verseKey": "1:4",
+      "title": "Al-Fatihah — Verse 4",
+      "arabicText": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1365
+        ],
+        [
+          3,
+          1365,
+          4530
+        ]
+      ],
+      "filename": "001004.mp3",
+      "path": "audio/albums/001-al-fatihah/001004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001004.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 1,
+      "ayah": 5,
+      "verseKey": "1:5",
+      "title": "Al-Fatihah — Verse 5",
+      "arabicText": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "segments": [
+        [
+          1,
+          0,
+          925
+        ],
+        [
+          2,
+          925,
+          1695
+        ],
+        [
+          3,
+          1695,
+          2815
+        ],
+        [
+          4,
+          2815,
+          6570
+        ]
+      ],
+      "filename": "001005.mp3",
+      "path": "audio/albums/001-al-fatihah/001005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001005.mp3",
+      "sizeBytes": 107960,
+      "durationSeconds": 6.713,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 1,
+      "ayah": 6,
+      "verseKey": "1:6",
+      "title": "Al-Fatihah — Verse 6",
+      "arabicText": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1565
+        ],
+        [
+          3,
+          1565,
+          5450
+        ]
+      ],
+      "filename": "001006.mp3",
+      "path": "audio/albums/001-al-fatihah/001006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001006.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 1,
+      "ayah": 7,
+      "verseKey": "1:7",
+      "title": "Al-Fatihah — Verse 7",
+      "arabicText": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1605
+        ],
+        [
+          3,
+          1605,
+          2625
+        ],
+        [
+          4,
+          2625,
+          3555
+        ],
+        [
+          5,
+          3555,
+          4145
+        ],
+        [
+          6,
+          4145,
+          5315
+        ],
+        [
+          7,
+          5315,
+          6315
+        ],
+        [
+          8,
+          6315,
+          6605
+        ],
+        [
+          9,
+          6605,
+          13110
+        ]
+      ],
+      "filename": "001007.mp3",
+      "path": "audio/albums/001-al-fatihah/001007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/001007.mp3",
+      "sizeBytes": 212450,
+      "durationSeconds": 13.244,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

@@ -1,0 +1,1603 @@
+{
+  "id": "078",
+  "number": 78,
+  "slug": "078-an-naba",
+  "name": "An-Naba",
+  "arabicName": "النبأ",
+  "englishTitle": "The Tidings",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 41,
+  "totalDurationSeconds": 280.034,
+  "totalDurationFormatted": "4:40",
+  "totalSizeBytes": 4667629,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 78,
+      "ayah": 1,
+      "verseKey": "78:1",
+      "title": "An-Naba — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          254
+        ],
+        [
+          2,
+          254,
+          616
+        ],
+        [
+          3,
+          616,
+          1094
+        ],
+        [
+          4,
+          1094,
+          2555
+        ]
+      ],
+      "filename": "078000.mp3",
+      "path": "audio/albums/078-an-naba/078000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078000.mp3",
+      "sizeBytes": 64701,
+      "durationSeconds": 2.664,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 78,
+      "ayah": 2,
+      "verseKey": "78:2",
+      "title": "An-Naba — Verse 2",
+      "arabicText": "عَمَّ يَتَسَآءَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1240
+        ],
+        [
+          2,
+          1240,
+          6345
+        ]
+      ],
+      "filename": "078001.mp3",
+      "path": "audio/albums/078-an-naba/078001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078001.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 78,
+      "ayah": 3,
+      "verseKey": "78:3",
+      "title": "An-Naba — Verse 3",
+      "arabicText": "عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          405
+        ],
+        [
+          2,
+          405,
+          1835
+        ],
+        [
+          3,
+          1835,
+          4960
+        ]
+      ],
+      "filename": "078002.mp3",
+      "path": "audio/albums/078-an-naba/078002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078002.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 78,
+      "ayah": 4,
+      "verseKey": "78:4",
+      "title": "An-Naba — Verse 4",
+      "arabicText": "ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2235
+        ],
+        [
+          4,
+          2235,
+          5800
+        ]
+      ],
+      "filename": "078003.mp3",
+      "path": "audio/albums/078-an-naba/078003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078003.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 78,
+      "ayah": 5,
+      "verseKey": "78:5",
+      "title": "An-Naba — Verse 5",
+      "arabicText": "كَلَّا سَيَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          3870
+        ]
+      ],
+      "filename": "078004.mp3",
+      "path": "audio/albums/078-an-naba/078004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078004.mp3",
+      "sizeBytes": 65746,
+      "durationSeconds": 4.075,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 78,
+      "ayah": 6,
+      "verseKey": "78:6",
+      "title": "An-Naba — Verse 6",
+      "arabicText": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2135
+        ],
+        [
+          3,
+          2135,
+          6010
+        ]
+      ],
+      "filename": "078005.mp3",
+      "path": "audio/albums/078-an-naba/078005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078005.mp3",
+      "sizeBytes": 99601,
+      "durationSeconds": 6.191,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 78,
+      "ayah": 7,
+      "verseKey": "78:7",
+      "title": "An-Naba — Verse 7",
+      "arabicText": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَٰدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1145
+        ],
+        [
+          3,
+          1145,
+          2525
+        ],
+        [
+          4,
+          2525,
+          3840
+        ]
+      ],
+      "filename": "078006.mp3",
+      "path": "audio/albums/078-an-naba/078006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078006.mp3",
+      "sizeBytes": 67000,
+      "durationSeconds": 4.153,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 78,
+      "ayah": 8,
+      "verseKey": "78:8",
+      "title": "An-Naba — Verse 8",
+      "arabicText": "وَٱلْجِبَالَ أَوْتَادًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          3540
+        ]
+      ],
+      "filename": "078007.mp3",
+      "path": "audio/albums/078-an-naba/078007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078007.mp3",
+      "sizeBytes": 62402,
+      "durationSeconds": 3.866,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 78,
+      "ayah": 9,
+      "verseKey": "78:9",
+      "title": "An-Naba — Verse 9",
+      "arabicText": "وَخَلَقْنَٰكُمْ أَزْوَٰجًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1845
+        ],
+        [
+          2,
+          1845,
+          3950
+        ]
+      ],
+      "filename": "078008.mp3",
+      "path": "audio/albums/078-an-naba/078008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078008.mp3",
+      "sizeBytes": 66164,
+      "durationSeconds": 4.101,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 78,
+      "ayah": 10,
+      "verseKey": "78:10",
+      "title": "An-Naba — Verse 10",
+      "arabicText": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2675
+        ],
+        [
+          3,
+          2675,
+          4460
+        ]
+      ],
+      "filename": "078009.mp3",
+      "path": "audio/albums/078-an-naba/078009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078009.mp3",
+      "sizeBytes": 74105,
+      "durationSeconds": 4.598,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 78,
+      "ayah": 11,
+      "verseKey": "78:11",
+      "title": "An-Naba — Verse 11",
+      "arabicText": "وَجَعَلْنَا ٱلَّيْلَ لِبَاسًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1985
+        ],
+        [
+          3,
+          1985,
+          3800
+        ]
+      ],
+      "filename": "078010.mp3",
+      "path": "audio/albums/078-an-naba/078010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078010.mp3",
+      "sizeBytes": 64074,
+      "durationSeconds": 3.971,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 78,
+      "ayah": 12,
+      "verseKey": "78:12",
+      "title": "An-Naba — Verse 12",
+      "arabicText": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          3055
+        ],
+        [
+          3,
+          3055,
+          4860
+        ]
+      ],
+      "filename": "078011.mp3",
+      "path": "audio/albums/078-an-naba/078011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078011.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 78,
+      "ayah": 13,
+      "verseKey": "78:13",
+      "title": "An-Naba — Verse 13",
+      "arabicText": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًۭا شِدَادًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2535
+        ],
+        [
+          3,
+          2535,
+          3575
+        ],
+        [
+          4,
+          3575,
+          6180
+        ]
+      ],
+      "filename": "078012.mp3",
+      "path": "audio/albums/078-an-naba/078012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078012.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 78,
+      "ayah": 14,
+      "verseKey": "78:14",
+      "title": "An-Naba — Verse 14",
+      "arabicText": "وَجَعَلْنَا سِرَاجًۭا وَهَّاجًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          2535
+        ],
+        [
+          3,
+          2535,
+          5250
+        ]
+      ],
+      "filename": "078013.mp3",
+      "path": "audio/albums/078-an-naba/078013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078013.mp3",
+      "sizeBytes": 87062,
+      "durationSeconds": 5.407,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 78,
+      "ayah": 15,
+      "verseKey": "78:15",
+      "title": "An-Naba — Verse 15",
+      "arabicText": "وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءًۭ ثَجَّاجًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1845
+        ],
+        [
+          2,
+          1845,
+          2455
+        ],
+        [
+          3,
+          2455,
+          4355
+        ],
+        [
+          4,
+          4355,
+          6945
+        ],
+        [
+          5,
+          6945,
+          9160
+        ]
+      ],
+      "filename": "078014.mp3",
+      "path": "audio/albums/078-an-naba/078014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078014.mp3",
+      "sizeBytes": 149756,
+      "durationSeconds": 9.326,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 78,
+      "ayah": 16,
+      "verseKey": "78:16",
+      "title": "An-Naba — Verse 16",
+      "arabicText": "لِّنُخْرِجَ بِهِۦ حَبًّۭا وَنَبَاتًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1725
+        ],
+        [
+          3,
+          1725,
+          3205
+        ],
+        [
+          4,
+          3205,
+          5150
+        ]
+      ],
+      "filename": "078015.mp3",
+      "path": "audio/albums/078-an-naba/078015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078015.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 78,
+      "ayah": 17,
+      "verseKey": "78:17",
+      "title": "An-Naba — Verse 17",
+      "arabicText": "وَجَنَّٰتٍ أَلْفَافًا",
+      "segments": [
+        [
+          1,
+          0,
+          2155
+        ],
+        [
+          2,
+          2155,
+          4070
+        ]
+      ],
+      "filename": "078016.mp3",
+      "path": "audio/albums/078-an-naba/078016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078016.mp3",
+      "sizeBytes": 67418,
+      "durationSeconds": 4.18,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 78,
+      "ayah": 18,
+      "verseKey": "78:18",
+      "title": "An-Naba — Verse 18",
+      "arabicText": "إِنَّ يَوْمَ ٱلْفَصْلِ كَانَ مِيقَٰتًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          1825
+        ],
+        [
+          3,
+          1825,
+          2855
+        ],
+        [
+          4,
+          2855,
+          3465
+        ],
+        [
+          5,
+          3465,
+          5570
+        ]
+      ],
+      "filename": "078017.mp3",
+      "path": "audio/albums/078-an-naba/078017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078017.mp3",
+      "sizeBytes": 91242,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 78,
+      "ayah": 19,
+      "verseKey": "78:19",
+      "title": "An-Naba — Verse 19",
+      "arabicText": "يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          2155
+        ],
+        [
+          3,
+          2155,
+          2325
+        ],
+        [
+          4,
+          2325,
+          3355
+        ],
+        [
+          5,
+          3355,
+          4845
+        ],
+        [
+          6,
+          4845,
+          6820
+        ]
+      ],
+      "filename": "078018.mp3",
+      "path": "audio/albums/078-an-naba/078018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078018.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 78,
+      "ayah": 20,
+      "verseKey": "78:20",
+      "title": "An-Naba — Verse 20",
+      "arabicText": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          3725
+        ],
+        [
+          3,
+          3725,
+          4985
+        ],
+        [
+          4,
+          4985,
+          6990
+        ]
+      ],
+      "filename": "078019.mp3",
+      "path": "audio/albums/078-an-naba/078019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078019.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 78,
+      "ayah": 21,
+      "verseKey": "78:21",
+      "title": "An-Naba — Verse 21",
+      "arabicText": "وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا",
+      "segments": [
+        [
+          1,
+          0,
+          1365
+        ],
+        [
+          2,
+          1365,
+          2645
+        ],
+        [
+          3,
+          2645,
+          3795
+        ],
+        [
+          4,
+          3795,
+          5620
+        ]
+      ],
+      "filename": "078020.mp3",
+      "path": "audio/albums/078-an-naba/078020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078020.mp3",
+      "sizeBytes": 93331,
+      "durationSeconds": 5.799,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 78,
+      "ayah": 22,
+      "verseKey": "78:22",
+      "title": "An-Naba — Verse 22",
+      "arabicText": "إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2735
+        ],
+        [
+          3,
+          2735,
+          3855
+        ],
+        [
+          4,
+          3855,
+          5820
+        ]
+      ],
+      "filename": "078021.mp3",
+      "path": "audio/albums/078-an-naba/078021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078021.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 78,
+      "ayah": 23,
+      "verseKey": "78:23",
+      "title": "An-Naba — Verse 23",
+      "arabicText": "لِّلطَّٰغِينَ مَـَٔابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          3280
+        ]
+      ],
+      "filename": "078022.mp3",
+      "path": "audio/albums/078-an-naba/078022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078022.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 78,
+      "ayah": 24,
+      "verseKey": "78:24",
+      "title": "An-Naba — Verse 24",
+      "arabicText": "لَّٰبِثِينَ فِيهَآ أَحْقَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          3645
+        ],
+        [
+          3,
+          3645,
+          5560
+        ]
+      ],
+      "filename": "078023.mp3",
+      "path": "audio/albums/078-an-naba/078023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078023.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 78,
+      "ayah": 25,
+      "verseKey": "78:25",
+      "title": "An-Naba — Verse 25",
+      "arabicText": "لَّا يَذُوقُونَ فِيهَا بَرْدًۭا وَلَا شَرَابًا",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1785
+        ],
+        [
+          3,
+          1785,
+          2855
+        ],
+        [
+          4,
+          2855,
+          3985
+        ],
+        [
+          5,
+          3985,
+          5305
+        ],
+        [
+          6,
+          5305,
+          7140
+        ]
+      ],
+      "filename": "078024.mp3",
+      "path": "audio/albums/078-an-naba/078024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078024.mp3",
+      "sizeBytes": 117573,
+      "durationSeconds": 7.314,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 78,
+      "ayah": 26,
+      "verseKey": "78:26",
+      "title": "An-Naba — Verse 26",
+      "arabicText": "إِلَّا حَمِيمًۭا وَغَسَّاقًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2525
+        ],
+        [
+          3,
+          2525,
+          5110
+        ]
+      ],
+      "filename": "078025.mp3",
+      "path": "audio/albums/078-an-naba/078025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078025.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 78,
+      "ayah": 27,
+      "verseKey": "78:27",
+      "title": "An-Naba — Verse 27",
+      "arabicText": "جَزَآءًۭ وِفَاقًا",
+      "segments": [
+        [
+          1,
+          0,
+          2745
+        ],
+        [
+          2,
+          2745,
+          4960
+        ]
+      ],
+      "filename": "078026.mp3",
+      "path": "audio/albums/078-an-naba/078026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078026.mp3",
+      "sizeBytes": 81629,
+      "durationSeconds": 5.068,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 78,
+      "ayah": 28,
+      "verseKey": "78:28",
+      "title": "An-Naba — Verse 28",
+      "arabicText": "إِنَّهُمْ كَانُوا۟ لَا يَرْجُونَ حِسَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          2485
+        ],
+        [
+          3,
+          2485,
+          2845
+        ],
+        [
+          4,
+          2845,
+          4075
+        ],
+        [
+          5,
+          4075,
+          5910
+        ]
+      ],
+      "filename": "078027.mp3",
+      "path": "audio/albums/078-an-naba/078027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078027.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 78,
+      "ayah": 29,
+      "verseKey": "78:29",
+      "title": "An-Naba — Verse 29",
+      "arabicText": "وَكَذَّبُوا۟ بِـَٔايَٰتِنَا كِذَّابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1435
+        ],
+        [
+          2,
+          1435,
+          3165
+        ],
+        [
+          3,
+          3165,
+          5450
+        ]
+      ],
+      "filename": "078028.mp3",
+      "path": "audio/albums/078-an-naba/078028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078028.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 78,
+      "ayah": 30,
+      "verseKey": "78:30",
+      "title": "An-Naba — Verse 30",
+      "arabicText": "وَكُلَّ شَىْءٍ أَحْصَيْنَٰهُ كِتَٰبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2005
+        ],
+        [
+          3,
+          2005,
+          3635
+        ],
+        [
+          4,
+          3635,
+          5790
+        ]
+      ],
+      "filename": "078029.mp3",
+      "path": "audio/albums/078-an-naba/078029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078029.mp3",
+      "sizeBytes": 95003,
+      "durationSeconds": 5.904,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 78,
+      "ayah": 31,
+      "verseKey": "78:31",
+      "title": "An-Naba — Verse 31",
+      "arabicText": "فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا",
+      "segments": [
+        [
+          1,
+          0,
+          1845
+        ],
+        [
+          2,
+          1845,
+          2485
+        ],
+        [
+          3,
+          2485,
+          4675
+        ],
+        [
+          4,
+          4675,
+          5695
+        ],
+        [
+          5,
+          5695,
+          7750
+        ]
+      ],
+      "filename": "078030.mp3",
+      "path": "audio/albums/078-an-naba/078030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078030.mp3",
+      "sizeBytes": 125932,
+      "durationSeconds": 7.837,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 78,
+      "ayah": 32,
+      "verseKey": "78:32",
+      "title": "An-Naba — Verse 32",
+      "arabicText": "إِنَّ لِلْمُتَّقِينَ مَفَازًا",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          3185
+        ],
+        [
+          3,
+          3185,
+          4270
+        ]
+      ],
+      "filename": "078031.mp3",
+      "path": "audio/albums/078-an-naba/078031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078031.mp3",
+      "sizeBytes": 72016,
+      "durationSeconds": 4.467,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 78,
+      "ayah": 33,
+      "verseKey": "78:33",
+      "title": "An-Naba — Verse 33",
+      "arabicText": "حَدَآئِقَ وَأَعْنَٰبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2225
+        ],
+        [
+          2,
+          2225,
+          4180
+        ]
+      ],
+      "filename": "078032.mp3",
+      "path": "audio/albums/078-an-naba/078032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078032.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 78,
+      "ayah": 34,
+      "verseKey": "78:34",
+      "title": "An-Naba — Verse 34",
+      "arabicText": "وَكَوَاعِبَ أَتْرَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          3020
+        ]
+      ],
+      "filename": "078033.mp3",
+      "path": "audio/albums/078-an-naba/078033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078033.mp3",
+      "sizeBytes": 51536,
+      "durationSeconds": 3.187,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 78,
+      "ayah": 35,
+      "verseKey": "78:35",
+      "title": "An-Naba — Verse 35",
+      "arabicText": "وَكَأْسًۭا دِهَاقًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1355
+        ],
+        [
+          2,
+          1355,
+          3540
+        ]
+      ],
+      "filename": "078034.mp3",
+      "path": "audio/albums/078-an-naba/078034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078034.mp3",
+      "sizeBytes": 59895,
+      "durationSeconds": 3.709,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 78,
+      "ayah": 36,
+      "verseKey": "78:36",
+      "title": "An-Naba — Verse 36",
+      "arabicText": "لَّا يَسْمَعُونَ فِيهَا لَغْوًۭا وَلَا كِذَّٰبًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2705
+        ],
+        [
+          4,
+          2705,
+          4385
+        ],
+        [
+          5,
+          4385,
+          4875
+        ],
+        [
+          6,
+          4875,
+          7080
+        ]
+      ],
+      "filename": "078035.mp3",
+      "path": "audio/albums/078-an-naba/078035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078035.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 78,
+      "ayah": 37,
+      "verseKey": "78:37",
+      "title": "An-Naba — Verse 37",
+      "arabicText": "جَزَآءًۭ مِّن رَّبِّكَ عَطَآءً حِسَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2045
+        ],
+        [
+          2,
+          2045,
+          2775
+        ],
+        [
+          3,
+          2775,
+          3855
+        ],
+        [
+          4,
+          3855,
+          6425
+        ],
+        [
+          5,
+          6425,
+          8280
+        ]
+      ],
+      "filename": "078036.mp3",
+      "path": "audio/albums/078-an-naba/078036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078036.mp3",
+      "sizeBytes": 136381,
+      "durationSeconds": 8.49,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 78,
+      "ayah": 38,
+      "verseKey": "78:38",
+      "title": "An-Naba — Verse 38",
+      "arabicText": "رَّبِّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          2325
+        ],
+        [
+          3,
+          2325,
+          3555
+        ],
+        [
+          4,
+          3555,
+          4145
+        ],
+        [
+          5,
+          4145,
+          6575
+        ],
+        [
+          6,
+          6575,
+          7265
+        ],
+        [
+          7,
+          7265,
+          9265
+        ],
+        [
+          8,
+          9265,
+          10605
+        ],
+        [
+          9,
+          10605,
+          11455
+        ],
+        [
+          10,
+          11455,
+          13280
+        ]
+      ],
+      "filename": "078037.mp3",
+      "path": "audio/albums/078-an-naba/078037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078037.mp3",
+      "sizeBytes": 216211,
+      "durationSeconds": 13.479,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 78,
+      "ayah": 39,
+      "verseKey": "78:39",
+      "title": "An-Naba — Verse 39",
+      "arabicText": "يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَٰٓئِكَةُ صَفًّۭا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَٰنُ وَقَالَ صَوَابًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2501
+        ],
+        [
+          3,
+          2501,
+          3071
+        ],
+        [
+          4,
+          3071,
+          5954
+        ],
+        [
+          5,
+          5954,
+          7110
+        ],
+        [
+          6,
+          7110,
+          7525
+        ],
+        [
+          7,
+          7525,
+          10436
+        ],
+        [
+          6,
+          10436,
+          11472
+        ],
+        [
+          7,
+          11472,
+          13157
+        ],
+        [
+          8,
+          13157,
+          14362
+        ],
+        [
+          9,
+          14362,
+          14913
+        ],
+        [
+          10,
+          14913,
+          15497
+        ],
+        [
+          11,
+          15497,
+          16210
+        ],
+        [
+          12,
+          16210,
+          17211
+        ],
+        [
+          13,
+          17211,
+          18290
+        ],
+        [
+          14,
+          18290,
+          19496
+        ]
+      ],
+      "filename": "078038.mp3",
+      "path": "audio/albums/078-an-naba/078038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078038.mp3",
+      "sizeBytes": 315686,
+      "durationSeconds": 19.696,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 78,
+      "ayah": 40,
+      "verseKey": "78:40",
+      "title": "An-Naba — Verse 40",
+      "arabicText": "ذَٰلِكَ ٱلْيَوْمُ ٱلْحَقُّ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          1875
+        ],
+        [
+          3,
+          1875,
+          3255
+        ],
+        [
+          4,
+          3255,
+          3745
+        ],
+        [
+          5,
+          3745,
+          6365
+        ],
+        [
+          6,
+          6365,
+          7425
+        ],
+        [
+          7,
+          7425,
+          7995
+        ],
+        [
+          8,
+          7995,
+          9295
+        ],
+        [
+          9,
+          9295,
+          11080
+        ]
+      ],
+      "filename": "078039.mp3",
+      "path": "audio/albums/078-an-naba/078039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078039.mp3",
+      "sizeBytes": 181521,
+      "durationSeconds": 11.311,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 78,
+      "ayah": 41,
+      "verseKey": "78:41",
+      "title": "An-Naba — Verse 41",
+      "arabicText": "إِنَّآ أَنذَرْنَٰكُمْ عَذَابًۭا قَرِيبًۭا يَوْمَ يَنظُرُ ٱلْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ ٱلْكَافِرُ يَٰلَيْتَنِى كُنتُ تُرَٰبًۢا",
+      "segments": [
+        [
+          1,
+          0,
+          4357
+        ],
+        [
+          2,
+          4357,
+          6423
+        ],
+        [
+          3,
+          6423,
+          8433
+        ],
+        [
+          4,
+          8433,
+          10572
+        ],
+        [
+          5,
+          10572,
+          11442
+        ],
+        [
+          6,
+          11442,
+          13120
+        ],
+        [
+          7,
+          13120,
+          14061
+        ],
+        [
+          8,
+          14061,
+          14556
+        ],
+        [
+          9,
+          14556,
+          15692
+        ],
+        [
+          10,
+          15692,
+          19201
+        ],
+        [
+          5,
+          19201,
+          20040
+        ],
+        [
+          6,
+          20040,
+          21508
+        ],
+        [
+          7,
+          21508,
+          22358
+        ],
+        [
+          8,
+          22358,
+          22875
+        ],
+        [
+          9,
+          22875,
+          24011
+        ],
+        [
+          10,
+          24011,
+          24954
+        ],
+        [
+          11,
+          24954,
+          26331
+        ],
+        [
+          12,
+          26331,
+          27374
+        ],
+        [
+          13,
+          27374,
+          29583
+        ],
+        [
+          14,
+          29583,
+          30898
+        ],
+        [
+          15,
+          30898,
+          32560
+        ]
+      ],
+      "filename": "078040.mp3",
+      "path": "audio/albums/078-an-naba/078040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/078040.mp3",
+      "sizeBytes": 682551,
+      "durationSeconds": 33.672,
+      "durationFormatted": "0:34"
+    }
+  ]
+}

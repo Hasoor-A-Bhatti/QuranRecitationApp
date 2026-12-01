@@ -1,0 +1,10 @@
+{
+  "name": "Qira'ah — Noble Quran Audio Player",
+  "short_name": "Qira'ah",
+  "description": "Modern verse-by-verse Quran audio player with 114 chapter albums recited by Mishary Rashid Alafasy.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
+  "orientation": "portrait-primary"
+}

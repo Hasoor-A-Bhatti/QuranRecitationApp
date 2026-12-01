@@ -1,0 +1,284 @@
+{
+  "id": "109",
+  "number": 109,
+  "slug": "109-al-kafirun",
+  "name": "Al-Kafirun",
+  "arabicName": "الكافرون",
+  "englishTitle": "The Disbelievers",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 7,
+  "totalDurationSeconds": 50.913,
+  "totalDurationFormatted": "0:51",
+  "totalSizeBytes": 869615,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 109,
+      "ayah": 1,
+      "verseKey": "109:1",
+      "title": "Al-Kafirun — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          607
+        ],
+        [
+          2,
+          607,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2619
+        ],
+        [
+          4,
+          2619,
+          6112
+        ]
+      ],
+      "filename": "109000.mp3",
+      "path": "audio/albums/109-al-kafirun/109000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109000.mp3",
+      "sizeBytes": 153727,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 109,
+      "ayah": 2,
+      "verseKey": "109:2",
+      "title": "Al-Kafirun — Verse 2",
+      "arabicText": "قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          400
+        ],
+        [
+          2,
+          400,
+          3370
+        ],
+        [
+          3,
+          3370,
+          7425
+        ]
+      ],
+      "filename": "109001.mp3",
+      "path": "audio/albums/109-al-kafirun/109001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109001.mp3",
+      "sizeBytes": 120917,
+      "durationSeconds": 7.523,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 109,
+      "ayah": 3,
+      "verseKey": "109:3",
+      "title": "Al-Kafirun — Verse 3",
+      "arabicText": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2495
+        ],
+        [
+          2,
+          2495,
+          3365
+        ],
+        [
+          3,
+          3365,
+          3745
+        ],
+        [
+          4,
+          3745,
+          7270
+        ]
+      ],
+      "filename": "109002.mp3",
+      "path": "audio/albums/109-al-kafirun/109002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109002.mp3",
+      "sizeBytes": 119663,
+      "durationSeconds": 7.445,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 109,
+      "ayah": 4,
+      "verseKey": "109:4",
+      "title": "Al-Kafirun — Verse 4",
+      "arabicText": "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+      "segments": [
+        [
+          1,
+          0,
+          2295
+        ],
+        [
+          2,
+          2295,
+          3675
+        ],
+        [
+          3,
+          3675,
+          5005
+        ],
+        [
+          4,
+          5005,
+          6835
+        ],
+        [
+          5,
+          6835,
+          8070
+        ]
+      ],
+      "filename": "109003.mp3",
+      "path": "audio/albums/109-al-kafirun/109003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109003.mp3",
+      "sizeBytes": 132202,
+      "durationSeconds": 8.229,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 109,
+      "ayah": 5,
+      "verseKey": "109:5",
+      "title": "Al-Kafirun — Verse 5",
+      "arabicText": "وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ",
+      "segments": [
+        [
+          1,
+          0,
+          2245
+        ],
+        [
+          2,
+          2245,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3555
+        ],
+        [
+          4,
+          3555,
+          4915
+        ],
+        [
+          5,
+          4915,
+          6250
+        ]
+      ],
+      "filename": "109004.mp3",
+      "path": "audio/albums/109-al-kafirun/109004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109004.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 109,
+      "ayah": 6,
+      "verseKey": "109:6",
+      "title": "Al-Kafirun — Verse 6",
+      "arabicText": "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+      "segments": [
+        [
+          1,
+          0,
+          1785
+        ],
+        [
+          2,
+          1785,
+          3445
+        ],
+        [
+          3,
+          3445,
+          4895
+        ],
+        [
+          4,
+          4895,
+          6735
+        ],
+        [
+          5,
+          6735,
+          8030
+        ]
+      ],
+      "filename": "109005.mp3",
+      "path": "audio/albums/109-al-kafirun/109005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109005.mp3",
+      "sizeBytes": 135545,
+      "durationSeconds": 8.438,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 109,
+      "ayah": 7,
+      "verseKey": "109:7",
+      "title": "Al-Kafirun — Verse 7",
+      "arabicText": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          515
+        ],
+        [
+          2,
+          515,
+          1645
+        ],
+        [
+          3,
+          1645,
+          2435
+        ],
+        [
+          4,
+          2435,
+          5390
+        ]
+      ],
+      "filename": "109006.mp3",
+      "path": "audio/albums/109-al-kafirun/109006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/109006.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    }
+  ]
+}

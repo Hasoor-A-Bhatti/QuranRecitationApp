@@ -1,0 +1,367 @@
+{
+  "id": "104",
+  "number": 104,
+  "slug": "104-al-humazah",
+  "name": "Al-Humazah",
+  "arabicName": "الهمزة",
+  "englishTitle": "The Traducer",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 10,
+  "totalDurationSeconds": 54.963,
+  "totalDurationFormatted": "0:55",
+  "totalSizeBytes": 943346,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 104,
+      "ayah": 1,
+      "verseKey": "104:1",
+      "title": "Al-Humazah — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          694
+        ],
+        [
+          2,
+          694,
+          1686
+        ],
+        [
+          3,
+          1686,
+          2994
+        ],
+        [
+          4,
+          2994,
+          6989
+        ]
+      ],
+      "filename": "104000.mp3",
+      "path": "audio/albums/104-al-humazah/104000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104000.mp3",
+      "sizeBytes": 175669,
+      "durationSeconds": 7.288,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 104,
+      "ayah": 2,
+      "verseKey": "104:2",
+      "title": "Al-Humazah — Verse 2",
+      "arabicText": "وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ",
+      "segments": [
+        [
+          1,
+          0,
+          690
+        ],
+        [
+          2,
+          690,
+          1860
+        ],
+        [
+          3,
+          1860,
+          2810
+        ],
+        [
+          4,
+          2810,
+          4535
+        ]
+      ],
+      "filename": "104001.mp3",
+      "path": "audio/albums/104-al-humazah/104001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104001.mp3",
+      "sizeBytes": 74105,
+      "durationSeconds": 4.598,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 104,
+      "ayah": 3,
+      "verseKey": "104:3",
+      "title": "Al-Humazah — Verse 3",
+      "arabicText": "ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2885
+        ],
+        [
+          4,
+          2885,
+          5240
+        ]
+      ],
+      "filename": "104002.mp3",
+      "path": "audio/albums/104-al-humazah/104002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104002.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 104,
+      "ayah": 4,
+      "verseKey": "104:4",
+      "title": "Al-Humazah — Verse 4",
+      "arabicText": "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          2335
+        ],
+        [
+          3,
+          2335,
+          4815
+        ],
+        [
+          4,
+          4815,
+          6500
+        ]
+      ],
+      "filename": "104003.mp3",
+      "path": "audio/albums/104-al-humazah/104003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104003.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 104,
+      "ayah": 5,
+      "verseKey": "104:5",
+      "title": "Al-Humazah — Verse 5",
+      "arabicText": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          4715
+        ],
+        [
+          3,
+          4715,
+          5005
+        ],
+        [
+          4,
+          5005,
+          6580
+        ]
+      ],
+      "filename": "104004.mp3",
+      "path": "audio/albums/104-al-humazah/104004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104004.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 104,
+      "ayah": 6,
+      "verseKey": "104:6",
+      "title": "Al-Humazah — Verse 6",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          1915
+        ],
+        [
+          2,
+          1915,
+          3045
+        ],
+        [
+          3,
+          3045,
+          3235
+        ],
+        [
+          4,
+          3235,
+          4870
+        ]
+      ],
+      "filename": "104005.mp3",
+      "path": "audio/albums/104-al-humazah/104005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104005.mp3",
+      "sizeBytes": 80793,
+      "durationSeconds": 5.016,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 104,
+      "ayah": 7,
+      "verseKey": "104:7",
+      "title": "Al-Humazah — Verse 7",
+      "arabicText": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1565
+        ],
+        [
+          3,
+          1565,
+          3350
+        ]
+      ],
+      "filename": "104006.mp3",
+      "path": "audio/albums/104-al-humazah/104006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104006.mp3",
+      "sizeBytes": 56551,
+      "durationSeconds": 3.5,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 104,
+      "ayah": 8,
+      "verseKey": "104:8",
+      "title": "Al-Humazah — Verse 8",
+      "arabicText": "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          2135
+        ],
+        [
+          3,
+          2135,
+          2475
+        ],
+        [
+          4,
+          2475,
+          4240
+        ]
+      ],
+      "filename": "104007.mp3",
+      "path": "audio/albums/104-al-humazah/104007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104007.mp3",
+      "sizeBytes": 71598,
+      "durationSeconds": 4.441,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 104,
+      "ayah": 9,
+      "verseKey": "104:9",
+      "title": "Al-Humazah — Verse 9",
+      "arabicText": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1725
+        ],
+        [
+          2,
+          1725,
+          3165
+        ],
+        [
+          3,
+          3165,
+          5460
+        ]
+      ],
+      "filename": "104008.mp3",
+      "path": "audio/albums/104-al-humazah/104008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104008.mp3",
+      "sizeBytes": 91242,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 104,
+      "ayah": 10,
+      "verseKey": "104:10",
+      "title": "Al-Humazah — Verse 10",
+      "arabicText": "فِى عَمَدٍۢ مُّمَدَّدَةٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          365
+        ],
+        [
+          2,
+          365,
+          1015
+        ],
+        [
+          3,
+          1015,
+          4780
+        ]
+      ],
+      "filename": "104009.mp3",
+      "path": "audio/albums/104-al-humazah/104009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/104009.mp3",
+      "sizeBytes": 91242,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "id": "093",
+  "number": 93,
+  "slug": "093-ad-duha",
+  "name": "Ad-Duha",
+  "arabicName": "الضحى",
+  "englishTitle": "The Morning Hours",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 12,
+  "totalDurationSeconds": 60.97,
+  "totalDurationFormatted": "1:01",
+  "totalSizeBytes": 1030325,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 93,
+      "ayah": 1,
+      "verseKey": "93:1",
+      "title": "Ad-Duha — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          572
+        ],
+        [
+          2,
+          572,
+          1390
+        ],
+        [
+          3,
+          1390,
+          2468
+        ],
+        [
+          4,
+          2468,
+          5761
+        ]
+      ],
+      "filename": "093000.mp3",
+      "path": "audio/albums/093-ad-duha/093000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093000.mp3",
+      "sizeBytes": 144949,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 93,
+      "ayah": 2,
+      "verseKey": "93:2",
+      "title": "Ad-Duha — Verse 2",
+      "arabicText": "وَٱلضُّحَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ]
+      ],
+      "filename": "093001.mp3",
+      "path": "audio/albums/093-ad-duha/093001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093001.mp3",
+      "sizeBytes": 30220,
+      "durationSeconds": 1.855,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 93,
+      "ayah": 3,
+      "verseKey": "93:3",
+      "title": "Ad-Duha — Verse 3",
+      "arabicText": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1095
+        ],
+        [
+          3,
+          1095,
+          1960
+        ]
+      ],
+      "filename": "093002.mp3",
+      "path": "audio/albums/093-ad-duha/093002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093002.mp3",
+      "sizeBytes": 49028,
+      "durationSeconds": 3.03,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 93,
+      "ayah": 4,
+      "verseKey": "93:4",
+      "title": "Ad-Duha — Verse 4",
+      "arabicText": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          2,
+          5,
+          1165
+        ],
+        [
+          3,
+          1165,
+          2035
+        ],
+        [
+          4,
+          2035,
+          2565
+        ],
+        [
+          5,
+          2565,
+          3420
+        ]
+      ],
+      "filename": "093003.mp3",
+      "path": "audio/albums/093-ad-duha/093003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093003.mp3",
+      "sizeBytes": 71180,
+      "durationSeconds": 4.415,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 93,
+      "ayah": 5,
+      "verseKey": "93:5",
+      "title": "Ad-Duha — Verse 5",
+      "arabicText": "وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1255
+        ],
+        [
+          2,
+          1255,
+          2035
+        ],
+        [
+          3,
+          2035,
+          2575
+        ],
+        [
+          4,
+          2575,
+          2965
+        ],
+        [
+          5,
+          2965,
+          4200
+        ]
+      ],
+      "filename": "093004.mp3",
+      "path": "audio/albums/093-ad-duha/093004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093004.mp3",
+      "sizeBytes": 83300,
+      "durationSeconds": 5.172,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 93,
+      "ayah": 6,
+      "verseKey": "93:6",
+      "title": "Ad-Duha — Verse 6",
+      "arabicText": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1815
+        ],
+        [
+          3,
+          1815,
+          2715
+        ],
+        [
+          4,
+          2715,
+          4020
+        ]
+      ],
+      "filename": "093005.mp3",
+      "path": "audio/albums/093-ad-duha/093005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093005.mp3",
+      "sizeBytes": 80793,
+      "durationSeconds": 5.016,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 93,
+      "ayah": 7,
+      "verseKey": "93:7",
+      "title": "Ad-Duha — Verse 7",
+      "arabicText": "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          95
+        ],
+        [
+          2,
+          95,
+          935
+        ],
+        [
+          3,
+          935,
+          2885
+        ],
+        [
+          4,
+          2885,
+          4140
+        ]
+      ],
+      "filename": "093006.mp3",
+      "path": "audio/albums/093-ad-duha/093006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093006.mp3",
+      "sizeBytes": 84136,
+      "durationSeconds": 5.224,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 93,
+      "ayah": 8,
+      "verseKey": "93:8",
+      "title": "Ad-Duha — Verse 8",
+      "arabicText": "وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          4954
+        ],
+        [
+          3,
+          4955,
+          6070
+        ]
+      ],
+      "filename": "093007.mp3",
+      "path": "audio/albums/093-ad-duha/093007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093007.mp3",
+      "sizeBytes": 114229,
+      "durationSeconds": 7.105,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 93,
+      "ayah": 9,
+      "verseKey": "93:9",
+      "title": "Ad-Duha — Verse 9",
+      "arabicText": "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          3715
+        ],
+        [
+          3,
+          3715,
+          4940
+        ]
+      ],
+      "filename": "093008.mp3",
+      "path": "audio/albums/093-ad-duha/093008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093008.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 93,
+      "ayah": 10,
+      "verseKey": "93:10",
+      "title": "Ad-Duha — Verse 10",
+      "arabicText": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          2025
+        ],
+        [
+          3,
+          2025,
+          2775
+        ],
+        [
+          4,
+          2775,
+          4160
+        ]
+      ],
+      "filename": "093009.mp3",
+      "path": "audio/albums/093-ad-duha/093009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093009.mp3",
+      "sizeBytes": 79121,
+      "durationSeconds": 4.911,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 93,
+      "ayah": 11,
+      "verseKey": "93:11",
+      "title": "Ad-Duha — Verse 11",
+      "arabicText": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          4195
+        ],
+        [
+          3,
+          4195,
+          4795
+        ],
+        [
+          4,
+          4795,
+          6110
+        ]
+      ],
+      "filename": "093010.mp3",
+      "path": "audio/albums/093-ad-duha/093010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093010.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 93,
+      "ayah": 12,
+      "verseKey": "93:12",
+      "title": "Ad-Duha — Verse 12",
+      "arabicText": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+      "segments": [
+        [
+          1,
+          0,
+          1705
+        ],
+        [
+          2,
+          1705,
+          2795
+        ],
+        [
+          3,
+          2795,
+          3725
+        ],
+        [
+          4,
+          3725,
+          5010
+        ]
+      ],
+      "filename": "093011.mp3",
+      "path": "audio/albums/093-ad-duha/093011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/093011.mp3",
+      "sizeBytes": 94585,
+      "durationSeconds": 5.878,
+      "durationFormatted": "0:06"
+    }
+  ]
+}

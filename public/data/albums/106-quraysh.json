@@ -1,0 +1,207 @@
+{
+  "id": "106",
+  "number": 106,
+  "slug": "106-quraysh",
+  "name": "Quraysh",
+  "arabicName": "قريش",
+  "englishTitle": "Quraysh",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 5,
+  "totalDurationSeconds": 39.446,
+  "totalDurationFormatted": "0:39",
+  "totalSizeBytes": 685667,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 106,
+      "ayah": 1,
+      "verseKey": "106:1",
+      "title": "Quraysh — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          614
+        ],
+        [
+          2,
+          614,
+          1493
+        ],
+        [
+          3,
+          1493,
+          2651
+        ],
+        [
+          4,
+          2651,
+          6187
+        ]
+      ],
+      "filename": "106000.mp3",
+      "path": "audio/albums/106-quraysh/106000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/106000.mp3",
+      "sizeBytes": 155607,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 106,
+      "ayah": 2,
+      "verseKey": "106:2",
+      "title": "Quraysh — Verse 2",
+      "arabicText": "لِإِيلَٰفِ قُرَيْشٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1290
+        ],
+        [
+          2,
+          1290,
+          4575
+        ]
+      ],
+      "filename": "106001.mp3",
+      "path": "audio/albums/106-quraysh/106001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/106001.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 106,
+      "ayah": 3,
+      "verseKey": "106:3",
+      "title": "Quraysh — Verse 3",
+      "arabicText": "إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ",
+      "segments": [
+        [
+          1,
+          0,
+          1465
+        ],
+        [
+          2,
+          1465,
+          2245
+        ],
+        [
+          3,
+          2245,
+          4915
+        ],
+        [
+          4,
+          4915,
+          8750
+        ]
+      ],
+      "filename": "106002.mp3",
+      "path": "audio/albums/106-quraysh/106002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/106002.mp3",
+      "sizeBytes": 142233,
+      "durationSeconds": 8.856,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 106,
+      "ayah": 4,
+      "verseKey": "106:4",
+      "title": "Quraysh — Verse 4",
+      "arabicText": "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ",
+      "segments": [
+        [
+          1,
+          0,
+          1485
+        ],
+        [
+          2,
+          1485,
+          2095
+        ],
+        [
+          3,
+          2095,
+          2705
+        ],
+        [
+          4,
+          2705,
+          5460
+        ]
+      ],
+      "filename": "106003.mp3",
+      "path": "audio/albums/106-quraysh/106003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/106003.mp3",
+      "sizeBytes": 95839,
+      "durationSeconds": 5.956,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 106,
+      "ayah": 5,
+      "verseKey": "106:5",
+      "title": "Quraysh — Verse 5",
+      "arabicText": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1865
+        ],
+        [
+          2,
+          1865,
+          2995
+        ],
+        [
+          3,
+          2995,
+          4145
+        ],
+        [
+          4,
+          4145,
+          6825
+        ],
+        [
+          5,
+          6825,
+          8285
+        ],
+        [
+          6,
+          8285,
+          9505
+        ],
+        [
+          7,
+          9505,
+          11820
+        ]
+      ],
+      "filename": "106004.mp3",
+      "path": "audio/albums/106-quraysh/106004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/106004.mp3",
+      "sizeBytes": 217465,
+      "durationSeconds": 13.558,
+      "durationFormatted": "0:14"
+    }
+  ]
+}

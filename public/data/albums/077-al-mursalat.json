@@ -1,0 +1,1768 @@
+{
+  "id": "077",
+  "number": 77,
+  "slug": "077-al-mursalat",
+  "name": "Al-Mursalat",
+  "arabicName": "المرسلات",
+  "englishTitle": "The Emissaries",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 51,
+  "totalDurationSeconds": 288.73,
+  "totalDurationFormatted": "4:49",
+  "totalSizeBytes": 4692823,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 77,
+      "ayah": 1,
+      "verseKey": "77:1",
+      "title": "Al-Mursalat — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          537
+        ],
+        [
+          2,
+          537,
+          1305
+        ],
+        [
+          3,
+          1305,
+          2318
+        ],
+        [
+          4,
+          2318,
+          5410
+        ]
+      ],
+      "filename": "077000.mp3",
+      "path": "audio/albums/077-al-mursalat/077000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077000.mp3",
+      "sizeBytes": 136172,
+      "durationSeconds": 5.642,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 77,
+      "ayah": 2,
+      "verseKey": "77:2",
+      "title": "Al-Mursalat — Verse 2",
+      "arabicText": "وَٱلْمُرْسَلَٰتِ عُرْفًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1590
+        ],
+        [
+          2,
+          1590,
+          2565
+        ]
+      ],
+      "filename": "077001.mp3",
+      "path": "audio/albums/077-al-mursalat/077001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077001.mp3",
+      "sizeBytes": 49446,
+      "durationSeconds": 3.056,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 77,
+      "ayah": 3,
+      "verseKey": "77:3",
+      "title": "Al-Mursalat — Verse 3",
+      "arabicText": "فَٱلْعَٰصِفَٰتِ عَصْفًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2410
+        ]
+      ],
+      "filename": "077002.mp3",
+      "path": "audio/albums/077-al-mursalat/077002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077002.mp3",
+      "sizeBytes": 48192,
+      "durationSeconds": 2.978,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 77,
+      "ayah": 4,
+      "verseKey": "77:4",
+      "title": "Al-Mursalat — Verse 4",
+      "arabicText": "وَٱلنَّٰشِرَٰتِ نَشْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2055
+        ],
+        [
+          2,
+          2055,
+          3290
+        ]
+      ],
+      "filename": "077003.mp3",
+      "path": "audio/albums/077-al-mursalat/077003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077003.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 77,
+      "ayah": 5,
+      "verseKey": "77:5",
+      "title": "Al-Mursalat — Verse 5",
+      "arabicText": "فَٱلْفَٰرِقَٰتِ فَرْقًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1545
+        ],
+        [
+          2,
+          1545,
+          2770
+        ]
+      ],
+      "filename": "077004.mp3",
+      "path": "audio/albums/077-al-mursalat/077004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077004.mp3",
+      "sizeBytes": 46520,
+      "durationSeconds": 2.873,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 77,
+      "ayah": 6,
+      "verseKey": "77:6",
+      "title": "Al-Mursalat — Verse 6",
+      "arabicText": "فَٱلْمُلْقِيَٰتِ ذِكْرًا",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          2860
+        ]
+      ],
+      "filename": "077005.mp3",
+      "path": "audio/albums/077-al-mursalat/077005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077005.mp3",
+      "sizeBytes": 47356,
+      "durationSeconds": 2.926,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 77,
+      "ayah": 7,
+      "verseKey": "77:7",
+      "title": "Al-Mursalat — Verse 7",
+      "arabicText": "عُذْرًا أَوْ نُذْرًا",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1165
+        ],
+        [
+          3,
+          1165,
+          2470
+        ]
+      ],
+      "filename": "077006.mp3",
+      "path": "audio/albums/077-al-mursalat/077006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077006.mp3",
+      "sizeBytes": 41087,
+      "durationSeconds": 2.534,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 77,
+      "ayah": 8,
+      "verseKey": "77:8",
+      "title": "Al-Mursalat — Verse 8",
+      "arabicText": "إِنَّمَا تُوعَدُونَ لَوَٰقِعٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1505
+        ],
+        [
+          2,
+          1505,
+          2765
+        ],
+        [
+          3,
+          2765,
+          4140
+        ]
+      ],
+      "filename": "077007.mp3",
+      "path": "audio/albums/077-al-mursalat/077007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077007.mp3",
+      "sizeBytes": 69090,
+      "durationSeconds": 4.284,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 77,
+      "ayah": 9,
+      "verseKey": "77:9",
+      "title": "Al-Mursalat — Verse 9",
+      "arabicText": "فَإِذَا ٱلنُّجُومُ طُمِسَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1935
+        ],
+        [
+          3,
+          1935,
+          3070
+        ]
+      ],
+      "filename": "077008.mp3",
+      "path": "audio/albums/077-al-mursalat/077008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077008.mp3",
+      "sizeBytes": 52789,
+      "durationSeconds": 3.265,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 77,
+      "ayah": 10,
+      "verseKey": "77:10",
+      "title": "Al-Mursalat — Verse 10",
+      "arabicText": "وَإِذَا ٱلسَّمَآءُ فُرِجَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          2675
+        ],
+        [
+          3,
+          2675,
+          3560
+        ]
+      ],
+      "filename": "077009.mp3",
+      "path": "audio/albums/077-al-mursalat/077009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077009.mp3",
+      "sizeBytes": 63656,
+      "durationSeconds": 3.944,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 77,
+      "ayah": 11,
+      "verseKey": "77:11",
+      "title": "Al-Mursalat — Verse 11",
+      "arabicText": "وَإِذَا ٱلْجِبَالُ نُسِفَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          275
+        ],
+        [
+          2,
+          275,
+          1235
+        ],
+        [
+          3,
+          1235,
+          2380
+        ]
+      ],
+      "filename": "077010.mp3",
+      "path": "audio/albums/077-al-mursalat/077010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077010.mp3",
+      "sizeBytes": 44430,
+      "durationSeconds": 2.743,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 77,
+      "ayah": 12,
+      "verseKey": "77:12",
+      "title": "Al-Mursalat — Verse 12",
+      "arabicText": "وَإِذَا ٱلرُّسُلُ أُقِّتَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          515
+        ],
+        [
+          2,
+          515,
+          1395
+        ],
+        [
+          3,
+          1395,
+          2580
+        ]
+      ],
+      "filename": "077011.mp3",
+      "path": "audio/albums/077-al-mursalat/077011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077011.mp3",
+      "sizeBytes": 43594,
+      "durationSeconds": 2.691,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 77,
+      "ayah": 13,
+      "verseKey": "77:13",
+      "title": "Al-Mursalat — Verse 13",
+      "arabicText": "لِأَىِّ يَوْمٍ أُجِّلَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1575
+        ],
+        [
+          3,
+          1575,
+          2750
+        ]
+      ],
+      "filename": "077012.mp3",
+      "path": "audio/albums/077-al-mursalat/077012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077012.mp3",
+      "sizeBytes": 46520,
+      "durationSeconds": 2.873,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 77,
+      "ayah": 14,
+      "verseKey": "77:14",
+      "title": "Al-Mursalat — Verse 14",
+      "arabicText": "لِيَوْمِ ٱلْفَصْلِ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1620
+        ]
+      ],
+      "filename": "077013.mp3",
+      "path": "audio/albums/077-al-mursalat/077013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077013.mp3",
+      "sizeBytes": 32727,
+      "durationSeconds": 2.011,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 77,
+      "ayah": 15,
+      "verseKey": "77:15",
+      "title": "Al-Mursalat — Verse 15",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلْفَصْلِ",
+      "segments": [
+        [
+          1,
+          0,
+          1525
+        ],
+        [
+          2,
+          1525,
+          2495
+        ],
+        [
+          3,
+          2495,
+          2845
+        ],
+        [
+          4,
+          2845,
+          3455
+        ],
+        [
+          5,
+          3455,
+          4550
+        ]
+      ],
+      "filename": "077014.mp3",
+      "path": "audio/albums/077-al-mursalat/077014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077014.mp3",
+      "sizeBytes": 79957,
+      "durationSeconds": 4.963,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 77,
+      "ayah": 16,
+      "verseKey": "77:16",
+      "title": "Al-Mursalat — Verse 16",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          1,
+          535,
+          1325
+        ],
+        [
+          2,
+          1325,
+          2335
+        ],
+        [
+          3,
+          2335,
+          5770
+        ]
+      ],
+      "filename": "077015.mp3",
+      "path": "audio/albums/077-al-mursalat/077015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077015.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 77,
+      "ayah": 17,
+      "verseKey": "77:17",
+      "title": "Al-Mursalat — Verse 17",
+      "arabicText": "أَلَمْ نُهْلِكِ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1245
+        ],
+        [
+          3,
+          1245,
+          4400
+        ]
+      ],
+      "filename": "077016.mp3",
+      "path": "audio/albums/077-al-mursalat/077016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077016.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 77,
+      "ayah": 18,
+      "verseKey": "77:18",
+      "title": "Al-Mursalat — Verse 18",
+      "arabicText": "ثُمَّ نُتْبِعُهُمُ ٱلْءَاخِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          2195
+        ],
+        [
+          3,
+          2195,
+          5230
+        ]
+      ],
+      "filename": "077017.mp3",
+      "path": "audio/albums/077-al-mursalat/077017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077017.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 77,
+      "ayah": 19,
+      "verseKey": "77:19",
+      "title": "Al-Mursalat — Verse 19",
+      "arabicText": "كَذَٰلِكَ نَفْعَلُ بِٱلْمُجْرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1715
+        ],
+        [
+          3,
+          1715,
+          5040
+        ]
+      ],
+      "filename": "077018.mp3",
+      "path": "audio/albums/077-al-mursalat/077018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077018.mp3",
+      "sizeBytes": 83718,
+      "durationSeconds": 5.198,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 77,
+      "ayah": 20,
+      "verseKey": "77:20",
+      "title": "Al-Mursalat — Verse 20",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          2405
+        ],
+        [
+          3,
+          2405,
+          6030
+        ]
+      ],
+      "filename": "077019.mp3",
+      "path": "audio/albums/077-al-mursalat/077019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077019.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 77,
+      "ayah": 21,
+      "verseKey": "77:21",
+      "title": "Al-Mursalat — Verse 21",
+      "arabicText": "أَلَمْ نَخْلُقكُّم مِّن مَّآءٍۢ مَّهِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1755
+        ],
+        [
+          3,
+          1755,
+          2495
+        ],
+        [
+          4,
+          2495,
+          5485
+        ],
+        [
+          5,
+          5485,
+          8490
+        ]
+      ],
+      "filename": "077020.mp3",
+      "path": "audio/albums/077-al-mursalat/077020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077020.mp3",
+      "sizeBytes": 140143,
+      "durationSeconds": 8.725,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 77,
+      "ayah": 22,
+      "verseKey": "77:22",
+      "title": "Al-Mursalat — Verse 22",
+      "arabicText": "فَجَعَلْنَٰهُ فِى قَرَارٍۢ مَّكِينٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1285
+        ],
+        [
+          2,
+          1285,
+          1635
+        ],
+        [
+          3,
+          1635,
+          2455
+        ],
+        [
+          4,
+          2455,
+          5550
+        ]
+      ],
+      "filename": "077021.mp3",
+      "path": "audio/albums/077-al-mursalat/077021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077021.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 77,
+      "ayah": 23,
+      "verseKey": "77:23",
+      "title": "Al-Mursalat — Verse 23",
+      "arabicText": "إِلَىٰ قَدَرٍۢ مَّعْلُومٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1035
+        ],
+        [
+          3,
+          1035,
+          4910
+        ]
+      ],
+      "filename": "077022.mp3",
+      "path": "audio/albums/077-al-mursalat/077022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077022.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 77,
+      "ayah": 24,
+      "verseKey": "77:24",
+      "title": "Al-Mursalat — Verse 24",
+      "arabicText": "فَقَدَرْنَا فَنِعْمَ ٱلْقَٰدِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          1715
+        ],
+        [
+          3,
+          1715,
+          4720
+        ]
+      ],
+      "filename": "077023.mp3",
+      "path": "audio/albums/077-al-mursalat/077023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077023.mp3",
+      "sizeBytes": 79121,
+      "durationSeconds": 4.911,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 77,
+      "ayah": 25,
+      "verseKey": "77:25",
+      "title": "Al-Mursalat — Verse 25",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          2335
+        ],
+        [
+          3,
+          2335,
+          5470
+        ]
+      ],
+      "filename": "077024.mp3",
+      "path": "audio/albums/077-al-mursalat/077024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077024.mp3",
+      "sizeBytes": 93331,
+      "durationSeconds": 5.799,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 77,
+      "ayah": 26,
+      "verseKey": "77:26",
+      "title": "Al-Mursalat — Verse 26",
+      "arabicText": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ كِفَاتًا",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          1055
+        ],
+        [
+          3,
+          1055,
+          1785
+        ],
+        [
+          4,
+          1785,
+          3020
+        ]
+      ],
+      "filename": "077025.mp3",
+      "path": "audio/albums/077-al-mursalat/077025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077025.mp3",
+      "sizeBytes": 59477,
+      "durationSeconds": 3.683,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 77,
+      "ayah": 27,
+      "verseKey": "77:27",
+      "title": "Al-Mursalat — Verse 27",
+      "arabicText": "أَحْيَآءًۭ وَأَمْوَٰتًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2835
+        ],
+        [
+          2,
+          2835,
+          4620
+        ]
+      ],
+      "filename": "077026.mp3",
+      "path": "audio/albums/077-al-mursalat/077026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077026.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 77,
+      "ayah": 28,
+      "verseKey": "77:28",
+      "title": "Al-Mursalat — Verse 28",
+      "arabicText": "وَجَعَلْنَا فِيهَا رَوَٰسِىَ شَٰمِخَٰتٍۢ وَأَسْقَيْنَٰكُم مَّآءًۭ فُرَاتًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1855
+        ],
+        [
+          3,
+          1855,
+          2825
+        ],
+        [
+          4,
+          2825,
+          4665
+        ],
+        [
+          5,
+          4665,
+          6275
+        ],
+        [
+          6,
+          6275,
+          9625
+        ],
+        [
+          7,
+          9625,
+          11270
+        ]
+      ],
+      "filename": "077027.mp3",
+      "path": "audio/albums/077-al-mursalat/077027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077027.mp3",
+      "sizeBytes": 184865,
+      "durationSeconds": 11.52,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 77,
+      "ayah": 29,
+      "verseKey": "77:29",
+      "title": "Al-Mursalat — Verse 29",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          2255
+        ],
+        [
+          3,
+          2255,
+          5760
+        ]
+      ],
+      "filename": "077028.mp3",
+      "path": "audio/albums/077-al-mursalat/077028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077028.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 77,
+      "ayah": 30,
+      "verseKey": "77:30",
+      "title": "Al-Mursalat — Verse 30",
+      "arabicText": "ٱنطَلِقُوٓا۟ إِلَىٰ مَا كُنتُم بِهِۦ تُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          3605
+        ],
+        [
+          2,
+          3605,
+          4175
+        ],
+        [
+          3,
+          4175,
+          4505
+        ],
+        [
+          4,
+          4505,
+          6895
+        ],
+        [
+          5,
+          6895,
+          7415
+        ],
+        [
+          6,
+          7415,
+          10940
+        ]
+      ],
+      "filename": "077029.mp3",
+      "path": "audio/albums/077-al-mursalat/077029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077029.mp3",
+      "sizeBytes": 179849,
+      "durationSeconds": 11.207,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 77,
+      "ayah": 31,
+      "verseKey": "77:31",
+      "title": "Al-Mursalat — Verse 31",
+      "arabicText": "ٱنطَلِقُوٓا۟ إِلَىٰ ظِلٍّۢ ذِى ثَلَٰثِ شُعَبٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          3684
+        ],
+        [
+          2,
+          3685,
+          4235
+        ],
+        [
+          3,
+          4235,
+          5845
+        ],
+        [
+          4,
+          5845,
+          6205
+        ],
+        [
+          5,
+          6205,
+          7035
+        ],
+        [
+          6,
+          7035,
+          7760
+        ]
+      ],
+      "filename": "077030.mp3",
+      "path": "audio/albums/077-al-mursalat/077030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077030.mp3",
+      "sizeBytes": 132620,
+      "durationSeconds": 8.255,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 77,
+      "ayah": 32,
+      "verseKey": "77:32",
+      "title": "Al-Mursalat — Verse 32",
+      "arabicText": "لَّا ظَلِيلٍۢ وَلَا يُغْنِى مِنَ ٱللَّهَبِ",
+      "segments": [
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          2,
+          5,
+          1715
+        ],
+        [
+          3,
+          1715,
+          2255
+        ],
+        [
+          4,
+          2255,
+          3105
+        ],
+        [
+          5,
+          3105,
+          3405
+        ],
+        [
+          6,
+          3405,
+          4660
+        ]
+      ],
+      "filename": "077031.mp3",
+      "path": "audio/albums/077-al-mursalat/077031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077031.mp3",
+      "sizeBytes": 82465,
+      "durationSeconds": 5.12,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 77,
+      "ayah": 33,
+      "verseKey": "77:33",
+      "title": "Al-Mursalat — Verse 33",
+      "arabicText": "إِنَّهَا تَرْمِى بِشَرَرٍۢ كَٱلْقَصْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1645
+        ],
+        [
+          2,
+          1645,
+          2385
+        ],
+        [
+          3,
+          2385,
+          3915
+        ],
+        [
+          4,
+          3915,
+          5200
+        ]
+      ],
+      "filename": "077032.mp3",
+      "path": "audio/albums/077-al-mursalat/077032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077032.mp3",
+      "sizeBytes": 85808,
+      "durationSeconds": 5.329,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 77,
+      "ayah": 34,
+      "verseKey": "77:34",
+      "title": "Al-Mursalat — Verse 34",
+      "arabicText": "كَأَنَّهُۥ جِمَٰلَتٌۭ صُفْرٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1665
+        ],
+        [
+          2,
+          1665,
+          3775
+        ],
+        [
+          3,
+          3775,
+          4720
+        ]
+      ],
+      "filename": "077033.mp3",
+      "path": "audio/albums/077-al-mursalat/077033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077033.mp3",
+      "sizeBytes": 79121,
+      "durationSeconds": 4.911,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 77,
+      "ayah": 35,
+      "verseKey": "77:35",
+      "title": "Al-Mursalat — Verse 35",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          2215
+        ],
+        [
+          3,
+          2215,
+          6370
+        ]
+      ],
+      "filename": "077034.mp3",
+      "path": "audio/albums/077-al-mursalat/077034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077034.mp3",
+      "sizeBytes": 107124,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 77,
+      "ayah": 36,
+      "verseKey": "77:36",
+      "title": "Al-Mursalat — Verse 36",
+      "arabicText": "هَٰذَا يَوْمُ لَا يَنطِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          1265
+        ],
+        [
+          3,
+          1265,
+          1825
+        ],
+        [
+          4,
+          1825,
+          5440
+        ]
+      ],
+      "filename": "077035.mp3",
+      "path": "audio/albums/077-al-mursalat/077035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077035.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 77,
+      "ayah": 37,
+      "verseKey": "77:37",
+      "title": "Al-Mursalat — Verse 37",
+      "arabicText": "وَلَا يُؤْذَنُ لَهُمْ فَيَعْتَذِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          515
+        ],
+        [
+          2,
+          515,
+          1305
+        ],
+        [
+          3,
+          1305,
+          1865
+        ],
+        [
+          4,
+          1865,
+          5380
+        ]
+      ],
+      "filename": "077036.mp3",
+      "path": "audio/albums/077-al-mursalat/077036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077036.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 77,
+      "ayah": 38,
+      "verseKey": "77:38",
+      "title": "Al-Mursalat — Verse 38",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          2415
+        ],
+        [
+          3,
+          2415,
+          6360
+        ]
+      ],
+      "filename": "077037.mp3",
+      "path": "audio/albums/077-al-mursalat/077037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077037.mp3",
+      "sizeBytes": 106288,
+      "durationSeconds": 6.609,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 77,
+      "ayah": 39,
+      "verseKey": "77:39",
+      "title": "Al-Mursalat — Verse 39",
+      "arabicText": "هَٰذَا يَوْمُ ٱلْفَصْلِ ۖ جَمَعْنَٰكُمْ وَٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1305
+        ],
+        [
+          3,
+          1305,
+          2125
+        ],
+        [
+          4,
+          2125,
+          3525
+        ],
+        [
+          5,
+          3525,
+          6910
+        ]
+      ],
+      "filename": "077038.mp3",
+      "path": "audio/albums/077-al-mursalat/077038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077038.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 77,
+      "ayah": 40,
+      "verseKey": "77:40",
+      "title": "Al-Mursalat — Verse 40",
+      "arabicText": "فَإِن كَانَ لَكُمْ كَيْدٌۭ فَكِيدُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1285
+        ],
+        [
+          2,
+          1285,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2565
+        ],
+        [
+          4,
+          2565,
+          4085
+        ],
+        [
+          5,
+          4085,
+          7090
+        ]
+      ],
+      "filename": "077039.mp3",
+      "path": "audio/albums/077-al-mursalat/077039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077039.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 77,
+      "ayah": 41,
+      "verseKey": "77:41",
+      "title": "Al-Mursalat — Verse 41",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          2295
+        ],
+        [
+          3,
+          2295,
+          6240
+        ]
+      ],
+      "filename": "077040.mp3",
+      "path": "audio/albums/077-al-mursalat/077040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077040.mp3",
+      "sizeBytes": 106288,
+      "durationSeconds": 6.609,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 77,
+      "ayah": 42,
+      "verseKey": "77:42",
+      "title": "Al-Mursalat — Verse 42",
+      "arabicText": "إِنَّ ٱلْمُتَّقِينَ فِى ظِلَٰلٍۢ وَعُيُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2485
+        ],
+        [
+          3,
+          2485,
+          2845
+        ],
+        [
+          4,
+          2845,
+          4584
+        ],
+        [
+          5,
+          4585,
+          7750
+        ]
+      ],
+      "filename": "077041.mp3",
+      "path": "audio/albums/077-al-mursalat/077041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077041.mp3",
+      "sizeBytes": 130530,
+      "durationSeconds": 8.124,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 77,
+      "ayah": 43,
+      "verseKey": "77:43",
+      "title": "Al-Mursalat — Verse 43",
+      "arabicText": "وَفَوَٰكِهَ مِمَّا يَشْتَهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2655
+        ],
+        [
+          3,
+          2655,
+          5930
+        ]
+      ],
+      "filename": "077042.mp3",
+      "path": "audio/albums/077-al-mursalat/077042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077042.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 77,
+      "ayah": 44,
+      "verseKey": "77:44",
+      "title": "Al-Mursalat — Verse 44",
+      "arabicText": "كُلُوا۟ وَٱشْرَبُوا۟ هَنِيٓـًٔۢا بِمَا كُنتُمْ تَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1405
+        ],
+        [
+          3,
+          1405,
+          4604
+        ],
+        [
+          4,
+          4605,
+          5195
+        ],
+        [
+          5,
+          5195,
+          6735
+        ],
+        [
+          6,
+          6735,
+          9400
+        ]
+      ],
+      "filename": "077043.mp3",
+      "path": "audio/albums/077-al-mursalat/077043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077043.mp3",
+      "sizeBytes": 153518,
+      "durationSeconds": 9.561,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 77,
+      "ayah": 45,
+      "verseKey": "77:45",
+      "title": "Al-Mursalat — Verse 45",
+      "arabicText": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2265
+        ],
+        [
+          3,
+          2265,
+          2825
+        ],
+        [
+          4,
+          2825,
+          5640
+        ]
+      ],
+      "filename": "077044.mp3",
+      "path": "audio/albums/077-al-mursalat/077044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077044.mp3",
+      "sizeBytes": 94167,
+      "durationSeconds": 5.851,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 77,
+      "ayah": 46,
+      "verseKey": "77:46",
+      "title": "Al-Mursalat — Verse 46",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          2445
+        ],
+        [
+          3,
+          2445,
+          6250
+        ]
+      ],
+      "filename": "077045.mp3",
+      "path": "audio/albums/077-al-mursalat/077045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077045.mp3",
+      "sizeBytes": 104198,
+      "durationSeconds": 6.478,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 77,
+      "ayah": 47,
+      "verseKey": "77:47",
+      "title": "Al-Mursalat — Verse 47",
+      "arabicText": "كُلُوا۟ وَتَمَتَّعُوا۟ قَلِيلًا إِنَّكُم مُّجْرِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1795
+        ],
+        [
+          3,
+          1795,
+          2715
+        ],
+        [
+          4,
+          2715,
+          4325
+        ],
+        [
+          5,
+          4325,
+          7890
+        ]
+      ],
+      "filename": "077046.mp3",
+      "path": "audio/albums/077-al-mursalat/077046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077046.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 77,
+      "ayah": 48,
+      "verseKey": "77:48",
+      "title": "Al-Mursalat — Verse 48",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          2095
+        ],
+        [
+          3,
+          2095,
+          6160
+        ]
+      ],
+      "filename": "077047.mp3",
+      "path": "audio/albums/077-al-mursalat/077047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077047.mp3",
+      "sizeBytes": 101691,
+      "durationSeconds": 6.322,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 77,
+      "ayah": 49,
+      "verseKey": "77:49",
+      "title": "Al-Mursalat — Verse 49",
+      "arabicText": "وَإِذَا قِيلَ لَهُمُ ٱرْكَعُوا۟ لَا يَرْكَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1375
+        ],
+        [
+          3,
+          1375,
+          1965
+        ],
+        [
+          4,
+          1965,
+          2755
+        ],
+        [
+          5,
+          2755,
+          3135
+        ],
+        [
+          6,
+          3135,
+          6350
+        ]
+      ],
+      "filename": "077048.mp3",
+      "path": "audio/albums/077-al-mursalat/077048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077048.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 77,
+      "ayah": 50,
+      "verseKey": "77:50",
+      "title": "Al-Mursalat — Verse 50",
+      "arabicText": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2525
+        ],
+        [
+          3,
+          2525,
+          6590
+        ]
+      ],
+      "filename": "077049.mp3",
+      "path": "audio/albums/077-al-mursalat/077049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077049.mp3",
+      "sizeBytes": 109214,
+      "durationSeconds": 6.792,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 77,
+      "ayah": 51,
+      "verseKey": "77:51",
+      "title": "Al-Mursalat — Verse 51",
+      "arabicText": "فَبِأَىِّ حَدِيثٍۭ بَعْدَهُۥ يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          2105
+        ],
+        [
+          3,
+          2105,
+          3865
+        ],
+        [
+          4,
+          3865,
+          9430
+        ]
+      ],
+      "filename": "077050.mp3",
+      "path": "audio/albums/077-al-mursalat/077050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/077050.mp3",
+      "sizeBytes": 162295,
+      "durationSeconds": 10.109,
+      "durationFormatted": "0:10"
+    }
+  ]
+}

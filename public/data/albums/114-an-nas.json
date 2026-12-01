@@ -1,0 +1,254 @@
+{
+  "id": "114",
+  "number": 114,
+  "slug": "114-an-nas",
+  "name": "An-Nas",
+  "arabicName": "الناس",
+  "englishTitle": "Mankind",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 7,
+  "totalDurationSeconds": 47.047,
+  "totalDurationFormatted": "0:47",
+  "totalSizeBytes": 805875,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 114,
+      "ayah": 1,
+      "verseKey": "114:1",
+      "title": "An-Nas — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1420
+        ],
+        [
+          3,
+          1420,
+          2522
+        ],
+        [
+          4,
+          2522,
+          5887
+        ]
+      ],
+      "filename": "114000.mp3",
+      "path": "audio/albums/114-an-nas/114000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114000.mp3",
+      "sizeBytes": 148084,
+      "durationSeconds": 6.139,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 114,
+      "ayah": 2,
+      "verseKey": "114:2",
+      "title": "An-Nas — Verse 2",
+      "arabicText": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+      "segments": [
+        [
+          1,
+          0,
+          330
+        ],
+        [
+          2,
+          330,
+          1230
+        ],
+        [
+          3,
+          1230,
+          2050
+        ],
+        [
+          4,
+          2050,
+          6085
+        ]
+      ],
+      "filename": "114001.mp3",
+      "path": "audio/albums/114-an-nas/114001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114001.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 114,
+      "ayah": 3,
+      "verseKey": "114:3",
+      "title": "An-Nas — Verse 3",
+      "arabicText": "مَلِكِ ٱلنَّاسِ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          5180
+        ]
+      ],
+      "filename": "114002.mp3",
+      "path": "audio/albums/114-an-nas/114002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114002.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 114,
+      "ayah": 4,
+      "verseKey": "114:4",
+      "title": "An-Nas — Verse 4",
+      "arabicText": "إِلَٰهِ ٱلنَّاسِ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          5220
+        ]
+      ],
+      "filename": "114003.mp3",
+      "path": "audio/albums/114-an-nas/114003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114003.mp3",
+      "sizeBytes": 86226,
+      "durationSeconds": 5.355,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 114,
+      "ayah": 5,
+      "verseKey": "114:5",
+      "title": "An-Nas — Verse 5",
+      "arabicText": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+      "segments": [
+        [
+          1,
+          0,
+          335
+        ],
+        [
+          2,
+          336,
+          2055
+        ],
+        [
+          3,
+          2055,
+          3325
+        ],
+        [
+          4,
+          3325,
+          7850
+        ]
+      ],
+      "filename": "114004.mp3",
+      "path": "audio/albums/114-an-nas/114004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114004.mp3",
+      "sizeBytes": 128440,
+      "durationSeconds": 7.993,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 114,
+      "ayah": 6,
+      "verseKey": "114:6",
+      "title": "An-Nas — Verse 6",
+      "arabicText": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2055
+        ],
+        [
+          3,
+          2055,
+          2435
+        ],
+        [
+          4,
+          2435,
+          3345
+        ],
+        [
+          5,
+          3345,
+          7790
+        ]
+      ],
+      "filename": "114005.mp3",
+      "path": "audio/albums/114-an-nas/114005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114005.mp3",
+      "sizeBytes": 127186,
+      "durationSeconds": 7.915,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 114,
+      "ayah": 7,
+      "verseKey": "114:7",
+      "title": "An-Nas — Verse 7",
+      "arabicText": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          2555
+        ],
+        [
+          3,
+          2555,
+          8130
+        ]
+      ],
+      "filename": "114006.mp3",
+      "path": "audio/albums/114-an-nas/114006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/114006.mp3",
+      "sizeBytes": 132620,
+      "durationSeconds": 8.255,
+      "durationFormatted": "0:08"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "103",
+  "number": 103,
+  "slug": "103-al-asr",
+  "name": "Al-'Asr",
+  "arabicName": "العصر",
+  "englishTitle": "The Declining Day",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 4,
+  "totalDurationSeconds": 26.54,
+  "totalDurationFormatted": "0:27",
+  "totalSizeBytes": 478442,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 103,
+      "ayah": 1,
+      "verseKey": "103:1",
+      "title": "Al-'Asr — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          612
+        ],
+        [
+          2,
+          612,
+          1487
+        ],
+        [
+          3,
+          1487,
+          2640
+        ],
+        [
+          4,
+          2640,
+          6162
+        ]
+      ],
+      "filename": "103000.mp3",
+      "path": "audio/albums/103-al-asr/103000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/103000.mp3",
+      "sizeBytes": 154980,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 103,
+      "ayah": 2,
+      "verseKey": "103:2",
+      "title": "Al-'Asr — Verse 2",
+      "arabicText": "وَٱلْعَصْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1715
+        ]
+      ],
+      "filename": "103001.mp3",
+      "path": "audio/albums/103-al-asr/103001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/103001.mp3",
+      "sizeBytes": 28966,
+      "durationSeconds": 1.776,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 103,
+      "ayah": 3,
+      "verseKey": "103:3",
+      "title": "Al-'Asr — Verse 3",
+      "arabicText": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          3835
+        ],
+        [
+          3,
+          3835,
+          4415
+        ],
+        [
+          4,
+          4415,
+          5480
+        ]
+      ],
+      "filename": "103002.mp3",
+      "path": "audio/albums/103-al-asr/103002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/103002.mp3",
+      "sizeBytes": 93331,
+      "durationSeconds": 5.799,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 103,
+      "ayah": 4,
+      "verseKey": "103:4",
+      "title": "Al-'Asr — Verse 4",
+      "arabicText": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1435
+        ],
+        [
+          3,
+          1435,
+          2715
+        ],
+        [
+          4,
+          2715,
+          3535
+        ],
+        [
+          5,
+          3535,
+          5155
+        ],
+        [
+          6,
+          5155,
+          6415
+        ],
+        [
+          7,
+          6415,
+          7475
+        ],
+        [
+          8,
+          7475,
+          8865
+        ],
+        [
+          9,
+          8865,
+          12000
+        ]
+      ],
+      "filename": "103003.mp3",
+      "path": "audio/albums/103-al-asr/103003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/103003.mp3",
+      "sizeBytes": 201165,
+      "durationSeconds": 12.539,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

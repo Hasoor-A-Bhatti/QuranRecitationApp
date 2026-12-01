@@ -1,0 +1,2828 @@
+{
+  "id": "051",
+  "number": 51,
+  "slug": "051-adh-dhariyat",
+  "name": "Adh-Dhariyat",
+  "arabicName": "الذاريات",
+  "englishTitle": "The Winnowing Winds",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 61,
+  "totalDurationSeconds": 557.036,
+  "totalDurationFormatted": "9:17",
+  "totalSizeBytes": 8999276,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 51,
+      "ayah": 1,
+      "verseKey": "51:1",
+      "title": "Adh-Dhariyat — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          634
+        ],
+        [
+          2,
+          634,
+          1541
+        ],
+        [
+          3,
+          1541,
+          2737
+        ],
+        [
+          4,
+          2737,
+          6388
+        ]
+      ],
+      "filename": "051000.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051000.mp3",
+      "sizeBytes": 160623,
+      "durationSeconds": 6.661,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 51,
+      "ayah": 2,
+      "verseKey": "51:2",
+      "title": "Adh-Dhariyat — Verse 2",
+      "arabicText": "وَٱلذَّٰرِيَٰتِ ذَرْوًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1930
+        ],
+        [
+          2,
+          1930,
+          3525
+        ]
+      ],
+      "filename": "051001.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051001.mp3",
+      "sizeBytes": 57805,
+      "durationSeconds": 3.579,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 51,
+      "ayah": 3,
+      "verseKey": "51:3",
+      "title": "Adh-Dhariyat — Verse 3",
+      "arabicText": "فَٱلْحَٰمِلَٰتِ وِقْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1825
+        ],
+        [
+          2,
+          1825,
+          3280
+        ]
+      ],
+      "filename": "051002.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051002.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 51,
+      "ayah": 4,
+      "verseKey": "51:4",
+      "title": "Adh-Dhariyat — Verse 4",
+      "arabicText": "فَٱلْجَٰرِيَٰتِ يُسْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1705
+        ],
+        [
+          2,
+          1705,
+          3160
+        ]
+      ],
+      "filename": "051003.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051003.mp3",
+      "sizeBytes": 52789,
+      "durationSeconds": 3.265,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 51,
+      "ayah": 5,
+      "verseKey": "51:5",
+      "title": "Adh-Dhariyat — Verse 5",
+      "arabicText": "فَٱلْمُقَسِّمَٰتِ أَمْرًا",
+      "segments": [
+        [
+          1,
+          0,
+          2015
+        ],
+        [
+          2,
+          2015,
+          3500
+        ]
+      ],
+      "filename": "051004.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051004.mp3",
+      "sizeBytes": 57805,
+      "durationSeconds": 3.579,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 51,
+      "ayah": 6,
+      "verseKey": "51:6",
+      "title": "Adh-Dhariyat — Verse 6",
+      "arabicText": "إِنَّمَا تُوعَدُونَ لَصَادِقٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1935
+        ],
+        [
+          2,
+          1935,
+          3345
+        ],
+        [
+          3,
+          3345,
+          4810
+        ]
+      ],
+      "filename": "051005.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051005.mp3",
+      "sizeBytes": 79121,
+      "durationSeconds": 4.911,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 51,
+      "ayah": 7,
+      "verseKey": "51:7",
+      "title": "Adh-Dhariyat — Verse 7",
+      "arabicText": "وَإِنَّ ٱلدِّينَ لَوَٰقِعٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2525
+        ],
+        [
+          3,
+          2525,
+          3990
+        ]
+      ],
+      "filename": "051006.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051006.mp3",
+      "sizeBytes": 65746,
+      "durationSeconds": 4.075,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 51,
+      "ayah": 8,
+      "verseKey": "51:8",
+      "title": "Adh-Dhariyat — Verse 8",
+      "arabicText": "وَٱلسَّمَآءِ ذَاتِ ٱلْحُبُكِ",
+      "segments": [
+        [
+          1,
+          0,
+          2715
+        ],
+        [
+          2,
+          2715,
+          3425
+        ],
+        [
+          3,
+          3425,
+          4700
+        ]
+      ],
+      "filename": "051007.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051007.mp3",
+      "sizeBytes": 77449,
+      "durationSeconds": 4.807,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 51,
+      "ayah": 9,
+      "verseKey": "51:9",
+      "title": "Adh-Dhariyat — Verse 9",
+      "arabicText": "إِنَّكُمْ لَفِى قَوْلٍۢ مُّخْتَلِفٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2275
+        ],
+        [
+          3,
+          2275,
+          3195
+        ],
+        [
+          4,
+          3195,
+          5450
+        ]
+      ],
+      "filename": "051008.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051008.mp3",
+      "sizeBytes": 95421,
+      "durationSeconds": 5.93,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 51,
+      "ayah": 10,
+      "verseKey": "51:10",
+      "title": "Adh-Dhariyat — Verse 10",
+      "arabicText": "يُؤْفَكُ عَنْهُ مَنْ أُفِكَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          1255
+        ],
+        [
+          3,
+          1255,
+          1695
+        ],
+        [
+          4,
+          1695,
+          2790
+        ]
+      ],
+      "filename": "051009.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051009.mp3",
+      "sizeBytes": 52789,
+      "durationSeconds": 3.265,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 51,
+      "ayah": 11,
+      "verseKey": "51:11",
+      "title": "Adh-Dhariyat — Verse 11",
+      "arabicText": "قُتِلَ ٱلْخَرَّٰصُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          4940
+        ]
+      ],
+      "filename": "051010.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051010.mp3",
+      "sizeBytes": 81629,
+      "durationSeconds": 5.068,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 51,
+      "ayah": 12,
+      "verseKey": "51:12",
+      "title": "Adh-Dhariyat — Verse 12",
+      "arabicText": "ٱلَّذِينَ هُمْ فِى غَمْرَةٍۢ سَاهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          1605
+        ],
+        [
+          3,
+          1605,
+          2145
+        ],
+        [
+          4,
+          2145,
+          3295
+        ],
+        [
+          5,
+          3295,
+          7370
+        ]
+      ],
+      "filename": "051011.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051011.mp3",
+      "sizeBytes": 120499,
+      "durationSeconds": 7.497,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 51,
+      "ayah": 13,
+      "verseKey": "51:13",
+      "title": "Adh-Dhariyat — Verse 13",
+      "arabicText": "يَسْـَٔلُونَ أَيَّانَ يَوْمُ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2405
+        ],
+        [
+          3,
+          2405,
+          3065
+        ],
+        [
+          4,
+          3065,
+          6430
+        ]
+      ],
+      "filename": "051012.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051012.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 51,
+      "ayah": 14,
+      "verseKey": "51:14",
+      "title": "Adh-Dhariyat — Verse 14",
+      "arabicText": "يَوْمَ هُمْ عَلَى ٱلنَّارِ يُفْتَنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1045
+        ],
+        [
+          3,
+          1045,
+          1475
+        ],
+        [
+          4,
+          1475,
+          3325
+        ],
+        [
+          5,
+          3325,
+          6370
+        ]
+      ],
+      "filename": "051013.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051013.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 51,
+      "ayah": 15,
+      "verseKey": "51:15",
+      "title": "Adh-Dhariyat — Verse 15",
+      "arabicText": "ذُوقُوا۟ فِتْنَتَكُمْ هَٰذَا ٱلَّذِى كُنتُم بِهِۦ تَسْتَعْجِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          945
+        ],
+        [
+          2,
+          945,
+          2265
+        ],
+        [
+          3,
+          2265,
+          3055
+        ],
+        [
+          4,
+          3055,
+          3945
+        ],
+        [
+          5,
+          3945,
+          5825
+        ],
+        [
+          5,
+          5825,
+          6745
+        ],
+        [
+          6,
+          6745,
+          7395
+        ],
+        [
+          7,
+          7395,
+          11190
+        ]
+      ],
+      "filename": "051014.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051014.mp3",
+      "sizeBytes": 181939,
+      "durationSeconds": 11.337,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 51,
+      "ayah": 16,
+      "verseKey": "51:16",
+      "title": "Adh-Dhariyat — Verse 16",
+      "arabicText": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّٰتٍۢ وَعُيُونٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          2775
+        ],
+        [
+          3,
+          2775,
+          3335
+        ],
+        [
+          4,
+          3335,
+          6365
+        ],
+        [
+          5,
+          6365,
+          9190
+        ]
+      ],
+      "filename": "051015.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051015.mp3",
+      "sizeBytes": 150174,
+      "durationSeconds": 9.352,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 51,
+      "ayah": 17,
+      "verseKey": "51:17",
+      "title": "Adh-Dhariyat — Verse 17",
+      "arabicText": "ءَاخِذِينَ مَآ ءَاتَىٰهُمْ رَبُّهُمْ ۚ إِنَّهُمْ كَانُوا۟ قَبْلَ ذَٰلِكَ مُحْسِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          3134
+        ],
+        [
+          3,
+          3135,
+          4435
+        ],
+        [
+          4,
+          4435,
+          5985
+        ],
+        [
+          5,
+          5985,
+          7815
+        ],
+        [
+          6,
+          7815,
+          8675
+        ],
+        [
+          7,
+          8675,
+          9425
+        ],
+        [
+          8,
+          9425,
+          10275
+        ],
+        [
+          9,
+          10275,
+          13390
+        ]
+      ],
+      "filename": "051016.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051016.mp3",
+      "sizeBytes": 217047,
+      "durationSeconds": 13.531,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 51,
+      "ayah": 18,
+      "verseKey": "51:18",
+      "title": "Adh-Dhariyat — Verse 18",
+      "arabicText": "كَانُوا۟ قَلِيلًۭا مِّنَ ٱلَّيْلِ مَا يَهْجَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1785
+        ],
+        [
+          3,
+          1785,
+          2915
+        ],
+        [
+          4,
+          2915,
+          3845
+        ],
+        [
+          5,
+          3845,
+          4325
+        ],
+        [
+          6,
+          4325,
+          7480
+        ]
+      ],
+      "filename": "051017.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051017.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 51,
+      "ayah": 19,
+      "verseKey": "51:19",
+      "title": "Adh-Dhariyat — Verse 19",
+      "arabicText": "وَبِٱلْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1775
+        ],
+        [
+          2,
+          1775,
+          2145
+        ],
+        [
+          3,
+          2145,
+          6220
+        ]
+      ],
+      "filename": "051018.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051018.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 51,
+      "ayah": 20,
+      "verseKey": "51:20",
+      "title": "Adh-Dhariyat — Verse 20",
+      "arabicText": "وَفِىٓ أَمْوَٰلِهِمْ حَقٌّۭ لِّلسَّآئِلِ وَٱلْمَحْرُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          2365
+        ],
+        [
+          2,
+          2365,
+          3825
+        ],
+        [
+          3,
+          3825,
+          4555
+        ],
+        [
+          4,
+          4555,
+          7455
+        ],
+        [
+          5,
+          7455,
+          10720
+        ]
+      ],
+      "filename": "051019.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051019.mp3",
+      "sizeBytes": 173998,
+      "durationSeconds": 10.841,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 51,
+      "ayah": 21,
+      "verseKey": "51:21",
+      "title": "Adh-Dhariyat — Verse 21",
+      "arabicText": "وَفِى ٱلْأَرْضِ ءَايَٰتٌۭ لِّلْمُوقِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1285
+        ],
+        [
+          3,
+          1285,
+          2445
+        ],
+        [
+          4,
+          2445,
+          6060
+        ]
+      ],
+      "filename": "051020.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051020.mp3",
+      "sizeBytes": 99183,
+      "durationSeconds": 6.165,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 51,
+      "ayah": 22,
+      "verseKey": "51:22",
+      "title": "Adh-Dhariyat — Verse 22",
+      "arabicText": "وَفِىٓ أَنفُسِكُمْ ۚ أَفَلَا تُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2685
+        ],
+        [
+          2,
+          2685,
+          4975
+        ],
+        [
+          3,
+          4975,
+          5815
+        ],
+        [
+          4,
+          5815,
+          8760
+        ]
+      ],
+      "filename": "051021.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051021.mp3",
+      "sizeBytes": 142651,
+      "durationSeconds": 8.882,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 51,
+      "ayah": 23,
+      "verseKey": "51:23",
+      "title": "Adh-Dhariyat — Verse 23",
+      "arabicText": "وَفِى ٱلسَّمَآءِ رِزْقُكُمْ وَمَا تُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          2905
+        ],
+        [
+          3,
+          2905,
+          4015
+        ],
+        [
+          4,
+          4015,
+          4685
+        ],
+        [
+          5,
+          4685,
+          8000
+        ]
+      ],
+      "filename": "051022.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051022.mp3",
+      "sizeBytes": 130948,
+      "durationSeconds": 8.15,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 51,
+      "ayah": 24,
+      "verseKey": "51:24",
+      "title": "Adh-Dhariyat — Verse 24",
+      "arabicText": "فَوَرَبِّ ٱلسَّمَآءِ وَٱلْأَرْضِ إِنَّهُۥ لَحَقٌّۭ مِّثْلَ مَآ أَنَّكُمْ تَنطِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          3555
+        ],
+        [
+          3,
+          3555,
+          4605
+        ],
+        [
+          4,
+          4605,
+          6245
+        ],
+        [
+          5,
+          6245,
+          7235
+        ],
+        [
+          6,
+          7235,
+          8585
+        ],
+        [
+          7,
+          8585,
+          10345
+        ],
+        [
+          8,
+          10345,
+          12065
+        ],
+        [
+          9,
+          12065,
+          16820
+        ]
+      ],
+      "filename": "051023.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051023.mp3",
+      "sizeBytes": 272636,
+      "durationSeconds": 17.006,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 51,
+      "ayah": 25,
+      "verseKey": "51:25",
+      "title": "Adh-Dhariyat — Verse 25",
+      "arabicText": "هَلْ أَتَىٰكَ حَدِيثُ ضَيْفِ إِبْرَٰهِيمَ ٱلْمُكْرَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          1145
+        ],
+        [
+          3,
+          1145,
+          1965
+        ],
+        [
+          4,
+          1965,
+          2675
+        ],
+        [
+          5,
+          2675,
+          3985
+        ],
+        [
+          6,
+          3985,
+          7260
+        ]
+      ],
+      "filename": "051024.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051024.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 51,
+      "ayah": 26,
+      "verseKey": "51:26",
+      "title": "Adh-Dhariyat — Verse 26",
+      "arabicText": "إِذْ دَخَلُوا۟ عَلَيْهِ فَقَالُوا۟ سَلَٰمًۭا ۖ قَالَ سَلَٰمٌۭ قَوْمٌۭ مُّنكَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1205
+        ],
+        [
+          3,
+          1205,
+          2105
+        ],
+        [
+          4,
+          2105,
+          3155
+        ],
+        [
+          5,
+          3155,
+          4395
+        ],
+        [
+          6,
+          4395,
+          5555
+        ],
+        [
+          7,
+          5555,
+          7615
+        ],
+        [
+          8,
+          7615,
+          8415
+        ],
+        [
+          9,
+          8415,
+          13270
+        ]
+      ],
+      "filename": "051025.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051025.mp3",
+      "sizeBytes": 214958,
+      "durationSeconds": 13.401,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 51,
+      "ayah": 27,
+      "verseKey": "51:27",
+      "title": "Adh-Dhariyat — Verse 27",
+      "arabicText": "فَرَاغَ إِلَىٰٓ أَهْلِهِۦ فَجَآءَ بِعِجْلٍۢ سَمِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3655
+        ],
+        [
+          4,
+          3655,
+          5825
+        ],
+        [
+          5,
+          5825,
+          6955
+        ],
+        [
+          6,
+          6955,
+          10390
+        ]
+      ],
+      "filename": "051026.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051026.mp3",
+      "sizeBytes": 168982,
+      "durationSeconds": 10.527,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 51,
+      "ayah": 28,
+      "verseKey": "51:28",
+      "title": "Adh-Dhariyat — Verse 28",
+      "arabicText": "فَقَرَّبَهُۥٓ إِلَيْهِمْ قَالَ أَلَا تَأْكُلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2645
+        ],
+        [
+          2,
+          2645,
+          3775
+        ],
+        [
+          3,
+          3775,
+          4315
+        ],
+        [
+          4,
+          4315,
+          5115
+        ],
+        [
+          5,
+          5115,
+          8690
+        ]
+      ],
+      "filename": "051027.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051027.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 51,
+      "ayah": 29,
+      "verseKey": "51:29",
+      "title": "Adh-Dhariyat — Verse 29",
+      "arabicText": "فَأَوْجَسَ مِنْهُمْ خِيفَةًۭ ۖ قَالُوا۟ لَا تَخَفْ ۖ وَبَشَّرُوهُ بِغُلَٰمٍ عَلِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          1935
+        ],
+        [
+          3,
+          1935,
+          3475
+        ],
+        [
+          4,
+          3475,
+          4385
+        ],
+        [
+          5,
+          4385,
+          4765
+        ],
+        [
+          6,
+          4765,
+          6075
+        ],
+        [
+          7,
+          6075,
+          7595
+        ],
+        [
+          8,
+          7595,
+          8825
+        ],
+        [
+          9,
+          8825,
+          11380
+        ]
+      ],
+      "filename": "051028.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051028.mp3",
+      "sizeBytes": 184865,
+      "durationSeconds": 11.52,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 51,
+      "ayah": 30,
+      "verseKey": "51:30",
+      "title": "Adh-Dhariyat — Verse 30",
+      "arabicText": "فَأَقْبَلَتِ ٱمْرَأَتُهُۥ فِى صَرَّةٍۢ فَصَكَّتْ وَجْهَهَا وَقَالَتْ عَجُوزٌ عَقِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          2475
+        ],
+        [
+          3,
+          2475,
+          2935
+        ],
+        [
+          4,
+          2935,
+          4375
+        ],
+        [
+          5,
+          4375,
+          5755
+        ],
+        [
+          6,
+          5755,
+          6955
+        ],
+        [
+          7,
+          6955,
+          8005
+        ],
+        [
+          8,
+          8005,
+          9165
+        ],
+        [
+          9,
+          9165,
+          11990
+        ]
+      ],
+      "filename": "051029.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051029.mp3",
+      "sizeBytes": 194060,
+      "durationSeconds": 12.095,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 51,
+      "ayah": 31,
+      "verseKey": "51:31",
+      "title": "Adh-Dhariyat — Verse 31",
+      "arabicText": "قَالُوا۟ كَذَٰلِكِ قَالَ رَبُّكِ ۖ إِنَّهُۥ هُوَ ٱلْحَكِيمُ ٱلْعَلِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          2095
+        ],
+        [
+          3,
+          2095,
+          2895
+        ],
+        [
+          4,
+          2895,
+          3745
+        ],
+        [
+          5,
+          3745,
+          5775
+        ],
+        [
+          6,
+          5775,
+          6115
+        ],
+        [
+          7,
+          6115,
+          7275
+        ],
+        [
+          8,
+          7275,
+          10330
+        ]
+      ],
+      "filename": "051030.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051030.mp3",
+      "sizeBytes": 167728,
+      "durationSeconds": 10.449,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 51,
+      "ayah": 32,
+      "verseKey": "51:32",
+      "title": "Adh-Dhariyat — Verse 32",
+      "arabicText": "۞ قَالَ فَمَا خَطْبُكُمْ أَيُّهَا ٱلْمُرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1325
+        ],
+        [
+          3,
+          1325,
+          2515
+        ],
+        [
+          4,
+          2515,
+          3365
+        ],
+        [
+          5,
+          3365,
+          6540
+        ]
+      ],
+      "filename": "051031.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051031.mp3",
+      "sizeBytes": 107542,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 51,
+      "ayah": 33,
+      "verseKey": "51:33",
+      "title": "Adh-Dhariyat — Verse 33",
+      "arabicText": "قَالُوٓا۟ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمٍۢ مُّجْرِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2455
+        ],
+        [
+          2,
+          2455,
+          5235
+        ],
+        [
+          3,
+          5235,
+          7745
+        ],
+        [
+          4,
+          7745,
+          8405
+        ],
+        [
+          5,
+          8405,
+          9775
+        ],
+        [
+          6,
+          9775,
+          13160
+        ]
+      ],
+      "filename": "051032.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051032.mp3",
+      "sizeBytes": 213286,
+      "durationSeconds": 13.296,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 51,
+      "ayah": 34,
+      "verseKey": "51:34",
+      "title": "Adh-Dhariyat — Verse 34",
+      "arabicText": "لِنُرْسِلَ عَلَيْهِمْ حِجَارَةًۭ مِّن طِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          2125
+        ],
+        [
+          3,
+          2125,
+          3615
+        ],
+        [
+          4,
+          3615,
+          5455
+        ],
+        [
+          5,
+          5455,
+          7960
+        ]
+      ],
+      "filename": "051033.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051033.mp3",
+      "sizeBytes": 130112,
+      "durationSeconds": 8.098,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 51,
+      "ayah": 35,
+      "verseKey": "51:35",
+      "title": "Adh-Dhariyat — Verse 35",
+      "arabicText": "مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1545
+        ],
+        [
+          2,
+          1545,
+          2755
+        ],
+        [
+          3,
+          2755,
+          3805
+        ],
+        [
+          4,
+          3805,
+          7240
+        ]
+      ],
+      "filename": "051034.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051034.mp3",
+      "sizeBytes": 118409,
+      "durationSeconds": 7.367,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 51,
+      "ayah": 36,
+      "verseKey": "51:36",
+      "title": "Adh-Dhariyat — Verse 36",
+      "arabicText": "فَأَخْرَجْنَا مَن كَانَ فِيهَا مِنَ ٱلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1595
+        ],
+        [
+          2,
+          1595,
+          2765
+        ],
+        [
+          3,
+          2765,
+          3455
+        ],
+        [
+          4,
+          3455,
+          4495
+        ],
+        [
+          5,
+          4495,
+          4825
+        ],
+        [
+          6,
+          4825,
+          8190
+        ]
+      ],
+      "filename": "051035.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051035.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 51,
+      "ayah": 37,
+      "verseKey": "51:37",
+      "title": "Adh-Dhariyat — Verse 37",
+      "arabicText": "فَمَا وَجَدْنَا فِيهَا غَيْرَ بَيْتٍۢ مِّنَ ٱلْمُسْلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1745
+        ],
+        [
+          3,
+          1745,
+          2675
+        ],
+        [
+          4,
+          2675,
+          3425
+        ],
+        [
+          5,
+          3425,
+          4245
+        ],
+        [
+          6,
+          4245,
+          5335
+        ],
+        [
+          7,
+          5335,
+          8450
+        ]
+      ],
+      "filename": "051036.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051036.mp3",
+      "sizeBytes": 137217,
+      "durationSeconds": 8.542,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 51,
+      "ayah": 38,
+      "verseKey": "51:38",
+      "title": "Adh-Dhariyat — Verse 38",
+      "arabicText": "وَتَرَكْنَا فِيهَآ ءَايَةًۭ لِّلَّذِينَ يَخَافُونَ ٱلْعَذَابَ ٱلْأَلِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          3635
+        ],
+        [
+          3,
+          3635,
+          4545
+        ],
+        [
+          4,
+          4545,
+          6085
+        ],
+        [
+          5,
+          6085,
+          7475
+        ],
+        [
+          6,
+          7475,
+          8715
+        ],
+        [
+          7,
+          8715,
+          12210
+        ]
+      ],
+      "filename": "051037.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051037.mp3",
+      "sizeBytes": 197821,
+      "durationSeconds": 12.33,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 51,
+      "ayah": 39,
+      "verseKey": "51:39",
+      "title": "Adh-Dhariyat — Verse 39",
+      "arabicText": "وَفِى مُوسَىٰٓ إِذْ أَرْسَلْنَٰهُ إِلَىٰ فِرْعَوْنَ بِسُلْطَٰنٍۢ مُّبِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          3175
+        ],
+        [
+          3,
+          3175,
+          3625
+        ],
+        [
+          4,
+          3625,
+          5165
+        ],
+        [
+          5,
+          5165,
+          5785
+        ],
+        [
+          6,
+          5785,
+          6955
+        ],
+        [
+          7,
+          6955,
+          8375
+        ],
+        [
+          8,
+          8375,
+          11630
+        ]
+      ],
+      "filename": "051038.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051038.mp3",
+      "sizeBytes": 188626,
+      "durationSeconds": 11.755,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 51,
+      "ayah": 40,
+      "verseKey": "51:40",
+      "title": "Adh-Dhariyat — Verse 40",
+      "arabicText": "فَتَوَلَّىٰ بِرُكْنِهِۦ وَقَالَ سَٰحِرٌ أَوْ مَجْنُونٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2645
+        ],
+        [
+          3,
+          2645,
+          3565
+        ],
+        [
+          4,
+          3565,
+          4605
+        ],
+        [
+          5,
+          4605,
+          5155
+        ],
+        [
+          6,
+          5155,
+          7780
+        ]
+      ],
+      "filename": "051039.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051039.mp3",
+      "sizeBytes": 127186,
+      "durationSeconds": 7.915,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 51,
+      "ayah": 41,
+      "verseKey": "51:41",
+      "title": "Adh-Dhariyat — Verse 41",
+      "arabicText": "فَأَخَذْنَٰهُ وَجُنُودَهُۥ فَنَبَذْنَٰهُمْ فِى ٱلْيَمِّ وَهُوَ مُلِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1625
+        ],
+        [
+          2,
+          1625,
+          3005
+        ],
+        [
+          3,
+          3005,
+          4835
+        ],
+        [
+          4,
+          4835,
+          5105
+        ],
+        [
+          5,
+          5105,
+          6585
+        ],
+        [
+          6,
+          6585,
+          7275
+        ],
+        [
+          7,
+          7275,
+          9900
+        ]
+      ],
+      "filename": "051040.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051040.mp3",
+      "sizeBytes": 161041,
+      "durationSeconds": 10.031,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 51,
+      "ayah": 42,
+      "verseKey": "51:42",
+      "title": "Adh-Dhariyat — Verse 42",
+      "arabicText": "وَفِى عَادٍ إِذْ أَرْسَلْنَا عَلَيْهِمُ ٱلرِّيحَ ٱلْعَقِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          1505
+        ],
+        [
+          3,
+          1505,
+          1975
+        ],
+        [
+          4,
+          1975,
+          3295
+        ],
+        [
+          5,
+          3295,
+          4365
+        ],
+        [
+          6,
+          4365,
+          5305
+        ],
+        [
+          7,
+          5305,
+          8580
+        ]
+      ],
+      "filename": "051041.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051041.mp3",
+      "sizeBytes": 139725,
+      "durationSeconds": 8.699,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 51,
+      "ayah": 43,
+      "verseKey": "51:43",
+      "title": "Adh-Dhariyat — Verse 43",
+      "arabicText": "مَا تَذَرُ مِن شَىْءٍ أَتَتْ عَلَيْهِ إِلَّا جَعَلَتْهُ كَٱلرَّمِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1135
+        ],
+        [
+          3,
+          1135,
+          1825
+        ],
+        [
+          4,
+          1825,
+          3015
+        ],
+        [
+          5,
+          3015,
+          3705
+        ],
+        [
+          6,
+          3705,
+          4665
+        ],
+        [
+          7,
+          4665,
+          5505
+        ],
+        [
+          8,
+          5505,
+          6645
+        ],
+        [
+          9,
+          6645,
+          9760
+        ]
+      ],
+      "filename": "051042.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051042.mp3",
+      "sizeBytes": 158533,
+      "durationSeconds": 9.874,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 51,
+      "ayah": 44,
+      "verseKey": "51:44",
+      "title": "Adh-Dhariyat — Verse 44",
+      "arabicText": "وَفِى ثَمُودَ إِذْ قِيلَ لَهُمْ تَمَتَّعُوا۟ حَتَّىٰ حِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1595
+        ],
+        [
+          3,
+          1595,
+          2005
+        ],
+        [
+          4,
+          2005,
+          2765
+        ],
+        [
+          5,
+          2765,
+          3355
+        ],
+        [
+          6,
+          3355,
+          4685
+        ],
+        [
+          7,
+          4685,
+          5595
+        ],
+        [
+          8,
+          5595,
+          8540
+        ]
+      ],
+      "filename": "051043.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051043.mp3",
+      "sizeBytes": 138889,
+      "durationSeconds": 8.647,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 51,
+      "ayah": 45,
+      "verseKey": "51:45",
+      "title": "Adh-Dhariyat — Verse 45",
+      "arabicText": "فَعَتَوْا۟ عَنْ أَمْرِ رَبِّهِمْ فَأَخَذَتْهُمُ ٱلصَّٰعِقَةُ وَهُمْ يَنظُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1255
+        ],
+        [
+          3,
+          1255,
+          1905
+        ],
+        [
+          4,
+          1905,
+          2985
+        ],
+        [
+          5,
+          2985,
+          4515
+        ],
+        [
+          6,
+          4515,
+          5985
+        ],
+        [
+          7,
+          5985,
+          6515
+        ],
+        [
+          8,
+          6515,
+          10340
+        ]
+      ],
+      "filename": "051044.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051044.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 51,
+      "ayah": 46,
+      "verseKey": "51:46",
+      "title": "Adh-Dhariyat — Verse 46",
+      "arabicText": "فَمَا ٱسْتَطَٰعُوا۟ مِن قِيَامٍۢ وَمَا كَانُوا۟ مُنتَصِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          315
+        ],
+        [
+          2,
+          315,
+          1745
+        ],
+        [
+          3,
+          1745,
+          3025
+        ],
+        [
+          4,
+          3025,
+          4505
+        ],
+        [
+          5,
+          4505,
+          5065
+        ],
+        [
+          6,
+          5065,
+          6125
+        ],
+        [
+          7,
+          6125,
+          10220
+        ]
+      ],
+      "filename": "051045.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051045.mp3",
+      "sizeBytes": 166474,
+      "durationSeconds": 10.371,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 51,
+      "ayah": 47,
+      "verseKey": "51:47",
+      "title": "Adh-Dhariyat — Verse 47",
+      "arabicText": "وَقَوْمَ نُوحٍۢ مِّن قَبْلُ ۖ إِنَّهُمْ كَانُوا۟ قَوْمًۭا فَٰسِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          1635
+        ],
+        [
+          3,
+          1635,
+          2845
+        ],
+        [
+          2,
+          2845,
+          3965
+        ],
+        [
+          4,
+          3965,
+          4825
+        ],
+        [
+          5,
+          4825,
+          6685
+        ],
+        [
+          6,
+          6685,
+          7565
+        ],
+        [
+          7,
+          7565,
+          9375
+        ],
+        [
+          8,
+          9375,
+          12910
+        ]
+      ],
+      "filename": "051046.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051046.mp3",
+      "sizeBytes": 209106,
+      "durationSeconds": 13.035,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 51,
+      "ayah": 48,
+      "verseKey": "51:48",
+      "title": "Adh-Dhariyat — Verse 48",
+      "arabicText": "وَٱلسَّمَآءَ بَنَيْنَٰهَا بِأَيْي۟دٍۢ وَإِنَّا لَمُوسِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2985
+        ],
+        [
+          2,
+          2985,
+          4515
+        ],
+        [
+          3,
+          4515,
+          6295
+        ],
+        [
+          4,
+          6295,
+          8085
+        ],
+        [
+          5,
+          8085,
+          11310
+        ]
+      ],
+      "filename": "051047.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051047.mp3",
+      "sizeBytes": 183611,
+      "durationSeconds": 11.442,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 51,
+      "ayah": 49,
+      "verseKey": "51:49",
+      "title": "Adh-Dhariyat — Verse 49",
+      "arabicText": "وَٱلْأَرْضَ فَرَشْنَٰهَا فَنِعْمَ ٱلْمَٰهِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          2665
+        ],
+        [
+          3,
+          2665,
+          3505
+        ],
+        [
+          4,
+          3505,
+          6960
+        ]
+      ],
+      "filename": "051048.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051048.mp3",
+      "sizeBytes": 113811,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 51,
+      "ayah": 50,
+      "verseKey": "51:50",
+      "title": "Adh-Dhariyat — Verse 50",
+      "arabicText": "وَمِن كُلِّ شَىْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          1975
+        ],
+        [
+          3,
+          1975,
+          2915
+        ],
+        [
+          4,
+          2915,
+          4075
+        ],
+        [
+          5,
+          4075,
+          5285
+        ],
+        [
+          6,
+          5285,
+          6595
+        ],
+        [
+          7,
+          6595,
+          10250
+        ]
+      ],
+      "filename": "051049.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051049.mp3",
+      "sizeBytes": 166892,
+      "durationSeconds": 10.397,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 51,
+      "ayah": 51,
+      "verseKey": "51:51",
+      "title": "Adh-Dhariyat — Verse 51",
+      "arabicText": "فَفِرُّوٓا۟ إِلَى ٱللَّهِ ۖ إِنِّى لَكُم مِّنْهُ نَذِيرٌۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2915
+        ],
+        [
+          2,
+          2915,
+          3285
+        ],
+        [
+          3,
+          3285,
+          7025
+        ],
+        [
+          4,
+          7025,
+          8925
+        ],
+        [
+          5,
+          8925,
+          9585
+        ],
+        [
+          6,
+          9585,
+          10835
+        ],
+        [
+          7,
+          10835,
+          12095
+        ],
+        [
+          8,
+          12095,
+          15520
+        ]
+      ],
+      "filename": "051050.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051050.mp3",
+      "sizeBytes": 251320,
+      "durationSeconds": 15.673,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 51,
+      "ayah": 52,
+      "verseKey": "51:52",
+      "title": "Adh-Dhariyat — Verse 52",
+      "arabicText": "وَلَا تَجْعَلُوا۟ مَعَ ٱللَّهِ إِلَٰهًا ءَاخَرَ ۖ إِنِّى لَكُم مِّنْهُ نَذِيرٌۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          1745
+        ],
+        [
+          3,
+          1745,
+          2105
+        ],
+        [
+          4,
+          2105,
+          3125
+        ],
+        [
+          5,
+          3125,
+          4225
+        ],
+        [
+          6,
+          4225,
+          5605
+        ],
+        [
+          7,
+          5605,
+          7155
+        ],
+        [
+          8,
+          7155,
+          7915
+        ],
+        [
+          9,
+          7915,
+          9045
+        ],
+        [
+          10,
+          9045,
+          9965
+        ],
+        [
+          11,
+          9965,
+          13550
+        ]
+      ],
+      "filename": "051051.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051051.mp3",
+      "sizeBytes": 219137,
+      "durationSeconds": 13.662,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 51,
+      "ayah": 53,
+      "verseKey": "51:53",
+      "title": "Adh-Dhariyat — Verse 53",
+      "arabicText": "كَذَٰلِكَ مَآ أَتَى ٱلَّذِينَ مِن قَبْلِهِم مِّن رَّسُولٍ إِلَّا قَالُوا۟ سَاحِرٌ أَوْ مَجْنُونٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          3125
+        ],
+        [
+          3,
+          3125,
+          3505
+        ],
+        [
+          4,
+          3505,
+          4685
+        ],
+        [
+          5,
+          4685,
+          5665
+        ],
+        [
+          6,
+          5665,
+          6655
+        ],
+        [
+          7,
+          6655,
+          7485
+        ],
+        [
+          8,
+          7485,
+          8895
+        ],
+        [
+          9,
+          8895,
+          9725
+        ],
+        [
+          10,
+          9725,
+          10685
+        ],
+        [
+          11,
+          10685,
+          11845
+        ],
+        [
+          12,
+          11845,
+          12285
+        ],
+        [
+          13,
+          12285,
+          15320
+        ]
+      ],
+      "filename": "051052.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051052.mp3",
+      "sizeBytes": 247976,
+      "durationSeconds": 15.464,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 51,
+      "ayah": 54,
+      "verseKey": "51:54",
+      "title": "Adh-Dhariyat — Verse 54",
+      "arabicText": "أَتَوَاصَوْا۟ بِهِۦ ۚ بَلْ هُمْ قَوْمٌۭ طَاغُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1255
+        ],
+        [
+          2,
+          1255,
+          2205
+        ],
+        [
+          3,
+          2205,
+          2725
+        ],
+        [
+          4,
+          2725,
+          3175
+        ],
+        [
+          5,
+          3175,
+          4375
+        ],
+        [
+          6,
+          4375,
+          8130
+        ]
+      ],
+      "filename": "051053.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051053.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 51,
+      "ayah": 55,
+      "verseKey": "51:55",
+      "title": "Adh-Dhariyat — Verse 55",
+      "arabicText": "فَتَوَلَّ عَنْهُمْ فَمَآ أَنتَ بِمَلُومٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          945
+        ],
+        [
+          2,
+          945,
+          1965
+        ],
+        [
+          3,
+          1965,
+          4065
+        ],
+        [
+          4,
+          4065,
+          5415
+        ],
+        [
+          5,
+          5415,
+          9050
+        ]
+      ],
+      "filename": "051054.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051054.mp3",
+      "sizeBytes": 147248,
+      "durationSeconds": 9.169,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 51,
+      "ayah": 56,
+      "verseKey": "51:56",
+      "title": "Adh-Dhariyat — Verse 56",
+      "arabicText": "وَذَكِّرْ فَإِنَّ ٱلذِّكْرَىٰ تَنفَعُ ٱلْمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          2815
+        ],
+        [
+          3,
+          2815,
+          4125
+        ],
+        [
+          4,
+          4125,
+          5905
+        ],
+        [
+          5,
+          5905,
+          9620
+        ]
+      ],
+      "filename": "051055.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051055.mp3",
+      "sizeBytes": 156443,
+      "durationSeconds": 9.744,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 51,
+      "ayah": 57,
+      "verseKey": "51:57",
+      "title": "Adh-Dhariyat — Verse 57",
+      "arabicText": "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1505
+        ],
+        [
+          3,
+          1505,
+          3455
+        ],
+        [
+          4,
+          3455,
+          5415
+        ],
+        [
+          5,
+          5415,
+          6335
+        ],
+        [
+          6,
+          6335,
+          9830
+        ]
+      ],
+      "filename": "051056.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051056.mp3",
+      "sizeBytes": 159787,
+      "durationSeconds": 9.953,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 51,
+      "ayah": 58,
+      "verseKey": "51:58",
+      "title": "Adh-Dhariyat — Verse 58",
+      "arabicText": "مَآ أُرِيدُ مِنْهُم مِّن رِّزْقٍۢ وَمَآ أُرِيدُ أَن يُطْعِمُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1955
+        ],
+        [
+          2,
+          1955,
+          2955
+        ],
+        [
+          3,
+          2955,
+          3715
+        ],
+        [
+          4,
+          3715,
+          4705
+        ],
+        [
+          5,
+          4705,
+          6515
+        ],
+        [
+          6,
+          6515,
+          8585
+        ],
+        [
+          7,
+          8585,
+          9505
+        ],
+        [
+          8,
+          9505,
+          9825
+        ],
+        [
+          9,
+          9825,
+          13960
+        ]
+      ],
+      "filename": "051057.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051057.mp3",
+      "sizeBytes": 226242,
+      "durationSeconds": 14.106,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 51,
+      "ayah": 59,
+      "verseKey": "51:59",
+      "title": "Adh-Dhariyat — Verse 59",
+      "arabicText": "إِنَّ ٱللَّهَ هُوَ ٱلرَّزَّاقُ ذُو ٱلْقُوَّةِ ٱلْمَتِينُ",
+      "segments": [
+        [
+          1,
+          0,
+          1295
+        ],
+        [
+          2,
+          1295,
+          2345
+        ],
+        [
+          3,
+          2345,
+          2585
+        ],
+        [
+          4,
+          2585,
+          4175
+        ],
+        [
+          5,
+          4175,
+          4365
+        ],
+        [
+          6,
+          4365,
+          5545
+        ],
+        [
+          7,
+          5545,
+          8690
+        ]
+      ],
+      "filename": "051058.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051058.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 51,
+      "ayah": 60,
+      "verseKey": "51:60",
+      "title": "Adh-Dhariyat — Verse 60",
+      "arabicText": "فَإِنَّ لِلَّذِينَ ظَلَمُوا۟ ذَنُوبًۭا مِّثْلَ ذَنُوبِ أَصْحَٰبِهِمْ فَلَا يَسْتَعْجِلُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3485
+        ],
+        [
+          4,
+          3485,
+          4545
+        ],
+        [
+          5,
+          4545,
+          5845
+        ],
+        [
+          6,
+          5845,
+          6755
+        ],
+        [
+          7,
+          6755,
+          8285
+        ],
+        [
+          8,
+          8285,
+          9075
+        ],
+        [
+          9,
+          9075,
+          13350
+        ]
+      ],
+      "filename": "051059.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051059.mp3",
+      "sizeBytes": 216211,
+      "durationSeconds": 13.479,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 51,
+      "ayah": 61,
+      "verseKey": "51:61",
+      "title": "Adh-Dhariyat — Verse 61",
+      "arabicText": "فَوَيْلٌۭ لِّلَّذِينَ كَفَرُوا۟ مِن يَوْمِهِمُ ٱلَّذِى يُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          2405
+        ],
+        [
+          3,
+          2405,
+          3435
+        ],
+        [
+          4,
+          3435,
+          4805
+        ],
+        [
+          5,
+          4805,
+          5915
+        ],
+        [
+          6,
+          5915,
+          6985
+        ],
+        [
+          7,
+          6985,
+          11640
+        ]
+      ],
+      "filename": "051060.mp3",
+      "path": "audio/albums/051-adh-dhariyat/051060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/051060.mp3",
+      "sizeBytes": 189044,
+      "durationSeconds": 11.781,
+      "durationFormatted": "0:12"
+    }
+  ]
+}

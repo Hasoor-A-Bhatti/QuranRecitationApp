@@ -1,0 +1,7321 @@
+{
+  "id": "023",
+  "number": 23,
+  "slug": "023-al-muminun",
+  "name": "Al-Mu'minun",
+  "arabicName": "المؤمنون",
+  "englishTitle": "The Believers",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 119,
+  "totalDurationSeconds": 1492.56,
+  "totalDurationFormatted": "24:53",
+  "totalSizeBytes": 23994633,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 23,
+      "ayah": 1,
+      "verseKey": "23:1",
+      "title": "Al-Mu'minun — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          580
+        ],
+        [
+          2,
+          580,
+          1408
+        ],
+        [
+          3,
+          1408,
+          2501
+        ],
+        [
+          4,
+          2501,
+          5837
+        ]
+      ],
+      "filename": "023000.mp3",
+      "path": "audio/albums/023-al-muminun/023000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023000.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 23,
+      "ayah": 2,
+      "verseKey": "23:2",
+      "title": "Al-Mu'minun — Verse 2",
+      "arabicText": "قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          330
+        ],
+        [
+          2,
+          330,
+          1180
+        ],
+        [
+          3,
+          1180,
+          6125
+        ]
+      ],
+      "filename": "023001.mp3",
+      "path": "audio/albums/023-al-muminun/023001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023001.mp3",
+      "sizeBytes": 99183,
+      "durationSeconds": 6.165,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 23,
+      "ayah": 3,
+      "verseKey": "23:3",
+      "title": "Al-Mu'minun — Verse 3",
+      "arabicText": "ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1225
+        ],
+        [
+          2,
+          1225,
+          1655
+        ],
+        [
+          3,
+          1655,
+          1985
+        ],
+        [
+          4,
+          1985,
+          3315
+        ],
+        [
+          5,
+          3315,
+          7780
+        ]
+      ],
+      "filename": "023002.mp3",
+      "path": "audio/albums/023-al-muminun/023002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023002.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 23,
+      "ayah": 4,
+      "verseKey": "23:4",
+      "title": "Al-Mu'minun — Verse 4",
+      "arabicText": "وَٱلَّذِينَ هُمْ عَنِ ٱللَّغْوِ مُعْرِضُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          1725
+        ],
+        [
+          3,
+          1725,
+          2165
+        ],
+        [
+          4,
+          2165,
+          3065
+        ],
+        [
+          5,
+          3065,
+          7050
+        ]
+      ],
+      "filename": "023003.mp3",
+      "path": "audio/albums/023-al-muminun/023003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023003.mp3",
+      "sizeBytes": 114229,
+      "durationSeconds": 7.105,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 23,
+      "ayah": 5,
+      "verseKey": "23:5",
+      "title": "Al-Mu'minun — Verse 5",
+      "arabicText": "وَٱلَّذِينَ هُمْ لِلزَّكَوٰةِ فَٰعِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          1755
+        ],
+        [
+          3,
+          1755,
+          3015
+        ],
+        [
+          4,
+          3015,
+          7590
+        ]
+      ],
+      "filename": "023004.mp3",
+      "path": "audio/albums/023-al-muminun/023004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023004.mp3",
+      "sizeBytes": 123007,
+      "durationSeconds": 7.654,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 23,
+      "ayah": 6,
+      "verseKey": "23:6",
+      "title": "Al-Mu'minun — Verse 6",
+      "arabicText": "وَٱلَّذِينَ هُمْ لِفُرُوجِهِمْ حَٰفِظُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          1685
+        ],
+        [
+          3,
+          1685,
+          3295
+        ],
+        [
+          4,
+          3295,
+          7540
+        ]
+      ],
+      "filename": "023005.mp3",
+      "path": "audio/albums/023-al-muminun/023005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023005.mp3",
+      "sizeBytes": 122589,
+      "durationSeconds": 7.628,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 23,
+      "ayah": 7,
+      "verseKey": "23:7",
+      "title": "Al-Mu'minun — Verse 7",
+      "arabicText": "إِلَّا عَلَىٰٓ أَزْوَٰجِهِمْ أَوْ مَا مَلَكَتْ أَيْمَٰنُهُمْ فَإِنَّهُمْ غَيْرُ مَلُومِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          3225
+        ],
+        [
+          3,
+          3225,
+          4745
+        ],
+        [
+          4,
+          4745,
+          5215
+        ],
+        [
+          5,
+          5215,
+          5605
+        ],
+        [
+          6,
+          5605,
+          6495
+        ],
+        [
+          7,
+          6495,
+          7925
+        ],
+        [
+          8,
+          7925,
+          9885
+        ],
+        [
+          9,
+          9885,
+          10555
+        ],
+        [
+          10,
+          10555,
+          14080
+        ]
+      ],
+      "filename": "023006.mp3",
+      "path": "audio/albums/023-al-muminun/023006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023006.mp3",
+      "sizeBytes": 227496,
+      "durationSeconds": 14.184,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 23,
+      "ayah": 8,
+      "verseKey": "23:8",
+      "title": "Al-Mu'minun — Verse 8",
+      "arabicText": "فَمَنِ ٱبْتَغَىٰ وَرَآءَ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْعَادُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1655
+        ],
+        [
+          3,
+          1655,
+          4185
+        ],
+        [
+          4,
+          4185,
+          5035
+        ],
+        [
+          5,
+          5035,
+          8004
+        ],
+        [
+          6,
+          8005,
+          8435
+        ],
+        [
+          7,
+          8435,
+          12280
+        ]
+      ],
+      "filename": "023007.mp3",
+      "path": "audio/albums/023-al-muminun/023007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023007.mp3",
+      "sizeBytes": 198657,
+      "durationSeconds": 12.382,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 23,
+      "ayah": 9,
+      "verseKey": "23:9",
+      "title": "Al-Mu'minun — Verse 9",
+      "arabicText": "وَٱلَّذِينَ هُمْ لِأَمَٰنَٰتِهِمْ وَعَهْدِهِمْ رَٰعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1435
+        ],
+        [
+          2,
+          1435,
+          1825
+        ],
+        [
+          3,
+          1825,
+          3845
+        ],
+        [
+          4,
+          3845,
+          5005
+        ],
+        [
+          5,
+          5005,
+          9050
+        ]
+      ],
+      "filename": "023008.mp3",
+      "path": "audio/albums/023-al-muminun/023008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023008.mp3",
+      "sizeBytes": 146412,
+      "durationSeconds": 9.117,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 23,
+      "ayah": 10,
+      "verseKey": "23:10",
+      "title": "Al-Mu'minun — Verse 10",
+      "arabicText": "وَٱلَّذِينَ هُمْ عَلَىٰ صَلَوَٰتِهِمْ يُحَافِظُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1365
+        ],
+        [
+          2,
+          1365,
+          1785
+        ],
+        [
+          3,
+          1785,
+          2395
+        ],
+        [
+          4,
+          2395,
+          3975
+        ],
+        [
+          5,
+          3975,
+          7990
+        ]
+      ],
+      "filename": "023009.mp3",
+      "path": "audio/albums/023-al-muminun/023009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023009.mp3",
+      "sizeBytes": 129694,
+      "durationSeconds": 8.072,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 23,
+      "ayah": 11,
+      "verseKey": "23:11",
+      "title": "Al-Mu'minun — Verse 11",
+      "arabicText": "أُو۟لَٰٓئِكَ هُمُ ٱلْوَٰرِثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2904
+        ],
+        [
+          2,
+          2905,
+          3225
+        ],
+        [
+          3,
+          3225,
+          6980
+        ]
+      ],
+      "filename": "023010.mp3",
+      "path": "audio/albums/023-al-muminun/023010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023010.mp3",
+      "sizeBytes": 113811,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 23,
+      "ayah": 12,
+      "verseKey": "23:12",
+      "title": "Al-Mu'minun — Verse 12",
+      "arabicText": "ٱلَّذِينَ يَرِثُونَ ٱلْفِرْدَوْسَ هُمْ فِيهَا خَٰلِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2205
+        ],
+        [
+          3,
+          2205,
+          3545
+        ],
+        [
+          4,
+          3545,
+          3885
+        ],
+        [
+          5,
+          3885,
+          4725
+        ],
+        [
+          6,
+          4725,
+          9170
+        ]
+      ],
+      "filename": "023011.mp3",
+      "path": "audio/albums/023-al-muminun/023011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023011.mp3",
+      "sizeBytes": 148502,
+      "durationSeconds": 9.247,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 23,
+      "ayah": 13,
+      "verseKey": "23:13",
+      "title": "Al-Mu'minun — Verse 13",
+      "arabicText": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ مِن سُلَٰلَةٍۢ مِّن طِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1615
+        ],
+        [
+          3,
+          1615,
+          3835
+        ],
+        [
+          4,
+          3835,
+          4635
+        ],
+        [
+          5,
+          4635,
+          6145
+        ],
+        [
+          6,
+          6145,
+          8125
+        ],
+        [
+          7,
+          8125,
+          11220
+        ]
+      ],
+      "filename": "023012.mp3",
+      "path": "audio/albums/023-al-muminun/023012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023012.mp3",
+      "sizeBytes": 181103,
+      "durationSeconds": 11.285,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 23,
+      "ayah": 14,
+      "verseKey": "23:14",
+      "title": "Al-Mu'minun — Verse 14",
+      "arabicText": "ثُمَّ جَعَلْنَٰهُ نُطْفَةًۭ فِى قَرَارٍۢ مَّكِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          2315
+        ],
+        [
+          3,
+          2315,
+          4045
+        ],
+        [
+          4,
+          4045,
+          4455
+        ],
+        [
+          5,
+          4455,
+          5725
+        ],
+        [
+          6,
+          5725,
+          9310
+        ]
+      ],
+      "filename": "023013.mp3",
+      "path": "audio/albums/023-al-muminun/023013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023013.mp3",
+      "sizeBytes": 151010,
+      "durationSeconds": 9.404,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 23,
+      "ayah": 15,
+      "verseKey": "23:15",
+      "title": "Al-Mu'minun — Verse 15",
+      "arabicText": "ثُمَّ خَلَقْنَا ٱلنُّطْفَةَ عَلَقَةًۭ فَخَلَقْنَا ٱلْعَلَقَةَ مُضْغَةًۭ فَخَلَقْنَا ٱلْمُضْغَةَ عِظَٰمًۭا فَكَسَوْنَا ٱلْعِظَٰمَ لَحْمًۭا ثُمَّ أَنشَأْنَٰهُ خَلْقًا ءَاخَرَ ۚ فَتَبَارَكَ ٱللَّهُ أَحْسَنُ ٱلْخَٰلِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2465
+        ],
+        [
+          3,
+          2465,
+          3995
+        ],
+        [
+          4,
+          3995,
+          5685
+        ],
+        [
+          5,
+          5685,
+          6765
+        ],
+        [
+          6,
+          6765,
+          7805
+        ],
+        [
+          7,
+          7805,
+          9405
+        ],
+        [
+          8,
+          9405,
+          10475
+        ],
+        [
+          9,
+          10475,
+          11635
+        ],
+        [
+          10,
+          11635,
+          13735
+        ],
+        [
+          8,
+          13735,
+          14735
+        ],
+        [
+          9,
+          14735,
+          15795
+        ],
+        [
+          10,
+          15795,
+          17645
+        ],
+        [
+          11,
+          17645,
+          18895
+        ],
+        [
+          12,
+          18895,
+          20035
+        ],
+        [
+          13,
+          20035,
+          21565
+        ],
+        [
+          14,
+          21565,
+          22985
+        ],
+        [
+          15,
+          22985,
+          25185
+        ],
+        [
+          16,
+          25185,
+          26085
+        ],
+        [
+          17,
+          26085,
+          27625
+        ],
+        [
+          18,
+          27625,
+          28865
+        ],
+        [
+          19,
+          28865,
+          29715
+        ],
+        [
+          20,
+          29715,
+          30545
+        ],
+        [
+          21,
+          30545,
+          34350
+        ]
+      ],
+      "filename": "023014.mp3",
+      "path": "audio/albums/023-al-muminun/023014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023014.mp3",
+      "sizeBytes": 551833,
+      "durationSeconds": 34.456,
+      "durationFormatted": "0:34"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 23,
+      "ayah": 16,
+      "verseKey": "23:16",
+      "title": "Al-Mu'minun — Verse 16",
+      "arabicText": "ثُمَّ إِنَّكُم بَعْدَ ذَٰلِكَ لَمَيِّتُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          3365
+        ],
+        [
+          3,
+          3365,
+          4395
+        ],
+        [
+          4,
+          4395,
+          5275
+        ],
+        [
+          5,
+          5275,
+          8650
+        ]
+      ],
+      "filename": "023015.mp3",
+      "path": "audio/albums/023-al-muminun/023015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023015.mp3",
+      "sizeBytes": 140561,
+      "durationSeconds": 8.751,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 23,
+      "ayah": 17,
+      "verseKey": "23:17",
+      "title": "Al-Mu'minun — Verse 17",
+      "arabicText": "ثُمَّ إِنَّكُمْ يَوْمَ ٱلْقِيَٰمَةِ تُبْعَثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          3025
+        ],
+        [
+          3,
+          3025,
+          3605
+        ],
+        [
+          4,
+          3605,
+          4955
+        ],
+        [
+          5,
+          4955,
+          7780
+        ]
+      ],
+      "filename": "023016.mp3",
+      "path": "audio/albums/023-al-muminun/023016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023016.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 23,
+      "ayah": 18,
+      "verseKey": "23:18",
+      "title": "Al-Mu'minun — Verse 18",
+      "arabicText": "وَلَقَدْ خَلَقْنَا فَوْقَكُمْ سَبْعَ طَرَآئِقَ وَمَا كُنَّا عَنِ ٱلْخَلْقِ غَٰفِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2915
+        ],
+        [
+          4,
+          2915,
+          3625
+        ],
+        [
+          5,
+          3625,
+          5925
+        ],
+        [
+          6,
+          5925,
+          6445
+        ],
+        [
+          7,
+          6445,
+          8225
+        ],
+        [
+          8,
+          8225,
+          8615
+        ],
+        [
+          9,
+          8615,
+          9485
+        ],
+        [
+          10,
+          9485,
+          13190
+        ]
+      ],
+      "filename": "023017.mp3",
+      "path": "audio/albums/023-al-muminun/023017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023017.mp3",
+      "sizeBytes": 212868,
+      "durationSeconds": 13.27,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 23,
+      "ayah": 19,
+      "verseKey": "23:19",
+      "title": "Al-Mu'minun — Verse 19",
+      "arabicText": "وَأَنزَلْنَا مِنَ ٱلسَّمَآءِ مَآءًۢ بِقَدَرٍۢ فَأَسْكَنَّٰهُ فِى ٱلْأَرْضِ ۖ وَإِنَّا عَلَىٰ ذَهَابٍۭ بِهِۦ لَقَٰدِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2375
+        ],
+        [
+          2,
+          2375,
+          2725
+        ],
+        [
+          3,
+          2725,
+          5125
+        ],
+        [
+          4,
+          5125,
+          7815
+        ],
+        [
+          5,
+          7816,
+          8655
+        ],
+        [
+          6,
+          8655,
+          11875
+        ],
+        [
+          7,
+          11875,
+          12125
+        ],
+        [
+          8,
+          12125,
+          13435
+        ],
+        [
+          9,
+          13435,
+          15385
+        ],
+        [
+          10,
+          15385,
+          16045
+        ],
+        [
+          11,
+          16045,
+          17085
+        ],
+        [
+          12,
+          17085,
+          18555
+        ],
+        [
+          13,
+          18555,
+          21730
+        ]
+      ],
+      "filename": "023018.mp3",
+      "path": "audio/albums/023-al-muminun/023018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023018.mp3",
+      "sizeBytes": 349540,
+      "durationSeconds": 21.812,
+      "durationFormatted": "0:22"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 23,
+      "ayah": 20,
+      "verseKey": "23:20",
+      "title": "Al-Mu'minun — Verse 20",
+      "arabicText": "فَأَنشَأْنَا لَكُم بِهِۦ جَنَّٰتٍۢ مِّن نَّخِيلٍۢ وَأَعْنَٰبٍۢ لَّكُمْ فِيهَا فَوَٰكِهُ كَثِيرَةٌۭ وَمِنْهَا تَأْكُلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2275
+        ],
+        [
+          2,
+          2275,
+          3285
+        ],
+        [
+          3,
+          3285,
+          4005
+        ],
+        [
+          4,
+          4005,
+          5935
+        ],
+        [
+          5,
+          5935,
+          6965
+        ],
+        [
+          6,
+          6965,
+          9575
+        ],
+        [
+          7,
+          9575,
+          10815
+        ],
+        [
+          8,
+          10815,
+          11485
+        ],
+        [
+          9,
+          11485,
+          12345
+        ],
+        [
+          10,
+          12345,
+          13445
+        ],
+        [
+          11,
+          13445,
+          15075
+        ],
+        [
+          8,
+          15075,
+          15695
+        ],
+        [
+          9,
+          15695,
+          16455
+        ],
+        [
+          10,
+          16455,
+          17555
+        ],
+        [
+          11,
+          17555,
+          19635
+        ],
+        [
+          12,
+          19635,
+          20605
+        ],
+        [
+          13,
+          20605,
+          23580
+        ]
+      ],
+      "filename": "023019.mp3",
+      "path": "audio/albums/023-al-muminun/023019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023019.mp3",
+      "sizeBytes": 379216,
+      "durationSeconds": 23.667,
+      "durationFormatted": "0:24"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 23,
+      "ayah": 21,
+      "verseKey": "23:21",
+      "title": "Al-Mu'minun — Verse 21",
+      "arabicText": "وَشَجَرَةًۭ تَخْرُجُ مِن طُورِ سَيْنَآءَ تَنۢبُتُ بِٱلدُّهْنِ وَصِبْغٍۢ لِّلْءَاكِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2065
+        ],
+        [
+          2,
+          2065,
+          2995
+        ],
+        [
+          3,
+          2995,
+          4345
+        ],
+        [
+          4,
+          4345,
+          4865
+        ],
+        [
+          5,
+          4865,
+          7085
+        ],
+        [
+          6,
+          7085,
+          8695
+        ],
+        [
+          7,
+          8695,
+          9695
+        ],
+        [
+          8,
+          9695,
+          10615
+        ],
+        [
+          9,
+          10615,
+          14030
+        ]
+      ],
+      "filename": "023020.mp3",
+      "path": "audio/albums/023-al-muminun/023020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023020.mp3",
+      "sizeBytes": 227078,
+      "durationSeconds": 14.158,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 23,
+      "ayah": 22,
+      "verseKey": "23:22",
+      "title": "Al-Mu'minun — Verse 22",
+      "arabicText": "وَإِنَّ لَكُمْ فِى ٱلْأَنْعَٰمِ لَعِبْرَةًۭ ۖ نُّسْقِيكُم مِّمَّا فِى بُطُونِهَا وَلَكُمْ فِيهَا مَنَٰفِعُ كَثِيرَةٌۭ وَمِنْهَا تَأْكُلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1445
+        ],
+        [
+          2,
+          1445,
+          2065
+        ],
+        [
+          3,
+          2065,
+          2335
+        ],
+        [
+          4,
+          2335,
+          3605
+        ],
+        [
+          5,
+          3605,
+          5165
+        ],
+        [
+          6,
+          5165,
+          6335
+        ],
+        [
+          7,
+          6335,
+          8605
+        ],
+        [
+          8,
+          8605,
+          9025
+        ],
+        [
+          9,
+          9025,
+          10375
+        ],
+        [
+          10,
+          10375,
+          11185
+        ],
+        [
+          11,
+          11185,
+          12005
+        ],
+        [
+          12,
+          12005,
+          13075
+        ],
+        [
+          13,
+          13075,
+          14745
+        ],
+        [
+          14,
+          14745,
+          16035
+        ],
+        [
+          15,
+          16035,
+          19000
+        ]
+      ],
+      "filename": "023021.mp3",
+      "path": "audio/albums/023-al-muminun/023021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023021.mp3",
+      "sizeBytes": 306073,
+      "durationSeconds": 19.096,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 23,
+      "ayah": 23,
+      "verseKey": "23:23",
+      "title": "Al-Mu'minun — Verse 23",
+      "arabicText": "وَعَلَيْهَا وَعَلَى ٱلْفُلْكِ تُحْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          1895
+        ],
+        [
+          3,
+          1895,
+          2745
+        ],
+        [
+          4,
+          2745,
+          5840
+        ]
+      ],
+      "filename": "023022.mp3",
+      "path": "audio/albums/023-al-muminun/023022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023022.mp3",
+      "sizeBytes": 95421,
+      "durationSeconds": 5.93,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 23,
+      "ayah": 24,
+      "verseKey": "23:24",
+      "title": "Al-Mu'minun — Verse 24",
+      "arabicText": "وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِۦ فَقَالَ يَٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُۥٓ ۖ أَفَلَا تَتَّقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          2045
+        ],
+        [
+          3,
+          2045,
+          2865
+        ],
+        [
+          4,
+          2865,
+          3405
+        ],
+        [
+          5,
+          3405,
+          4435
+        ],
+        [
+          6,
+          4435,
+          5345
+        ],
+        [
+          7,
+          5345,
+          6375
+        ],
+        [
+          8,
+          6375,
+          7185
+        ],
+        [
+          9,
+          7185,
+          7875
+        ],
+        [
+          10,
+          7875,
+          8285
+        ],
+        [
+          11,
+          8285,
+          9005
+        ],
+        [
+          12,
+          9005,
+          10085
+        ],
+        [
+          13,
+          10085,
+          11065
+        ],
+        [
+          14,
+          11065,
+          12455
+        ],
+        [
+          15,
+          12455,
+          13255
+        ],
+        [
+          16,
+          13255,
+          16740
+        ]
+      ],
+      "filename": "023023.mp3",
+      "path": "audio/albums/023-al-muminun/023023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023023.mp3",
+      "sizeBytes": 269710,
+      "durationSeconds": 16.823,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 23,
+      "ayah": 25,
+      "verseKey": "23:25",
+      "title": "Al-Mu'minun — Verse 25",
+      "arabicText": "فَقَالَ ٱلْمَلَؤُا۟ ٱلَّذِينَ كَفَرُوا۟ مِن قَوْمِهِۦ مَا هَٰذَآ إِلَّا بَشَرٌۭ مِّثْلُكُمْ يُرِيدُ أَن يَتَفَضَّلَ عَلَيْكُمْ وَلَوْ شَآءَ ٱللَّهُ لَأَنزَلَ مَلَٰٓئِكَةًۭ مَّا سَمِعْنَا بِهَٰذَا فِىٓ ءَابَآئِنَا ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2645
+        ],
+        [
+          4,
+          2645,
+          3455
+        ],
+        [
+          5,
+          3455,
+          4635
+        ],
+        [
+          6,
+          4635,
+          5635
+        ],
+        [
+          7,
+          5635,
+          5965
+        ],
+        [
+          8,
+          5965,
+          8175
+        ],
+        [
+          9,
+          8175,
+          8965
+        ],
+        [
+          10,
+          8965,
+          9585
+        ],
+        [
+          11,
+          9585,
+          11315
+        ],
+        [
+          12,
+          11315,
+          12125
+        ],
+        [
+          13,
+          12125,
+          12285
+        ],
+        [
+          14,
+          12285,
+          14295
+        ],
+        [
+          15,
+          14295,
+          15915
+        ],
+        [
+          12,
+          15935,
+          16755
+        ],
+        [
+          13,
+          16755,
+          17545
+        ],
+        [
+          14,
+          17545,
+          19075
+        ],
+        [
+          15,
+          19075,
+          20115
+        ],
+        [
+          16,
+          20115,
+          20595
+        ],
+        [
+          17,
+          20595,
+          22445
+        ],
+        [
+          18,
+          22445,
+          23315
+        ],
+        [
+          19,
+          23315,
+          24965
+        ],
+        [
+          20,
+          24965,
+          27425
+        ],
+        [
+          21,
+          27425,
+          28945
+        ],
+        [
+          22,
+          28945,
+          30075
+        ],
+        [
+          23,
+          30075,
+          31105
+        ],
+        [
+          24,
+          31105,
+          32565
+        ],
+        [
+          25,
+          32565,
+          35065
+        ],
+        [
+          26,
+          35065,
+          37980
+        ]
+      ],
+      "filename": "023024.mp3",
+      "path": "audio/albums/023-al-muminun/023024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023024.mp3",
+      "sizeBytes": 609511,
+      "durationSeconds": 38.06,
+      "durationFormatted": "0:38"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 23,
+      "ayah": 26,
+      "verseKey": "23:26",
+      "title": "Al-Mu'minun — Verse 26",
+      "arabicText": "إِنْ هُوَ إِلَّا رَجُلٌۢ بِهِۦ جِنَّةٌۭ فَتَرَبَّصُوا۟ بِهِۦ حَتَّىٰ حِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          775
+        ],
+        [
+          3,
+          775,
+          1665
+        ],
+        [
+          4,
+          1665,
+          3165
+        ],
+        [
+          5,
+          3165,
+          3805
+        ],
+        [
+          6,
+          3805,
+          5895
+        ],
+        [
+          7,
+          5895,
+          7685
+        ],
+        [
+          8,
+          7685,
+          8345
+        ],
+        [
+          9,
+          8345,
+          9175
+        ],
+        [
+          10,
+          9175,
+          11810
+        ]
+      ],
+      "filename": "023025.mp3",
+      "path": "audio/albums/023-al-muminun/023025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023025.mp3",
+      "sizeBytes": 191134,
+      "durationSeconds": 11.912,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 23,
+      "ayah": 27,
+      "verseKey": "23:27",
+      "title": "Al-Mu'minun — Verse 27",
+      "arabicText": "قَالَ رَبِّ ٱنصُرْنِى بِمَا كَذَّبُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1195
+        ],
+        [
+          3,
+          1195,
+          3235
+        ],
+        [
+          4,
+          3235,
+          3845
+        ],
+        [
+          5,
+          3845,
+          7450
+        ]
+      ],
+      "filename": "023026.mp3",
+      "path": "audio/albums/023-al-muminun/023026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023026.mp3",
+      "sizeBytes": 120917,
+      "durationSeconds": 7.523,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 23,
+      "ayah": 28,
+      "verseKey": "23:28",
+      "title": "Al-Mu'minun — Verse 28",
+      "arabicText": "فَأَوْحَيْنَآ إِلَيْهِ أَنِ ٱصْنَعِ ٱلْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا فَإِذَا جَآءَ أَمْرُنَا وَفَارَ ٱلتَّنُّورُ ۙ فَٱسْلُكْ فِيهَا مِن كُلٍّۢ زَوْجَيْنِ ٱثْنَيْنِ وَأَهْلَكَ إِلَّا مَن سَبَقَ عَلَيْهِ ٱلْقَوْلُ مِنْهُمْ ۖ وَلَا تُخَٰطِبْنِى فِى ٱلَّذِينَ ظَلَمُوٓا۟ ۖ إِنَّهُم مُّغْرَقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2925
+        ],
+        [
+          2,
+          2925,
+          3715
+        ],
+        [
+          3,
+          3715,
+          4025
+        ],
+        [
+          4,
+          4025,
+          4705
+        ],
+        [
+          5,
+          4705,
+          5535
+        ],
+        [
+          6,
+          5535,
+          6885
+        ],
+        [
+          7,
+          6885,
+          8155
+        ],
+        [
+          8,
+          8155,
+          8945
+        ],
+        [
+          9,
+          8945,
+          10905
+        ],
+        [
+          10,
+          10905,
+          11945
+        ],
+        [
+          8,
+          11945,
+          13665
+        ],
+        [
+          9,
+          13665,
+          15865
+        ],
+        [
+          10,
+          15865,
+          16815
+        ],
+        [
+          11,
+          16815,
+          17625
+        ],
+        [
+          12,
+          17625,
+          19475
+        ],
+        [
+          13,
+          19475,
+          20165
+        ],
+        [
+          14,
+          20165,
+          21145
+        ],
+        [
+          15,
+          21145,
+          22105
+        ],
+        [
+          16,
+          22105,
+          22875
+        ],
+        [
+          17,
+          22875,
+          24535
+        ],
+        [
+          18,
+          24535,
+          25385
+        ],
+        [
+          19,
+          25385,
+          27475
+        ],
+        [
+          19,
+          27475,
+          28535
+        ],
+        [
+          20,
+          28535,
+          29355
+        ],
+        [
+          21,
+          29355,
+          30005
+        ],
+        [
+          22,
+          30005,
+          31185
+        ],
+        [
+          23,
+          31185,
+          31985
+        ],
+        [
+          24,
+          31985,
+          32795
+        ],
+        [
+          25,
+          32795,
+          33615
+        ],
+        [
+          26,
+          33615,
+          34185
+        ],
+        [
+          27,
+          34185,
+          35675
+        ],
+        [
+          28,
+          35675,
+          35895
+        ],
+        [
+          29,
+          35895,
+          36895
+        ],
+        [
+          30,
+          36895,
+          37885
+        ],
+        [
+          31,
+          37885,
+          40075
+        ],
+        [
+          32,
+          40075,
+          43860
+        ]
+      ],
+      "filename": "023027.mp3",
+      "path": "audio/albums/023-al-muminun/023027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023027.mp3",
+      "sizeBytes": 703552,
+      "durationSeconds": 43.938,
+      "durationFormatted": "0:44"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 23,
+      "ayah": 29,
+      "verseKey": "23:29",
+      "title": "Al-Mu'minun — Verse 29",
+      "arabicText": "فَإِذَا ٱسْتَوَيْتَ أَنتَ وَمَن مَّعَكَ عَلَى ٱلْفُلْكِ فَقُلِ ٱلْحَمْدُ لِلَّهِ ٱلَّذِى نَجَّىٰنَا مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1675
+        ],
+        [
+          3,
+          1675,
+          2925
+        ],
+        [
+          4,
+          2925,
+          3405
+        ],
+        [
+          5,
+          3405,
+          4665
+        ],
+        [
+          6,
+          4665,
+          5005
+        ],
+        [
+          7,
+          5005,
+          5915
+        ],
+        [
+          8,
+          5915,
+          6525
+        ],
+        [
+          9,
+          6525,
+          7355
+        ],
+        [
+          10,
+          7355,
+          8375
+        ],
+        [
+          11,
+          8375,
+          9225
+        ],
+        [
+          12,
+          9225,
+          10465
+        ],
+        [
+          13,
+          10465,
+          10805
+        ],
+        [
+          14,
+          10805,
+          11735
+        ],
+        [
+          15,
+          11735,
+          14890
+        ]
+      ],
+      "filename": "023028.mp3",
+      "path": "audio/albums/023-al-muminun/023028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023028.mp3",
+      "sizeBytes": 240453,
+      "durationSeconds": 14.994,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 23,
+      "ayah": 30,
+      "verseKey": "23:30",
+      "title": "Al-Mu'minun — Verse 30",
+      "arabicText": "وَقُل رَّبِّ أَنزِلْنِى مُنزَلًۭا مُّبَارَكًۭا وَأَنتَ خَيْرُ ٱلْمُنزِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          1285
+        ],
+        [
+          3,
+          1285,
+          3305
+        ],
+        [
+          4,
+          3305,
+          5065
+        ],
+        [
+          5,
+          5065,
+          7625
+        ],
+        [
+          6,
+          7625,
+          9055
+        ],
+        [
+          7,
+          9055,
+          9645
+        ],
+        [
+          8,
+          9645,
+          13090
+        ]
+      ],
+      "filename": "023029.mp3",
+      "path": "audio/albums/023-al-muminun/023029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023029.mp3",
+      "sizeBytes": 211614,
+      "durationSeconds": 13.192,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 23,
+      "ayah": 31,
+      "verseKey": "23:31",
+      "title": "Al-Mu'minun — Verse 31",
+      "arabicText": "إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ وَإِن كُنَّا لَمُبْتَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2755
+        ],
+        [
+          4,
+          2755,
+          5075
+        ],
+        [
+          5,
+          5075,
+          6275
+        ],
+        [
+          6,
+          6275,
+          7725
+        ],
+        [
+          7,
+          7725,
+          11030
+        ]
+      ],
+      "filename": "023030.mp3",
+      "path": "audio/albums/023-al-muminun/023030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023030.mp3",
+      "sizeBytes": 178595,
+      "durationSeconds": 11.128,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 23,
+      "ayah": 32,
+      "verseKey": "23:32",
+      "title": "Al-Mu'minun — Verse 32",
+      "arabicText": "ثُمَّ أَنشَأْنَا مِنۢ بَعْدِهِمْ قَرْنًا ءَاخَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          3185
+        ],
+        [
+          3,
+          3185,
+          4275
+        ],
+        [
+          4,
+          4275,
+          5315
+        ],
+        [
+          5,
+          5315,
+          6105
+        ],
+        [
+          6,
+          6105,
+          8780
+        ]
+      ],
+      "filename": "023031.mp3",
+      "path": "audio/albums/023-al-muminun/023031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023031.mp3",
+      "sizeBytes": 142651,
+      "durationSeconds": 8.882,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 23,
+      "ayah": 33,
+      "verseKey": "23:33",
+      "title": "Al-Mu'minun — Verse 33",
+      "arabicText": "فَأَرْسَلْنَا فِيهِمْ رَسُولًۭا مِّنْهُمْ أَنِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُۥٓ ۖ أَفَلَا تَتَّقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          2315
+        ],
+        [
+          3,
+          2315,
+          3255
+        ],
+        [
+          4,
+          3255,
+          4715
+        ],
+        [
+          5,
+          4715,
+          5055
+        ],
+        [
+          6,
+          5055,
+          5905
+        ],
+        [
+          7,
+          5905,
+          6535
+        ],
+        [
+          8,
+          6535,
+          6965
+        ],
+        [
+          9,
+          6965,
+          7755
+        ],
+        [
+          10,
+          7755,
+          8805
+        ],
+        [
+          11,
+          8805,
+          9735
+        ],
+        [
+          12,
+          9735,
+          11065
+        ],
+        [
+          13,
+          11065,
+          11855
+        ],
+        [
+          14,
+          11855,
+          15400
+        ]
+      ],
+      "filename": "023032.mp3",
+      "path": "audio/albums/023-al-muminun/023032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023032.mp3",
+      "sizeBytes": 247976,
+      "durationSeconds": 15.464,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 23,
+      "ayah": 34,
+      "verseKey": "23:34",
+      "title": "Al-Mu'minun — Verse 34",
+      "arabicText": "وَقَالَ ٱلْمَلَأُ مِن قَوْمِهِ ٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِلِقَآءِ ٱلْءَاخِرَةِ وَأَتْرَفْنَٰهُمْ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا مَا هَٰذَآ إِلَّا بَشَرٌۭ مِّثْلُكُمْ يَأْكُلُ مِمَّا تَأْكُلُونَ مِنْهُ وَيَشْرَبُ مِمَّا تَشْرَبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2615
+        ],
+        [
+          4,
+          2615,
+          3395
+        ],
+        [
+          5,
+          3395,
+          4355
+        ],
+        [
+          6,
+          4355,
+          5235
+        ],
+        [
+          7,
+          5235,
+          6395
+        ],
+        [
+          8,
+          6395,
+          9035
+        ],
+        [
+          9,
+          9035,
+          10165
+        ],
+        [
+          10,
+          10165,
+          12565
+        ],
+        [
+          10,
+          12565,
+          14345
+        ],
+        [
+          11,
+          14345,
+          14595
+        ],
+        [
+          12,
+          14595,
+          15645
+        ],
+        [
+          13,
+          15645,
+          16665
+        ],
+        [
+          14,
+          16665,
+          17055
+        ],
+        [
+          15,
+          17055,
+          19595
+        ],
+        [
+          16,
+          19595,
+          20375
+        ],
+        [
+          17,
+          20375,
+          20985
+        ],
+        [
+          18,
+          20985,
+          22765
+        ],
+        [
+          19,
+          22765,
+          23555
+        ],
+        [
+          20,
+          23555,
+          24905
+        ],
+        [
+          21,
+          24905,
+          27835
+        ],
+        [
+          19,
+          27835,
+          28645
+        ],
+        [
+          20,
+          28645,
+          29975
+        ],
+        [
+          21,
+          29975,
+          31125
+        ],
+        [
+          22,
+          31125,
+          31985
+        ],
+        [
+          23,
+          31985,
+          32915
+        ],
+        [
+          24,
+          32915,
+          34455
+        ],
+        [
+          25,
+          34455,
+          37500
+        ]
+      ],
+      "filename": "023033.mp3",
+      "path": "audio/albums/023-al-muminun/023033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023033.mp3",
+      "sizeBytes": 601988,
+      "durationSeconds": 37.59,
+      "durationFormatted": "0:38"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 23,
+      "ayah": 35,
+      "verseKey": "23:35",
+      "title": "Al-Mu'minun — Verse 35",
+      "arabicText": "وَلَئِنْ أَطَعْتُم بَشَرًۭا مِّثْلَكُمْ إِنَّكُمْ إِذًۭا لَّخَٰسِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1735
+        ],
+        [
+          3,
+          1735,
+          2945
+        ],
+        [
+          4,
+          2945,
+          4485
+        ],
+        [
+          5,
+          4485,
+          6275
+        ],
+        [
+          6,
+          6275,
+          6685
+        ],
+        [
+          7,
+          6685,
+          10780
+        ]
+      ],
+      "filename": "023034.mp3",
+      "path": "audio/albums/023-al-muminun/023034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023034.mp3",
+      "sizeBytes": 174834,
+      "durationSeconds": 10.893,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 23,
+      "ayah": 36,
+      "verseKey": "23:36",
+      "title": "Al-Mu'minun — Verse 36",
+      "arabicText": "أَيَعِدُكُمْ أَنَّكُمْ إِذَا مِتُّمْ وَكُنتُمْ تُرَابًۭا وَعِظَٰمًا أَنَّكُم مُّخْرَجُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2755
+        ],
+        [
+          3,
+          2755,
+          3395
+        ],
+        [
+          4,
+          3395,
+          4205
+        ],
+        [
+          5,
+          4205,
+          5965
+        ],
+        [
+          6,
+          5965,
+          7475
+        ],
+        [
+          7,
+          7475,
+          8655
+        ],
+        [
+          8,
+          8655,
+          10185
+        ],
+        [
+          9,
+          10185,
+          13800
+        ]
+      ],
+      "filename": "023035.mp3",
+      "path": "audio/albums/023-al-muminun/023035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023035.mp3",
+      "sizeBytes": 222481,
+      "durationSeconds": 13.871,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 23,
+      "ayah": 37,
+      "verseKey": "23:37",
+      "title": "Al-Mu'minun — Verse 37",
+      "arabicText": "۞ هَيْهَاتَ هَيْهَاتَ لِمَا تُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2125
+        ],
+        [
+          3,
+          2125,
+          2785
+        ],
+        [
+          4,
+          2785,
+          6260
+        ]
+      ],
+      "filename": "023036.mp3",
+      "path": "audio/albums/023-al-muminun/023036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023036.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 23,
+      "ayah": 38,
+      "verseKey": "23:38",
+      "title": "Al-Mu'minun — Verse 38",
+      "arabicText": "إِنْ هِىَ إِلَّا حَيَاتُنَا ٱلدُّنْيَا نَمُوتُ وَنَحْيَا وَمَا نَحْنُ بِمَبْعُوثِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          365
+        ],
+        [
+          2,
+          365,
+          785
+        ],
+        [
+          3,
+          785,
+          1545
+        ],
+        [
+          4,
+          1545,
+          2645
+        ],
+        [
+          5,
+          2645,
+          3665
+        ],
+        [
+          6,
+          3665,
+          4565
+        ],
+        [
+          7,
+          4565,
+          5505
+        ],
+        [
+          8,
+          5505,
+          6155
+        ],
+        [
+          9,
+          6155,
+          6765
+        ],
+        [
+          10,
+          6765,
+          10280
+        ]
+      ],
+      "filename": "023037.mp3",
+      "path": "audio/albums/023-al-muminun/023037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023037.mp3",
+      "sizeBytes": 166474,
+      "durationSeconds": 10.371,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 23,
+      "ayah": 39,
+      "verseKey": "23:39",
+      "title": "Al-Mu'minun — Verse 39",
+      "arabicText": "إِنْ هُوَ إِلَّا رَجُلٌ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًۭا وَمَا نَحْنُ لَهُۥ بِمُؤْمِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          755
+        ],
+        [
+          3,
+          755,
+          1585
+        ],
+        [
+          4,
+          1585,
+          2255
+        ],
+        [
+          5,
+          2255,
+          3185
+        ],
+        [
+          6,
+          3185,
+          3545
+        ],
+        [
+          7,
+          3545,
+          4355
+        ],
+        [
+          8,
+          4355,
+          5855
+        ],
+        [
+          9,
+          5855,
+          6395
+        ],
+        [
+          10,
+          6395,
+          6975
+        ],
+        [
+          11,
+          6975,
+          7555
+        ],
+        [
+          12,
+          7555,
+          10660
+        ]
+      ],
+      "filename": "023038.mp3",
+      "path": "audio/albums/023-al-muminun/023038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023038.mp3",
+      "sizeBytes": 171908,
+      "durationSeconds": 10.71,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 23,
+      "ayah": 40,
+      "verseKey": "23:40",
+      "title": "Al-Mu'minun — Verse 40",
+      "arabicText": "قَالَ رَبِّ ٱنصُرْنِى بِمَا كَذَّبُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1275
+        ],
+        [
+          3,
+          1275,
+          2985
+        ],
+        [
+          4,
+          2985,
+          3595
+        ],
+        [
+          5,
+          3595,
+          6720
+        ]
+      ],
+      "filename": "023039.mp3",
+      "path": "audio/albums/023-al-muminun/023039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023039.mp3",
+      "sizeBytes": 108796,
+      "durationSeconds": 6.766,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 23,
+      "ayah": 41,
+      "verseKey": "23:41",
+      "title": "Al-Mu'minun — Verse 41",
+      "arabicText": "قَالَ عَمَّا قَلِيلٍۢ لَّيُصْبِحُنَّ نَٰدِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          1985
+        ],
+        [
+          3,
+          1985,
+          3065
+        ],
+        [
+          4,
+          3065,
+          5285
+        ],
+        [
+          5,
+          5285,
+          7880
+        ]
+      ],
+      "filename": "023040.mp3",
+      "path": "audio/albums/023-al-muminun/023040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023040.mp3",
+      "sizeBytes": 128022,
+      "durationSeconds": 7.967,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 23,
+      "ayah": 42,
+      "verseKey": "23:42",
+      "title": "Al-Mu'minun — Verse 42",
+      "arabicText": "فَأَخَذَتْهُمُ ٱلصَّيْحَةُ بِٱلْحَقِّ فَجَعَلْنَٰهُمْ غُثَآءًۭ ۚ فَبُعْدًۭا لِّلْقَوْمِ ٱلظَّٰلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2295
+        ],
+        [
+          3,
+          2295,
+          3325
+        ],
+        [
+          4,
+          3325,
+          4925
+        ],
+        [
+          5,
+          4925,
+          8375
+        ],
+        [
+          6,
+          8375,
+          9515
+        ],
+        [
+          7,
+          9515,
+          10695
+        ],
+        [
+          8,
+          10695,
+          13490
+        ]
+      ],
+      "filename": "023041.mp3",
+      "path": "audio/albums/023-al-muminun/023041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023041.mp3",
+      "sizeBytes": 218301,
+      "durationSeconds": 13.61,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 23,
+      "ayah": 43,
+      "verseKey": "23:43",
+      "title": "Al-Mu'minun — Verse 43",
+      "arabicText": "ثُمَّ أَنشَأْنَا مِنۢ بَعْدِهِمْ قُرُونًا ءَاخَرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          2935
+        ],
+        [
+          3,
+          2935,
+          3805
+        ],
+        [
+          4,
+          3805,
+          4785
+        ],
+        [
+          5,
+          4785,
+          5845
+        ],
+        [
+          6,
+          5845,
+          8690
+        ]
+      ],
+      "filename": "023042.mp3",
+      "path": "audio/albums/023-al-muminun/023042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023042.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 23,
+      "ayah": 44,
+      "verseKey": "23:44",
+      "title": "Al-Mu'minun — Verse 44",
+      "arabicText": "مَا تَسْبِقُ مِنْ أُمَّةٍ أَجَلَهَا وَمَا يَسْتَـْٔخِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1415
+        ],
+        [
+          3,
+          1415,
+          1785
+        ],
+        [
+          4,
+          1785,
+          3315
+        ],
+        [
+          5,
+          3315,
+          4345
+        ],
+        [
+          6,
+          4345,
+          5035
+        ],
+        [
+          7,
+          5035,
+          8670
+        ]
+      ],
+      "filename": "023043.mp3",
+      "path": "audio/albums/023-al-muminun/023043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023043.mp3",
+      "sizeBytes": 140561,
+      "durationSeconds": 8.751,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 23,
+      "ayah": 45,
+      "verseKey": "23:45",
+      "title": "Al-Mu'minun — Verse 45",
+      "arabicText": "ثُمَّ أَرْسَلْنَا رُسُلَنَا تَتْرَا ۖ كُلَّ مَا جَآءَ أُمَّةًۭ رَّسُولُهَا كَذَّبُوهُ ۚ فَأَتْبَعْنَا بَعْضَهُم بَعْضًۭا وَجَعَلْنَٰهُمْ أَحَادِيثَ ۚ فَبُعْدًۭا لِّقَوْمٍۢ لَّا يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          2265
+        ],
+        [
+          3,
+          2265,
+          3325
+        ],
+        [
+          4,
+          3325,
+          4315
+        ],
+        [
+          5,
+          4315,
+          5315
+        ],
+        [
+          6,
+          5315,
+          5625
+        ],
+        [
+          7,
+          5625,
+          7665
+        ],
+        [
+          8,
+          7665,
+          8755
+        ],
+        [
+          9,
+          8755,
+          10175
+        ],
+        [
+          10,
+          10175,
+          12445
+        ],
+        [
+          11,
+          12445,
+          14235
+        ],
+        [
+          12,
+          14235,
+          16125
+        ],
+        [
+          13,
+          16125,
+          17645
+        ],
+        [
+          14,
+          17645,
+          19135
+        ],
+        [
+          15,
+          19135,
+          20915
+        ],
+        [
+          16,
+          20915,
+          23255
+        ],
+        [
+          17,
+          23255,
+          24395
+        ],
+        [
+          18,
+          24395,
+          24885
+        ],
+        [
+          19,
+          24885,
+          27930
+        ]
+      ],
+      "filename": "023044.mp3",
+      "path": "audio/albums/023-al-muminun/023044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023044.mp3",
+      "sizeBytes": 449015,
+      "durationSeconds": 28.029,
+      "durationFormatted": "0:28"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 23,
+      "ayah": 46,
+      "verseKey": "23:46",
+      "title": "Al-Mu'minun — Verse 46",
+      "arabicText": "ثُمَّ أَرْسَلْنَا مُوسَىٰ وَأَخَاهُ هَٰرُونَ بِـَٔايَٰتِنَا وَسُلْطَٰنٍۢ مُّبِينٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1485
+        ],
+        [
+          2,
+          1485,
+          2695
+        ],
+        [
+          3,
+          2695,
+          3485
+        ],
+        [
+          4,
+          3485,
+          4585
+        ],
+        [
+          5,
+          4585,
+          5555
+        ],
+        [
+          6,
+          5555,
+          7165
+        ],
+        [
+          7,
+          7165,
+          8365
+        ],
+        [
+          8,
+          8365,
+          11780
+        ]
+      ],
+      "filename": "023045.mp3",
+      "path": "audio/albums/023-al-muminun/023045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023045.mp3",
+      "sizeBytes": 190298,
+      "durationSeconds": 11.86,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 23,
+      "ayah": 47,
+      "verseKey": "23:47",
+      "title": "Al-Mu'minun — Verse 47",
+      "arabicText": "إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦ فَٱسْتَكْبَرُوا۟ وَكَانُوا۟ قَوْمًا عَالِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1685
+        ],
+        [
+          3,
+          1685,
+          2785
+        ],
+        [
+          4,
+          2785,
+          4235
+        ],
+        [
+          5,
+          4235,
+          5215
+        ],
+        [
+          6,
+          5215,
+          5975
+        ],
+        [
+          7,
+          5975,
+          8640
+        ]
+      ],
+      "filename": "023046.mp3",
+      "path": "audio/albums/023-al-muminun/023046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023046.mp3",
+      "sizeBytes": 140143,
+      "durationSeconds": 8.725,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 23,
+      "ayah": 48,
+      "verseKey": "23:48",
+      "title": "Al-Mu'minun — Verse 48",
+      "arabicText": "فَقَالُوٓا۟ أَنُؤْمِنُ لِبَشَرَيْنِ مِثْلِنَا وَقَوْمُهُمَا لَنَا عَٰبِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2005
+        ],
+        [
+          2,
+          2005,
+          2955
+        ],
+        [
+          3,
+          2955,
+          4195
+        ],
+        [
+          4,
+          4195,
+          5115
+        ],
+        [
+          5,
+          5115,
+          6635
+        ],
+        [
+          6,
+          6635,
+          7175
+        ],
+        [
+          7,
+          7175,
+          10430
+        ]
+      ],
+      "filename": "023047.mp3",
+      "path": "audio/albums/023-al-muminun/023047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023047.mp3",
+      "sizeBytes": 169400,
+      "durationSeconds": 10.553,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 23,
+      "ayah": 49,
+      "verseKey": "23:49",
+      "title": "Al-Mu'minun — Verse 49",
+      "arabicText": "فَكَذَّبُوهُمَا فَكَانُوا۟ مِنَ ٱلْمُهْلَكِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1785
+        ],
+        [
+          2,
+          1785,
+          2805
+        ],
+        [
+          3,
+          2805,
+          3115
+        ],
+        [
+          4,
+          3115,
+          6230
+        ]
+      ],
+      "filename": "023048.mp3",
+      "path": "audio/albums/023-al-muminun/023048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023048.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 23,
+      "ayah": 50,
+      "verseKey": "23:50",
+      "title": "Al-Mu'minun — Verse 50",
+      "arabicText": "وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَٰبَ لَعَلَّهُمْ يَهْتَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1985
+        ],
+        [
+          3,
+          1985,
+          2585
+        ],
+        [
+          4,
+          2585,
+          3635
+        ],
+        [
+          5,
+          3635,
+          4805
+        ],
+        [
+          6,
+          4805,
+          8450
+        ]
+      ],
+      "filename": "023049.mp3",
+      "path": "audio/albums/023-al-muminun/023049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023049.mp3",
+      "sizeBytes": 137217,
+      "durationSeconds": 8.542,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 23,
+      "ayah": 51,
+      "verseKey": "23:51",
+      "title": "Al-Mu'minun — Verse 51",
+      "arabicText": "وَجَعَلْنَا ٱبْنَ مَرْيَمَ وَأُمَّهُۥٓ ءَايَةًۭ وَءَاوَيْنَٰهُمَآ إِلَىٰ رَبْوَةٍۢ ذَاتِ قَرَارٍۢ وَمَعِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          3564
+        ],
+        [
+          2,
+          3565,
+          6255
+        ],
+        [
+          3,
+          6255,
+          7115
+        ],
+        [
+          4,
+          7115,
+          8635
+        ],
+        [
+          5,
+          8635,
+          9235
+        ],
+        [
+          6,
+          9235,
+          13175
+        ],
+        [
+          7,
+          13175,
+          13695
+        ],
+        [
+          8,
+          13695,
+          15425
+        ],
+        [
+          9,
+          15425,
+          16005
+        ],
+        [
+          10,
+          16005,
+          17835
+        ],
+        [
+          11,
+          17835,
+          20500
+        ]
+      ],
+      "filename": "023050.mp3",
+      "path": "audio/albums/023-al-muminun/023050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023050.mp3",
+      "sizeBytes": 329478,
+      "durationSeconds": 20.558,
+      "durationFormatted": "0:21"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 23,
+      "ayah": 52,
+      "verseKey": "23:52",
+      "title": "Al-Mu'minun — Verse 52",
+      "arabicText": "يَٰٓأَيُّهَا ٱلرُّسُلُ كُلُوا۟ مِنَ ٱلطَّيِّبَٰتِ وَٱعْمَلُوا۟ صَٰلِحًا ۖ إِنِّى بِمَا تَعْمَلُونَ عَلِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2835
+        ],
+        [
+          2,
+          2835,
+          3715
+        ],
+        [
+          3,
+          3715,
+          4275
+        ],
+        [
+          4,
+          4275,
+          4635
+        ],
+        [
+          5,
+          4635,
+          6185
+        ],
+        [
+          6,
+          6185,
+          7155
+        ],
+        [
+          7,
+          7155,
+          8425
+        ],
+        [
+          8,
+          8425,
+          10335
+        ],
+        [
+          9,
+          10335,
+          10925
+        ],
+        [
+          10,
+          10925,
+          12115
+        ],
+        [
+          11,
+          12115,
+          14850
+        ]
+      ],
+      "filename": "023051.mp3",
+      "path": "audio/albums/023-al-muminun/023051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023051.mp3",
+      "sizeBytes": 239199,
+      "durationSeconds": 14.916,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 23,
+      "ayah": 53,
+      "verseKey": "23:53",
+      "title": "Al-Mu'minun — Verse 53",
+      "arabicText": "وَإِنَّ هَٰذِهِۦٓ أُمَّتُكُمْ أُمَّةًۭ وَٰحِدَةًۭ وَأَنَا۠ رَبُّكُمْ فَٱتَّقُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          3485
+        ],
+        [
+          3,
+          3485,
+          5215
+        ],
+        [
+          4,
+          5215,
+          7185
+        ],
+        [
+          5,
+          7185,
+          9085
+        ],
+        [
+          6,
+          9085,
+          9625
+        ],
+        [
+          7,
+          9625,
+          10625
+        ],
+        [
+          8,
+          10625,
+          13600
+        ]
+      ],
+      "filename": "023052.mp3",
+      "path": "audio/albums/023-al-muminun/023052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023052.mp3",
+      "sizeBytes": 219137,
+      "durationSeconds": 13.662,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 23,
+      "ayah": 54,
+      "verseKey": "23:54",
+      "title": "Al-Mu'minun — Verse 54",
+      "arabicText": "فَتَقَطَّعُوٓا۟ أَمْرَهُم بَيْنَهُمْ زُبُرًۭا ۖ كُلُّ حِزْبٍۭ بِمَا لَدَيْهِمْ فَرِحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2915
+        ],
+        [
+          2,
+          2915,
+          4395
+        ],
+        [
+          3,
+          4395,
+          5365
+        ],
+        [
+          4,
+          5365,
+          6865
+        ],
+        [
+          5,
+          6865,
+          7345
+        ],
+        [
+          6,
+          7345,
+          8635
+        ],
+        [
+          7,
+          8635,
+          9295
+        ],
+        [
+          8,
+          9295,
+          10295
+        ],
+        [
+          9,
+          10295,
+          12990
+        ]
+      ],
+      "filename": "023053.mp3",
+      "path": "audio/albums/023-al-muminun/023053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023053.mp3",
+      "sizeBytes": 209524,
+      "durationSeconds": 13.061,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 23,
+      "ayah": 55,
+      "verseKey": "23:55",
+      "title": "Al-Mu'minun — Verse 55",
+      "arabicText": "فَذَرْهُمْ فِى غَمْرَتِهِمْ حَتَّىٰ حِينٍ",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          1365
+        ],
+        [
+          3,
+          1365,
+          2565
+        ],
+        [
+          4,
+          2565,
+          3395
+        ],
+        [
+          5,
+          3395,
+          5980
+        ]
+      ],
+      "filename": "023054.mp3",
+      "path": "audio/albums/023-al-muminun/023054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023054.mp3",
+      "sizeBytes": 97511,
+      "durationSeconds": 6.06,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 23,
+      "ayah": 56,
+      "verseKey": "23:56",
+      "title": "Al-Mu'minun — Verse 56",
+      "arabicText": "أَيَحْسَبُونَ أَنَّمَا نُمِدُّهُم بِهِۦ مِن مَّالٍۢ وَبَنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          2885
+        ],
+        [
+          3,
+          2885,
+          4535
+        ],
+        [
+          4,
+          4535,
+          5045
+        ],
+        [
+          5,
+          5045,
+          5295
+        ],
+        [
+          6,
+          5295,
+          7355
+        ],
+        [
+          7,
+          7355,
+          10020
+        ]
+      ],
+      "filename": "023055.mp3",
+      "path": "audio/albums/023-al-muminun/023055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023055.mp3",
+      "sizeBytes": 162295,
+      "durationSeconds": 10.109,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 23,
+      "ayah": 57,
+      "verseKey": "23:57",
+      "title": "Al-Mu'minun — Verse 57",
+      "arabicText": "نُسَارِعُ لَهُمْ فِى ٱلْخَيْرَٰتِ ۚ بَل لَّا يَشْعُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          1535
+        ],
+        [
+          3,
+          1535,
+          1855
+        ],
+        [
+          4,
+          1855,
+          5015
+        ],
+        [
+          5,
+          5015,
+          5395
+        ],
+        [
+          6,
+          5395,
+          5825
+        ],
+        [
+          7,
+          5825,
+          8950
+        ]
+      ],
+      "filename": "023056.mp3",
+      "path": "audio/albums/023-al-muminun/023056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023056.mp3",
+      "sizeBytes": 145576,
+      "durationSeconds": 9.064,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 23,
+      "ayah": 58,
+      "verseKey": "23:58",
+      "title": "Al-Mu'minun — Verse 58",
+      "arabicText": "إِنَّ ٱلَّذِينَ هُم مِّنْ خَشْيَةِ رَبِّهِم مُّشْفِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1465
+        ],
+        [
+          2,
+          1465,
+          2545
+        ],
+        [
+          3,
+          2545,
+          3055
+        ],
+        [
+          4,
+          3055,
+          3835
+        ],
+        [
+          5,
+          3835,
+          4695
+        ],
+        [
+          6,
+          4695,
+          5945
+        ],
+        [
+          7,
+          5945,
+          9080
+        ]
+      ],
+      "filename": "023057.mp3",
+      "path": "audio/albums/023-al-muminun/023057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023057.mp3",
+      "sizeBytes": 147666,
+      "durationSeconds": 9.195,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 23,
+      "ayah": 59,
+      "verseKey": "23:59",
+      "title": "Al-Mu'minun — Verse 59",
+      "arabicText": "وَٱلَّذِينَ هُم بِـَٔايَٰتِ رَبِّهِمْ يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1255
+        ],
+        [
+          2,
+          1255,
+          1975
+        ],
+        [
+          3,
+          1975,
+          3365
+        ],
+        [
+          4,
+          3365,
+          4395
+        ],
+        [
+          5,
+          4395,
+          7050
+        ]
+      ],
+      "filename": "023058.mp3",
+      "path": "audio/albums/023-al-muminun/023058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023058.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 23,
+      "ayah": 60,
+      "verseKey": "23:60",
+      "title": "Al-Mu'minun — Verse 60",
+      "arabicText": "وَٱلَّذِينَ هُم بِرَبِّهِمْ لَا يُشْرِكُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2375
+        ],
+        [
+          3,
+          2375,
+          3585
+        ],
+        [
+          4,
+          3585,
+          3965
+        ],
+        [
+          5,
+          3965,
+          6960
+        ]
+      ],
+      "filename": "023059.mp3",
+      "path": "audio/albums/023-al-muminun/023059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023059.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 23,
+      "ayah": 61,
+      "verseKey": "23:61",
+      "title": "Al-Mu'minun — Verse 61",
+      "arabicText": "وَٱلَّذِينَ يُؤْتُونَ مَآ ءَاتَوا۟ وَّقُلُوبُهُمْ وَجِلَةٌ أَنَّهُمْ إِلَىٰ رَبِّهِمْ رَٰجِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          2075
+        ],
+        [
+          3,
+          2075,
+          2335
+        ],
+        [
+          4,
+          2335,
+          4895
+        ],
+        [
+          5,
+          4895,
+          6315
+        ],
+        [
+          6,
+          6315,
+          7295
+        ],
+        [
+          7,
+          7295,
+          8975
+        ],
+        [
+          8,
+          8975,
+          9445
+        ],
+        [
+          9,
+          9445,
+          10605
+        ],
+        [
+          10,
+          10605,
+          13500
+        ]
+      ],
+      "filename": "023060.mp3",
+      "path": "audio/albums/023-al-muminun/023060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023060.mp3",
+      "sizeBytes": 217465,
+      "durationSeconds": 13.558,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 23,
+      "ayah": 62,
+      "verseKey": "23:62",
+      "title": "Al-Mu'minun — Verse 62",
+      "arabicText": "أُو۟لَٰٓئِكَ يُسَٰرِعُونَ فِى ٱلْخَيْرَٰتِ وَهُمْ لَهَا سَٰبِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2555
+        ],
+        [
+          2,
+          2555,
+          3955
+        ],
+        [
+          3,
+          3955,
+          4195
+        ],
+        [
+          4,
+          4195,
+          5485
+        ],
+        [
+          5,
+          5485,
+          5985
+        ],
+        [
+          6,
+          5985,
+          6605
+        ],
+        [
+          7,
+          6605,
+          9930
+        ]
+      ],
+      "filename": "023061.mp3",
+      "path": "audio/albums/023-al-muminun/023061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023061.mp3",
+      "sizeBytes": 160623,
+      "durationSeconds": 10.005,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 23,
+      "ayah": 63,
+      "verseKey": "23:63",
+      "title": "Al-Mu'minun — Verse 63",
+      "arabicText": "وَلَا نُكَلِّفُ نَفْسًا إِلَّا وُسْعَهَا ۖ وَلَدَيْنَا كِتَٰبٌۭ يَنطِقُ بِٱلْحَقِّ ۚ وَهُمْ لَا يُظْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1555
+        ],
+        [
+          3,
+          1555,
+          2375
+        ],
+        [
+          4,
+          2375,
+          3195
+        ],
+        [
+          5,
+          3195,
+          4275
+        ],
+        [
+          6,
+          4275,
+          5915
+        ],
+        [
+          7,
+          5915,
+          6865
+        ],
+        [
+          4,
+          6865,
+          7925
+        ],
+        [
+          9,
+          7925,
+          10185
+        ],
+        [
+          10,
+          10185,
+          10805
+        ],
+        [
+          11,
+          10805,
+          11215
+        ],
+        [
+          12,
+          11215,
+          14030
+        ]
+      ],
+      "filename": "023062.mp3",
+      "path": "audio/albums/023-al-muminun/023062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023062.mp3",
+      "sizeBytes": 226242,
+      "durationSeconds": 14.106,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 23,
+      "ayah": 64,
+      "verseKey": "23:64",
+      "title": "Al-Mu'minun — Verse 64",
+      "arabicText": "بَلْ قُلُوبُهُمْ فِى غَمْرَةٍۢ مِّنْ هَٰذَا وَلَهُمْ أَعْمَٰلٌۭ مِّن دُونِ ذَٰلِكَ هُمْ لَهَا عَٰمِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1615
+        ],
+        [
+          3,
+          1615,
+          2055
+        ],
+        [
+          4,
+          2055,
+          2945
+        ],
+        [
+          5,
+          2945,
+          4035
+        ],
+        [
+          6,
+          4035,
+          4875
+        ],
+        [
+          7,
+          4875,
+          5625
+        ],
+        [
+          8,
+          5625,
+          6835
+        ],
+        [
+          9,
+          6835,
+          8555
+        ],
+        [
+          10,
+          8555,
+          9245
+        ],
+        [
+          11,
+          9245,
+          10005
+        ],
+        [
+          12,
+          10005,
+          10365
+        ],
+        [
+          13,
+          10365,
+          11045
+        ],
+        [
+          14,
+          11045,
+          13820
+        ]
+      ],
+      "filename": "023063.mp3",
+      "path": "audio/albums/023-al-muminun/023063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023063.mp3",
+      "sizeBytes": 222481,
+      "durationSeconds": 13.871,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 23,
+      "ayah": 65,
+      "verseKey": "23:65",
+      "title": "Al-Mu'minun — Verse 65",
+      "arabicText": "حَتَّىٰٓ إِذَآ أَخَذْنَا مُتْرَفِيهِم بِٱلْعَذَابِ إِذَا هُمْ يَجْـَٔرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1934
+        ],
+        [
+          2,
+          1935,
+          3995
+        ],
+        [
+          3,
+          3995,
+          5065
+        ],
+        [
+          4,
+          5065,
+          7045
+        ],
+        [
+          5,
+          7045,
+          8285
+        ],
+        [
+          6,
+          8285,
+          8835
+        ],
+        [
+          7,
+          8835,
+          9265
+        ],
+        [
+          8,
+          9265,
+          12170
+        ]
+      ],
+      "filename": "023064.mp3",
+      "path": "audio/albums/023-al-muminun/023064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023064.mp3",
+      "sizeBytes": 196567,
+      "durationSeconds": 12.251,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 23,
+      "ayah": 66,
+      "verseKey": "23:66",
+      "title": "Al-Mu'minun — Verse 66",
+      "arabicText": "لَا تَجْـَٔرُوا۟ ٱلْيَوْمَ ۖ إِنَّكُم مِّنَّا لَا تُنصَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          475
+        ],
+        [
+          2,
+          475,
+          3765
+        ],
+        [
+          3,
+          3765,
+          3935
+        ],
+        [
+          4,
+          3935,
+          5835
+        ],
+        [
+          5,
+          5835,
+          7975
+        ],
+        [
+          6,
+          7975,
+          8365
+        ],
+        [
+          7,
+          8365,
+          12150
+        ]
+      ],
+      "filename": "023065.mp3",
+      "path": "audio/albums/023-al-muminun/023065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023065.mp3",
+      "sizeBytes": 196567,
+      "durationSeconds": 12.251,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 23,
+      "ayah": 67,
+      "verseKey": "23:67",
+      "title": "Al-Mu'minun — Verse 67",
+      "arabicText": "قَدْ كَانَتْ ءَايَٰتِى تُتْلَىٰ عَلَيْكُمْ فَكُنتُمْ عَلَىٰٓ أَعْقَٰبِكُمْ تَنكِصُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          1295
+        ],
+        [
+          3,
+          1295,
+          2545
+        ],
+        [
+          4,
+          2545,
+          3405
+        ],
+        [
+          5,
+          3405,
+          4385
+        ],
+        [
+          6,
+          4385,
+          6115
+        ],
+        [
+          7,
+          6115,
+          7965
+        ],
+        [
+          8,
+          7965,
+          9405
+        ],
+        [
+          9,
+          9405,
+          13170
+        ]
+      ],
+      "filename": "023066.mp3",
+      "path": "audio/albums/023-al-muminun/023066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023066.mp3",
+      "sizeBytes": 212868,
+      "durationSeconds": 13.27,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 23,
+      "ayah": 68,
+      "verseKey": "23:68",
+      "title": "Al-Mu'minun — Verse 68",
+      "arabicText": "مُسْتَكْبِرِينَ بِهِۦ سَٰمِرًۭا تَهْجُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2165
+        ],
+        [
+          3,
+          2165,
+          4005
+        ],
+        [
+          4,
+          4005,
+          7340
+        ]
+      ],
+      "filename": "023067.mp3",
+      "path": "audio/albums/023-al-muminun/023067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023067.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 23,
+      "ayah": 69,
+      "verseKey": "23:69",
+      "title": "Al-Mu'minun — Verse 69",
+      "arabicText": "أَفَلَمْ يَدَّبَّرُوا۟ ٱلْقَوْلَ أَمْ جَآءَهُم مَّا لَمْ يَأْتِ ءَابَآءَهُمُ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          2055
+        ],
+        [
+          3,
+          2055,
+          2915
+        ],
+        [
+          4,
+          2915,
+          3245
+        ],
+        [
+          5,
+          3245,
+          5495
+        ],
+        [
+          6,
+          5495,
+          6695
+        ],
+        [
+          7,
+          6695,
+          7055
+        ],
+        [
+          8,
+          7055,
+          7685
+        ],
+        [
+          9,
+          7685,
+          10585
+        ],
+        [
+          10,
+          10585,
+          13710
+        ]
+      ],
+      "filename": "023068.mp3",
+      "path": "audio/albums/023-al-muminun/023068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023068.mp3",
+      "sizeBytes": 220809,
+      "durationSeconds": 13.767,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 23,
+      "ayah": 70,
+      "verseKey": "23:70",
+      "title": "Al-Mu'minun — Verse 70",
+      "arabicText": "أَمْ لَمْ يَعْرِفُوا۟ رَسُولَهُمْ فَهُمْ لَهُۥ مُنكِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          825
+        ],
+        [
+          3,
+          825,
+          1805
+        ],
+        [
+          4,
+          1805,
+          2925
+        ],
+        [
+          5,
+          2925,
+          3475
+        ],
+        [
+          6,
+          3475,
+          4055
+        ],
+        [
+          7,
+          4055,
+          7740
+        ]
+      ],
+      "filename": "023069.mp3",
+      "path": "audio/albums/023-al-muminun/023069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023069.mp3",
+      "sizeBytes": 126768,
+      "durationSeconds": 7.889,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 23,
+      "ayah": 71,
+      "verseKey": "23:71",
+      "title": "Al-Mu'minun — Verse 71",
+      "arabicText": "أَمْ يَقُولُونَ بِهِۦ جِنَّةٌۢ ۚ بَلْ جَآءَهُم بِٱلْحَقِّ وَأَكْثَرُهُمْ لِلْحَقِّ كَٰرِهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          275
+        ],
+        [
+          2,
+          275,
+          1565
+        ],
+        [
+          3,
+          1565,
+          2115
+        ],
+        [
+          4,
+          2115,
+          4405
+        ],
+        [
+          5,
+          4405,
+          4795
+        ],
+        [
+          6,
+          4795,
+          7585
+        ],
+        [
+          7,
+          7585,
+          8745
+        ],
+        [
+          8,
+          8745,
+          10075
+        ],
+        [
+          9,
+          10075,
+          11215
+        ],
+        [
+          10,
+          11215,
+          14560
+        ]
+      ],
+      "filename": "023070.mp3",
+      "path": "audio/albums/023-al-muminun/023070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023070.mp3",
+      "sizeBytes": 236274,
+      "durationSeconds": 14.733,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 23,
+      "ayah": 72,
+      "verseKey": "23:72",
+      "title": "Al-Mu'minun — Verse 72",
+      "arabicText": "وَلَوِ ٱتَّبَعَ ٱلْحَقُّ أَهْوَآءَهُمْ لَفَسَدَتِ ٱلسَّمَٰوَٰتُ وَٱلْأَرْضُ وَمَن فِيهِنَّ ۚ بَلْ أَتَيْنَٰهُم بِذِكْرِهِمْ فَهُمْ عَن ذِكْرِهِم مُّعْرِضُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1505
+        ],
+        [
+          3,
+          1505,
+          2285
+        ],
+        [
+          4,
+          2285,
+          5185
+        ],
+        [
+          5,
+          5185,
+          6185
+        ],
+        [
+          6,
+          6185,
+          7685
+        ],
+        [
+          7,
+          7685,
+          8625
+        ],
+        [
+          8,
+          8625,
+          10055
+        ],
+        [
+          9,
+          10055,
+          11975
+        ],
+        [
+          10,
+          11975,
+          12965
+        ],
+        [
+          11,
+          12965,
+          15075
+        ],
+        [
+          12,
+          15075,
+          16255
+        ],
+        [
+          13,
+          16255,
+          16845
+        ],
+        [
+          14,
+          16845,
+          17905
+        ],
+        [
+          15,
+          17905,
+          18985
+        ],
+        [
+          16,
+          18985,
+          22650
+        ]
+      ],
+      "filename": "023071.mp3",
+      "path": "audio/albums/023-al-muminun/023071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023071.mp3",
+      "sizeBytes": 364169,
+      "durationSeconds": 22.727,
+      "durationFormatted": "0:23"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 23,
+      "ayah": 73,
+      "verseKey": "23:73",
+      "title": "Al-Mu'minun — Verse 73",
+      "arabicText": "أَمْ تَسْـَٔلُهُمْ خَرْجًۭا فَخَرَاجُ رَبِّكَ خَيْرٌۭ ۖ وَهُوَ خَيْرُ ٱلرَّٰزِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1645
+        ],
+        [
+          3,
+          1645,
+          3195
+        ],
+        [
+          4,
+          3195,
+          4335
+        ],
+        [
+          5,
+          4335,
+          5115
+        ],
+        [
+          6,
+          5115,
+          7595
+        ],
+        [
+          7,
+          7595,
+          8135
+        ],
+        [
+          8,
+          8135,
+          8755
+        ],
+        [
+          9,
+          8755,
+          11830
+        ]
+      ],
+      "filename": "023072.mp3",
+      "path": "audio/albums/023-al-muminun/023072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023072.mp3",
+      "sizeBytes": 191134,
+      "durationSeconds": 11.912,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 23,
+      "ayah": 74,
+      "verseKey": "23:74",
+      "title": "Al-Mu'minun — Verse 74",
+      "arabicText": "وَإِنَّكَ لَتَدْعُوهُمْ إِلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          2905
+        ],
+        [
+          3,
+          2905,
+          3395
+        ],
+        [
+          4,
+          3395,
+          4355
+        ],
+        [
+          5,
+          4355,
+          8400
+        ]
+      ],
+      "filename": "023073.mp3",
+      "path": "audio/albums/023-al-muminun/023073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023073.mp3",
+      "sizeBytes": 136799,
+      "durationSeconds": 8.516,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 23,
+      "ayah": 75,
+      "verseKey": "23:75",
+      "title": "Al-Mu'minun — Verse 75",
+      "arabicText": "وَإِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْءَاخِرَةِ عَنِ ٱلصِّرَٰطِ لَنَٰكِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2195
+        ],
+        [
+          3,
+          2195,
+          2695
+        ],
+        [
+          4,
+          2695,
+          3815
+        ],
+        [
+          5,
+          3815,
+          5255
+        ],
+        [
+          6,
+          5255,
+          5615
+        ],
+        [
+          7,
+          5615,
+          6675
+        ],
+        [
+          8,
+          6675,
+          10020
+        ]
+      ],
+      "filename": "023074.mp3",
+      "path": "audio/albums/023-al-muminun/023074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023074.mp3",
+      "sizeBytes": 162713,
+      "durationSeconds": 10.136,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 23,
+      "ayah": 76,
+      "verseKey": "23:76",
+      "title": "Al-Mu'minun — Verse 76",
+      "arabicText": "۞ وَلَوْ رَحِمْنَٰهُمْ وَكَشَفْنَا مَا بِهِم مِّن ضُرٍّۢ لَّلَجُّوا۟ فِى طُغْيَٰنِهِمْ يَعْمَهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          1995
+        ],
+        [
+          3,
+          1995,
+          3225
+        ],
+        [
+          4,
+          3225,
+          3575
+        ],
+        [
+          5,
+          3575,
+          4285
+        ],
+        [
+          6,
+          4285,
+          6125
+        ],
+        [
+          7,
+          6125,
+          6785
+        ],
+        [
+          8,
+          6785,
+          7945
+        ],
+        [
+          9,
+          7945,
+          8335
+        ],
+        [
+          10,
+          8335,
+          9815
+        ],
+        [
+          11,
+          9815,
+          12790
+        ]
+      ],
+      "filename": "023075.mp3",
+      "path": "audio/albums/023-al-muminun/023075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023075.mp3",
+      "sizeBytes": 207016,
+      "durationSeconds": 12.904,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 23,
+      "ayah": 77,
+      "verseKey": "23:77",
+      "title": "Al-Mu'minun — Verse 77",
+      "arabicText": "وَلَقَدْ أَخَذْنَٰهُم بِٱلْعَذَابِ فَمَا ٱسْتَكَانُوا۟ لِرَبِّهِمْ وَمَا يَتَضَرَّعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          2925
+        ],
+        [
+          3,
+          2925,
+          4365
+        ],
+        [
+          4,
+          4365,
+          4665
+        ],
+        [
+          5,
+          4665,
+          5985
+        ],
+        [
+          6,
+          5985,
+          7245
+        ],
+        [
+          7,
+          7245,
+          7825
+        ],
+        [
+          8,
+          7825,
+          11220
+        ]
+      ],
+      "filename": "023076.mp3",
+      "path": "audio/albums/023-al-muminun/023076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023076.mp3",
+      "sizeBytes": 181521,
+      "durationSeconds": 11.311,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 23,
+      "ayah": 78,
+      "verseKey": "23:78",
+      "title": "Al-Mu'minun — Verse 78",
+      "arabicText": "حَتَّىٰٓ إِذَا فَتَحْنَا عَلَيْهِم بَابًۭا ذَا عَذَابٍۢ شَدِيدٍ إِذَا هُمْ فِيهِ مُبْلِسُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2384
+        ],
+        [
+          2,
+          2385,
+          2955
+        ],
+        [
+          3,
+          2955,
+          4005
+        ],
+        [
+          4,
+          4005,
+          5205
+        ],
+        [
+          5,
+          5205,
+          7485
+        ],
+        [
+          6,
+          7485,
+          7815
+        ],
+        [
+          7,
+          7815,
+          9175
+        ],
+        [
+          8,
+          9175,
+          10505
+        ],
+        [
+          9,
+          10505,
+          11035
+        ],
+        [
+          10,
+          11035,
+          11465
+        ],
+        [
+          11,
+          11465,
+          12115
+        ],
+        [
+          12,
+          12115,
+          15830
+        ]
+      ],
+      "filename": "023077.mp3",
+      "path": "audio/albums/023-al-muminun/023077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023077.mp3",
+      "sizeBytes": 255082,
+      "durationSeconds": 15.909,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 23,
+      "ayah": 79,
+      "verseKey": "23:79",
+      "title": "Al-Mu'minun — Verse 79",
+      "arabicText": "وَهُوَ ٱلَّذِىٓ أَنشَأَ لَكُمُ ٱلسَّمْعَ وَٱلْأَبْصَٰرَ وَٱلْأَفْـِٔدَةَ ۚ قَلِيلًۭا مَّا تَشْكُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          2715
+        ],
+        [
+          3,
+          2715,
+          4115
+        ],
+        [
+          4,
+          4115,
+          4625
+        ],
+        [
+          5,
+          4625,
+          5525
+        ],
+        [
+          6,
+          5525,
+          6915
+        ],
+        [
+          7,
+          6915,
+          8165
+        ],
+        [
+          8,
+          8165,
+          9035
+        ],
+        [
+          9,
+          9035,
+          10115
+        ],
+        [
+          10,
+          10115,
+          13140
+        ]
+      ],
+      "filename": "023078.mp3",
+      "path": "audio/albums/023-al-muminun/023078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023078.mp3",
+      "sizeBytes": 212032,
+      "durationSeconds": 13.218,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 80,
+      "surah": 23,
+      "ayah": 80,
+      "verseKey": "23:80",
+      "title": "Al-Mu'minun — Verse 80",
+      "arabicText": "وَهُوَ ٱلَّذِى ذَرَأَكُمْ فِى ٱلْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1455
+        ],
+        [
+          3,
+          1455,
+          2415
+        ],
+        [
+          4,
+          2415,
+          2675
+        ],
+        [
+          5,
+          2675,
+          3455
+        ],
+        [
+          6,
+          3455,
+          4465
+        ],
+        [
+          7,
+          4465,
+          8000
+        ]
+      ],
+      "filename": "023079.mp3",
+      "path": "audio/albums/023-al-muminun/023079.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023079.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 81,
+      "surah": 23,
+      "ayah": 81,
+      "verseKey": "23:81",
+      "title": "Al-Mu'minun — Verse 81",
+      "arabicText": "وَهُوَ ٱلَّذِى يُحْىِۦ وَيُمِيتُ وَلَهُ ٱخْتِلَٰفُ ٱلَّيْلِ وَٱلنَّهَارِ ۚ أَفَلَا تَعْقِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1415
+        ],
+        [
+          3,
+          1415,
+          2245
+        ],
+        [
+          4,
+          2245,
+          3255
+        ],
+        [
+          5,
+          3255,
+          3805
+        ],
+        [
+          6,
+          3805,
+          4745
+        ],
+        [
+          7,
+          4745,
+          5555
+        ],
+        [
+          8,
+          5555,
+          9274
+        ],
+        [
+          9,
+          9275,
+          10485
+        ],
+        [
+          10,
+          10485,
+          14160
+        ]
+      ],
+      "filename": "023080.mp3",
+      "path": "audio/albums/023-al-muminun/023080.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023080.mp3",
+      "sizeBytes": 227914,
+      "durationSeconds": 14.211,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 82,
+      "surah": 23,
+      "ayah": 82,
+      "verseKey": "23:82",
+      "title": "Al-Mu'minun — Verse 82",
+      "arabicText": "بَلْ قَالُوا۟ مِثْلَ مَا قَالَ ٱلْأَوَّلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          1135
+        ],
+        [
+          3,
+          1135,
+          1775
+        ],
+        [
+          4,
+          1775,
+          2095
+        ],
+        [
+          5,
+          2095,
+          2725
+        ],
+        [
+          6,
+          2725,
+          6870
+        ]
+      ],
+      "filename": "023081.mp3",
+      "path": "audio/albums/023-al-muminun/023081.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023081.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 83,
+      "surah": 23,
+      "ayah": 83,
+      "verseKey": "23:83",
+      "title": "Al-Mu'minun — Verse 83",
+      "arabicText": "قَالُوٓا۟ أَءِذَا مِتْنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَبْعُوثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1905
+        ],
+        [
+          2,
+          1905,
+          2695
+        ],
+        [
+          3,
+          2695,
+          3535
+        ],
+        [
+          4,
+          3535,
+          5135
+        ],
+        [
+          5,
+          5135,
+          6495
+        ],
+        [
+          6,
+          6495,
+          8025
+        ],
+        [
+          7,
+          8025,
+          9435
+        ],
+        [
+          8,
+          9435,
+          13070
+        ]
+      ],
+      "filename": "023082.mp3",
+      "path": "audio/albums/023-al-muminun/023082.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023082.mp3",
+      "sizeBytes": 210778,
+      "durationSeconds": 13.14,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 84,
+      "surah": 23,
+      "ayah": 84,
+      "verseKey": "23:84",
+      "title": "Al-Mu'minun — Verse 84",
+      "arabicText": "لَقَدْ وُعِدْنَا نَحْنُ وَءَابَآؤُنَا هَٰذَا مِن قَبْلُ إِنْ هَٰذَآ إِلَّآ أَسَٰطِيرُ ٱلْأَوَّلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1635
+        ],
+        [
+          3,
+          1635,
+          2225
+        ],
+        [
+          4,
+          2225,
+          5275
+        ],
+        [
+          5,
+          5275,
+          6085
+        ],
+        [
+          6,
+          6085,
+          7035
+        ],
+        [
+          7,
+          7035,
+          7575
+        ],
+        [
+          8,
+          7575,
+          7995
+        ],
+        [
+          9,
+          7995,
+          9935
+        ],
+        [
+          10,
+          9935,
+          11865
+        ],
+        [
+          11,
+          11865,
+          13055
+        ],
+        [
+          12,
+          13055,
+          15730
+        ]
+      ],
+      "filename": "023083.mp3",
+      "path": "audio/albums/023-al-muminun/023083.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023083.mp3",
+      "sizeBytes": 253410,
+      "durationSeconds": 15.804,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 85,
+      "surah": 23,
+      "ayah": 85,
+      "verseKey": "23:85",
+      "title": "Al-Mu'minun — Verse 85",
+      "arabicText": "قُل لِّمَنِ ٱلْأَرْضُ وَمَن فِيهَآ إِن كُنتُمْ تَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1135
+        ],
+        [
+          3,
+          1135,
+          1995
+        ],
+        [
+          4,
+          1995,
+          3245
+        ],
+        [
+          5,
+          3245,
+          5835
+        ],
+        [
+          6,
+          5835,
+          6655
+        ],
+        [
+          7,
+          6655,
+          8235
+        ],
+        [
+          8,
+          8235,
+          10960
+        ]
+      ],
+      "filename": "023084.mp3",
+      "path": "audio/albums/023-al-muminun/023084.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023084.mp3",
+      "sizeBytes": 177341,
+      "durationSeconds": 11.05,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 86,
+      "surah": 23,
+      "ayah": 86,
+      "verseKey": "23:86",
+      "title": "Al-Mu'minun — Verse 86",
+      "arabicText": "سَيَقُولُونَ لِلَّهِ ۚ قُلْ أَفَلَا تَذَكَّرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          4355
+        ],
+        [
+          3,
+          4355,
+          4695
+        ],
+        [
+          4,
+          4695,
+          5485
+        ],
+        [
+          5,
+          5485,
+          8710
+        ]
+      ],
+      "filename": "023085.mp3",
+      "path": "audio/albums/023-al-muminun/023085.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023085.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 87,
+      "surah": 23,
+      "ayah": 87,
+      "verseKey": "23:87",
+      "title": "Al-Mu'minun — Verse 87",
+      "arabicText": "قُلْ مَن رَّبُّ ٱلسَّمَٰوَٰتِ ٱلسَّبْعِ وَرَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          295
+        ],
+        [
+          2,
+          295,
+          465
+        ],
+        [
+          3,
+          465,
+          1255
+        ],
+        [
+          4,
+          1255,
+          2695
+        ],
+        [
+          5,
+          2695,
+          3485
+        ],
+        [
+          6,
+          3485,
+          4225
+        ],
+        [
+          7,
+          4225,
+          5085
+        ],
+        [
+          8,
+          5085,
+          7760
+        ]
+      ],
+      "filename": "023086.mp3",
+      "path": "audio/albums/023-al-muminun/023086.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023086.mp3",
+      "sizeBytes": 126350,
+      "durationSeconds": 7.863,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 88,
+      "surah": 23,
+      "ayah": 88,
+      "verseKey": "23:88",
+      "title": "Al-Mu'minun — Verse 88",
+      "arabicText": "سَيَقُولُونَ لِلَّهِ ۚ قُلْ أَفَلَا تَتَّقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          4025
+        ],
+        [
+          3,
+          4025,
+          4355
+        ],
+        [
+          4,
+          4355,
+          5165
+        ],
+        [
+          5,
+          5165,
+          8470
+        ]
+      ],
+      "filename": "023087.mp3",
+      "path": "audio/albums/023-al-muminun/023087.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023087.mp3",
+      "sizeBytes": 137635,
+      "durationSeconds": 8.568,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 89,
+      "surah": 23,
+      "ayah": 89,
+      "verseKey": "23:89",
+      "title": "Al-Mu'minun — Verse 89",
+      "arabicText": "قُلْ مَنۢ بِيَدِهِۦ مَلَكُوتُ كُلِّ شَىْءٍۢ وَهُوَ يُجِيرُ وَلَا يُجَارُ عَلَيْهِ إِن كُنتُمْ تَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          305
+        ],
+        [
+          2,
+          305,
+          1165
+        ],
+        [
+          3,
+          1165,
+          2245
+        ],
+        [
+          4,
+          2245,
+          3305
+        ],
+        [
+          5,
+          3305,
+          3875
+        ],
+        [
+          6,
+          3875,
+          5315
+        ],
+        [
+          7,
+          5315,
+          5795
+        ],
+        [
+          8,
+          5795,
+          6715
+        ],
+        [
+          9,
+          6715,
+          7215
+        ],
+        [
+          10,
+          7215,
+          8115
+        ],
+        [
+          11,
+          8115,
+          8945
+        ],
+        [
+          12,
+          8945,
+          10025
+        ],
+        [
+          13,
+          10025,
+          11435
+        ],
+        [
+          14,
+          11435,
+          14160
+        ]
+      ],
+      "filename": "023088.mp3",
+      "path": "audio/albums/023-al-muminun/023088.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023088.mp3",
+      "sizeBytes": 229168,
+      "durationSeconds": 14.289,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 90,
+      "surah": 23,
+      "ayah": 90,
+      "verseKey": "23:90",
+      "title": "Al-Mu'minun — Verse 90",
+      "arabicText": "سَيَقُولُونَ لِلَّهِ ۚ قُلْ فَأَنَّىٰ تُسْحَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          4195
+        ],
+        [
+          3,
+          4195,
+          4465
+        ],
+        [
+          4,
+          4465,
+          6115
+        ],
+        [
+          5,
+          6115,
+          9230
+        ]
+      ],
+      "filename": "023089.mp3",
+      "path": "audio/albums/023-al-muminun/023089.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023089.mp3",
+      "sizeBytes": 150174,
+      "durationSeconds": 9.352,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 91,
+      "surah": 23,
+      "ayah": 91,
+      "verseKey": "23:91",
+      "title": "Al-Mu'minun — Verse 91",
+      "arabicText": "بَلْ أَتَيْنَٰهُم بِٱلْحَقِّ وَإِنَّهُمْ لَكَٰذِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          315
+        ],
+        [
+          2,
+          315,
+          2295
+        ],
+        [
+          3,
+          2295,
+          3225
+        ],
+        [
+          4,
+          3225,
+          4875
+        ],
+        [
+          5,
+          4875,
+          8250
+        ]
+      ],
+      "filename": "023090.mp3",
+      "path": "audio/albums/023-al-muminun/023090.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023090.mp3",
+      "sizeBytes": 134291,
+      "durationSeconds": 8.359,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 92,
+      "surah": 23,
+      "ayah": 92,
+      "verseKey": "23:92",
+      "title": "Al-Mu'minun — Verse 92",
+      "arabicText": "مَا ٱتَّخَذَ ٱللَّهُ مِن وَلَدٍۢ وَمَا كَانَ مَعَهُۥ مِنْ إِلَٰهٍ ۚ إِذًۭا لَّذَهَبَ كُلُّ إِلَٰهٍۭ بِمَا خَلَقَ وَلَعَلَا بَعْضُهُمْ عَلَىٰ بَعْضٍۢ ۚ سُبْحَٰنَ ٱللَّهِ عَمَّا يَصِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          145
+        ],
+        [
+          2,
+          145,
+          915
+        ],
+        [
+          3,
+          915,
+          1785
+        ],
+        [
+          4,
+          1785,
+          2115
+        ],
+        [
+          5,
+          2115,
+          4205
+        ],
+        [
+          6,
+          4205,
+          4685
+        ],
+        [
+          7,
+          4685,
+          5335
+        ],
+        [
+          8,
+          5335,
+          6095
+        ],
+        [
+          9,
+          6095,
+          6525
+        ],
+        [
+          10,
+          6525,
+          8505
+        ],
+        [
+          11,
+          8505,
+          9335
+        ],
+        [
+          12,
+          9335,
+          10315
+        ],
+        [
+          13,
+          10315,
+          10885
+        ],
+        [
+          14,
+          10885,
+          12275
+        ],
+        [
+          15,
+          12275,
+          12895
+        ],
+        [
+          16,
+          12895,
+          13585
+        ],
+        [
+          17,
+          13585,
+          14485
+        ],
+        [
+          18,
+          14485,
+          15435
+        ],
+        [
+          19,
+          15435,
+          16105
+        ],
+        [
+          20,
+          16105,
+          16765
+        ],
+        [
+          21,
+          16765,
+          18035
+        ],
+        [
+          22,
+          18035,
+          18895
+        ],
+        [
+          23,
+          18895,
+          20175
+        ],
+        [
+          24,
+          20175,
+          22720
+        ]
+      ],
+      "filename": "023091.mp3",
+      "path": "audio/albums/023-al-muminun/023091.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023091.mp3",
+      "sizeBytes": 365841,
+      "durationSeconds": 22.831,
+      "durationFormatted": "0:23"
+    },
+    {
+      "trackNumber": 93,
+      "surah": 23,
+      "ayah": 93,
+      "verseKey": "23:93",
+      "title": "Al-Mu'minun — Verse 93",
+      "arabicText": "عَٰلِمِ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ فَتَعَٰلَىٰ عَمَّا يُشْرِكُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1655
+        ],
+        [
+          3,
+          1655,
+          3085
+        ],
+        [
+          4,
+          3085,
+          4175
+        ],
+        [
+          5,
+          4175,
+          5805
+        ],
+        [
+          6,
+          5805,
+          9090
+        ]
+      ],
+      "filename": "023092.mp3",
+      "path": "audio/albums/023-al-muminun/023092.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023092.mp3",
+      "sizeBytes": 147248,
+      "durationSeconds": 9.169,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 94,
+      "surah": 23,
+      "ayah": 94,
+      "verseKey": "23:94",
+      "title": "Al-Mu'minun — Verse 94",
+      "arabicText": "قُل رَّبِّ إِمَّا تُرِيَنِّى مَا يُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          215
+        ],
+        [
+          2,
+          215,
+          975
+        ],
+        [
+          3,
+          975,
+          2375
+        ],
+        [
+          4,
+          2375,
+          4445
+        ],
+        [
+          5,
+          4445,
+          4875
+        ],
+        [
+          6,
+          4875,
+          8070
+        ]
+      ],
+      "filename": "023093.mp3",
+      "path": "audio/albums/023-al-muminun/023093.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023093.mp3",
+      "sizeBytes": 130530,
+      "durationSeconds": 8.124,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 95,
+      "surah": 23,
+      "ayah": 95,
+      "verseKey": "23:95",
+      "title": "Al-Mu'minun — Verse 95",
+      "arabicText": "رَبِّ فَلَا تَجْعَلْنِى فِى ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1275
+        ],
+        [
+          3,
+          1275,
+          2495
+        ],
+        [
+          4,
+          2495,
+          2705
+        ],
+        [
+          5,
+          2705,
+          3595
+        ],
+        [
+          6,
+          3595,
+          7150
+        ]
+      ],
+      "filename": "023094.mp3",
+      "path": "audio/albums/023-al-muminun/023094.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023094.mp3",
+      "sizeBytes": 116319,
+      "durationSeconds": 7.236,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 96,
+      "surah": 23,
+      "ayah": 96,
+      "verseKey": "23:96",
+      "title": "Al-Mu'minun — Verse 96",
+      "arabicText": "وَإِنَّا عَلَىٰٓ أَن نُّرِيَكَ مَا نَعِدُهُمْ لَقَٰدِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1545
+        ],
+        [
+          2,
+          1545,
+          3385
+        ],
+        [
+          3,
+          3385,
+          3915
+        ],
+        [
+          4,
+          3915,
+          5075
+        ],
+        [
+          5,
+          5075,
+          5495
+        ],
+        [
+          6,
+          5495,
+          6445
+        ],
+        [
+          7,
+          6445,
+          9560
+        ]
+      ],
+      "filename": "023095.mp3",
+      "path": "audio/albums/023-al-muminun/023095.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023095.mp3",
+      "sizeBytes": 154771,
+      "durationSeconds": 9.639,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 97,
+      "surah": 23,
+      "ayah": 97,
+      "verseKey": "23:97",
+      "title": "Al-Mu'minun — Verse 97",
+      "arabicText": "ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ ٱلسَّيِّئَةَ ۚ نَحْنُ أَعْلَمُ بِمَا يَصِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1805
+        ],
+        [
+          3,
+          1805,
+          2205
+        ],
+        [
+          4,
+          2205,
+          3005
+        ],
+        [
+          5,
+          3005,
+          4255
+        ],
+        [
+          6,
+          4255,
+          4795
+        ],
+        [
+          7,
+          4795,
+          5625
+        ],
+        [
+          8,
+          5625,
+          6165
+        ],
+        [
+          9,
+          6165,
+          8700
+        ]
+      ],
+      "filename": "023096.mp3",
+      "path": "audio/albums/023-al-muminun/023096.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023096.mp3",
+      "sizeBytes": 140561,
+      "durationSeconds": 8.751,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 98,
+      "surah": 23,
+      "ayah": 98,
+      "verseKey": "23:98",
+      "title": "Al-Mu'minun — Verse 98",
+      "arabicText": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          435
+        ],
+        [
+          2,
+          435,
+          1325
+        ],
+        [
+          3,
+          1325,
+          2135
+        ],
+        [
+          4,
+          2135,
+          2565
+        ],
+        [
+          5,
+          2565,
+          2895
+        ],
+        [
+          6,
+          2895,
+          3965
+        ],
+        [
+          7,
+          3965,
+          7110
+        ]
+      ],
+      "filename": "023097.mp3",
+      "path": "audio/albums/023-al-muminun/023097.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023097.mp3",
+      "sizeBytes": 115483,
+      "durationSeconds": 7.184,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 99,
+      "surah": 23,
+      "ayah": 99,
+      "verseKey": "23:99",
+      "title": "Al-Mu'minun — Verse 99",
+      "arabicText": "وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2055
+        ],
+        [
+          4,
+          2055,
+          2245
+        ],
+        [
+          5,
+          2245,
+          6030
+        ]
+      ],
+      "filename": "023098.mp3",
+      "path": "audio/albums/023-al-muminun/023098.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023098.mp3",
+      "sizeBytes": 98765,
+      "durationSeconds": 6.139,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 100,
+      "surah": 23,
+      "ayah": 100,
+      "verseKey": "23:100",
+      "title": "Al-Mu'minun — Verse 100",
+      "arabicText": "حَتَّىٰٓ إِذَا جَآءَ أَحَدَهُمُ ٱلْمَوْتُ قَالَ رَبِّ ٱرْجِعُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          2235
+        ],
+        [
+          2,
+          2235,
+          2785
+        ],
+        [
+          3,
+          2785,
+          4935
+        ],
+        [
+          4,
+          4935,
+          5855
+        ],
+        [
+          5,
+          5855,
+          6765
+        ],
+        [
+          6,
+          6765,
+          7295
+        ],
+        [
+          7,
+          7295,
+          7925
+        ],
+        [
+          8,
+          7925,
+          11180
+        ]
+      ],
+      "filename": "023099.mp3",
+      "path": "audio/albums/023-al-muminun/023099.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023099.mp3",
+      "sizeBytes": 181103,
+      "durationSeconds": 11.285,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 101,
+      "surah": 23,
+      "ayah": 101,
+      "verseKey": "23:101",
+      "title": "Al-Mu'minun — Verse 101",
+      "arabicText": "لَعَلِّىٓ أَعْمَلُ صَٰلِحًۭا فِيمَا تَرَكْتُ ۚ كَلَّآ ۚ إِنَّهَا كَلِمَةٌ هُوَ قَآئِلُهَا ۖ وَمِن وَرَآئِهِم بَرْزَخٌ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2185
+        ],
+        [
+          2,
+          2185,
+          2965
+        ],
+        [
+          3,
+          2965,
+          4605
+        ],
+        [
+          4,
+          4605,
+          5475
+        ],
+        [
+          5,
+          5475,
+          6805
+        ],
+        [
+          6,
+          6805,
+          7705
+        ],
+        [
+          7,
+          7705,
+          9615
+        ],
+        [
+          8,
+          9615,
+          10715
+        ],
+        [
+          9,
+          10715,
+          11155
+        ],
+        [
+          10,
+          11155,
+          14305
+        ],
+        [
+          11,
+          14305,
+          15455
+        ],
+        [
+          12,
+          15455,
+          19455
+        ],
+        [
+          13,
+          19455,
+          20485
+        ],
+        [
+          14,
+          20485,
+          21055
+        ],
+        [
+          15,
+          21055,
+          21675
+        ],
+        [
+          16,
+          21675,
+          25110
+        ]
+      ],
+      "filename": "023100.mp3",
+      "path": "audio/albums/023-al-muminun/023100.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023100.mp3",
+      "sizeBytes": 403457,
+      "durationSeconds": 25.182,
+      "durationFormatted": "0:25"
+    },
+    {
+      "trackNumber": 102,
+      "surah": 23,
+      "ayah": 102,
+      "verseKey": "23:102",
+      "title": "Al-Mu'minun — Verse 102",
+      "arabicText": "فَإِذَا نُفِخَ فِى ٱلصُّورِ فَلَآ أَنسَابَ بَيْنَهُمْ يَوْمَئِذٍۢ وَلَا يَتَسَآءَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1405
+        ],
+        [
+          3,
+          1405,
+          1565
+        ],
+        [
+          4,
+          1565,
+          2465
+        ],
+        [
+          5,
+          2465,
+          4445
+        ],
+        [
+          6,
+          4445,
+          5965
+        ],
+        [
+          7,
+          5965,
+          6975
+        ],
+        [
+          8,
+          6975,
+          8615
+        ],
+        [
+          9,
+          8615,
+          9505
+        ],
+        [
+          10,
+          9505,
+          14320
+        ]
+      ],
+      "filename": "023101.mp3",
+      "path": "audio/albums/023-al-muminun/023101.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023101.mp3",
+      "sizeBytes": 231258,
+      "durationSeconds": 14.42,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 103,
+      "surah": 23,
+      "ayah": 103,
+      "verseKey": "23:103",
+      "title": "Al-Mu'minun — Verse 103",
+      "arabicText": "فَمَن ثَقُلَتْ مَوَٰزِينُهُۥ فَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          1855
+        ],
+        [
+          3,
+          1855,
+          3465
+        ],
+        [
+          4,
+          3465,
+          6175
+        ],
+        [
+          5,
+          6175,
+          6545
+        ],
+        [
+          6,
+          6545,
+          9860
+        ]
+      ],
+      "filename": "023102.mp3",
+      "path": "audio/albums/023-al-muminun/023102.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023102.mp3",
+      "sizeBytes": 160205,
+      "durationSeconds": 9.979,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 104,
+      "surah": 23,
+      "ayah": 104,
+      "verseKey": "23:104",
+      "title": "Al-Mu'minun — Verse 104",
+      "arabicText": "وَمَنْ خَفَّتْ مَوَٰزِينُهُۥ فَأُو۟لَٰٓئِكَ ٱلَّذِينَ خَسِرُوٓا۟ أَنفُسَهُمْ فِى جَهَنَّمَ خَٰلِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1385
+        ],
+        [
+          3,
+          1385,
+          2925
+        ],
+        [
+          4,
+          2925,
+          5745
+        ],
+        [
+          5,
+          5745,
+          6755
+        ],
+        [
+          6,
+          6755,
+          7685
+        ],
+        [
+          6,
+          7685,
+          10465
+        ],
+        [
+          7,
+          10465,
+          12355
+        ],
+        [
+          8,
+          12355,
+          12715
+        ],
+        [
+          9,
+          12715,
+          14575
+        ],
+        [
+          10,
+          14575,
+          17690
+        ]
+      ],
+      "filename": "023103.mp3",
+      "path": "audio/albums/023-al-muminun/023103.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023103.mp3",
+      "sizeBytes": 284757,
+      "durationSeconds": 17.763,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 105,
+      "surah": 23,
+      "ayah": 105,
+      "verseKey": "23:105",
+      "title": "Al-Mu'minun — Verse 105",
+      "arabicText": "تَلْفَحُ وُجُوهَهُمُ ٱلنَّارُ وَهُمْ فِيهَا كَٰلِحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          2135
+        ],
+        [
+          3,
+          2135,
+          3455
+        ],
+        [
+          4,
+          3455,
+          3995
+        ],
+        [
+          5,
+          3995,
+          4745
+        ],
+        [
+          6,
+          4745,
+          8510
+        ]
+      ],
+      "filename": "023104.mp3",
+      "path": "audio/albums/023-al-muminun/023104.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023104.mp3",
+      "sizeBytes": 137635,
+      "durationSeconds": 8.568,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 106,
+      "surah": 23,
+      "ayah": 106,
+      "verseKey": "23:106",
+      "title": "Al-Mu'minun — Verse 106",
+      "arabicText": "أَلَمْ تَكُنْ ءَايَٰتِى تُتْلَىٰ عَلَيْكُمْ فَكُنتُم بِهَا تُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1245
+        ],
+        [
+          3,
+          1245,
+          2465
+        ],
+        [
+          4,
+          2465,
+          3305
+        ],
+        [
+          5,
+          3305,
+          4315
+        ],
+        [
+          6,
+          4315,
+          6495
+        ],
+        [
+          7,
+          6495,
+          7445
+        ],
+        [
+          8,
+          7445,
+          11170
+        ]
+      ],
+      "filename": "023105.mp3",
+      "path": "audio/albums/023-al-muminun/023105.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023105.mp3",
+      "sizeBytes": 180267,
+      "durationSeconds": 11.233,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 107,
+      "surah": 23,
+      "ayah": 107,
+      "verseKey": "23:107",
+      "title": "Al-Mu'minun — Verse 107",
+      "arabicText": "قَالُوا۟ رَبَّنَا غَلَبَتْ عَلَيْنَا شِقْوَتُنَا وَكُنَّا قَوْمًۭا ضَآلِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2685
+        ],
+        [
+          4,
+          2685,
+          3685
+        ],
+        [
+          5,
+          3685,
+          4885
+        ],
+        [
+          6,
+          4885,
+          6675
+        ],
+        [
+          7,
+          6675,
+          8285
+        ],
+        [
+          8,
+          8285,
+          14470
+        ]
+      ],
+      "filename": "023106.mp3",
+      "path": "audio/albums/023-al-muminun/023106.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023106.mp3",
+      "sizeBytes": 233348,
+      "durationSeconds": 14.55,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 108,
+      "surah": 23,
+      "ayah": 108,
+      "verseKey": "23:108",
+      "title": "Al-Mu'minun — Verse 108",
+      "arabicText": "رَبَّنَآ أَخْرِجْنَا مِنْهَا فَإِنْ عُدْنَا فَإِنَّا ظَٰلِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2665
+        ],
+        [
+          2,
+          2665,
+          3885
+        ],
+        [
+          3,
+          3885,
+          4685
+        ],
+        [
+          4,
+          4685,
+          5265
+        ],
+        [
+          5,
+          5265,
+          6025
+        ],
+        [
+          6,
+          6025,
+          7505
+        ],
+        [
+          7,
+          7505,
+          10660
+        ]
+      ],
+      "filename": "023107.mp3",
+      "path": "audio/albums/023-al-muminun/023107.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023107.mp3",
+      "sizeBytes": 172326,
+      "durationSeconds": 10.736,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 109,
+      "surah": 23,
+      "ayah": 109,
+      "verseKey": "23:109",
+      "title": "Al-Mu'minun — Verse 109",
+      "arabicText": "قَالَ ٱخْسَـُٔوا۟ فِيهَا وَلَا تُكَلِّمُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          625
+        ],
+        [
+          2,
+          625,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2315
+        ],
+        [
+          4,
+          2315,
+          2835
+        ],
+        [
+          5,
+          2835,
+          6340
+        ]
+      ],
+      "filename": "023108.mp3",
+      "path": "audio/albums/023-al-muminun/023108.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023108.mp3",
+      "sizeBytes": 102945,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 110,
+      "surah": 23,
+      "ayah": 110,
+      "verseKey": "23:110",
+      "title": "Al-Mu'minun — Verse 110",
+      "arabicText": "إِنَّهُۥ كَانَ فَرِيقٌۭ مِّنْ عِبَادِى يَقُولُونَ رَبَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا وَٱرْحَمْنَا وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1475
+        ],
+        [
+          2,
+          1475,
+          2075
+        ],
+        [
+          3,
+          2075,
+          2965
+        ],
+        [
+          4,
+          2965,
+          4475
+        ],
+        [
+          5,
+          4475,
+          5555
+        ],
+        [
+          6,
+          5555,
+          6785
+        ],
+        [
+          7,
+          6785,
+          7665
+        ],
+        [
+          8,
+          7665,
+          11695
+        ],
+        [
+          9,
+          11695,
+          12465
+        ],
+        [
+          10,
+          12465,
+          13295
+        ],
+        [
+          6,
+          13295,
+          15165
+        ],
+        [
+          7,
+          15165,
+          16115
+        ],
+        [
+          8,
+          16115,
+          19854
+        ],
+        [
+          9,
+          19855,
+          20615
+        ],
+        [
+          10,
+          20615,
+          21345
+        ],
+        [
+          11,
+          21345,
+          22475
+        ],
+        [
+          12,
+          22475,
+          24075
+        ],
+        [
+          13,
+          24075,
+          24745
+        ],
+        [
+          14,
+          24745,
+          27840
+        ]
+      ],
+      "filename": "023109.mp3",
+      "path": "audio/albums/023-al-muminun/023109.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023109.mp3",
+      "sizeBytes": 446925,
+      "durationSeconds": 27.899,
+      "durationFormatted": "0:28"
+    },
+    {
+      "trackNumber": 111,
+      "surah": 23,
+      "ayah": 111,
+      "verseKey": "23:111",
+      "title": "Al-Mu'minun — Verse 111",
+      "arabicText": "فَٱتَّخَذْتُمُوهُمْ سِخْرِيًّا حَتَّىٰٓ أَنسَوْكُمْ ذِكْرِى وَكُنتُم مِّنْهُمْ تَضْحَكُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2015
+        ],
+        [
+          2,
+          2015,
+          3225
+        ],
+        [
+          3,
+          3225,
+          5695
+        ],
+        [
+          4,
+          5695,
+          7465
+        ],
+        [
+          5,
+          7465,
+          8195
+        ],
+        [
+          6,
+          8195,
+          10085
+        ],
+        [
+          7,
+          10085,
+          11735
+        ],
+        [
+          8,
+          11735,
+          15210
+        ]
+      ],
+      "filename": "023110.mp3",
+      "path": "audio/albums/023-al-muminun/023110.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023110.mp3",
+      "sizeBytes": 244633,
+      "durationSeconds": 15.256,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 112,
+      "surah": 23,
+      "ayah": 112,
+      "verseKey": "23:112",
+      "title": "Al-Mu'minun — Verse 112",
+      "arabicText": "إِنِّى جَزَيْتُهُمُ ٱلْيَوْمَ بِمَا صَبَرُوٓا۟ أَنَّهُمْ هُمُ ٱلْفَآئِزُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          2805
+        ],
+        [
+          3,
+          2805,
+          3555
+        ],
+        [
+          4,
+          3555,
+          4105
+        ],
+        [
+          5,
+          4105,
+          6295
+        ],
+        [
+          6,
+          6295,
+          8155
+        ],
+        [
+          7,
+          8155,
+          8515
+        ],
+        [
+          8,
+          8515,
+          13130
+        ]
+      ],
+      "filename": "023111.mp3",
+      "path": "audio/albums/023-al-muminun/023111.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023111.mp3",
+      "sizeBytes": 212032,
+      "durationSeconds": 13.218,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 113,
+      "surah": 23,
+      "ayah": 113,
+      "verseKey": "23:113",
+      "title": "Al-Mu'minun — Verse 113",
+      "arabicText": "قَٰلَ كَمْ لَبِثْتُمْ فِى ٱلْأَرْضِ عَدَدَ سِنِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          965
+        ],
+        [
+          3,
+          965,
+          2005
+        ],
+        [
+          4,
+          2005,
+          2245
+        ],
+        [
+          5,
+          2245,
+          3025
+        ],
+        [
+          6,
+          3025,
+          3665
+        ],
+        [
+          7,
+          3665,
+          6440
+        ]
+      ],
+      "filename": "023112.mp3",
+      "path": "audio/albums/023-al-muminun/023112.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023112.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 114,
+      "surah": 23,
+      "ayah": 114,
+      "verseKey": "23:114",
+      "title": "Al-Mu'minun — Verse 114",
+      "arabicText": "قَالُوا۟ لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍۢ فَسْـَٔلِ ٱلْعَآدِّينَ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1805
+        ],
+        [
+          3,
+          1805,
+          2665
+        ],
+        [
+          4,
+          2665,
+          3045
+        ],
+        [
+          5,
+          3045,
+          3705
+        ],
+        [
+          6,
+          3705,
+          5545
+        ],
+        [
+          7,
+          5545,
+          6405
+        ],
+        [
+          8,
+          6405,
+          12330
+        ]
+      ],
+      "filename": "023113.mp3",
+      "path": "audio/albums/023-al-muminun/023113.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023113.mp3",
+      "sizeBytes": 198657,
+      "durationSeconds": 12.382,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 115,
+      "surah": 23,
+      "ayah": 115,
+      "verseKey": "23:115",
+      "title": "Al-Mu'minun — Verse 115",
+      "arabicText": "قَٰلَ إِن لَّبِثْتُمْ إِلَّا قَلِيلًۭا ۖ لَّوْ أَنَّكُمْ كُنتُمْ تَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          855
+        ],
+        [
+          3,
+          855,
+          2065
+        ],
+        [
+          4,
+          2065,
+          2905
+        ],
+        [
+          5,
+          2905,
+          3855
+        ],
+        [
+          6,
+          3855,
+          4435
+        ],
+        [
+          7,
+          4435,
+          6255
+        ],
+        [
+          8,
+          6255,
+          8065
+        ],
+        [
+          9,
+          8065,
+          11100
+        ]
+      ],
+      "filename": "023114.mp3",
+      "path": "audio/albums/023-al-muminun/023114.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023114.mp3",
+      "sizeBytes": 179431,
+      "durationSeconds": 11.18,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 116,
+      "surah": 23,
+      "ayah": 116,
+      "verseKey": "23:116",
+      "title": "Al-Mu'minun — Verse 116",
+      "arabicText": "أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَٰكُمْ عَبَثًۭا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1505
+        ],
+        [
+          2,
+          1505,
+          2985
+        ],
+        [
+          3,
+          2985,
+          4555
+        ],
+        [
+          4,
+          4555,
+          5375
+        ],
+        [
+          5,
+          5375,
+          7955
+        ],
+        [
+          6,
+          7955,
+          9045
+        ],
+        [
+          7,
+          9045,
+          9445
+        ],
+        [
+          8,
+          9445,
+          12430
+        ]
+      ],
+      "filename": "023115.mp3",
+      "path": "audio/albums/023-al-muminun/023115.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023115.mp3",
+      "sizeBytes": 200747,
+      "durationSeconds": 12.513,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 117,
+      "surah": 23,
+      "ayah": 117,
+      "verseKey": "23:117",
+      "title": "Al-Mu'minun — Verse 117",
+      "arabicText": "فَتَعَٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ ۖ لَآ إِلَٰهَ إِلَّا هُوَ رَبُّ ٱلْعَرْشِ ٱلْكَرِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          1945
+        ],
+        [
+          3,
+          1945,
+          2855
+        ],
+        [
+          4,
+          2855,
+          4115
+        ],
+        [
+          5,
+          4115,
+          5905
+        ],
+        [
+          6,
+          5905,
+          6705
+        ],
+        [
+          7,
+          6705,
+          7635
+        ],
+        [
+          8,
+          7635,
+          7965
+        ],
+        [
+          9,
+          7965,
+          8615
+        ],
+        [
+          10,
+          8615,
+          9565
+        ],
+        [
+          11,
+          9565,
+          12930
+        ]
+      ],
+      "filename": "023116.mp3",
+      "path": "audio/albums/023-al-muminun/023116.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023116.mp3",
+      "sizeBytes": 208688,
+      "durationSeconds": 13.009,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 118,
+      "surah": 23,
+      "ayah": 118,
+      "verseKey": "23:118",
+      "title": "Al-Mu'minun — Verse 118",
+      "arabicText": "وَمَن يَدْعُ مَعَ ٱللَّهِ إِلَٰهًا ءَاخَرَ لَا بُرْهَٰنَ لَهُۥ بِهِۦ فَإِنَّمَا حِسَابُهُۥ عِندَ رَبِّهِۦٓ ۚ إِنَّهُۥ لَا يُفْلِحُ ٱلْكَٰفِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          435
+        ],
+        [
+          5,
+          435,
+          1795
+        ],
+        [
+          3,
+          1795,
+          2165
+        ],
+        [
+          4,
+          2165,
+          3055
+        ],
+        [
+          5,
+          3055,
+          4125
+        ],
+        [
+          6,
+          4125,
+          5035
+        ],
+        [
+          7,
+          5035,
+          5415
+        ],
+        [
+          8,
+          5415,
+          6425
+        ],
+        [
+          9,
+          6425,
+          7095
+        ],
+        [
+          10,
+          7095,
+          7755
+        ],
+        [
+          11,
+          7755,
+          9525
+        ],
+        [
+          12,
+          9525,
+          10895
+        ],
+        [
+          13,
+          10895,
+          12205
+        ],
+        [
+          14,
+          12205,
+          13565
+        ],
+        [
+          15,
+          13565,
+          15175
+        ],
+        [
+          16,
+          15175,
+          15645
+        ],
+        [
+          17,
+          15645,
+          16445
+        ],
+        [
+          18,
+          16445,
+          20140
+        ]
+      ],
+      "filename": "023117.mp3",
+      "path": "audio/albums/023-al-muminun/023117.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023117.mp3",
+      "sizeBytes": 324045,
+      "durationSeconds": 20.219,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 119,
+      "surah": 23,
+      "ayah": 119,
+      "verseKey": "23:119",
+      "title": "Al-Mu'minun — Verse 119",
+      "arabicText": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1225
+        ],
+        [
+          3,
+          1225,
+          1945
+        ],
+        [
+          4,
+          1945,
+          2685
+        ],
+        [
+          5,
+          2685,
+          4325
+        ],
+        [
+          6,
+          4325,
+          5015
+        ],
+        [
+          7,
+          5015,
+          10180
+        ]
+      ],
+      "filename": "023118.mp3",
+      "path": "audio/albums/023-al-muminun/023118.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/023118.mp3",
+      "sizeBytes": 164385,
+      "durationSeconds": 10.24,
+      "durationFormatted": "0:10"
+    }
+  ]
+}

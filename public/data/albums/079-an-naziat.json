@@ -1,0 +1,1699 @@
+{
+  "id": "079",
+  "number": 79,
+  "slug": "079-an-naziat",
+  "name": "An-Nazi'at",
+  "arabicName": "النازعات",
+  "englishTitle": "Those Who Drag Forth",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 47,
+  "totalDurationSeconds": 243.512,
+  "totalDurationFormatted": "4:04",
+  "totalSizeBytes": 3970709,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 79,
+      "ayah": 1,
+      "verseKey": "79:1",
+      "title": "An-Nazi'at — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          580
+        ],
+        [
+          2,
+          580,
+          1408
+        ],
+        [
+          3,
+          1408,
+          2501
+        ],
+        [
+          4,
+          2501,
+          5837
+        ]
+      ],
+      "filename": "079000.mp3",
+      "path": "audio/albums/079-an-naziat/079000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079000.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 79,
+      "ayah": 2,
+      "verseKey": "79:2",
+      "title": "An-Nazi'at — Verse 2",
+      "arabicText": "وَٱلنَّٰزِعَٰتِ غَرْقًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2900
+        ],
+        [
+          2,
+          2900,
+          4515
+        ]
+      ],
+      "filename": "079001.mp3",
+      "path": "audio/albums/079-an-naziat/079001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079001.mp3",
+      "sizeBytes": 73687,
+      "durationSeconds": 4.571,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 79,
+      "ayah": 3,
+      "verseKey": "79:3",
+      "title": "An-Nazi'at — Verse 3",
+      "arabicText": "وَٱلنَّٰشِطَٰتِ نَشْطًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2885
+        ],
+        [
+          2,
+          2885,
+          4250
+        ]
+      ],
+      "filename": "079002.mp3",
+      "path": "audio/albums/079-an-naziat/079002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079002.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 79,
+      "ayah": 4,
+      "verseKey": "79:4",
+      "title": "An-Nazi'at — Verse 4",
+      "arabicText": "وَٱلسَّٰبِحَٰتِ سَبْحًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1635
+        ],
+        [
+          2,
+          1635,
+          3110
+        ]
+      ],
+      "filename": "079003.mp3",
+      "path": "audio/albums/079-an-naziat/079003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079003.mp3",
+      "sizeBytes": 52789,
+      "durationSeconds": 3.265,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 79,
+      "ayah": 5,
+      "verseKey": "79:5",
+      "title": "An-Nazi'at — Verse 5",
+      "arabicText": "فَٱلسَّٰبِقَٰتِ سَبْقًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          3120
+        ]
+      ],
+      "filename": "079004.mp3",
+      "path": "audio/albums/079-an-naziat/079004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079004.mp3",
+      "sizeBytes": 52789,
+      "durationSeconds": 3.265,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 79,
+      "ayah": 6,
+      "verseKey": "79:6",
+      "title": "An-Nazi'at — Verse 6",
+      "arabicText": "فَٱلْمُدَبِّرَٰتِ أَمْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1895
+        ],
+        [
+          2,
+          1895,
+          3260
+        ]
+      ],
+      "filename": "079005.mp3",
+      "path": "audio/albums/079-an-naziat/079005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079005.mp3",
+      "sizeBytes": 54879,
+      "durationSeconds": 3.396,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 79,
+      "ayah": 7,
+      "verseKey": "79:7",
+      "title": "An-Nazi'at — Verse 7",
+      "arabicText": "يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          1575
+        ],
+        [
+          3,
+          1575,
+          3220
+        ]
+      ],
+      "filename": "079006.mp3",
+      "path": "audio/albums/079-an-naziat/079006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079006.mp3",
+      "sizeBytes": 54461,
+      "durationSeconds": 3.37,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 79,
+      "ayah": 8,
+      "verseKey": "79:8",
+      "title": "An-Nazi'at — Verse 8",
+      "arabicText": "تَتْبَعُهَا ٱلرَّادِفَةُ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          2820
+        ]
+      ],
+      "filename": "079007.mp3",
+      "path": "audio/albums/079-an-naziat/079007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079007.mp3",
+      "sizeBytes": 48610,
+      "durationSeconds": 3.004,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 79,
+      "ayah": 9,
+      "verseKey": "79:9",
+      "title": "An-Nazi'at — Verse 9",
+      "arabicText": "قُلُوبٌۭ يَوْمَئِذٍۢ وَاجِفَةٌ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          3875
+        ],
+        [
+          3,
+          3875,
+          5320
+        ]
+      ],
+      "filename": "079008.mp3",
+      "path": "audio/albums/079-an-naziat/079008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079008.mp3",
+      "sizeBytes": 88316,
+      "durationSeconds": 5.486,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 79,
+      "ayah": 10,
+      "verseKey": "79:10",
+      "title": "An-Nazi'at — Verse 10",
+      "arabicText": "أَبْصَٰرُهَا خَٰشِعَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2870
+        ]
+      ],
+      "filename": "079009.mp3",
+      "path": "audio/albums/079-an-naziat/079009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079009.mp3",
+      "sizeBytes": 49864,
+      "durationSeconds": 3.082,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 79,
+      "ayah": 11,
+      "verseKey": "79:11",
+      "title": "An-Nazi'at — Verse 11",
+      "arabicText": "يَقُولُونَ أَءِنَّا لَمَرْدُودُونَ فِى ٱلْحَافِرَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          3145
+        ],
+        [
+          3,
+          3145,
+          4845
+        ],
+        [
+          4,
+          4845,
+          5085
+        ],
+        [
+          5,
+          5085,
+          6950
+        ]
+      ],
+      "filename": "079010.mp3",
+      "path": "audio/albums/079-an-naziat/079010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079010.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 79,
+      "ayah": 12,
+      "verseKey": "79:12",
+      "title": "An-Nazi'at — Verse 12",
+      "arabicText": "أَءِذَا كُنَّا عِظَٰمًۭا نَّخِرَةًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          2585
+        ],
+        [
+          3,
+          2585,
+          3525
+        ],
+        [
+          4,
+          3525,
+          5890
+        ]
+      ],
+      "filename": "079011.mp3",
+      "path": "audio/albums/079-an-naziat/079011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079011.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 79,
+      "ayah": 13,
+      "verseKey": "79:13",
+      "title": "An-Nazi'at — Verse 13",
+      "arabicText": "قَالُوا۟ تِلْكَ إِذًۭا كَرَّةٌ خَاسِرَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2715
+        ],
+        [
+          4,
+          2715,
+          3815
+        ],
+        [
+          5,
+          3815,
+          5540
+        ]
+      ],
+      "filename": "079012.mp3",
+      "path": "audio/albums/079-an-naziat/079012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079012.mp3",
+      "sizeBytes": 90824,
+      "durationSeconds": 5.642,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 79,
+      "ayah": 14,
+      "verseKey": "79:14",
+      "title": "An-Nazi'at — Verse 14",
+      "arabicText": "فَإِنَّمَا هِىَ زَجْرَةٌۭ وَٰحِدَةٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2165
+        ],
+        [
+          2,
+          2165,
+          2585
+        ],
+        [
+          3,
+          2585,
+          4375
+        ],
+        [
+          4,
+          4375,
+          5870
+        ]
+      ],
+      "filename": "079013.mp3",
+      "path": "audio/albums/079-an-naziat/079013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079013.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 79,
+      "ayah": 15,
+      "verseKey": "79:15",
+      "title": "An-Nazi'at — Verse 15",
+      "arabicText": "فَإِذَا هُم بِٱلسَّاهِرَةِ",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          2165
+        ],
+        [
+          3,
+          2165,
+          4190
+        ]
+      ],
+      "filename": "079014.mp3",
+      "path": "audio/albums/079-an-naziat/079014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079014.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 79,
+      "ayah": 16,
+      "verseKey": "79:16",
+      "title": "An-Nazi'at — Verse 16",
+      "arabicText": "هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          365
+        ],
+        [
+          2,
+          365,
+          1235
+        ],
+        [
+          3,
+          1235,
+          2165
+        ],
+        [
+          4,
+          2165,
+          3200
+        ]
+      ],
+      "filename": "079015.mp3",
+      "path": "audio/albums/079-an-naziat/079015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079015.mp3",
+      "sizeBytes": 63238,
+      "durationSeconds": 3.918,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 79,
+      "ayah": 17,
+      "verseKey": "79:17",
+      "title": "An-Nazi'at — Verse 17",
+      "arabicText": "إِذْ نَادَىٰهُ رَبُّهُۥ بِٱلْوَادِ ٱلْمُقَدَّسِ طُوًى",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          885
+        ],
+        [
+          3,
+          885,
+          1885
+        ],
+        [
+          4,
+          1885,
+          3045
+        ],
+        [
+          5,
+          3045,
+          4385
+        ],
+        [
+          6,
+          4385,
+          5510
+        ]
+      ],
+      "filename": "079016.mp3",
+      "path": "audio/albums/079-an-naziat/079016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079016.mp3",
+      "sizeBytes": 100019,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 79,
+      "ayah": 18,
+      "verseKey": "79:18",
+      "title": "An-Nazi'at — Verse 18",
+      "arabicText": "ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1395
+        ],
+        [
+          3,
+          1395,
+          2465
+        ],
+        [
+          4,
+          2465,
+          4255
+        ],
+        [
+          5,
+          4255,
+          5570
+        ]
+      ],
+      "filename": "079017.mp3",
+      "path": "audio/albums/079-an-naziat/079017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079017.mp3",
+      "sizeBytes": 92078,
+      "durationSeconds": 5.721,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 79,
+      "ayah": 19,
+      "verseKey": "79:19",
+      "title": "An-Nazi'at — Verse 19",
+      "arabicText": "فَقُلْ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1025
+        ],
+        [
+          3,
+          1025,
+          1405
+        ],
+        [
+          4,
+          1405,
+          3705
+        ],
+        [
+          5,
+          3705,
+          4665
+        ],
+        [
+          6,
+          4665,
+          5930
+        ]
+      ],
+      "filename": "079018.mp3",
+      "path": "audio/albums/079-an-naziat/079018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079018.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 79,
+      "ayah": 20,
+      "verseKey": "79:20",
+      "title": "An-Nazi'at — Verse 20",
+      "arabicText": "وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1335
+        ],
+        [
+          3,
+          1335,
+          2325
+        ],
+        [
+          4,
+          2325,
+          3580
+        ]
+      ],
+      "filename": "079019.mp3",
+      "path": "audio/albums/079-an-naziat/079019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079019.mp3",
+      "sizeBytes": 72434,
+      "durationSeconds": 4.493,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 79,
+      "ayah": 21,
+      "verseKey": "79:21",
+      "title": "An-Nazi'at — Verse 21",
+      "arabicText": "فَأَرَىٰهُ ٱلْءَايَةَ ٱلْكُبْرَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1705
+        ],
+        [
+          3,
+          1705,
+          3200
+        ]
+      ],
+      "filename": "079020.mp3",
+      "path": "audio/albums/079-an-naziat/079020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079020.mp3",
+      "sizeBytes": 59895,
+      "durationSeconds": 3.709,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 79,
+      "ayah": 22,
+      "verseKey": "79:22",
+      "title": "An-Nazi'at — Verse 22",
+      "arabicText": "فَكَذَّبَ وَعَصَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2070
+        ]
+      ],
+      "filename": "079021.mp3",
+      "path": "audio/albums/079-an-naziat/079021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079021.mp3",
+      "sizeBytes": 38161,
+      "durationSeconds": 2.351,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 79,
+      "ayah": 23,
+      "verseKey": "79:23",
+      "title": "An-Nazi'at — Verse 23",
+      "arabicText": "ثُمَّ أَدْبَرَ يَسْعَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          2005
+        ],
+        [
+          3,
+          2005,
+          2920
+        ]
+      ],
+      "filename": "079022.mp3",
+      "path": "audio/albums/079-an-naziat/079022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079022.mp3",
+      "sizeBytes": 56551,
+      "durationSeconds": 3.5,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 79,
+      "ayah": 24,
+      "verseKey": "79:24",
+      "title": "An-Nazi'at — Verse 24",
+      "arabicText": "فَحَشَرَ فَنَادَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          1660
+        ]
+      ],
+      "filename": "079023.mp3",
+      "path": "audio/albums/079-an-naziat/079023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079023.mp3",
+      "sizeBytes": 40251,
+      "durationSeconds": 2.482,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 79,
+      "ayah": 25,
+      "verseKey": "79:25",
+      "title": "An-Nazi'at — Verse 25",
+      "arabicText": "فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          725
+        ],
+        [
+          3,
+          725,
+          1705
+        ],
+        [
+          4,
+          1705,
+          3010
+        ]
+      ],
+      "filename": "079024.mp3",
+      "path": "audio/albums/079-an-naziat/079024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079024.mp3",
+      "sizeBytes": 62820,
+      "durationSeconds": 3.892,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 79,
+      "ayah": 26,
+      "verseKey": "79:26",
+      "title": "An-Nazi'at — Verse 26",
+      "arabicText": "فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلْءَاخِرَةِ وَٱلْأُولَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1605
+        ],
+        [
+          3,
+          1605,
+          2435
+        ],
+        [
+          4,
+          2435,
+          3845
+        ],
+        [
+          5,
+          3845,
+          5100
+        ]
+      ],
+      "filename": "079025.mp3",
+      "path": "audio/albums/079-an-naziat/079025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079025.mp3",
+      "sizeBytes": 96257,
+      "durationSeconds": 5.982,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 79,
+      "ayah": 27,
+      "verseKey": "79:27",
+      "title": "An-Nazi'at — Verse 27",
+      "arabicText": "إِنَّ فِى ذَٰلِكَ لَعِبْرَةًۭ لِّمَن يَخْشَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          1195
+        ],
+        [
+          3,
+          1195,
+          2055
+        ],
+        [
+          4,
+          2055,
+          3095
+        ],
+        [
+          5,
+          3095,
+          3775
+        ],
+        [
+          1,
+          3775,
+          4555
+        ],
+        [
+          2,
+          4555,
+          4855
+        ],
+        [
+          6,
+          4855,
+          5840
+        ]
+      ],
+      "filename": "079026.mp3",
+      "path": "audio/albums/079-an-naziat/079026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079026.mp3",
+      "sizeBytes": 109632,
+      "durationSeconds": 6.818,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 79,
+      "ayah": 28,
+      "verseKey": "79:28",
+      "title": "An-Nazi'at — Verse 28",
+      "arabicText": "ءَأَنتُمْ أَشَدُّ خَلْقًا أَمِ ٱلسَّمَآءُ ۚ بَنَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2075
+        ],
+        [
+          3,
+          2075,
+          2785
+        ],
+        [
+          4,
+          2785,
+          3325
+        ],
+        [
+          5,
+          3325,
+          6575
+        ],
+        [
+          6,
+          6575,
+          7730
+        ]
+      ],
+      "filename": "079027.mp3",
+      "path": "audio/albums/079-an-naziat/079027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079027.mp3",
+      "sizeBytes": 139725,
+      "durationSeconds": 8.699,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 79,
+      "ayah": 29,
+      "verseKey": "79:29",
+      "title": "An-Nazi'at — Verse 29",
+      "arabicText": "رَفَعَ سَمْكَهَا فَسَوَّىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          205
+        ],
+        [
+          2,
+          205,
+          1325
+        ],
+        [
+          3,
+          1325,
+          3020
+        ]
+      ],
+      "filename": "079028.mp3",
+      "path": "audio/albums/079-an-naziat/079028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079028.mp3",
+      "sizeBytes": 63238,
+      "durationSeconds": 3.918,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 79,
+      "ayah": 30,
+      "verseKey": "79:30",
+      "title": "An-Nazi'at — Verse 30",
+      "arabicText": "وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1725
+        ],
+        [
+          3,
+          1725,
+          2735
+        ],
+        [
+          4,
+          2735,
+          4010
+        ]
+      ],
+      "filename": "079029.mp3",
+      "path": "audio/albums/079-an-naziat/079029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079029.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 79,
+      "ayah": 31,
+      "verseKey": "79:31",
+      "title": "An-Nazi'at — Verse 31",
+      "arabicText": "وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          1325
+        ],
+        [
+          3,
+          1325,
+          2165
+        ],
+        [
+          4,
+          2165,
+          3410
+        ]
+      ],
+      "filename": "079030.mp3",
+      "path": "audio/albums/079-an-naziat/079030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079030.mp3",
+      "sizeBytes": 67836,
+      "durationSeconds": 4.206,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 79,
+      "ayah": 32,
+      "verseKey": "79:32",
+      "title": "An-Nazi'at — Verse 32",
+      "arabicText": "أَخْرَجَ مِنْهَا مَآءَهَا وَمَرْعَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          1225
+        ],
+        [
+          3,
+          1225,
+          4025
+        ],
+        [
+          4,
+          4025,
+          5650
+        ]
+      ],
+      "filename": "079031.mp3",
+      "path": "audio/albums/079-an-naziat/079031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079031.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 79,
+      "ayah": 33,
+      "verseKey": "79:33",
+      "title": "An-Nazi'at — Verse 33",
+      "arabicText": "وَٱلْجِبَالَ أَرْسَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          2400
+        ]
+      ],
+      "filename": "079032.mp3",
+      "path": "audio/albums/079-an-naziat/079032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079032.mp3",
+      "sizeBytes": 48610,
+      "durationSeconds": 3.004,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 79,
+      "ayah": 34,
+      "verseKey": "79:34",
+      "title": "An-Nazi'at — Verse 34",
+      "arabicText": "مَتَٰعًۭا لَّكُمْ وَلِأَنْعَٰمِكُمْ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          1605
+        ],
+        [
+          3,
+          1605,
+          3890
+        ]
+      ],
+      "filename": "079033.mp3",
+      "path": "audio/albums/079-an-naziat/079033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079033.mp3",
+      "sizeBytes": 68254,
+      "durationSeconds": 4.232,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 79,
+      "ayah": 35,
+      "verseKey": "79:35",
+      "title": "An-Nazi'at — Verse 35",
+      "arabicText": "فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلْكُبْرَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          3325
+        ],
+        [
+          3,
+          3325,
+          7485
+        ],
+        [
+          4,
+          7485,
+          9150
+        ]
+      ],
+      "filename": "079034.mp3",
+      "path": "audio/albums/079-an-naziat/079034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079034.mp3",
+      "sizeBytes": 149338,
+      "durationSeconds": 9.3,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 79,
+      "ayah": 36,
+      "verseKey": "79:36",
+      "title": "An-Nazi'at — Verse 36",
+      "arabicText": "يَوْمَ يَتَذَكَّرُ ٱلْإِنسَٰنُ مَا سَعَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          1745
+        ],
+        [
+          3,
+          1745,
+          3805
+        ],
+        [
+          4,
+          3805,
+          4195
+        ],
+        [
+          5,
+          4195,
+          5010
+        ]
+      ],
+      "filename": "079035.mp3",
+      "path": "audio/albums/079-an-naziat/079035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079035.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 79,
+      "ayah": 37,
+      "verseKey": "79:37",
+      "title": "An-Nazi'at — Verse 37",
+      "arabicText": "وَبُرِّزَتِ ٱلْجَحِيمُ لِمَن يَرَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          1945
+        ],
+        [
+          3,
+          1945,
+          3245
+        ],
+        [
+          4,
+          3245,
+          4510
+        ]
+      ],
+      "filename": "079036.mp3",
+      "path": "audio/albums/079-an-naziat/079036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079036.mp3",
+      "sizeBytes": 79539,
+      "durationSeconds": 4.937,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 79,
+      "ayah": 38,
+      "verseKey": "79:38",
+      "title": "An-Nazi'at — Verse 38",
+      "arabicText": "فَأَمَّا مَن طَغَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          2555
+        ],
+        [
+          3,
+          2555,
+          3580
+        ]
+      ],
+      "filename": "079037.mp3",
+      "path": "audio/albums/079-an-naziat/079037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079037.mp3",
+      "sizeBytes": 59895,
+      "durationSeconds": 3.709,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 79,
+      "ayah": 39,
+      "verseKey": "79:39",
+      "title": "An-Nazi'at — Verse 39",
+      "arabicText": "وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          2085
+        ],
+        [
+          3,
+          2085,
+          3390
+        ]
+      ],
+      "filename": "079038.mp3",
+      "path": "audio/albums/079-an-naziat/079038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079038.mp3",
+      "sizeBytes": 61149,
+      "durationSeconds": 3.788,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 79,
+      "ayah": 40,
+      "verseKey": "79:40",
+      "title": "An-Nazi'at — Verse 40",
+      "arabicText": "فَإِنَّ ٱلْجَحِيمَ هِىَ ٱلْمَأْوَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          2265
+        ],
+        [
+          3,
+          2265,
+          2695
+        ],
+        [
+          4,
+          2695,
+          3820
+        ]
+      ],
+      "filename": "079039.mp3",
+      "path": "audio/albums/079-an-naziat/079039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079039.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 79,
+      "ayah": 41,
+      "verseKey": "79:41",
+      "title": "An-Nazi'at — Verse 41",
+      "arabicText": "وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفْسَ عَنِ ٱلْهَوَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1525
+        ],
+        [
+          2,
+          1525,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2605
+        ],
+        [
+          4,
+          2605,
+          3575
+        ],
+        [
+          5,
+          3575,
+          4635
+        ],
+        [
+          6,
+          4635,
+          5205
+        ],
+        [
+          7,
+          5205,
+          6985
+        ],
+        [
+          8,
+          6985,
+          7415
+        ],
+        [
+          9,
+          7415,
+          8410
+        ]
+      ],
+      "filename": "079040.mp3",
+      "path": "audio/albums/079-an-naziat/079040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079040.mp3",
+      "sizeBytes": 149338,
+      "durationSeconds": 9.3,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 79,
+      "ayah": 42,
+      "verseKey": "79:42",
+      "title": "An-Nazi'at — Verse 42",
+      "arabicText": "فَإِنَّ ٱلْجَنَّةَ هِىَ ٱلْمَأْوَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          2605
+        ],
+        [
+          3,
+          2605,
+          3005
+        ],
+        [
+          4,
+          3005,
+          4330
+        ]
+      ],
+      "filename": "079041.mp3",
+      "path": "audio/albums/079-an-naziat/079041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079041.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 79,
+      "ayah": 43,
+      "verseKey": "79:43",
+      "title": "An-Nazi'at — Verse 43",
+      "arabicText": "يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2665
+        ],
+        [
+          4,
+          2665,
+          3725
+        ],
+        [
+          5,
+          3725,
+          5160
+        ]
+      ],
+      "filename": "079042.mp3",
+      "path": "audio/albums/079-an-naziat/079042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079042.mp3",
+      "sizeBytes": 97511,
+      "durationSeconds": 6.06,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 79,
+      "ayah": 44,
+      "verseKey": "79:44",
+      "title": "An-Nazi'at — Verse 44",
+      "arabicText": "فِيمَ أَنتَ مِن ذِكْرَىٰهَآ",
+      "segments": [
+        [
+          1,
+          0,
+          215
+        ],
+        [
+          2,
+          215,
+          1445
+        ],
+        [
+          3,
+          1445,
+          2735
+        ],
+        [
+          4,
+          2735,
+          4210
+        ]
+      ],
+      "filename": "079043.mp3",
+      "path": "audio/albums/079-an-naziat/079043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079043.mp3",
+      "sizeBytes": 80375,
+      "durationSeconds": 4.989,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 79,
+      "ayah": 45,
+      "verseKey": "79:45",
+      "title": "An-Nazi'at — Verse 45",
+      "arabicText": "إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ",
+      "segments": [
+        [
+          1,
+          0,
+          215
+        ],
+        [
+          2,
+          215,
+          1105
+        ],
+        [
+          3,
+          1105,
+          3510
+        ]
+      ],
+      "filename": "079044.mp3",
+      "path": "audio/albums/079-an-naziat/079044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079044.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 79,
+      "ayah": 46,
+      "verseKey": "79:46",
+      "title": "An-Nazi'at — Verse 46",
+      "arabicText": "إِنَّمَآ أَنتَ مُنذِرُ مَن يَخْشَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          2485
+        ],
+        [
+          2,
+          2485,
+          3775
+        ],
+        [
+          3,
+          3775,
+          5325
+        ],
+        [
+          4,
+          5325,
+          5865
+        ],
+        [
+          5,
+          5865,
+          7930
+        ]
+      ],
+      "filename": "079045.mp3",
+      "path": "audio/albums/079-an-naziat/079045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079045.mp3",
+      "sizeBytes": 142651,
+      "durationSeconds": 8.882,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 79,
+      "ayah": 47,
+      "verseKey": "79:47",
+      "title": "An-Nazi'at — Verse 47",
+      "arabicText": "كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوٓا۟ إِلَّا عَشِيَّةً أَوْ ضُحَىٰهَا",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          2165
+        ],
+        [
+          3,
+          2165,
+          3605
+        ],
+        [
+          4,
+          3605,
+          3995
+        ],
+        [
+          5,
+          3995,
+          6245
+        ],
+        [
+          6,
+          6245,
+          7175
+        ],
+        [
+          7,
+          7175,
+          8715
+        ],
+        [
+          8,
+          8715,
+          9175
+        ],
+        [
+          9,
+          9175,
+          10670
+        ]
+      ],
+      "filename": "079046.mp3",
+      "path": "audio/albums/079-an-naziat/079046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/079046.mp3",
+      "sizeBytes": 208688,
+      "durationSeconds": 13.009,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

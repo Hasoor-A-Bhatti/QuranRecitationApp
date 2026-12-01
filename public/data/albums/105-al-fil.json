@@ -1,0 +1,253 @@
+{
+  "id": "105",
+  "number": 105,
+  "slug": "105-al-fil",
+  "name": "Al-Fil",
+  "arabicName": "الفيل",
+  "englishTitle": "The Elephant",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 6,
+  "totalDurationSeconds": 45.948,
+  "totalDurationFormatted": "0:46",
+  "totalSizeBytes": 790493,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 105,
+      "ayah": 1,
+      "verseKey": "105:1",
+      "title": "Al-Fil — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          617
+        ],
+        [
+          2,
+          617,
+          1499
+        ],
+        [
+          3,
+          1499,
+          2661
+        ],
+        [
+          4,
+          2661,
+          6212
+        ]
+      ],
+      "filename": "105000.mp3",
+      "path": "audio/albums/105-al-fil/105000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/105000.mp3",
+      "sizeBytes": 156234,
+      "durationSeconds": 6.478,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 105,
+      "ayah": 2,
+      "verseKey": "105:2",
+      "title": "Al-Fil — Verse 2",
+      "arabicText": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ",
+      "segments": [
+        [
+          1,
+          0,
+          550
+        ],
+        [
+          2,
+          550,
+          1120
+        ],
+        [
+          3,
+          1120,
+          1700
+        ],
+        [
+          4,
+          1700,
+          2420
+        ],
+        [
+          5,
+          2420,
+          3290
+        ],
+        [
+          6,
+          3290,
+          4590
+        ],
+        [
+          7,
+          4590,
+          7895
+        ]
+      ],
+      "filename": "105001.mp3",
+      "path": "audio/albums/105-al-fil/105001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/105001.mp3",
+      "sizeBytes": 127604,
+      "durationSeconds": 7.941,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 105,
+      "ayah": 3,
+      "verseKey": "105:3",
+      "title": "Al-Fil — Verse 3",
+      "arabicText": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1425
+        ],
+        [
+          3,
+          1425,
+          2505
+        ],
+        [
+          4,
+          2505,
+          2945
+        ],
+        [
+          5,
+          2945,
+          6150
+        ]
+      ],
+      "filename": "105002.mp3",
+      "path": "audio/albums/105-al-fil/105002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/105002.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 105,
+      "ayah": 4,
+      "verseKey": "105:4",
+      "title": "Al-Fil — Verse 4",
+      "arabicText": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          2075
+        ],
+        [
+          3,
+          2075,
+          2905
+        ],
+        [
+          4,
+          2905,
+          6260
+        ]
+      ],
+      "filename": "105003.mp3",
+      "path": "audio/albums/105-al-fil/105003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/105003.mp3",
+      "sizeBytes": 110886,
+      "durationSeconds": 6.896,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 105,
+      "ayah": 5,
+      "verseKey": "105:5",
+      "title": "Al-Fil — Verse 5",
+      "arabicText": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          3245
+        ],
+        [
+          3,
+          3245,
+          4545
+        ],
+        [
+          4,
+          4545,
+          8710
+        ]
+      ],
+      "filename": "105004.mp3",
+      "path": "audio/albums/105-al-fil/105004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/105004.mp3",
+      "sizeBytes": 149756,
+      "durationSeconds": 9.326,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 105,
+      "ayah": 6,
+      "verseKey": "105:6",
+      "title": "Al-Fil — Verse 6",
+      "arabicText": "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          3405
+        ],
+        [
+          3,
+          3405,
+          7170
+        ]
+      ],
+      "filename": "105005.mp3",
+      "path": "audio/albums/105-al-fil/105005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/105005.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "id": "095",
+  "number": 95,
+  "slug": "095-at-tin",
+  "name": "At-Tin",
+  "arabicName": "التين",
+  "englishTitle": "The Fig",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 9,
+  "totalDurationSeconds": 65.673,
+  "totalDurationFormatted": "1:06",
+  "totalSizeBytes": 1107268,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 95,
+      "ayah": 1,
+      "verseKey": "95:1",
+      "title": "At-Tin — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          612
+        ],
+        [
+          2,
+          612,
+          1487
+        ],
+        [
+          3,
+          1487,
+          2640
+        ],
+        [
+          4,
+          2640,
+          6162
+        ]
+      ],
+      "filename": "095000.mp3",
+      "path": "audio/albums/095-at-tin/095000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095000.mp3",
+      "sizeBytes": 154980,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 95,
+      "ayah": 2,
+      "verseKey": "95:2",
+      "title": "At-Tin — Verse 2",
+      "arabicText": "وَٱلتِّينِ وَٱلزَّيْتُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1030
+        ],
+        [
+          2,
+          1030,
+          4725
+        ]
+      ],
+      "filename": "095001.mp3",
+      "path": "audio/albums/095-at-tin/095001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095001.mp3",
+      "sizeBytes": 77449,
+      "durationSeconds": 4.807,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 95,
+      "ayah": 3,
+      "verseKey": "95:3",
+      "title": "At-Tin — Verse 3",
+      "arabicText": "وَطُورِ سِينِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          3690
+        ]
+      ],
+      "filename": "095002.mp3",
+      "path": "audio/albums/095-at-tin/095002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095002.mp3",
+      "sizeBytes": 66582,
+      "durationSeconds": 4.127,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 95,
+      "ayah": 4,
+      "verseKey": "95:4",
+      "title": "At-Tin — Verse 4",
+      "arabicText": "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          1335
+        ],
+        [
+          3,
+          1335,
+          4410
+        ]
+      ],
+      "filename": "095003.mp3",
+      "path": "audio/albums/095-at-tin/095003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095003.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 95,
+      "ayah": 5,
+      "verseKey": "95:5",
+      "title": "At-Tin — Verse 5",
+      "arabicText": "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1305
+        ],
+        [
+          3,
+          1305,
+          3275
+        ],
+        [
+          4,
+          3275,
+          4965
+        ],
+        [
+          5,
+          4965,
+          5745
+        ],
+        [
+          6,
+          5745,
+          8600
+        ]
+      ],
+      "filename": "095004.mp3",
+      "path": "audio/albums/095-at-tin/095004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095004.mp3",
+      "sizeBytes": 140143,
+      "durationSeconds": 8.725,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 95,
+      "ayah": 6,
+      "verseKey": "95:6",
+      "title": "At-Tin — Verse 6",
+      "arabicText": "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1365
+        ],
+        [
+          2,
+          1365,
+          2505
+        ],
+        [
+          3,
+          2505,
+          3275
+        ],
+        [
+          4,
+          3275,
+          6880
+        ]
+      ],
+      "filename": "095005.mp3",
+      "path": "audio/albums/095-at-tin/095005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095005.mp3",
+      "sizeBytes": 112558,
+      "durationSeconds": 7.001,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 95,
+      "ayah": 7,
+      "verseKey": "95:7",
+      "title": "At-Tin — Verse 7",
+      "arabicText": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          1485
+        ],
+        [
+          3,
+          1485,
+          2635
+        ],
+        [
+          4,
+          2635,
+          3375
+        ],
+        [
+          5,
+          3375,
+          4825
+        ],
+        [
+          6,
+          4825,
+          5585
+        ],
+        [
+          7,
+          5585,
+          6305
+        ],
+        [
+          8,
+          6305,
+          6945
+        ],
+        [
+          9,
+          6945,
+          10460
+        ]
+      ],
+      "filename": "095006.mp3",
+      "path": "audio/albums/095-at-tin/095006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095006.mp3",
+      "sizeBytes": 169818,
+      "durationSeconds": 10.58,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 95,
+      "ayah": 8,
+      "verseKey": "95:8",
+      "title": "At-Tin — Verse 8",
+      "arabicText": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2365
+        ],
+        [
+          4,
+          2365,
+          5930
+        ]
+      ],
+      "filename": "095007.mp3",
+      "path": "audio/albums/095-at-tin/095007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095007.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 95,
+      "ayah": 9,
+      "verseKey": "95:9",
+      "title": "At-Tin — Verse 9",
+      "arabicText": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          854
+        ],
+        [
+          2,
+          854,
+          1891
+        ],
+        [
+          3,
+          1891,
+          2880
+        ],
+        [
+          4,
+          2880,
+          7141
+        ]
+      ],
+      "filename": "095008.mp3",
+      "path": "audio/albums/095-at-tin/095008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/095008.mp3",
+      "sizeBytes": 209942,
+      "durationSeconds": 13.087,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

@@ -1,0 +1,2412 @@
+{
+  "id": "052",
+  "number": 52,
+  "slug": "052-at-tur",
+  "name": "At-Tur",
+  "arabicName": "الطور",
+  "englishTitle": "The Mount",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 50,
+  "totalDurationSeconds": 497.084,
+  "totalDurationFormatted": "8:17",
+  "totalSizeBytes": 8031980,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 52,
+      "ayah": 1,
+      "verseKey": "52:1",
+      "title": "At-Tur — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          610
+        ],
+        [
+          2,
+          610,
+          1481
+        ],
+        [
+          3,
+          1481,
+          2629
+        ],
+        [
+          4,
+          2629,
+          6137
+        ]
+      ],
+      "filename": "052000.mp3",
+      "path": "audio/albums/052-at-tur/052000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052000.mp3",
+      "sizeBytes": 154354,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 52,
+      "ayah": 2,
+      "verseKey": "52:2",
+      "title": "At-Tur — Verse 2",
+      "arabicText": "وَٱلطُّورِ",
+      "segments": [
+        [
+          1,
+          0,
+          2995
+        ]
+      ],
+      "filename": "052001.mp3",
+      "path": "audio/albums/052-at-tur/052001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052001.mp3",
+      "sizeBytes": 54879,
+      "durationSeconds": 3.396,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 52,
+      "ayah": 3,
+      "verseKey": "52:3",
+      "title": "At-Tur — Verse 3",
+      "arabicText": "وَكِتَٰبٍۢ مَّسْطُورٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          4930
+        ]
+      ],
+      "filename": "052002.mp3",
+      "path": "audio/albums/052-at-tur/052002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052002.mp3",
+      "sizeBytes": 87062,
+      "durationSeconds": 5.407,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 52,
+      "ayah": 4,
+      "verseKey": "52:4",
+      "title": "At-Tur — Verse 4",
+      "arabicText": "فِى رَقٍّۢ مَّنشُورٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          1045
+        ],
+        [
+          3,
+          1045,
+          6270
+        ]
+      ],
+      "filename": "052003.mp3",
+      "path": "audio/albums/052-at-tur/052003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052003.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 52,
+      "ayah": 5,
+      "verseKey": "52:5",
+      "title": "At-Tur — Verse 5",
+      "arabicText": "وَٱلْبَيْتِ ٱلْمَعْمُورِ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          3850
+        ]
+      ],
+      "filename": "052004.mp3",
+      "path": "audio/albums/052-at-tur/052004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052004.mp3",
+      "sizeBytes": 70344,
+      "durationSeconds": 4.362,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 52,
+      "ayah": 6,
+      "verseKey": "52:6",
+      "title": "At-Tur — Verse 6",
+      "arabicText": "وَٱلسَّقْفِ ٱلْمَرْفُوعِ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          4190
+        ]
+      ],
+      "filename": "052005.mp3",
+      "path": "audio/albums/052-at-tur/052005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052005.mp3",
+      "sizeBytes": 75359,
+      "durationSeconds": 4.676,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 52,
+      "ayah": 7,
+      "verseKey": "52:7",
+      "title": "At-Tur — Verse 7",
+      "arabicText": "وَٱلْبَحْرِ ٱلْمَسْجُورِ",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          4800
+        ]
+      ],
+      "filename": "052006.mp3",
+      "path": "audio/albums/052-at-tur/052006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052006.mp3",
+      "sizeBytes": 79539,
+      "durationSeconds": 4.937,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 52,
+      "ayah": 8,
+      "verseKey": "52:8",
+      "title": "At-Tur — Verse 8",
+      "arabicText": "إِنَّ عَذَابَ رَبِّكَ لَوَٰقِعٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          2065
+        ],
+        [
+          3,
+          2065,
+          2995
+        ],
+        [
+          4,
+          2995,
+          4570
+        ]
+      ],
+      "filename": "052007.mp3",
+      "path": "audio/albums/052-at-tur/052007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052007.mp3",
+      "sizeBytes": 75777,
+      "durationSeconds": 4.702,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 52,
+      "ayah": 9,
+      "verseKey": "52:9",
+      "title": "At-Tur — Verse 9",
+      "arabicText": "مَّا لَهُۥ مِن دَافِعٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1265
+        ],
+        [
+          3,
+          1265,
+          2575
+        ],
+        [
+          4,
+          2575,
+          3890
+        ]
+      ],
+      "filename": "052008.mp3",
+      "path": "audio/albums/052-at-tur/052008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052008.mp3",
+      "sizeBytes": 64492,
+      "durationSeconds": 3.997,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 52,
+      "ayah": 10,
+      "verseKey": "52:10",
+      "title": "At-Tur — Verse 10",
+      "arabicText": "يَوْمَ تَمُورُ ٱلسَّمَآءُ مَوْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          655
+        ],
+        [
+          2,
+          655,
+          1555
+        ],
+        [
+          3,
+          1555,
+          4225
+        ],
+        [
+          4,
+          4225,
+          5690
+        ]
+      ],
+      "filename": "052009.mp3",
+      "path": "audio/albums/052-at-tur/052009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052009.mp3",
+      "sizeBytes": 93331,
+      "durationSeconds": 5.799,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 52,
+      "ayah": 11,
+      "verseKey": "52:11",
+      "title": "At-Tur — Verse 11",
+      "arabicText": "وَتَسِيرُ ٱلْجِبَالُ سَيْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          2145
+        ],
+        [
+          3,
+          2145,
+          3720
+        ]
+      ],
+      "filename": "052010.mp3",
+      "path": "audio/albums/052-at-tur/052010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052010.mp3",
+      "sizeBytes": 61567,
+      "durationSeconds": 3.814,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 52,
+      "ayah": 12,
+      "verseKey": "52:12",
+      "title": "At-Tur — Verse 12",
+      "arabicText": "فَوَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          2735
+        ],
+        [
+          3,
+          2735,
+          7140
+        ]
+      ],
+      "filename": "052011.mp3",
+      "path": "audio/albums/052-at-tur/052011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052011.mp3",
+      "sizeBytes": 117155,
+      "durationSeconds": 7.288,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 52,
+      "ayah": 13,
+      "verseKey": "52:13",
+      "title": "At-Tur — Verse 13",
+      "arabicText": "ٱلَّذِينَ هُمْ فِى خَوْضٍۢ يَلْعَبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1255
+        ],
+        [
+          2,
+          1255,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2095
+        ],
+        [
+          4,
+          2095,
+          3255
+        ],
+        [
+          5,
+          3255,
+          7200
+        ]
+      ],
+      "filename": "052012.mp3",
+      "path": "audio/albums/052-at-tur/052012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052012.mp3",
+      "sizeBytes": 118827,
+      "durationSeconds": 7.393,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 52,
+      "ayah": 14,
+      "verseKey": "52:14",
+      "title": "At-Tur — Verse 14",
+      "arabicText": "يَوْمَ يُدَعُّونَ إِلَىٰ نَارِ جَهَنَّمَ دَعًّا",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          2005
+        ],
+        [
+          3,
+          2005,
+          2685
+        ],
+        [
+          4,
+          2685,
+          3395
+        ],
+        [
+          5,
+          3395,
+          5455
+        ],
+        [
+          6,
+          5455,
+          6520
+        ]
+      ],
+      "filename": "052013.mp3",
+      "path": "audio/albums/052-at-tur/052013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052013.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 52,
+      "ayah": 15,
+      "verseKey": "52:15",
+      "title": "At-Tur — Verse 15",
+      "arabicText": "هَٰذِهِ ٱلنَّارُ ٱلَّتِى كُنتُم بِهَا تُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          435
+        ],
+        [
+          2,
+          435,
+          1855
+        ],
+        [
+          3,
+          1855,
+          2765
+        ],
+        [
+          4,
+          2765,
+          4785
+        ],
+        [
+          4,
+          4785,
+          5425
+        ],
+        [
+          5,
+          5425,
+          6005
+        ],
+        [
+          6,
+          6005,
+          9580
+        ]
+      ],
+      "filename": "052014.mp3",
+      "path": "audio/albums/052-at-tur/052014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052014.mp3",
+      "sizeBytes": 162295,
+      "durationSeconds": 10.109,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 52,
+      "ayah": 16,
+      "verseKey": "52:16",
+      "title": "At-Tur — Verse 16",
+      "arabicText": "أَفَسِحْرٌ هَٰذَآ أَمْ أَنتُمْ لَا تُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          3445
+        ],
+        [
+          3,
+          3445,
+          3845
+        ],
+        [
+          4,
+          3845,
+          5475
+        ],
+        [
+          5,
+          5475,
+          5925
+        ],
+        [
+          6,
+          5925,
+          9550
+        ]
+      ],
+      "filename": "052015.mp3",
+      "path": "audio/albums/052-at-tur/052015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052015.mp3",
+      "sizeBytes": 155607,
+      "durationSeconds": 9.691,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 52,
+      "ayah": 17,
+      "verseKey": "52:17",
+      "title": "At-Tur — Verse 17",
+      "arabicText": "ٱصْلَوْهَا فَٱصْبِرُوٓا۟ أَوْ لَا تَصْبِرُوا۟ سَوَآءٌ عَلَيْكُمْ ۖ إِنَّمَا تُجْزَوْنَ مَا كُنتُمْ تَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          4035
+        ],
+        [
+          3,
+          4035,
+          4435
+        ],
+        [
+          4,
+          4435,
+          4855
+        ],
+        [
+          5,
+          4855,
+          5955
+        ],
+        [
+          6,
+          5955,
+          6805
+        ],
+        [
+          4,
+          6805,
+          8125
+        ],
+        [
+          7,
+          8125,
+          10135
+        ],
+        [
+          8,
+          10135,
+          11955
+        ],
+        [
+          9,
+          11955,
+          13135
+        ],
+        [
+          10,
+          13135,
+          13505
+        ],
+        [
+          11,
+          13505,
+          15285
+        ],
+        [
+          12,
+          15285,
+          19060
+        ]
+      ],
+      "filename": "052016.mp3",
+      "path": "audio/albums/052-at-tur/052016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052016.mp3",
+      "sizeBytes": 307745,
+      "durationSeconds": 19.2,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 52,
+      "ayah": 18,
+      "verseKey": "52:18",
+      "title": "At-Tur — Verse 18",
+      "arabicText": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّٰتٍۢ وَنَعِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          3055
+        ],
+        [
+          3,
+          3055,
+          3535
+        ],
+        [
+          4,
+          3535,
+          6474
+        ],
+        [
+          5,
+          6475,
+          9930
+        ]
+      ],
+      "filename": "052017.mp3",
+      "path": "audio/albums/052-at-tur/052017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052017.mp3",
+      "sizeBytes": 161877,
+      "durationSeconds": 10.083,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 52,
+      "ayah": 19,
+      "verseKey": "52:19",
+      "title": "At-Tur — Verse 19",
+      "arabicText": "فَٰكِهِينَ بِمَآ ءَاتَىٰهُمْ رَبُّهُمْ وَوَقَىٰهُمْ رَبُّهُمْ عَذَابَ ٱلْجَحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          3355
+        ],
+        [
+          3,
+          3355,
+          4705
+        ],
+        [
+          4,
+          4705,
+          5905
+        ],
+        [
+          5,
+          5905,
+          7215
+        ],
+        [
+          6,
+          7215,
+          8345
+        ],
+        [
+          7,
+          8345,
+          9245
+        ],
+        [
+          8,
+          9245,
+          12870
+        ]
+      ],
+      "filename": "052018.mp3",
+      "path": "audio/albums/052-at-tur/052018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052018.mp3",
+      "sizeBytes": 208688,
+      "durationSeconds": 13.009,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 52,
+      "ayah": 20,
+      "verseKey": "52:20",
+      "title": "At-Tur — Verse 20",
+      "arabicText": "كُلُوا۟ وَٱشْرَبُوا۟ هَنِيٓـًٔۢا بِمَا كُنتُمْ تَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1785
+        ],
+        [
+          3,
+          1785,
+          4995
+        ],
+        [
+          4,
+          4995,
+          5685
+        ],
+        [
+          5,
+          5685,
+          7525
+        ],
+        [
+          6,
+          7525,
+          10930
+        ]
+      ],
+      "filename": "052019.mp3",
+      "path": "audio/albums/052-at-tur/052019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052019.mp3",
+      "sizeBytes": 177759,
+      "durationSeconds": 11.076,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 52,
+      "ayah": 21,
+      "verseKey": "52:21",
+      "title": "At-Tur — Verse 21",
+      "arabicText": "مُتَّكِـِٔينَ عَلَىٰ سُرُرٍۢ مَّصْفُوفَةٍۢ ۖ وَزَوَّجْنَٰهُم بِحُورٍ عِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1605
+        ],
+        [
+          2,
+          1605,
+          2235
+        ],
+        [
+          3,
+          2235,
+          3035
+        ],
+        [
+          4,
+          3035,
+          5745
+        ],
+        [
+          5,
+          5745,
+          8435
+        ],
+        [
+          6,
+          8435,
+          9395
+        ],
+        [
+          7,
+          9395,
+          12120
+        ]
+      ],
+      "filename": "052020.mp3",
+      "path": "audio/albums/052-at-tur/052020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052020.mp3",
+      "sizeBytes": 196567,
+      "durationSeconds": 12.251,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 52,
+      "ayah": 22,
+      "verseKey": "52:22",
+      "title": "At-Tur — Verse 22",
+      "arabicText": "وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ أَلَتْنَٰهُم مِّنْ عَمَلِهِم مِّن شَىْءٍۢ ۚ كُلُّ ٱمْرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          2605
+        ],
+        [
+          3,
+          2605,
+          4225
+        ],
+        [
+          4,
+          4225,
+          6775
+        ],
+        [
+          5,
+          6775,
+          8415
+        ],
+        [
+          6,
+          8415,
+          9705
+        ],
+        [
+          7,
+          9705,
+          10405
+        ],
+        [
+          8,
+          10405,
+          12215
+        ],
+        [
+          9,
+          12215,
+          14125
+        ],
+        [
+          10,
+          14125,
+          15665
+        ],
+        [
+          11,
+          15665,
+          16745
+        ],
+        [
+          12,
+          16745,
+          17805
+        ],
+        [
+          13,
+          17805,
+          20015
+        ],
+        [
+          14,
+          20015,
+          20325
+        ],
+        [
+          15,
+          20325,
+          23115
+        ],
+        [
+          16,
+          23115,
+          24135
+        ],
+        [
+          17,
+          24135,
+          25165
+        ],
+        [
+          18,
+          25165,
+          25915
+        ],
+        [
+          19,
+          25915,
+          28640
+        ]
+      ],
+      "filename": "052021.mp3",
+      "path": "audio/albums/052-at-tur/052021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052021.mp3",
+      "sizeBytes": 460718,
+      "durationSeconds": 28.761,
+      "durationFormatted": "0:29"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 52,
+      "ayah": 23,
+      "verseKey": "52:23",
+      "title": "At-Tur — Verse 23",
+      "arabicText": "وَأَمْدَدْنَٰهُم بِفَٰكِهَةٍۢ وَلَحْمٍۢ مِّمَّا يَشْتَهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2485
+        ],
+        [
+          2,
+          2485,
+          4805
+        ],
+        [
+          3,
+          4805,
+          5665
+        ],
+        [
+          4,
+          5665,
+          7975
+        ],
+        [
+          5,
+          7975,
+          11310
+        ]
+      ],
+      "filename": "052022.mp3",
+      "path": "audio/albums/052-at-tur/052022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052022.mp3",
+      "sizeBytes": 183611,
+      "durationSeconds": 11.442,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 52,
+      "ayah": 24,
+      "verseKey": "52:24",
+      "title": "At-Tur — Verse 24",
+      "arabicText": "يَتَنَٰزَعُونَ فِيهَا كَأْسًۭا لَّا لَغْوٌۭ فِيهَا وَلَا تَأْثِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1635
+        ],
+        [
+          2,
+          1635,
+          2605
+        ],
+        [
+          3,
+          2605,
+          3325
+        ],
+        [
+          4,
+          3325,
+          3975
+        ],
+        [
+          5,
+          3975,
+          5495
+        ],
+        [
+          6,
+          5495,
+          6395
+        ],
+        [
+          7,
+          6395,
+          7015
+        ],
+        [
+          8,
+          7015,
+          9990
+        ]
+      ],
+      "filename": "052023.mp3",
+      "path": "audio/albums/052-at-tur/052023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052023.mp3",
+      "sizeBytes": 161877,
+      "durationSeconds": 10.083,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 52,
+      "ayah": 25,
+      "verseKey": "52:25",
+      "title": "At-Tur — Verse 25",
+      "arabicText": "۞ وَيَطُوفُ عَلَيْهِمْ غِلْمَانٌۭ لَّهُمْ كَأَنَّهُمْ لُؤْلُؤٌۭ مَّكْنُونٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2185
+        ],
+        [
+          3,
+          2185,
+          3275
+        ],
+        [
+          4,
+          3275,
+          4205
+        ],
+        [
+          5,
+          4205,
+          6225
+        ],
+        [
+          6,
+          6225,
+          7145
+        ],
+        [
+          7,
+          7145,
+          11310
+        ]
+      ],
+      "filename": "052024.mp3",
+      "path": "audio/albums/052-at-tur/052024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052024.mp3",
+      "sizeBytes": 183193,
+      "durationSeconds": 11.416,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 52,
+      "ayah": 26,
+      "verseKey": "52:26",
+      "title": "At-Tur — Verse 26",
+      "arabicText": "وَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍۢ يَتَسَآءَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          2125
+        ],
+        [
+          3,
+          2125,
+          2805
+        ],
+        [
+          4,
+          2805,
+          4595
+        ],
+        [
+          5,
+          4595,
+          9980
+        ]
+      ],
+      "filename": "052025.mp3",
+      "path": "audio/albums/052-at-tur/052025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052025.mp3",
+      "sizeBytes": 162713,
+      "durationSeconds": 10.136,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 52,
+      "ayah": 27,
+      "verseKey": "52:27",
+      "title": "At-Tur — Verse 27",
+      "arabicText": "قَالُوٓا۟ إِنَّا كُنَّا قَبْلُ فِىٓ أَهْلِنَا مُشْفِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2305
+        ],
+        [
+          2,
+          2305,
+          3685
+        ],
+        [
+          3,
+          3685,
+          5095
+        ],
+        [
+          4,
+          5095,
+          5825
+        ],
+        [
+          5,
+          5825,
+          7515
+        ],
+        [
+          6,
+          7515,
+          8645
+        ],
+        [
+          7,
+          8645,
+          11780
+        ]
+      ],
+      "filename": "052026.mp3",
+      "path": "audio/albums/052-at-tur/052026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052026.mp3",
+      "sizeBytes": 191552,
+      "durationSeconds": 11.938,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 52,
+      "ayah": 28,
+      "verseKey": "52:28",
+      "title": "At-Tur — Verse 28",
+      "arabicText": "فَمَنَّ ٱللَّهُ عَلَيْنَا وَوَقَىٰنَا عَذَابَ ٱلسَّمُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2485
+        ],
+        [
+          3,
+          2485,
+          3535
+        ],
+        [
+          4,
+          3535,
+          4985
+        ],
+        [
+          5,
+          4985,
+          5865
+        ],
+        [
+          6,
+          5865,
+          9770
+        ]
+      ],
+      "filename": "052027.mp3",
+      "path": "audio/albums/052-at-tur/052027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052027.mp3",
+      "sizeBytes": 159369,
+      "durationSeconds": 9.927,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 52,
+      "ayah": 29,
+      "verseKey": "52:29",
+      "title": "At-Tur — Verse 29",
+      "arabicText": "إِنَّا كُنَّا مِن قَبْلُ نَدْعُوهُ ۖ إِنَّهُۥ هُوَ ٱلْبَرُّ ٱلرَّحِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          1355
+        ],
+        [
+          2,
+          1355,
+          2925
+        ],
+        [
+          3,
+          2925,
+          4125
+        ],
+        [
+          4,
+          4125,
+          4725
+        ],
+        [
+          5,
+          4725,
+          8185
+        ],
+        [
+          6,
+          8185,
+          9935
+        ],
+        [
+          7,
+          9935,
+          10325
+        ],
+        [
+          8,
+          10325,
+          11505
+        ],
+        [
+          9,
+          11505,
+          14470
+        ]
+      ],
+      "filename": "052028.mp3",
+      "path": "audio/albums/052-at-tur/052028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052028.mp3",
+      "sizeBytes": 234602,
+      "durationSeconds": 14.629,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 52,
+      "ayah": 30,
+      "verseKey": "52:30",
+      "title": "At-Tur — Verse 30",
+      "arabicText": "فَذَكِّرْ فَمَآ أَنتَ بِنِعْمَتِ رَبِّكَ بِكَاهِنٍۢ وَلَا مَجْنُونٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          3155
+        ],
+        [
+          3,
+          3155,
+          4655
+        ],
+        [
+          4,
+          4655,
+          5755
+        ],
+        [
+          5,
+          5755,
+          6685
+        ],
+        [
+          6,
+          6685,
+          8755
+        ],
+        [
+          7,
+          8755,
+          9365
+        ],
+        [
+          8,
+          9365,
+          12710
+        ]
+      ],
+      "filename": "052029.mp3",
+      "path": "audio/albums/052-at-tur/052029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052029.mp3",
+      "sizeBytes": 206180,
+      "durationSeconds": 12.852,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 52,
+      "ayah": 31,
+      "verseKey": "52:31",
+      "title": "At-Tur — Verse 31",
+      "arabicText": "أَمْ يَقُولُونَ شَاعِرٌۭ نَّتَرَبَّصُ بِهِۦ رَيْبَ ٱلْمَنُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1705
+        ],
+        [
+          3,
+          1705,
+          2795
+        ],
+        [
+          4,
+          2795,
+          4805
+        ],
+        [
+          5,
+          4805,
+          5415
+        ],
+        [
+          6,
+          5415,
+          6045
+        ],
+        [
+          7,
+          6045,
+          8930
+        ]
+      ],
+      "filename": "052030.mp3",
+      "path": "audio/albums/052-at-tur/052030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052030.mp3",
+      "sizeBytes": 145576,
+      "durationSeconds": 9.064,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 52,
+      "ayah": 32,
+      "verseKey": "52:32",
+      "title": "At-Tur — Verse 32",
+      "arabicText": "قُلْ تَرَبَّصُوا۟ فَإِنِّى مَعَكُم مِّنَ ٱلْمُتَرَبِّصِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1835
+        ],
+        [
+          3,
+          1835,
+          3785
+        ],
+        [
+          4,
+          3785,
+          4735
+        ],
+        [
+          5,
+          4735,
+          5875
+        ],
+        [
+          6,
+          5875,
+          9900
+        ]
+      ],
+      "filename": "052031.mp3",
+      "path": "audio/albums/052-at-tur/052031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052031.mp3",
+      "sizeBytes": 161459,
+      "durationSeconds": 10.057,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 52,
+      "ayah": 33,
+      "verseKey": "52:33",
+      "title": "At-Tur — Verse 33",
+      "arabicText": "أَمْ تَأْمُرُهُمْ أَحْلَٰمُهُم بِهَٰذَآ ۚ أَمْ هُمْ قَوْمٌۭ طَاغُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          1785
+        ],
+        [
+          3,
+          1785,
+          3575
+        ],
+        [
+          4,
+          3575,
+          5265
+        ],
+        [
+          5,
+          5265,
+          6115
+        ],
+        [
+          6,
+          6115,
+          6555
+        ],
+        [
+          7,
+          6555,
+          8275
+        ],
+        [
+          8,
+          8275,
+          11640
+        ]
+      ],
+      "filename": "052032.mp3",
+      "path": "audio/albums/052-at-tur/052032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052032.mp3",
+      "sizeBytes": 189462,
+      "durationSeconds": 11.807,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 52,
+      "ayah": 34,
+      "verseKey": "52:34",
+      "title": "At-Tur — Verse 34",
+      "arabicText": "أَمْ يَقُولُونَ تَقَوَّلَهُۥ ۚ بَل لَّا يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          305
+        ],
+        [
+          2,
+          305,
+          1785
+        ],
+        [
+          3,
+          1785,
+          3545
+        ],
+        [
+          4,
+          3545,
+          3785
+        ],
+        [
+          5,
+          3785,
+          4495
+        ],
+        [
+          6,
+          4495,
+          7480
+        ]
+      ],
+      "filename": "052033.mp3",
+      "path": "audio/albums/052-at-tur/052033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052033.mp3",
+      "sizeBytes": 122589,
+      "durationSeconds": 7.628,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 52,
+      "ayah": 35,
+      "verseKey": "52:35",
+      "title": "At-Tur — Verse 35",
+      "arabicText": "فَلْيَأْتُوا۟ بِحَدِيثٍۢ مِّثْلِهِۦٓ إِن كَانُوا۟ صَٰدِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2425
+        ],
+        [
+          3,
+          2425,
+          5515
+        ],
+        [
+          4,
+          5515,
+          6585
+        ],
+        [
+          5,
+          6585,
+          7435
+        ],
+        [
+          6,
+          7435,
+          10810
+        ]
+      ],
+      "filename": "052034.mp3",
+      "path": "audio/albums/052-at-tur/052034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052034.mp3",
+      "sizeBytes": 175669,
+      "durationSeconds": 10.945,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 52,
+      "ayah": 36,
+      "verseKey": "52:36",
+      "title": "At-Tur — Verse 36",
+      "arabicText": "أَمْ خُلِقُوا۟ مِنْ غَيْرِ شَىْءٍ أَمْ هُمُ ٱلْخَٰلِقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          335
+        ],
+        [
+          2,
+          335,
+          1275
+        ],
+        [
+          3,
+          1275,
+          1705
+        ],
+        [
+          4,
+          1705,
+          2335
+        ],
+        [
+          5,
+          2335,
+          3295
+        ],
+        [
+          6,
+          3295,
+          3695
+        ],
+        [
+          7,
+          3695,
+          4115
+        ],
+        [
+          8,
+          4115,
+          7680
+        ]
+      ],
+      "filename": "052035.mp3",
+      "path": "audio/albums/052-at-tur/052035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052035.mp3",
+      "sizeBytes": 125514,
+      "durationSeconds": 7.811,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 52,
+      "ayah": 37,
+      "verseKey": "52:37",
+      "title": "At-Tur — Verse 37",
+      "arabicText": "أَمْ خَلَقُوا۟ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۚ بَل لَّا يُوقِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          1075
+        ],
+        [
+          3,
+          1075,
+          2695
+        ],
+        [
+          4,
+          2695,
+          4185
+        ],
+        [
+          5,
+          4185,
+          4455
+        ],
+        [
+          6,
+          4455,
+          5115
+        ],
+        [
+          7,
+          5115,
+          8420
+        ]
+      ],
+      "filename": "052036.mp3",
+      "path": "audio/albums/052-at-tur/052036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052036.mp3",
+      "sizeBytes": 137217,
+      "durationSeconds": 8.542,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 52,
+      "ayah": 38,
+      "verseKey": "52:38",
+      "title": "At-Tur — Verse 38",
+      "arabicText": "أَمْ عِندَهُمْ خَزَآئِنُ رَبِّكَ أَمْ هُمُ ٱلْمُصَۣيْطِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          2145
+        ],
+        [
+          3,
+          2145,
+          5075
+        ],
+        [
+          4,
+          5075,
+          6005
+        ],
+        [
+          5,
+          6005,
+          6395
+        ],
+        [
+          6,
+          6395,
+          6785
+        ],
+        [
+          7,
+          6785,
+          10880
+        ]
+      ],
+      "filename": "052037.mp3",
+      "path": "audio/albums/052-at-tur/052037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052037.mp3",
+      "sizeBytes": 176923,
+      "durationSeconds": 11.024,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 52,
+      "ayah": 39,
+      "verseKey": "52:39",
+      "title": "At-Tur — Verse 39",
+      "arabicText": "أَمْ لَهُمْ سُلَّمٌۭ يَسْتَمِعُونَ فِيهِ ۖ فَلْيَأْتِ مُسْتَمِعُهُم بِسُلْطَٰنٍۢ مُّبِينٍ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          1035
+        ],
+        [
+          3,
+          1035,
+          1955
+        ],
+        [
+          4,
+          1955,
+          4605
+        ],
+        [
+          5,
+          4605,
+          6915
+        ],
+        [
+          6,
+          6915,
+          7975
+        ],
+        [
+          7,
+          7975,
+          10215
+        ],
+        [
+          8,
+          10215,
+          11405
+        ],
+        [
+          9,
+          11405,
+          15150
+        ]
+      ],
+      "filename": "052038.mp3",
+      "path": "audio/albums/052-at-tur/052038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052038.mp3",
+      "sizeBytes": 245051,
+      "durationSeconds": 15.282,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 52,
+      "ayah": 40,
+      "verseKey": "52:40",
+      "title": "At-Tur — Verse 40",
+      "arabicText": "أَمْ لَهُ ٱلْبَنَٰتُ وَلَكُمُ ٱلْبَنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          365
+        ],
+        [
+          2,
+          365,
+          825
+        ],
+        [
+          3,
+          825,
+          2095
+        ],
+        [
+          4,
+          2095,
+          2845
+        ],
+        [
+          5,
+          2845,
+          6130
+        ]
+      ],
+      "filename": "052039.mp3",
+      "path": "audio/albums/052-at-tur/052039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052039.mp3",
+      "sizeBytes": 100437,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 52,
+      "ayah": 41,
+      "verseKey": "52:41",
+      "title": "At-Tur — Verse 41",
+      "arabicText": "أَمْ تَسْـَٔلُهُمْ أَجْرًۭا فَهُم مِّن مَّغْرَمٍۢ مُّثْقَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          1685
+        ],
+        [
+          3,
+          1685,
+          3365
+        ],
+        [
+          4,
+          3365,
+          3905
+        ],
+        [
+          5,
+          3905,
+          4975
+        ],
+        [
+          6,
+          4975,
+          6735
+        ],
+        [
+          7,
+          6735,
+          11150
+        ]
+      ],
+      "filename": "052040.mp3",
+      "path": "audio/albums/052-at-tur/052040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052040.mp3",
+      "sizeBytes": 180685,
+      "durationSeconds": 11.259,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 52,
+      "ayah": 42,
+      "verseKey": "52:42",
+      "title": "At-Tur — Verse 42",
+      "arabicText": "أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          2455
+        ],
+        [
+          3,
+          2455,
+          3405
+        ],
+        [
+          4,
+          3405,
+          4155
+        ],
+        [
+          5,
+          4155,
+          7600
+        ]
+      ],
+      "filename": "052041.mp3",
+      "path": "audio/albums/052-at-tur/052041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052041.mp3",
+      "sizeBytes": 123842,
+      "durationSeconds": 7.706,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 52,
+      "ayah": 43,
+      "verseKey": "52:43",
+      "title": "At-Tur — Verse 43",
+      "arabicText": "أَمْ يُرِيدُونَ كَيْدًۭا ۖ فَٱلَّذِينَ كَفَرُوا۟ هُمُ ٱلْمَكِيدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1555
+        ],
+        [
+          3,
+          1555,
+          2715
+        ],
+        [
+          4,
+          2715,
+          4425
+        ],
+        [
+          5,
+          4425,
+          5325
+        ],
+        [
+          6,
+          5325,
+          5755
+        ],
+        [
+          7,
+          5755,
+          9820
+        ]
+      ],
+      "filename": "052042.mp3",
+      "path": "audio/albums/052-at-tur/052042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052042.mp3",
+      "sizeBytes": 159787,
+      "durationSeconds": 9.953,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 52,
+      "ayah": 44,
+      "verseKey": "52:44",
+      "title": "At-Tur — Verse 44",
+      "arabicText": "أَمْ لَهُمْ إِلَٰهٌ غَيْرُ ٱللَّهِ ۚ سُبْحَٰنَ ٱللَّهِ عَمَّا يُشْرِكُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          195
+        ],
+        [
+          2,
+          195,
+          1045
+        ],
+        [
+          3,
+          1045,
+          2045
+        ],
+        [
+          4,
+          2045,
+          2785
+        ],
+        [
+          5,
+          2785,
+          6365
+        ],
+        [
+          6,
+          6365,
+          7445
+        ],
+        [
+          7,
+          7445,
+          8435
+        ],
+        [
+          8,
+          8435,
+          10075
+        ],
+        [
+          9,
+          10075,
+          13400
+        ]
+      ],
+      "filename": "052043.mp3",
+      "path": "audio/albums/052-at-tur/052043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052043.mp3",
+      "sizeBytes": 217465,
+      "durationSeconds": 13.558,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 52,
+      "ayah": 45,
+      "verseKey": "52:45",
+      "title": "At-Tur — Verse 45",
+      "arabicText": "وَإِن يَرَوْا۟ كِسْفًۭا مِّنَ ٱلسَّمَآءِ سَاقِطًۭا يَقُولُوا۟ سَحَابٌۭ مَّرْكُومٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          1845
+        ],
+        [
+          3,
+          1845,
+          2565
+        ],
+        [
+          4,
+          2565,
+          3985
+        ],
+        [
+          5,
+          3985,
+          6515
+        ],
+        [
+          6,
+          6515,
+          7595
+        ],
+        [
+          7,
+          7595,
+          9255
+        ],
+        [
+          8,
+          9255,
+          10375
+        ],
+        [
+          9,
+          10375,
+          14640
+        ]
+      ],
+      "filename": "052044.mp3",
+      "path": "audio/albums/052-at-tur/052044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052044.mp3",
+      "sizeBytes": 237527,
+      "durationSeconds": 14.811,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 52,
+      "ayah": 46,
+      "verseKey": "52:46",
+      "title": "At-Tur — Verse 46",
+      "arabicText": "فَذَرْهُمْ حَتَّىٰ يُلَٰقُوا۟ يَوْمَهُمُ ٱلَّذِى فِيهِ يُصْعَقُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1875
+        ],
+        [
+          3,
+          1875,
+          3065
+        ],
+        [
+          4,
+          3065,
+          4175
+        ],
+        [
+          5,
+          4175,
+          5105
+        ],
+        [
+          6,
+          5105,
+          5755
+        ],
+        [
+          7,
+          5755,
+          9120
+        ]
+      ],
+      "filename": "052045.mp3",
+      "path": "audio/albums/052-at-tur/052045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052045.mp3",
+      "sizeBytes": 148920,
+      "durationSeconds": 9.273,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 52,
+      "ayah": 47,
+      "verseKey": "52:47",
+      "title": "At-Tur — Verse 47",
+      "arabicText": "يَوْمَ لَا يُغْنِى عَنْهُمْ كَيْدُهُمْ شَيْـًۭٔا وَلَا هُمْ يُنصَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1135
+        ],
+        [
+          3,
+          1135,
+          2025
+        ],
+        [
+          4,
+          2025,
+          2985
+        ],
+        [
+          5,
+          2985,
+          4045
+        ],
+        [
+          6,
+          4045,
+          5505
+        ],
+        [
+          7,
+          5505,
+          6135
+        ],
+        [
+          8,
+          6135,
+          6565
+        ],
+        [
+          9,
+          6565,
+          10810
+        ]
+      ],
+      "filename": "052046.mp3",
+      "path": "audio/albums/052-at-tur/052046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052046.mp3",
+      "sizeBytes": 175669,
+      "durationSeconds": 10.945,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 52,
+      "ayah": 48,
+      "verseKey": "52:48",
+      "title": "At-Tur — Verse 48",
+      "arabicText": "وَإِنَّ لِلَّذِينَ ظَلَمُوا۟ عَذَابًۭا دُونَ ذَٰلِكَ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          2975
+        ],
+        [
+          3,
+          2975,
+          3885
+        ],
+        [
+          4,
+          3885,
+          5665
+        ],
+        [
+          5,
+          5665,
+          6435
+        ],
+        [
+          6,
+          6435,
+          7415
+        ],
+        [
+          7,
+          7415,
+          9325
+        ],
+        [
+          8,
+          9325,
+          10675
+        ],
+        [
+          9,
+          10675,
+          11195
+        ],
+        [
+          10,
+          11195,
+          14540
+        ]
+      ],
+      "filename": "052047.mp3",
+      "path": "audio/albums/052-at-tur/052047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052047.mp3",
+      "sizeBytes": 235438,
+      "durationSeconds": 14.681,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 52,
+      "ayah": 49,
+      "verseKey": "52:49",
+      "title": "At-Tur — Verse 49",
+      "arabicText": "وَٱصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا ۖ وَسَبِّحْ بِحَمْدِ رَبِّكَ حِينَ تَقُومُ",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          1735
+        ],
+        [
+          3,
+          1735,
+          2665
+        ],
+        [
+          4,
+          2665,
+          4775
+        ],
+        [
+          5,
+          4775,
+          6425
+        ],
+        [
+          6,
+          6425,
+          8005
+        ],
+        [
+          7,
+          8005,
+          8895
+        ],
+        [
+          8,
+          8895,
+          9885
+        ],
+        [
+          9,
+          9885,
+          10575
+        ],
+        [
+          10,
+          10575,
+          13830
+        ]
+      ],
+      "filename": "052048.mp3",
+      "path": "audio/albums/052-at-tur/052048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052048.mp3",
+      "sizeBytes": 224153,
+      "durationSeconds": 13.976,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 52,
+      "ayah": 50,
+      "verseKey": "52:50",
+      "title": "At-Tur — Verse 50",
+      "arabicText": "وَمِنَ ٱلَّيْلِ فَسَبِّحْهُ وَإِدْبَٰرَ ٱلنُّجُومِ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1615
+        ],
+        [
+          3,
+          1615,
+          3205
+        ],
+        [
+          4,
+          3205,
+          4555
+        ],
+        [
+          5,
+          4555,
+          8720
+        ]
+      ],
+      "filename": "052049.mp3",
+      "path": "audio/albums/052-at-tur/052049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/052049.mp3",
+      "sizeBytes": 164802,
+      "durationSeconds": 10.266,
+      "durationFormatted": "0:10"
+    }
+  ]
+}

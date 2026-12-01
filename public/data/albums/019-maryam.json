@@ -1,0 +1,6586 @@
+{
+  "id": "019",
+  "number": 19,
+  "slug": "019-maryam",
+  "name": "Maryam",
+  "arabicName": "مريم",
+  "englishTitle": "Mary",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 99,
+  "totalDurationSeconds": 1279.226,
+  "totalDurationFormatted": "21:19",
+  "totalSizeBytes": 20575075,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 19,
+      "ayah": 1,
+      "verseKey": "19:1",
+      "title": "Maryam — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          637
+        ],
+        [
+          2,
+          637,
+          1547
+        ],
+        [
+          3,
+          1547,
+          2747
+        ],
+        [
+          4,
+          2747,
+          6412
+        ]
+      ],
+      "filename": "019000.mp3",
+      "path": "audio/albums/019-maryam/019000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019000.mp3",
+      "sizeBytes": 161250,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 19,
+      "ayah": 2,
+      "verseKey": "19:2",
+      "title": "Maryam — Verse 2",
+      "arabicText": "كٓهيعٓصٓ",
+      "segments": [
+        [
+          1,
+          0,
+          13715
+        ]
+      ],
+      "filename": "019001.mp3",
+      "path": "audio/albums/019-maryam/019001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019001.mp3",
+      "sizeBytes": 220391,
+      "durationSeconds": 13.74,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 19,
+      "ayah": 3,
+      "verseKey": "19:3",
+      "title": "Maryam — Verse 3",
+      "arabicText": "ذِكْرُ رَحْمَتِ رَبِّكَ عَبْدَهُۥ زَكَرِيَّآ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2455
+        ],
+        [
+          4,
+          2455,
+          3545
+        ],
+        [
+          5,
+          3545,
+          5060
+        ]
+      ],
+      "filename": "019002.mp3",
+      "path": "audio/albums/019-maryam/019002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019002.mp3",
+      "sizeBytes": 93331,
+      "durationSeconds": 5.799,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 19,
+      "ayah": 4,
+      "verseKey": "19:4",
+      "title": "Maryam — Verse 4",
+      "arabicText": "إِذْ نَادَىٰ رَبَّهُۥ نِدَآءً خَفِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          635
+        ],
+        [
+          3,
+          635,
+          1735
+        ],
+        [
+          4,
+          1735,
+          4435
+        ],
+        [
+          5,
+          4435,
+          6290
+        ]
+      ],
+      "filename": "019003.mp3",
+      "path": "audio/albums/019-maryam/019003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019003.mp3",
+      "sizeBytes": 113394,
+      "durationSeconds": 7.053,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 19,
+      "ayah": 5,
+      "verseKey": "19:5",
+      "title": "Maryam — Verse 5",
+      "arabicText": "قَالَ رَبِّ إِنِّى وَهَنَ ٱلْعَظْمُ مِنِّى وَٱشْتَعَلَ ٱلرَّأْسُ شَيْبًۭا وَلَمْ أَكُنۢ بِدُعَآئِكَ رَبِّ شَقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          1225
+        ],
+        [
+          3,
+          1225,
+          2775
+        ],
+        [
+          4,
+          2775,
+          3375
+        ],
+        [
+          5,
+          3375,
+          4345
+        ],
+        [
+          6,
+          4345,
+          5895
+        ],
+        [
+          7,
+          5895,
+          6945
+        ],
+        [
+          8,
+          6945,
+          7825
+        ],
+        [
+          9,
+          7825,
+          8645
+        ],
+        [
+          10,
+          8645,
+          9855
+        ],
+        [
+          11,
+          9855,
+          11165
+        ],
+        [
+          12,
+          11165,
+          14045
+        ],
+        [
+          13,
+          14045,
+          14685
+        ],
+        [
+          14,
+          14685,
+          16620
+        ]
+      ],
+      "filename": "019004.mp3",
+      "path": "audio/albums/019-maryam/019004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019004.mp3",
+      "sizeBytes": 268038,
+      "durationSeconds": 16.718,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 19,
+      "ayah": 6,
+      "verseKey": "19:6",
+      "title": "Maryam — Verse 6",
+      "arabicText": "وَإِنِّى خِفْتُ ٱلْمَوَٰلِىَ مِن وَرَآءِى وَكَانَتِ ٱمْرَأَتِى عَاقِرًۭا فَهَبْ لِى مِن لَّدُنكَ وَلِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2285
+        ],
+        [
+          3,
+          2285,
+          3665
+        ],
+        [
+          4,
+          3665,
+          4705
+        ],
+        [
+          5,
+          4705,
+          7305
+        ],
+        [
+          6,
+          7305,
+          8455
+        ],
+        [
+          7,
+          8455,
+          9575
+        ],
+        [
+          8,
+          9575,
+          11265
+        ],
+        [
+          9,
+          11265,
+          12015
+        ],
+        [
+          10,
+          12015,
+          12415
+        ],
+        [
+          11,
+          12415,
+          12885
+        ],
+        [
+          12,
+          12885,
+          14405
+        ],
+        [
+          13,
+          14405,
+          15640
+        ]
+      ],
+      "filename": "019005.mp3",
+      "path": "audio/albums/019-maryam/019005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019005.mp3",
+      "sizeBytes": 259261,
+      "durationSeconds": 16.17,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 19,
+      "ayah": 7,
+      "verseKey": "19:7",
+      "title": "Maryam — Verse 7",
+      "arabicText": "يَرِثُنِى وَيَرِثُ مِنْ ءَالِ يَعْقُوبَ ۖ وَٱجْعَلْهُ رَبِّ رَضِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          1725
+        ],
+        [
+          3,
+          1725,
+          2165
+        ],
+        [
+          4,
+          2165,
+          2835
+        ],
+        [
+          5,
+          2835,
+          3985
+        ],
+        [
+          6,
+          3985,
+          5105
+        ],
+        [
+          7,
+          5105,
+          5705
+        ],
+        [
+          8,
+          5705,
+          7510
+        ]
+      ],
+      "filename": "019006.mp3",
+      "path": "audio/albums/019-maryam/019006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019006.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 19,
+      "ayah": 8,
+      "verseKey": "19:8",
+      "title": "Maryam — Verse 8",
+      "arabicText": "يَٰزَكَرِيَّآ إِنَّا نُبَشِّرُكَ بِغُلَٰمٍ ٱسْمُهُۥ يَحْيَىٰ لَمْ نَجْعَل لَّهُۥ مِن قَبْلُ سَمِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          3285
+        ],
+        [
+          2,
+          3285,
+          4575
+        ],
+        [
+          3,
+          4575,
+          5925
+        ],
+        [
+          4,
+          5925,
+          7215
+        ],
+        [
+          5,
+          7215,
+          8185
+        ],
+        [
+          6,
+          8185,
+          8865
+        ],
+        [
+          7,
+          8865,
+          9595
+        ],
+        [
+          8,
+          9595,
+          10525
+        ],
+        [
+          9,
+          10525,
+          11085
+        ],
+        [
+          10,
+          11085,
+          11415
+        ],
+        [
+          11,
+          11415,
+          12745
+        ],
+        [
+          12,
+          12745,
+          14780
+        ]
+      ],
+      "filename": "019007.mp3",
+      "path": "audio/albums/019-maryam/019007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019007.mp3",
+      "sizeBytes": 238781,
+      "durationSeconds": 14.89,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 19,
+      "ayah": 9,
+      "verseKey": "19:9",
+      "title": "Maryam — Verse 9",
+      "arabicText": "قَالَ رَبِّ أَنَّىٰ يَكُونُ لِى غُلَٰمٌۭ وَكَانَتِ ٱمْرَأَتِى عَاقِرًۭا وَقَدْ بَلَغْتُ مِنَ ٱلْكِبَرِ عِتِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1355
+        ],
+        [
+          3,
+          1355,
+          2775
+        ],
+        [
+          4,
+          2775,
+          3745
+        ],
+        [
+          5,
+          3745,
+          4125
+        ],
+        [
+          6,
+          4125,
+          5815
+        ],
+        [
+          7,
+          5815,
+          6885
+        ],
+        [
+          8,
+          6885,
+          7965
+        ],
+        [
+          9,
+          7965,
+          9495
+        ],
+        [
+          10,
+          9495,
+          10075
+        ],
+        [
+          11,
+          10075,
+          10995
+        ],
+        [
+          12,
+          10995,
+          11335
+        ],
+        [
+          13,
+          11335,
+          12285
+        ],
+        [
+          14,
+          12285,
+          13550
+        ]
+      ],
+      "filename": "019008.mp3",
+      "path": "audio/albums/019-maryam/019008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019008.mp3",
+      "sizeBytes": 228332,
+      "durationSeconds": 14.237,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 19,
+      "ayah": 10,
+      "verseKey": "19:10",
+      "title": "Maryam — Verse 10",
+      "arabicText": "قَالَ كَذَٰلِكَ قَالَ رَبُّكَ هُوَ عَلَىَّ هَيِّنٌۭ وَقَدْ خَلَقْتُكَ مِن قَبْلُ وَلَمْ تَكُ شَيْـًۭٔا",
+      "segments": [
+        [
+          1,
+          0,
+          165
+        ],
+        [
+          2,
+          165,
+          1275
+        ],
+        [
+          3,
+          1275,
+          1965
+        ],
+        [
+          4,
+          1965,
+          2865
+        ],
+        [
+          5,
+          2865,
+          3235
+        ],
+        [
+          6,
+          3235,
+          4185
+        ],
+        [
+          7,
+          4185,
+          5095
+        ],
+        [
+          8,
+          5095,
+          6325
+        ],
+        [
+          9,
+          6325,
+          7425
+        ],
+        [
+          10,
+          7425,
+          8445
+        ],
+        [
+          11,
+          8445,
+          9125
+        ],
+        [
+          12,
+          9125,
+          9695
+        ],
+        [
+          13,
+          9695,
+          10155
+        ],
+        [
+          14,
+          10155,
+          11680
+        ]
+      ],
+      "filename": "019009.mp3",
+      "path": "audio/albums/019-maryam/019009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019009.mp3",
+      "sizeBytes": 198657,
+      "durationSeconds": 12.382,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 19,
+      "ayah": 11,
+      "verseKey": "19:11",
+      "title": "Maryam — Verse 11",
+      "arabicText": "قَالَ رَبِّ ٱجْعَل لِّىٓ ءَايَةًۭ ۚ قَالَ ءَايَتُكَ أَلَّا تُكَلِّمَ ٱلنَّاسَ ثَلَٰثَ لَيَالٍۢ سَوِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          1365
+        ],
+        [
+          3,
+          1365,
+          2035
+        ],
+        [
+          4,
+          2035,
+          4015
+        ],
+        [
+          5,
+          4015,
+          5455
+        ],
+        [
+          6,
+          5455,
+          6105
+        ],
+        [
+          7,
+          6105,
+          7235
+        ],
+        [
+          8,
+          7235,
+          8025
+        ],
+        [
+          9,
+          8025,
+          9175
+        ],
+        [
+          10,
+          9175,
+          10695
+        ],
+        [
+          11,
+          10695,
+          11645
+        ],
+        [
+          12,
+          11645,
+          13165
+        ],
+        [
+          13,
+          13165,
+          14450
+        ]
+      ],
+      "filename": "019010.mp3",
+      "path": "audio/albums/019-maryam/019010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019010.mp3",
+      "sizeBytes": 241289,
+      "durationSeconds": 15.047,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 19,
+      "ayah": 12,
+      "verseKey": "19:12",
+      "title": "Maryam — Verse 12",
+      "arabicText": "فَخَرَجَ عَلَىٰ قَوْمِهِۦ مِنَ ٱلْمِحْرَابِ فَأَوْحَىٰٓ إِلَيْهِمْ أَن سَبِّحُوا۟ بُكْرَةًۭ وَعَشِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          325
+        ],
+        [
+          2,
+          325,
+          995
+        ],
+        [
+          3,
+          995,
+          2115
+        ],
+        [
+          4,
+          2115,
+          2525
+        ],
+        [
+          5,
+          2525,
+          3915
+        ],
+        [
+          6,
+          3915,
+          6325
+        ],
+        [
+          7,
+          6325,
+          7375
+        ],
+        [
+          8,
+          7375,
+          8635
+        ],
+        [
+          9,
+          8635,
+          9725
+        ],
+        [
+          10,
+          9725,
+          10815
+        ],
+        [
+          11,
+          10815,
+          13680
+        ]
+      ],
+      "filename": "019011.mp3",
+      "path": "audio/albums/019-maryam/019011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019011.mp3",
+      "sizeBytes": 229168,
+      "durationSeconds": 14.289,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 19,
+      "ayah": 13,
+      "verseKey": "19:13",
+      "title": "Maryam — Verse 13",
+      "arabicText": "يَٰيَحْيَىٰ خُذِ ٱلْكِتَٰبَ بِقُوَّةٍۢ ۖ وَءَاتَيْنَٰهُ ٱلْحُكْمَ صَبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          1915
+        ],
+        [
+          3,
+          1915,
+          3055
+        ],
+        [
+          4,
+          3055,
+          4295
+        ],
+        [
+          5,
+          4295,
+          6755
+        ],
+        [
+          6,
+          6755,
+          7585
+        ],
+        [
+          7,
+          7585,
+          8880
+        ]
+      ],
+      "filename": "019012.mp3",
+      "path": "audio/albums/019-maryam/019012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019012.mp3",
+      "sizeBytes": 149756,
+      "durationSeconds": 9.326,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 19,
+      "ayah": 14,
+      "verseKey": "19:14",
+      "title": "Maryam — Verse 14",
+      "arabicText": "وَحَنَانًۭا مِّن لَّدُنَّا وَزَكَوٰةًۭ ۖ وَكَانَ تَقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          2135
+        ],
+        [
+          3,
+          2135,
+          3605
+        ],
+        [
+          4,
+          3605,
+          4965
+        ],
+        [
+          5,
+          4965,
+          6475
+        ],
+        [
+          6,
+          6475,
+          7760
+        ]
+      ],
+      "filename": "019013.mp3",
+      "path": "audio/albums/019-maryam/019013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019013.mp3",
+      "sizeBytes": 138053,
+      "durationSeconds": 8.594,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 19,
+      "ayah": 15,
+      "verseKey": "19:15",
+      "title": "Maryam — Verse 15",
+      "arabicText": "وَبَرًّۢا بِوَٰلِدَيْهِ وَلَمْ يَكُن جَبَّارًا عَصِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2825
+        ],
+        [
+          3,
+          2825,
+          3485
+        ],
+        [
+          4,
+          3485,
+          4815
+        ],
+        [
+          5,
+          4815,
+          6255
+        ],
+        [
+          6,
+          6255,
+          7960
+        ]
+      ],
+      "filename": "019014.mp3",
+      "path": "audio/albums/019-maryam/019014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019014.mp3",
+      "sizeBytes": 135545,
+      "durationSeconds": 8.438,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 19,
+      "ayah": 16,
+      "verseKey": "19:16",
+      "title": "Maryam — Verse 16",
+      "arabicText": "وَسَلَٰمٌ عَلَيْهِ يَوْمَ وُلِدَ وَيَوْمَ يَمُوتُ وَيَوْمَ يُبْعَثُ حَيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1305
+        ],
+        [
+          2,
+          1305,
+          2255
+        ],
+        [
+          3,
+          2255,
+          2895
+        ],
+        [
+          4,
+          2895,
+          3565
+        ],
+        [
+          5,
+          3565,
+          4485
+        ],
+        [
+          6,
+          4485,
+          5485
+        ],
+        [
+          7,
+          5485,
+          6325
+        ],
+        [
+          8,
+          6325,
+          7345
+        ],
+        [
+          9,
+          7345,
+          9380
+        ]
+      ],
+      "filename": "019015.mp3",
+      "path": "audio/albums/019-maryam/019015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019015.mp3",
+      "sizeBytes": 151846,
+      "durationSeconds": 9.456,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 19,
+      "ayah": 17,
+      "verseKey": "19:17",
+      "title": "Maryam — Verse 17",
+      "arabicText": "وَٱذْكُرْ فِى ٱلْكِتَٰبِ مَرْيَمَ إِذِ ٱنتَبَذَتْ مِنْ أَهْلِهَا مَكَانًۭا شَرْقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1165
+        ],
+        [
+          3,
+          1165,
+          2155
+        ],
+        [
+          4,
+          2155,
+          2955
+        ],
+        [
+          5,
+          2955,
+          3585
+        ],
+        [
+          6,
+          3585,
+          5165
+        ],
+        [
+          7,
+          5165,
+          5635
+        ],
+        [
+          8,
+          5635,
+          6665
+        ],
+        [
+          9,
+          6665,
+          7655
+        ],
+        [
+          6,
+          7655,
+          8995
+        ],
+        [
+          7,
+          8995,
+          10110
+        ],
+        [
+          10,
+          10110,
+          10338
+        ]
+      ],
+      "filename": "019016.mp3",
+      "path": "audio/albums/019-maryam/019016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019016.mp3",
+      "sizeBytes": 171072,
+      "durationSeconds": 10.658,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 19,
+      "ayah": 18,
+      "verseKey": "19:18",
+      "title": "Maryam — Verse 18",
+      "arabicText": "فَٱتَّخَذَتْ مِن دُونِهِمْ حِجَابًۭا فَأَرْسَلْنَآ إِلَيْهَا رُوحَنَا فَتَمَثَّلَ لَهَا بَشَرًۭا سَوِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1145
+        ],
+        [
+          3,
+          1145,
+          2875
+        ],
+        [
+          4,
+          2875,
+          3855
+        ],
+        [
+          5,
+          3855,
+          7775
+        ],
+        [
+          6,
+          7775,
+          8845
+        ],
+        [
+          7,
+          8845,
+          10115
+        ],
+        [
+          5,
+          10115,
+          13415
+        ],
+        [
+          6,
+          13415,
+          14485
+        ],
+        [
+          7,
+          14485,
+          15495
+        ],
+        [
+          8,
+          15495,
+          16995
+        ],
+        [
+          9,
+          16995,
+          17585
+        ],
+        [
+          10,
+          17585,
+          18885
+        ],
+        [
+          11,
+          18885,
+          20240
+        ]
+      ],
+      "filename": "019017.mp3",
+      "path": "audio/albums/019-maryam/019017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019017.mp3",
+      "sizeBytes": 340345,
+      "durationSeconds": 21.238,
+      "durationFormatted": "0:21"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 19,
+      "ayah": 19,
+      "verseKey": "19:19",
+      "title": "Maryam — Verse 19",
+      "arabicText": "قَالَتْ إِنِّىٓ أَعُوذُ بِٱلرَّحْمَٰنِ مِنكَ إِن كُنتَ تَقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          3575
+        ],
+        [
+          3,
+          3575,
+          4485
+        ],
+        [
+          4,
+          4485,
+          5985
+        ],
+        [
+          5,
+          5985,
+          7565
+        ],
+        [
+          6,
+          7565,
+          8915
+        ],
+        [
+          7,
+          8915,
+          10075
+        ],
+        [
+          8,
+          10075,
+          12040
+        ]
+      ],
+      "filename": "019018.mp3",
+      "path": "audio/albums/019-maryam/019018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019018.mp3",
+      "sizeBytes": 201583,
+      "durationSeconds": 12.565,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 19,
+      "ayah": 20,
+      "verseKey": "19:20",
+      "title": "Maryam — Verse 20",
+      "arabicText": "قَالَ إِنَّمَآ أَنَا۠ رَسُولُ رَبِّكِ لِأَهَبَ لَكِ غُلَٰمًۭا زَكِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          3305
+        ],
+        [
+          3,
+          3305,
+          3765
+        ],
+        [
+          4,
+          3765,
+          4835
+        ],
+        [
+          5,
+          4835,
+          5785
+        ],
+        [
+          6,
+          5785,
+          6585
+        ],
+        [
+          7,
+          6585,
+          7135
+        ],
+        [
+          8,
+          7135,
+          8935
+        ],
+        [
+          9,
+          8935,
+          10840
+        ]
+      ],
+      "filename": "019019.mp3",
+      "path": "audio/albums/019-maryam/019019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019019.mp3",
+      "sizeBytes": 175669,
+      "durationSeconds": 10.945,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 19,
+      "ayah": 21,
+      "verseKey": "19:21",
+      "title": "Maryam — Verse 21",
+      "arabicText": "قَالَتْ أَنَّىٰ يَكُونُ لِى غُلَٰمٌۭ وَلَمْ يَمْسَسْنِى بَشَرٌۭ وَلَمْ أَكُ بَغِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          2405
+        ],
+        [
+          3,
+          2405,
+          3385
+        ],
+        [
+          4,
+          3385,
+          3795
+        ],
+        [
+          5,
+          3795,
+          4845
+        ],
+        [
+          6,
+          4845,
+          6215
+        ],
+        [
+          7,
+          6215,
+          7685
+        ],
+        [
+          8,
+          7685,
+          9335
+        ],
+        [
+          9,
+          9335,
+          9805
+        ],
+        [
+          10,
+          9805,
+          10395
+        ],
+        [
+          11,
+          10395,
+          11640
+        ]
+      ],
+      "filename": "019020.mp3",
+      "path": "audio/albums/019-maryam/019020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019020.mp3",
+      "sizeBytes": 198657,
+      "durationSeconds": 12.382,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 19,
+      "ayah": 22,
+      "verseKey": "19:22",
+      "title": "Maryam — Verse 22",
+      "arabicText": "قَالَ كَذَٰلِكِ قَالَ رَبُّكِ هُوَ عَلَىَّ هَيِّنٌۭ ۖ وَلِنَجْعَلَهُۥٓ ءَايَةًۭ لِّلنَّاسِ وَرَحْمَةًۭ مِّنَّا ۚ وَكَانَ أَمْرًۭا مَّقْضِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          145
+        ],
+        [
+          2,
+          145,
+          1305
+        ],
+        [
+          3,
+          1305,
+          2125
+        ],
+        [
+          4,
+          2125,
+          2935
+        ],
+        [
+          5,
+          2935,
+          3345
+        ],
+        [
+          6,
+          3345,
+          4355
+        ],
+        [
+          7,
+          4355,
+          6195
+        ],
+        [
+          8,
+          6195,
+          9314
+        ],
+        [
+          9,
+          9315,
+          10495
+        ],
+        [
+          10,
+          10495,
+          14145
+        ],
+        [
+          8,
+          14145,
+          17335
+        ],
+        [
+          9,
+          17335,
+          18415
+        ],
+        [
+          10,
+          18415,
+          20415
+        ],
+        [
+          11,
+          20415,
+          21605
+        ],
+        [
+          12,
+          21605,
+          24195
+        ],
+        [
+          13,
+          24195,
+          25565
+        ],
+        [
+          14,
+          25565,
+          26215
+        ],
+        [
+          15,
+          26215,
+          29220
+        ]
+      ],
+      "filename": "019021.mp3",
+      "path": "audio/albums/019-maryam/019021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019021.mp3",
+      "sizeBytes": 479526,
+      "durationSeconds": 29.936,
+      "durationFormatted": "0:30"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 19,
+      "ayah": 23,
+      "verseKey": "19:23",
+      "title": "Maryam — Verse 23",
+      "arabicText": "۞ فَحَمَلَتْهُ فَٱنتَبَذَتْ بِهِۦ مَكَانًۭا قَصِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          3275
+        ],
+        [
+          3,
+          3275,
+          3975
+        ],
+        [
+          4,
+          3975,
+          6045
+        ],
+        [
+          5,
+          6045,
+          7300
+        ]
+      ],
+      "filename": "019022.mp3",
+      "path": "audio/albums/019-maryam/019022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019022.mp3",
+      "sizeBytes": 125514,
+      "durationSeconds": 7.811,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 19,
+      "ayah": 24,
+      "verseKey": "19:24",
+      "title": "Maryam — Verse 24",
+      "arabicText": "فَأَجَآءَهَا ٱلْمَخَاضُ إِلَىٰ جِذْعِ ٱلنَّخْلَةِ قَالَتْ يَٰلَيْتَنِى مِتُّ قَبْلَ هَٰذَا وَكُنتُ نَسْيًۭا مَّنسِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2715
+        ],
+        [
+          2,
+          2715,
+          3945
+        ],
+        [
+          3,
+          3945,
+          4545
+        ],
+        [
+          4,
+          4545,
+          5395
+        ],
+        [
+          5,
+          5395,
+          7005
+        ],
+        [
+          6,
+          7005,
+          8005
+        ],
+        [
+          7,
+          8005,
+          9755
+        ],
+        [
+          8,
+          9755,
+          10065
+        ],
+        [
+          6,
+          10065,
+          11935
+        ],
+        [
+          7,
+          11935,
+          13635
+        ],
+        [
+          8,
+          13635,
+          14295
+        ],
+        [
+          9,
+          14295,
+          15075
+        ],
+        [
+          10,
+          15075,
+          16085
+        ],
+        [
+          11,
+          16085,
+          17725
+        ],
+        [
+          12,
+          17725,
+          18445
+        ],
+        [
+          13,
+          18445,
+          22070
+        ]
+      ],
+      "filename": "019023.mp3",
+      "path": "audio/albums/019-maryam/019023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019023.mp3",
+      "sizeBytes": 361243,
+      "durationSeconds": 22.544,
+      "durationFormatted": "0:23"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 19,
+      "ayah": 25,
+      "verseKey": "19:25",
+      "title": "Maryam — Verse 25",
+      "arabicText": "فَنَادَىٰهَا مِن تَحْتِهَآ أَلَّا تَحْزَنِى قَدْ جَعَلَ رَبُّكِ تَحْتَكِ سَرِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1705
+        ],
+        [
+          2,
+          1705,
+          2205
+        ],
+        [
+          3,
+          2205,
+          5304
+        ],
+        [
+          4,
+          5304,
+          6215
+        ],
+        [
+          5,
+          6215,
+          7545
+        ],
+        [
+          6,
+          7545,
+          7895
+        ],
+        [
+          7,
+          7895,
+          8565
+        ],
+        [
+          8,
+          8565,
+          9635
+        ],
+        [
+          9,
+          9635,
+          10505
+        ],
+        [
+          10,
+          10505,
+          12250
+        ]
+      ],
+      "filename": "019024.mp3",
+      "path": "audio/albums/019-maryam/019024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019024.mp3",
+      "sizeBytes": 197821,
+      "durationSeconds": 12.33,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 19,
+      "ayah": 26,
+      "verseKey": "19:26",
+      "title": "Maryam — Verse 26",
+      "arabicText": "وَهُزِّىٓ إِلَيْكِ بِجِذْعِ ٱلنَّخْلَةِ تُسَٰقِطْ عَلَيْكِ رُطَبًۭا جَنِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2465
+        ],
+        [
+          2,
+          2465,
+          3385
+        ],
+        [
+          3,
+          3385,
+          4275
+        ],
+        [
+          4,
+          4275,
+          6095
+        ],
+        [
+          5,
+          6095,
+          7135
+        ],
+        [
+          6,
+          7135,
+          8115
+        ],
+        [
+          7,
+          8115,
+          9555
+        ],
+        [
+          8,
+          9555,
+          11840
+        ]
+      ],
+      "filename": "019025.mp3",
+      "path": "audio/albums/019-maryam/019025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019025.mp3",
+      "sizeBytes": 191552,
+      "durationSeconds": 11.938,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 19,
+      "ayah": 27,
+      "verseKey": "19:27",
+      "title": "Maryam — Verse 27",
+      "arabicText": "فَكُلِى وَٱشْرَبِى وَقَرِّى عَيْنًۭا ۖ فَإِمَّا تَرَيِنَّ مِنَ ٱلْبَشَرِ أَحَدًۭا فَقُولِىٓ إِنِّى نَذَرْتُ لِلرَّحْمَٰنِ صَوْمًۭا فَلَنْ أُكَلِّمَ ٱلْيَوْمَ إِنسِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2265
+        ],
+        [
+          3,
+          2265,
+          3375
+        ],
+        [
+          4,
+          3375,
+          4555
+        ],
+        [
+          5,
+          4555,
+          6545
+        ],
+        [
+          6,
+          6545,
+          8465
+        ],
+        [
+          7,
+          8465,
+          8845
+        ],
+        [
+          8,
+          8845,
+          9725
+        ],
+        [
+          9,
+          9725,
+          10925
+        ],
+        [
+          10,
+          10925,
+          14175
+        ],
+        [
+          11,
+          14175,
+          15485
+        ],
+        [
+          12,
+          15485,
+          16415
+        ],
+        [
+          13,
+          16415,
+          17955
+        ],
+        [
+          14,
+          17955,
+          18995
+        ],
+        [
+          10,
+          18995,
+          21875
+        ],
+        [
+          11,
+          21875,
+          23095
+        ],
+        [
+          12,
+          23095,
+          24025
+        ],
+        [
+          13,
+          24025,
+          25565
+        ],
+        [
+          14,
+          25565,
+          26995
+        ],
+        [
+          15,
+          26995,
+          28035
+        ],
+        [
+          16,
+          28035,
+          29185
+        ],
+        [
+          17,
+          29185,
+          30175
+        ],
+        [
+          18,
+          30175,
+          31300
+        ]
+      ],
+      "filename": "019026.mp3",
+      "path": "audio/albums/019-maryam/019026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019026.mp3",
+      "sizeBytes": 528009,
+      "durationSeconds": 32.967,
+      "durationFormatted": "0:33"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 19,
+      "ayah": 28,
+      "verseKey": "19:28",
+      "title": "Maryam — Verse 28",
+      "arabicText": "فَأَتَتْ بِهِۦ قَوْمَهَا تَحْمِلُهُۥ ۖ قَالُوا۟ يَٰمَرْيَمُ لَقَدْ جِئْتِ شَيْـًۭٔا فَرِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          126
+        ],
+        [
+          3,
+          126,
+          1366
+        ],
+        [
+          4,
+          1366,
+          3066
+        ],
+        [
+          5,
+          3066,
+          3896
+        ],
+        [
+          6,
+          3896,
+          5406
+        ],
+        [
+          7,
+          5406,
+          6136
+        ],
+        [
+          8,
+          6136,
+          6796
+        ],
+        [
+          9,
+          6796,
+          8546
+        ],
+        [
+          10,
+          8546,
+          10091
+        ]
+      ],
+      "filename": "019027.mp3",
+      "path": "audio/albums/019-maryam/019027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019027.mp3",
+      "sizeBytes": 194060,
+      "durationSeconds": 12.095,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 19,
+      "ayah": 29,
+      "verseKey": "19:29",
+      "title": "Maryam — Verse 29",
+      "arabicText": "يَٰٓأُخْتَ هَٰرُونَ مَا كَانَ أَبُوكِ ٱمْرَأَ سَوْءٍۢ وَمَا كَانَتْ أُمُّكِ بَغِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2705
+        ],
+        [
+          2,
+          2705,
+          3955
+        ],
+        [
+          3,
+          3955,
+          4355
+        ],
+        [
+          4,
+          4355,
+          5115
+        ],
+        [
+          5,
+          5115,
+          6085
+        ],
+        [
+          6,
+          6085,
+          6705
+        ],
+        [
+          7,
+          6705,
+          8335
+        ],
+        [
+          8,
+          8335,
+          8955
+        ],
+        [
+          9,
+          8955,
+          9935
+        ],
+        [
+          10,
+          9935,
+          11545
+        ],
+        [
+          11,
+          11545,
+          12860
+        ]
+      ],
+      "filename": "019028.mp3",
+      "path": "audio/albums/019-maryam/019028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019028.mp3",
+      "sizeBytes": 219555,
+      "durationSeconds": 13.688,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 19,
+      "ayah": 30,
+      "verseKey": "19:30",
+      "title": "Maryam — Verse 30",
+      "arabicText": "فَأَشَارَتْ إِلَيْهِ ۖ قَالُوا۟ كَيْفَ نُكَلِّمُ مَن كَانَ فِى ٱلْمَهْدِ صَبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          4275
+        ],
+        [
+          3,
+          4275,
+          5135
+        ],
+        [
+          4,
+          5135,
+          5905
+        ],
+        [
+          5,
+          5905,
+          7065
+        ],
+        [
+          6,
+          7065,
+          8365
+        ],
+        [
+          7,
+          8365,
+          8965
+        ],
+        [
+          8,
+          8965,
+          9315
+        ],
+        [
+          9,
+          9315,
+          10195
+        ],
+        [
+          10,
+          10195,
+          11590
+        ]
+      ],
+      "filename": "019029.mp3",
+      "path": "audio/albums/019-maryam/019029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019029.mp3",
+      "sizeBytes": 200329,
+      "durationSeconds": 12.487,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 19,
+      "ayah": 31,
+      "verseKey": "19:31",
+      "title": "Maryam — Verse 31",
+      "arabicText": "قَالَ إِنِّى عَبْدُ ٱللَّهِ ءَاتَىٰنِىَ ٱلْكِتَٰبَ وَجَعَلَنِى نَبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          385
+        ],
+        [
+          2,
+          385,
+          2025
+        ],
+        [
+          3,
+          2025,
+          2725
+        ],
+        [
+          4,
+          2725,
+          3765
+        ],
+        [
+          5,
+          3765,
+          5145
+        ],
+        [
+          6,
+          5145,
+          6475
+        ],
+        [
+          7,
+          6475,
+          7875
+        ],
+        [
+          8,
+          7875,
+          9650
+        ]
+      ],
+      "filename": "019030.mp3",
+      "path": "audio/albums/019-maryam/019030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019030.mp3",
+      "sizeBytes": 163131,
+      "durationSeconds": 10.162,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 19,
+      "ayah": 32,
+      "verseKey": "19:32",
+      "title": "Maryam — Verse 32",
+      "arabicText": "وَجَعَلَنِى مُبَارَكًا أَيْنَ مَا كُنتُ وَأَوْصَٰنِى بِٱلصَّلَوٰةِ وَٱلزَّكَوٰةِ مَا دُمْتُ حَيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1455
+        ],
+        [
+          2,
+          1455,
+          2875
+        ],
+        [
+          3,
+          2875,
+          3465
+        ],
+        [
+          4,
+          3465,
+          4025
+        ],
+        [
+          5,
+          4025,
+          6035
+        ],
+        [
+          6,
+          6035,
+          7635
+        ],
+        [
+          7,
+          7635,
+          9205
+        ],
+        [
+          8,
+          9205,
+          10615
+        ],
+        [
+          9,
+          10615,
+          10795
+        ],
+        [
+          10,
+          10795,
+          11745
+        ],
+        [
+          11,
+          11745,
+          13270
+        ]
+      ],
+      "filename": "019031.mp3",
+      "path": "audio/albums/019-maryam/019031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019031.mp3",
+      "sizeBytes": 214122,
+      "durationSeconds": 13.349,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 19,
+      "ayah": 33,
+      "verseKey": "19:33",
+      "title": "Maryam — Verse 33",
+      "arabicText": "وَبَرًّۢا بِوَٰلِدَتِى وَلَمْ يَجْعَلْنِى جَبَّارًۭا شَقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1755
+        ],
+        [
+          2,
+          1755,
+          3395
+        ],
+        [
+          3,
+          3395,
+          4105
+        ],
+        [
+          4,
+          4105,
+          5525
+        ],
+        [
+          5,
+          5525,
+          7145
+        ],
+        [
+          6,
+          7145,
+          9070
+        ]
+      ],
+      "filename": "019032.mp3",
+      "path": "audio/albums/019-maryam/019032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019032.mp3",
+      "sizeBytes": 146412,
+      "durationSeconds": 9.117,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 19,
+      "ayah": 34,
+      "verseKey": "19:34",
+      "title": "Maryam — Verse 34",
+      "arabicText": "وَٱلسَّلَٰمُ عَلَىَّ يَوْمَ وُلِدتُّ وَيَوْمَ أَمُوتُ وَيَوْمَ أُبْعَثُ حَيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1375
+        ],
+        [
+          2,
+          1375,
+          2475
+        ],
+        [
+          3,
+          2475,
+          3185
+        ],
+        [
+          4,
+          3185,
+          4155
+        ],
+        [
+          5,
+          4155,
+          4965
+        ],
+        [
+          6,
+          4965,
+          6135
+        ],
+        [
+          7,
+          6135,
+          6915
+        ],
+        [
+          8,
+          6915,
+          7915
+        ],
+        [
+          9,
+          7915,
+          9000
+        ]
+      ],
+      "filename": "019033.mp3",
+      "path": "audio/albums/019-maryam/019033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019033.mp3",
+      "sizeBytes": 153936,
+      "durationSeconds": 9.587,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 19,
+      "ayah": 35,
+      "verseKey": "19:35",
+      "title": "Maryam — Verse 35",
+      "arabicText": "ذَٰلِكَ عِيسَى ٱبْنُ مَرْيَمَ ۚ قَوْلَ ٱلْحَقِّ ٱلَّذِى فِيهِ يَمْتَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1115
+        ],
+        [
+          3,
+          1115,
+          1655
+        ],
+        [
+          4,
+          1655,
+          2745
+        ],
+        [
+          5,
+          2745,
+          3585
+        ],
+        [
+          6,
+          3585,
+          4645
+        ],
+        [
+          7,
+          4645,
+          5585
+        ],
+        [
+          8,
+          5585,
+          6405
+        ],
+        [
+          9,
+          6405,
+          9880
+        ]
+      ],
+      "filename": "019034.mp3",
+      "path": "audio/albums/019-maryam/019034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019034.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 19,
+      "ayah": 36,
+      "verseKey": "19:36",
+      "title": "Maryam — Verse 36",
+      "arabicText": "مَا كَانَ لِلَّهِ أَن يَتَّخِذَ مِن وَلَدٍۢ ۖ سُبْحَٰنَهُۥٓ ۚ إِذَا قَضَىٰٓ أَمْرًۭا فَإِنَّمَا يَقُولُ لَهُۥ كُن فَيَكُونُ",
+      "segments": [
+        [
+          1,
+          0,
+          445
+        ],
+        [
+          2,
+          445,
+          1195
+        ],
+        [
+          3,
+          1195,
+          2475
+        ],
+        [
+          4,
+          2475,
+          2845
+        ],
+        [
+          5,
+          2845,
+          4615
+        ],
+        [
+          6,
+          4615,
+          5085
+        ],
+        [
+          7,
+          5085,
+          6875
+        ],
+        [
+          8,
+          6875,
+          8675
+        ],
+        [
+          9,
+          8675,
+          9305
+        ],
+        [
+          10,
+          9305,
+          11935
+        ],
+        [
+          11,
+          11935,
+          13385
+        ],
+        [
+          12,
+          13385,
+          15315
+        ],
+        [
+          13,
+          15315,
+          16285
+        ],
+        [
+          14,
+          16285,
+          16995
+        ],
+        [
+          15,
+          16995,
+          18385
+        ],
+        [
+          16,
+          18385,
+          21730
+        ]
+      ],
+      "filename": "019035.mp3",
+      "path": "audio/albums/019-maryam/019035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019035.mp3",
+      "sizeBytes": 349122,
+      "durationSeconds": 21.786,
+      "durationFormatted": "0:22"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 19,
+      "ayah": 37,
+      "verseKey": "19:37",
+      "title": "Maryam — Verse 37",
+      "arabicText": "وَإِنَّ ٱللَّهَ رَبِّى وَرَبُّكُمْ فَٱعْبُدُوهُ ۚ هَٰذَا صِرَٰطٌۭ مُّسْتَقِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          2425
+        ],
+        [
+          3,
+          2425,
+          3235
+        ],
+        [
+          4,
+          3235,
+          4635
+        ],
+        [
+          5,
+          4635,
+          8225
+        ],
+        [
+          6,
+          8225,
+          9085
+        ],
+        [
+          7,
+          9085,
+          10095
+        ],
+        [
+          8,
+          10095,
+          14130
+        ]
+      ],
+      "filename": "019036.mp3",
+      "path": "audio/albums/019-maryam/019036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019036.mp3",
+      "sizeBytes": 228332,
+      "durationSeconds": 14.237,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 19,
+      "ayah": 38,
+      "verseKey": "19:38",
+      "title": "Maryam — Verse 38",
+      "arabicText": "فَٱخْتَلَفَ ٱلْأَحْزَابُ مِنۢ بَيْنِهِمْ ۖ فَوَيْلٌۭ لِّلَّذِينَ كَفَرُوا۟ مِن مَّشْهَدِ يَوْمٍ عَظِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          2475
+        ],
+        [
+          3,
+          2475,
+          3625
+        ],
+        [
+          4,
+          3625,
+          4925
+        ],
+        [
+          5,
+          4925,
+          5875
+        ],
+        [
+          6,
+          5875,
+          7415
+        ],
+        [
+          7,
+          7415,
+          8545
+        ],
+        [
+          8,
+          8545,
+          8985
+        ],
+        [
+          5,
+          8985,
+          9825
+        ],
+        [
+          6,
+          9825,
+          11355
+        ],
+        [
+          7,
+          11355,
+          12365
+        ],
+        [
+          8,
+          12365,
+          12715
+        ],
+        [
+          9,
+          12715,
+          14645
+        ],
+        [
+          10,
+          14645,
+          15435
+        ],
+        [
+          11,
+          15435,
+          17750
+        ]
+      ],
+      "filename": "019037.mp3",
+      "path": "audio/albums/019-maryam/019037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019037.mp3",
+      "sizeBytes": 286847,
+      "durationSeconds": 17.894,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 19,
+      "ayah": 39,
+      "verseKey": "19:39",
+      "title": "Maryam — Verse 39",
+      "arabicText": "أَسْمِعْ بِهِمْ وَأَبْصِرْ يَوْمَ يَأْتُونَنَا ۖ لَٰكِنِ ٱلظَّٰلِمُونَ ٱلْيَوْمَ فِى ضَلَٰلٍۢ مُّبِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          1585
+        ],
+        [
+          3,
+          1585,
+          2725
+        ],
+        [
+          4,
+          2725,
+          3435
+        ],
+        [
+          5,
+          3435,
+          5665
+        ],
+        [
+          6,
+          5665,
+          6445
+        ],
+        [
+          7,
+          6445,
+          8065
+        ],
+        [
+          8,
+          8065,
+          9085
+        ],
+        [
+          9,
+          9085,
+          9495
+        ],
+        [
+          10,
+          9495,
+          10885
+        ],
+        [
+          11,
+          10885,
+          13780
+        ]
+      ],
+      "filename": "019038.mp3",
+      "path": "audio/albums/019-maryam/019038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019038.mp3",
+      "sizeBytes": 222899,
+      "durationSeconds": 13.897,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 19,
+      "ayah": 40,
+      "verseKey": "19:40",
+      "title": "Maryam — Verse 40",
+      "arabicText": "وَأَنذِرْهُمْ يَوْمَ ٱلْحَسْرَةِ إِذْ قُضِىَ ٱلْأَمْرُ وَهُمْ فِى غَفْلَةٍۢ وَهُمْ لَا يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2065
+        ],
+        [
+          2,
+          2065,
+          2735
+        ],
+        [
+          3,
+          2735,
+          3975
+        ],
+        [
+          4,
+          3975,
+          4425
+        ],
+        [
+          5,
+          4425,
+          5075
+        ],
+        [
+          6,
+          5075,
+          6095
+        ],
+        [
+          7,
+          6095,
+          6695
+        ],
+        [
+          8,
+          6695,
+          7185
+        ],
+        [
+          9,
+          7185,
+          8915
+        ],
+        [
+          10,
+          8915,
+          9735
+        ],
+        [
+          11,
+          9735,
+          10335
+        ],
+        [
+          12,
+          10335,
+          13530
+        ]
+      ],
+      "filename": "019039.mp3",
+      "path": "audio/albums/019-maryam/019039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019039.mp3",
+      "sizeBytes": 218719,
+      "durationSeconds": 13.636,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 19,
+      "ayah": 41,
+      "verseKey": "19:41",
+      "title": "Maryam — Verse 41",
+      "arabicText": "إِنَّا نَحْنُ نَرِثُ ٱلْأَرْضَ وَمَنْ عَلَيْهَا وَإِلَيْنَا يُرْجَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          2135
+        ],
+        [
+          3,
+          2135,
+          2825
+        ],
+        [
+          4,
+          2825,
+          3835
+        ],
+        [
+          5,
+          3835,
+          4285
+        ],
+        [
+          6,
+          4285,
+          5655
+        ],
+        [
+          7,
+          5655,
+          7185
+        ],
+        [
+          8,
+          7185,
+          11000
+        ]
+      ],
+      "filename": "019040.mp3",
+      "path": "audio/albums/019-maryam/019040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019040.mp3",
+      "sizeBytes": 178177,
+      "durationSeconds": 11.102,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 19,
+      "ayah": 42,
+      "verseKey": "19:42",
+      "title": "Maryam — Verse 42",
+      "arabicText": "وَٱذْكُرْ فِى ٱلْكِتَٰبِ إِبْرَٰهِيمَ ۚ إِنَّهُۥ كَانَ صِدِّيقًۭا نَّبِيًّا",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1075
+        ],
+        [
+          3,
+          1075,
+          2185
+        ],
+        [
+          4,
+          2185,
+          5135
+        ],
+        [
+          5,
+          5135,
+          6925
+        ],
+        [
+          6,
+          6925,
+          7625
+        ],
+        [
+          7,
+          7625,
+          9045
+        ],
+        [
+          8,
+          9045,
+          11490
+        ]
+      ],
+      "filename": "019041.mp3",
+      "path": "audio/albums/019-maryam/019041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019041.mp3",
+      "sizeBytes": 186118,
+      "durationSeconds": 11.598,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 19,
+      "ayah": 43,
+      "verseKey": "19:43",
+      "title": "Maryam — Verse 43",
+      "arabicText": "إِذْ قَالَ لِأَبِيهِ يَٰٓأَبَتِ لِمَ تَعْبُدُ مَا لَا يَسْمَعُ وَلَا يُبْصِرُ وَلَا يُغْنِى عَنكَ شَيْـًۭٔا",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          1005
+        ],
+        [
+          3,
+          1005,
+          2365
+        ],
+        [
+          4,
+          2365,
+          4655
+        ],
+        [
+          5,
+          4655,
+          5075
+        ],
+        [
+          6,
+          5075,
+          6045
+        ],
+        [
+          7,
+          6045,
+          6465
+        ],
+        [
+          8,
+          6465,
+          6975
+        ],
+        [
+          9,
+          6975,
+          7925
+        ],
+        [
+          10,
+          7925,
+          8495
+        ],
+        [
+          11,
+          8495,
+          9485
+        ],
+        [
+          12,
+          9485,
+          9965
+        ],
+        [
+          13,
+          9965,
+          11085
+        ],
+        [
+          14,
+          11085,
+          12325
+        ],
+        [
+          15,
+          12325,
+          13770
+        ]
+      ],
+      "filename": "019042.mp3",
+      "path": "audio/albums/019-maryam/019042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019042.mp3",
+      "sizeBytes": 222063,
+      "durationSeconds": 13.845,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 19,
+      "ayah": 44,
+      "verseKey": "19:44",
+      "title": "Maryam — Verse 44",
+      "arabicText": "يَٰٓأَبَتِ إِنِّى قَدْ جَآءَنِى مِنَ ٱلْعِلْمِ مَا لَمْ يَأْتِكَ فَٱتَّبِعْنِىٓ أَهْدِكَ صِرَٰطًۭا سَوِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2625
+        ],
+        [
+          2,
+          2625,
+          3885
+        ],
+        [
+          3,
+          3885,
+          4375
+        ],
+        [
+          4,
+          4375,
+          6935
+        ],
+        [
+          5,
+          6935,
+          7315
+        ],
+        [
+          6,
+          7315,
+          8325
+        ],
+        [
+          7,
+          8325,
+          8865
+        ],
+        [
+          8,
+          8865,
+          9305
+        ],
+        [
+          9,
+          9305,
+          10215
+        ],
+        [
+          10,
+          10215,
+          11605
+        ],
+        [
+          5,
+          11605,
+          12215
+        ],
+        [
+          10,
+          12215,
+          15375
+        ],
+        [
+          11,
+          15375,
+          16235
+        ],
+        [
+          12,
+          16235,
+          18015
+        ],
+        [
+          13,
+          18015,
+          19390
+        ]
+      ],
+      "filename": "019043.mp3",
+      "path": "audio/albums/019-maryam/019043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019043.mp3",
+      "sizeBytes": 316522,
+      "durationSeconds": 19.749,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 19,
+      "ayah": 45,
+      "verseKey": "19:45",
+      "title": "Maryam — Verse 45",
+      "arabicText": "يَٰٓأَبَتِ لَا تَعْبُدِ ٱلشَّيْطَٰنَ ۖ إِنَّ ٱلشَّيْطَٰنَ كَانَ لِلرَّحْمَٰنِ عَصِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2485
+        ],
+        [
+          2,
+          2485,
+          2875
+        ],
+        [
+          3,
+          2875,
+          3785
+        ],
+        [
+          4,
+          3785,
+          6735
+        ],
+        [
+          5,
+          6735,
+          8415
+        ],
+        [
+          6,
+          8415,
+          9845
+        ],
+        [
+          7,
+          9845,
+          10585
+        ],
+        [
+          8,
+          10585,
+          12285
+        ],
+        [
+          9,
+          12285,
+          13600
+        ]
+      ],
+      "filename": "019044.mp3",
+      "path": "audio/albums/019-maryam/019044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019044.mp3",
+      "sizeBytes": 230422,
+      "durationSeconds": 14.367,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 19,
+      "ayah": 46,
+      "verseKey": "19:46",
+      "title": "Maryam — Verse 46",
+      "arabicText": "يَٰٓأَبَتِ إِنِّىٓ أَخَافُ أَن يَمَسَّكَ عَذَابٌۭ مِّنَ ٱلرَّحْمَٰنِ فَتَكُونَ لِلشَّيْطَٰنِ وَلِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2275
+        ],
+        [
+          2,
+          2275,
+          5275
+        ],
+        [
+          3,
+          5275,
+          6145
+        ],
+        [
+          4,
+          6145,
+          6575
+        ],
+        [
+          5,
+          6575,
+          8345
+        ],
+        [
+          6,
+          8345,
+          9405
+        ],
+        [
+          7,
+          9405,
+          10265
+        ],
+        [
+          8,
+          10265,
+          11755
+        ],
+        [
+          9,
+          11755,
+          12855
+        ],
+        [
+          10,
+          12855,
+          14555
+        ],
+        [
+          11,
+          14555,
+          16280
+        ]
+      ],
+      "filename": "019045.mp3",
+      "path": "audio/albums/019-maryam/019045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019045.mp3",
+      "sizeBytes": 268874,
+      "durationSeconds": 16.771,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 19,
+      "ayah": 47,
+      "verseKey": "19:47",
+      "title": "Maryam — Verse 47",
+      "arabicText": "قَالَ أَرَاغِبٌ أَنتَ عَنْ ءَالِهَتِى يَٰٓإِبْرَٰهِيمُ ۖ لَئِن لَّمْ تَنتَهِ لَأَرْجُمَنَّكَ ۖ وَٱهْجُرْنِى مَلِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1995
+        ],
+        [
+          3,
+          1995,
+          3385
+        ],
+        [
+          4,
+          3385,
+          3735
+        ],
+        [
+          5,
+          3735,
+          5385
+        ],
+        [
+          6,
+          5385,
+          10665
+        ],
+        [
+          7,
+          10665,
+          11225
+        ],
+        [
+          8,
+          11225,
+          11765
+        ],
+        [
+          9,
+          11765,
+          13335
+        ],
+        [
+          10,
+          13335,
+          16045
+        ],
+        [
+          11,
+          16045,
+          17415
+        ],
+        [
+          12,
+          17415,
+          18670
+        ]
+      ],
+      "filename": "019046.mp3",
+      "path": "audio/albums/019-maryam/019046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019046.mp3",
+      "sizeBytes": 306073,
+      "durationSeconds": 19.096,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 19,
+      "ayah": 48,
+      "verseKey": "19:48",
+      "title": "Maryam — Verse 48",
+      "arabicText": "قَالَ سَلَٰمٌ عَلَيْكَ ۖ سَأَسْتَغْفِرُ لَكَ رَبِّىٓ ۖ إِنَّهُۥ كَانَ بِى حَفِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          375
+        ],
+        [
+          2,
+          375,
+          1515
+        ],
+        [
+          3,
+          1515,
+          2595
+        ],
+        [
+          4,
+          2595,
+          4295
+        ],
+        [
+          5,
+          4295,
+          4705
+        ],
+        [
+          6,
+          4705,
+          7485
+        ],
+        [
+          7,
+          7485,
+          9095
+        ],
+        [
+          8,
+          9095,
+          9735
+        ],
+        [
+          9,
+          9735,
+          10335
+        ],
+        [
+          10,
+          10335,
+          12080
+        ]
+      ],
+      "filename": "019047.mp3",
+      "path": "audio/albums/019-maryam/019047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019047.mp3",
+      "sizeBytes": 200747,
+      "durationSeconds": 12.513,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 19,
+      "ayah": 49,
+      "verseKey": "19:49",
+      "title": "Maryam — Verse 49",
+      "arabicText": "وَأَعْتَزِلُكُمْ وَمَا تَدْعُونَ مِن دُونِ ٱللَّهِ وَأَدْعُوا۟ رَبِّى عَسَىٰٓ أَلَّآ أَكُونَ بِدُعَآءِ رَبِّى شَقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1835
+        ],
+        [
+          2,
+          1835,
+          2525
+        ],
+        [
+          3,
+          2525,
+          3745
+        ],
+        [
+          4,
+          3745,
+          4715
+        ],
+        [
+          5,
+          4715,
+          5465
+        ],
+        [
+          6,
+          5465,
+          6425
+        ],
+        [
+          7,
+          6425,
+          7585
+        ],
+        [
+          8,
+          7585,
+          8495
+        ],
+        [
+          9,
+          8495,
+          9025
+        ],
+        [
+          10,
+          9025,
+          10625
+        ],
+        [
+          10,
+          10625,
+          12695
+        ],
+        [
+          11,
+          12695,
+          14045
+        ],
+        [
+          12,
+          14045,
+          16395
+        ],
+        [
+          13,
+          16395,
+          17305
+        ],
+        [
+          14,
+          17305,
+          19070
+        ]
+      ],
+      "filename": "019048.mp3",
+      "path": "audio/albums/019-maryam/019048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019048.mp3",
+      "sizeBytes": 307327,
+      "durationSeconds": 19.174,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 19,
+      "ayah": 50,
+      "verseKey": "19:50",
+      "title": "Maryam — Verse 50",
+      "arabicText": "فَلَمَّا ٱعْتَزَلَهُمْ وَمَا يَعْبُدُونَ مِن دُونِ ٱللَّهِ وَهَبْنَا لَهُۥٓ إِسْحَٰقَ وَيَعْقُوبَ ۖ وَكُلًّۭا جَعَلْنَا نَبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          2755
+        ],
+        [
+          3,
+          2755,
+          3465
+        ],
+        [
+          4,
+          3465,
+          4895
+        ],
+        [
+          5,
+          4895,
+          5285
+        ],
+        [
+          6,
+          5285,
+          6585
+        ],
+        [
+          7,
+          6585,
+          7475
+        ],
+        [
+          8,
+          7475,
+          8625
+        ],
+        [
+          9,
+          8625,
+          10715
+        ],
+        [
+          10,
+          10715,
+          11965
+        ],
+        [
+          11,
+          11965,
+          14795
+        ],
+        [
+          12,
+          14795,
+          16945
+        ],
+        [
+          13,
+          16945,
+          18045
+        ],
+        [
+          14,
+          18045,
+          19510
+        ]
+      ],
+      "filename": "019049.mp3",
+      "path": "audio/albums/019-maryam/019049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019049.mp3",
+      "sizeBytes": 319029,
+      "durationSeconds": 19.905,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 19,
+      "ayah": 51,
+      "verseKey": "19:51",
+      "title": "Maryam — Verse 51",
+      "arabicText": "وَوَهَبْنَا لَهُم مِّن رَّحْمَتِنَا وَجَعَلْنَا لَهُمْ لِسَانَ صِدْقٍ عَلِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          1915
+        ],
+        [
+          3,
+          1915,
+          2505
+        ],
+        [
+          4,
+          2505,
+          4285
+        ],
+        [
+          5,
+          4285,
+          5465
+        ],
+        [
+          6,
+          5465,
+          6525
+        ],
+        [
+          7,
+          6525,
+          7525
+        ],
+        [
+          8,
+          7525,
+          8585
+        ],
+        [
+          9,
+          8585,
+          10220
+        ]
+      ],
+      "filename": "019050.mp3",
+      "path": "audio/albums/019-maryam/019050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019050.mp3",
+      "sizeBytes": 175669,
+      "durationSeconds": 10.945,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 19,
+      "ayah": 52,
+      "verseKey": "19:52",
+      "title": "Maryam — Verse 52",
+      "arabicText": "وَٱذْكُرْ فِى ٱلْكِتَٰبِ مُوسَىٰٓ ۚ إِنَّهُۥ كَانَ مُخْلَصًۭا وَكَانَ رَسُولًۭا نَّبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          805
+        ],
+        [
+          3,
+          805,
+          2025
+        ],
+        [
+          4,
+          2025,
+          4635
+        ],
+        [
+          5,
+          4635,
+          6085
+        ],
+        [
+          6,
+          6085,
+          6845
+        ],
+        [
+          7,
+          6845,
+          8455
+        ],
+        [
+          8,
+          8455,
+          9335
+        ],
+        [
+          9,
+          9335,
+          10355
+        ],
+        [
+          10,
+          10355,
+          12700
+        ]
+      ],
+      "filename": "019051.mp3",
+      "path": "audio/albums/019-maryam/019051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019051.mp3",
+      "sizeBytes": 210360,
+      "durationSeconds": 13.113,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 19,
+      "ayah": 53,
+      "verseKey": "19:53",
+      "title": "Maryam — Verse 53",
+      "arabicText": "وَنَٰدَيْنَٰهُ مِن جَانِبِ ٱلطُّورِ ٱلْأَيْمَنِ وَقَرَّبْنَٰهُ نَجِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1885
+        ],
+        [
+          2,
+          1885,
+          2615
+        ],
+        [
+          3,
+          2615,
+          4225
+        ],
+        [
+          4,
+          4225,
+          5045
+        ],
+        [
+          5,
+          5045,
+          6155
+        ],
+        [
+          6,
+          6155,
+          8025
+        ],
+        [
+          7,
+          8025,
+          9340
+        ]
+      ],
+      "filename": "019052.mp3",
+      "path": "audio/albums/019-maryam/019052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019052.mp3",
+      "sizeBytes": 156861,
+      "durationSeconds": 9.77,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 19,
+      "ayah": 54,
+      "verseKey": "19:54",
+      "title": "Maryam — Verse 54",
+      "arabicText": "وَوَهَبْنَا لَهُۥ مِن رَّحْمَتِنَآ أَخَاهُ هَٰرُونَ نَبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2005
+        ],
+        [
+          4,
+          2005,
+          5015
+        ],
+        [
+          5,
+          5015,
+          6055
+        ],
+        [
+          6,
+          6055,
+          7095
+        ],
+        [
+          7,
+          7095,
+          8780
+        ]
+      ],
+      "filename": "019053.mp3",
+      "path": "audio/albums/019-maryam/019053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019053.mp3",
+      "sizeBytes": 147666,
+      "durationSeconds": 9.195,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 19,
+      "ayah": 55,
+      "verseKey": "19:55",
+      "title": "Maryam — Verse 55",
+      "arabicText": "وَٱذْكُرْ فِى ٱلْكِتَٰبِ إِسْمَٰعِيلَ ۚ إِنَّهُۥ كَانَ صَادِقَ ٱلْوَعْدِ وَكَانَ رَسُولًۭا نَّبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1155
+        ],
+        [
+          3,
+          1155,
+          2265
+        ],
+        [
+          4,
+          2265,
+          5805
+        ],
+        [
+          5,
+          5805,
+          7455
+        ],
+        [
+          6,
+          7455,
+          8155
+        ],
+        [
+          7,
+          8155,
+          9195
+        ],
+        [
+          8,
+          9195,
+          10085
+        ],
+        [
+          9,
+          10085,
+          11005
+        ],
+        [
+          10,
+          11005,
+          12145
+        ],
+        [
+          11,
+          12145,
+          14500
+        ]
+      ],
+      "filename": "019054.mp3",
+      "path": "audio/albums/019-maryam/019054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019054.mp3",
+      "sizeBytes": 233348,
+      "durationSeconds": 14.55,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 19,
+      "ayah": 56,
+      "verseKey": "19:56",
+      "title": "Maryam — Verse 56",
+      "arabicText": "وَكَانَ يَأْمُرُ أَهْلَهُۥ بِٱلصَّلَوٰةِ وَٱلزَّكَوٰةِ وَكَانَ عِندَ رَبِّهِۦ مَرْضِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1895
+        ],
+        [
+          3,
+          1895,
+          3045
+        ],
+        [
+          4,
+          3045,
+          4525
+        ],
+        [
+          5,
+          4525,
+          5915
+        ],
+        [
+          6,
+          5915,
+          6845
+        ],
+        [
+          7,
+          6845,
+          8335
+        ],
+        [
+          8,
+          8335,
+          9555
+        ],
+        [
+          9,
+          9555,
+          11070
+        ]
+      ],
+      "filename": "019055.mp3",
+      "path": "audio/albums/019-maryam/019055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019055.mp3",
+      "sizeBytes": 183611,
+      "durationSeconds": 11.442,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 19,
+      "ayah": 57,
+      "verseKey": "19:57",
+      "title": "Maryam — Verse 57",
+      "arabicText": "وَٱذْكُرْ فِى ٱلْكِتَٰبِ إِدْرِيسَ ۚ إِنَّهُۥ كَانَ صِدِّيقًۭا نَّبِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          795
+        ],
+        [
+          3,
+          795,
+          1985
+        ],
+        [
+          4,
+          1985,
+          4645
+        ],
+        [
+          5,
+          4645,
+          6515
+        ],
+        [
+          6,
+          6515,
+          7195
+        ],
+        [
+          7,
+          7195,
+          8575
+        ],
+        [
+          8,
+          8575,
+          10420
+        ]
+      ],
+      "filename": "019056.mp3",
+      "path": "audio/albums/019-maryam/019056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019056.mp3",
+      "sizeBytes": 179431,
+      "durationSeconds": 11.18,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 19,
+      "ayah": 58,
+      "verseKey": "19:58",
+      "title": "Maryam — Verse 58",
+      "arabicText": "وَرَفَعْنَٰهُ مَكَانًا عَلِيًّا",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2405
+        ],
+        [
+          3,
+          2405,
+          4030
+        ]
+      ],
+      "filename": "019057.mp3",
+      "path": "audio/albums/019-maryam/019057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019057.mp3",
+      "sizeBytes": 72434,
+      "durationSeconds": 4.493,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 19,
+      "ayah": 59,
+      "verseKey": "19:59",
+      "title": "Maryam — Verse 59",
+      "arabicText": "أُو۟لَٰٓئِكَ ٱلَّذِينَ أَنْعَمَ ٱللَّهُ عَلَيْهِم مِّنَ ٱلنَّبِيِّۦنَ مِن ذُرِّيَّةِ ءَادَمَ وَمِمَّنْ حَمَلْنَا مَعَ نُوحٍۢ وَمِن ذُرِّيَّةِ إِبْرَٰهِيمَ وَإِسْرَٰٓءِيلَ وَمِمَّنْ هَدَيْنَا وَٱجْتَبَيْنَآ ۚ إِذَا تُتْلَىٰ عَلَيْهِمْ ءَايَٰتُ ٱلرَّحْمَٰنِ خَرُّوا۟ سُجَّدًۭا وَبُكِيًّۭا ۩",
+      "segments": [
+        [
+          1,
+          0,
+          2495
+        ],
+        [
+          2,
+          2495,
+          3595
+        ],
+        [
+          3,
+          3595,
+          4505
+        ],
+        [
+          4,
+          4505,
+          5525
+        ],
+        [
+          5,
+          5525,
+          6475
+        ],
+        [
+          6,
+          6475,
+          7375
+        ],
+        [
+          7,
+          7375,
+          9485
+        ],
+        [
+          8,
+          9485,
+          10585
+        ],
+        [
+          9,
+          10585,
+          11905
+        ],
+        [
+          10,
+          11905,
+          12935
+        ],
+        [
+          11,
+          12935,
+          14395
+        ],
+        [
+          12,
+          14395,
+          15765
+        ],
+        [
+          11,
+          15765,
+          17995
+        ],
+        [
+          12,
+          17995,
+          19205
+        ],
+        [
+          13,
+          19205,
+          19655
+        ],
+        [
+          14,
+          19655,
+          21095
+        ],
+        [
+          15,
+          21095,
+          21995
+        ],
+        [
+          16,
+          21995,
+          23585
+        ],
+        [
+          17,
+          23585,
+          25055
+        ],
+        [
+          18,
+          25055,
+          28425
+        ],
+        [
+          19,
+          28425,
+          29955
+        ],
+        [
+          20,
+          29955,
+          31355
+        ],
+        [
+          21,
+          31355,
+          32635
+        ],
+        [
+          22,
+          32635,
+          34135
+        ],
+        [
+          23,
+          34135,
+          35055
+        ],
+        [
+          24,
+          35055,
+          36255
+        ],
+        [
+          25,
+          36255,
+          37485
+        ],
+        [
+          26,
+          37485,
+          38915
+        ],
+        [
+          27,
+          38915,
+          39915
+        ],
+        [
+          28,
+          39915,
+          41055
+        ],
+        [
+          29,
+          41055,
+          44260
+        ]
+      ],
+      "filename": "019058.mp3",
+      "path": "audio/albums/019-maryam/019058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019058.mp3",
+      "sizeBytes": 710657,
+      "durationSeconds": 44.382,
+      "durationFormatted": "0:44"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 19,
+      "ayah": 60,
+      "verseKey": "19:60",
+      "title": "Maryam — Verse 60",
+      "arabicText": "۞ فَخَلَفَ مِنۢ بَعْدِهِمْ خَلْفٌ أَضَاعُوا۟ ٱلصَّلَوٰةَ وَٱتَّبَعُوا۟ ٱلشَّهَوَٰتِ ۖ فَسَوْفَ يَلْقَوْنَ غَيًّا",
+      "segments": [
+        [
+          1,
+          0,
+          945
+        ],
+        [
+          2,
+          945,
+          1945
+        ],
+        [
+          3,
+          1945,
+          3025
+        ],
+        [
+          4,
+          3025,
+          3895
+        ],
+        [
+          5,
+          3895,
+          4845
+        ],
+        [
+          6,
+          4845,
+          6105
+        ],
+        [
+          7,
+          6105,
+          7105
+        ],
+        [
+          8,
+          7105,
+          8525
+        ],
+        [
+          9,
+          8525,
+          9515
+        ],
+        [
+          10,
+          9515,
+          10575
+        ],
+        [
+          11,
+          10575,
+          11960
+        ]
+      ],
+      "filename": "019059.mp3",
+      "path": "audio/albums/019-maryam/019059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019059.mp3",
+      "sizeBytes": 192806,
+      "durationSeconds": 12.016,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 19,
+      "ayah": 61,
+      "verseKey": "19:61",
+      "title": "Maryam — Verse 61",
+      "arabicText": "إِلَّا مَن تَابَ وَءَامَنَ وَعَمِلَ صَٰلِحًۭا فَأُو۟لَٰٓئِكَ يَدْخُلُونَ ٱلْجَنَّةَ وَلَا يُظْلَمُونَ شَيْـًۭٔا",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2845
+        ],
+        [
+          4,
+          2845,
+          3955
+        ],
+        [
+          5,
+          3955,
+          4845
+        ],
+        [
+          6,
+          4845,
+          6425
+        ],
+        [
+          7,
+          6425,
+          9385
+        ],
+        [
+          8,
+          9385,
+          10725
+        ],
+        [
+          9,
+          10725,
+          12715
+        ],
+        [
+          10,
+          12715,
+          13295
+        ],
+        [
+          11,
+          13295,
+          14625
+        ],
+        [
+          12,
+          14625,
+          16220
+        ]
+      ],
+      "filename": "019060.mp3",
+      "path": "audio/albums/019-maryam/019060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019060.mp3",
+      "sizeBytes": 262187,
+      "durationSeconds": 16.353,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 19,
+      "ayah": 62,
+      "verseKey": "19:62",
+      "title": "Maryam — Verse 62",
+      "arabicText": "جَنَّٰتِ عَدْنٍ ٱلَّتِى وَعَدَ ٱلرَّحْمَٰنُ عِبَادَهُۥ بِٱلْغَيْبِ ۚ إِنَّهُۥ كَانَ وَعْدُهُۥ مَأْتِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          2015
+        ],
+        [
+          2,
+          2015,
+          2955
+        ],
+        [
+          3,
+          2955,
+          3795
+        ],
+        [
+          4,
+          3795,
+          4525
+        ],
+        [
+          5,
+          4525,
+          5875
+        ],
+        [
+          6,
+          5875,
+          7215
+        ],
+        [
+          7,
+          7215,
+          10115
+        ],
+        [
+          8,
+          10115,
+          11615
+        ],
+        [
+          9,
+          11615,
+          12205
+        ],
+        [
+          10,
+          12205,
+          13485
+        ],
+        [
+          11,
+          13485,
+          14940
+        ]
+      ],
+      "filename": "019061.mp3",
+      "path": "audio/albums/019-maryam/019061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019061.mp3",
+      "sizeBytes": 247558,
+      "durationSeconds": 15.438,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 19,
+      "ayah": 63,
+      "verseKey": "19:63",
+      "title": "Maryam — Verse 63",
+      "arabicText": "لَّا يَسْمَعُونَ فِيهَا لَغْوًا إِلَّا سَلَٰمًۭا ۖ وَلَهُمْ رِزْقُهُمْ فِيهَا بُكْرَةًۭ وَعَشِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          105
+        ],
+        [
+          2,
+          105,
+          1395
+        ],
+        [
+          3,
+          1395,
+          2425
+        ],
+        [
+          4,
+          2425,
+          3305
+        ],
+        [
+          5,
+          3305,
+          4165
+        ],
+        [
+          6,
+          4165,
+          5805
+        ],
+        [
+          7,
+          5805,
+          6605
+        ],
+        [
+          8,
+          6605,
+          7805
+        ],
+        [
+          9,
+          7805,
+          8665
+        ],
+        [
+          10,
+          8665,
+          9705
+        ],
+        [
+          11,
+          9705,
+          12020
+        ]
+      ],
+      "filename": "019062.mp3",
+      "path": "audio/albums/019-maryam/019062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019062.mp3",
+      "sizeBytes": 204927,
+      "durationSeconds": 12.774,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 19,
+      "ayah": 64,
+      "verseKey": "19:64",
+      "title": "Maryam — Verse 64",
+      "arabicText": "تِلْكَ ٱلْجَنَّةُ ٱلَّتِى نُورِثُ مِنْ عِبَادِنَا مَن كَانَ تَقِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          365
+        ],
+        [
+          2,
+          365,
+          2445
+        ],
+        [
+          3,
+          2445,
+          3435
+        ],
+        [
+          4,
+          3435,
+          4345
+        ],
+        [
+          5,
+          4345,
+          4705
+        ],
+        [
+          6,
+          4705,
+          6125
+        ],
+        [
+          7,
+          6125,
+          6665
+        ],
+        [
+          8,
+          6665,
+          8315
+        ],
+        [
+          9,
+          8315,
+          9650
+        ]
+      ],
+      "filename": "019063.mp3",
+      "path": "audio/albums/019-maryam/019063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019063.mp3",
+      "sizeBytes": 166474,
+      "durationSeconds": 10.371,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 19,
+      "ayah": 65,
+      "verseKey": "19:65",
+      "title": "Maryam — Verse 65",
+      "arabicText": "وَمَا نَتَنَزَّلُ إِلَّا بِأَمْرِ رَبِّكَ ۖ لَهُۥ مَا بَيْنَ أَيْدِينَا وَمَا خَلْفَنَا وَمَا بَيْنَ ذَٰلِكَ ۚ وَمَا كَانَ رَبُّكَ نَسِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2665
+        ],
+        [
+          4,
+          2665,
+          3515
+        ],
+        [
+          5,
+          3515,
+          4525
+        ],
+        [
+          6,
+          4525,
+          5135
+        ],
+        [
+          7,
+          5135,
+          5395
+        ],
+        [
+          8,
+          5395,
+          6275
+        ],
+        [
+          9,
+          6275,
+          7455
+        ],
+        [
+          10,
+          7455,
+          8215
+        ],
+        [
+          11,
+          8215,
+          9565
+        ],
+        [
+          12,
+          9565,
+          10255
+        ],
+        [
+          13,
+          10255,
+          10975
+        ],
+        [
+          14,
+          10975,
+          12095
+        ],
+        [
+          15,
+          12095,
+          12735
+        ],
+        [
+          16,
+          12735,
+          13435
+        ],
+        [
+          17,
+          13435,
+          14415
+        ],
+        [
+          18,
+          14415,
+          15900
+        ]
+      ],
+      "filename": "019064.mp3",
+      "path": "audio/albums/019-maryam/019064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019064.mp3",
+      "sizeBytes": 261769,
+      "durationSeconds": 16.327,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 19,
+      "ayah": 66,
+      "verseKey": "19:66",
+      "title": "Maryam — Verse 66",
+      "arabicText": "رَّبُّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا فَٱعْبُدْهُ وَٱصْطَبِرْ لِعِبَٰدَتِهِۦ ۚ هَلْ تَعْلَمُ لَهُۥ سَمِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          2345
+        ],
+        [
+          3,
+          2345,
+          3515
+        ],
+        [
+          4,
+          3515,
+          3945
+        ],
+        [
+          5,
+          3945,
+          5425
+        ],
+        [
+          6,
+          5425,
+          6715
+        ],
+        [
+          7,
+          6715,
+          7655
+        ],
+        [
+          8,
+          7655,
+          9735
+        ],
+        [
+          9,
+          9735,
+          10145
+        ],
+        [
+          10,
+          10145,
+          11165
+        ],
+        [
+          11,
+          11165,
+          11845
+        ],
+        [
+          12,
+          11845,
+          14000
+        ]
+      ],
+      "filename": "019065.mp3",
+      "path": "audio/albums/019-maryam/019065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019065.mp3",
+      "sizeBytes": 226242,
+      "durationSeconds": 14.106,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 19,
+      "ayah": 67,
+      "verseKey": "19:67",
+      "title": "Maryam — Verse 67",
+      "arabicText": "وَيَقُولُ ٱلْإِنسَٰنُ أَءِذَا مَا مِتُّ لَسَوْفَ أُخْرَجُ حَيًّا",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          3415
+        ],
+        [
+          3,
+          3415,
+          4355
+        ],
+        [
+          4,
+          4355,
+          4795
+        ],
+        [
+          5,
+          4795,
+          5505
+        ],
+        [
+          6,
+          5505,
+          6445
+        ],
+        [
+          7,
+          6445,
+          7285
+        ],
+        [
+          8,
+          7285,
+          8410
+        ]
+      ],
+      "filename": "019066.mp3",
+      "path": "audio/albums/019-maryam/019066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019066.mp3",
+      "sizeBytes": 142651,
+      "durationSeconds": 8.882,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 19,
+      "ayah": 68,
+      "verseKey": "19:68",
+      "title": "Maryam — Verse 68",
+      "arabicText": "أَوَلَا يَذْكُرُ ٱلْإِنسَٰنُ أَنَّا خَلَقْنَٰهُ مِن قَبْلُ وَلَمْ يَكُ شَيْـًۭٔا",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1405
+        ],
+        [
+          3,
+          1405,
+          3695
+        ],
+        [
+          4,
+          3695,
+          5335
+        ],
+        [
+          5,
+          5335,
+          6855
+        ],
+        [
+          6,
+          6855,
+          7955
+        ],
+        [
+          7,
+          7955,
+          8685
+        ],
+        [
+          8,
+          8685,
+          9115
+        ],
+        [
+          9,
+          9115,
+          9705
+        ],
+        [
+          10,
+          9705,
+          11170
+        ]
+      ],
+      "filename": "019067.mp3",
+      "path": "audio/albums/019-maryam/019067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019067.mp3",
+      "sizeBytes": 187372,
+      "durationSeconds": 11.677,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 19,
+      "ayah": 69,
+      "verseKey": "19:69",
+      "title": "Maryam — Verse 69",
+      "arabicText": "فَوَرَبِّكَ لَنَحْشُرَنَّهُمْ وَٱلشَّيَٰطِينَ ثُمَّ لَنُحْضِرَنَّهُمْ حَوْلَ جَهَنَّمَ جِثِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          4075
+        ],
+        [
+          3,
+          4075,
+          5845
+        ],
+        [
+          4,
+          5845,
+          7335
+        ],
+        [
+          5,
+          7335,
+          10365
+        ],
+        [
+          4,
+          10365,
+          11715
+        ],
+        [
+          5,
+          11715,
+          14445
+        ],
+        [
+          6,
+          14445,
+          15245
+        ],
+        [
+          7,
+          15245,
+          17015
+        ],
+        [
+          8,
+          17015,
+          18740
+        ]
+      ],
+      "filename": "019068.mp3",
+      "path": "audio/albums/019-maryam/019068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019068.mp3",
+      "sizeBytes": 303147,
+      "durationSeconds": 18.913,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 19,
+      "ayah": 70,
+      "verseKey": "19:70",
+      "title": "Maryam — Verse 70",
+      "arabicText": "ثُمَّ لَنَنزِعَنَّ مِن كُلِّ شِيعَةٍ أَيُّهُمْ أَشَدُّ عَلَى ٱلرَّحْمَٰنِ عِتِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          4005
+        ],
+        [
+          3,
+          4005,
+          5035
+        ],
+        [
+          4,
+          5035,
+          5645
+        ],
+        [
+          5,
+          5645,
+          6855
+        ],
+        [
+          6,
+          6855,
+          8025
+        ],
+        [
+          7,
+          8025,
+          8955
+        ],
+        [
+          8,
+          8955,
+          9445
+        ],
+        [
+          9,
+          9445,
+          10835
+        ],
+        [
+          10,
+          10835,
+          12240
+        ]
+      ],
+      "filename": "019069.mp3",
+      "path": "audio/albums/019-maryam/019069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019069.mp3",
+      "sizeBytes": 204091,
+      "durationSeconds": 12.722,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 19,
+      "ayah": 71,
+      "verseKey": "19:71",
+      "title": "Maryam — Verse 71",
+      "arabicText": "ثُمَّ لَنَحْنُ أَعْلَمُ بِٱلَّذِينَ هُمْ أَوْلَىٰ بِهَا صِلِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2725
+        ],
+        [
+          4,
+          2725,
+          4125
+        ],
+        [
+          5,
+          4125,
+          4595
+        ],
+        [
+          6,
+          4595,
+          5485
+        ],
+        [
+          7,
+          5485,
+          6145
+        ],
+        [
+          8,
+          6145,
+          7580
+        ]
+      ],
+      "filename": "019070.mp3",
+      "path": "audio/albums/019-maryam/019070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019070.mp3",
+      "sizeBytes": 133456,
+      "durationSeconds": 8.307,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 19,
+      "ayah": 72,
+      "verseKey": "19:72",
+      "title": "Maryam — Verse 72",
+      "arabicText": "وَإِن مِّنكُمْ إِلَّا وَارِدُهَا ۚ كَانَ عَلَىٰ رَبِّكَ حَتْمًۭا مَّقْضِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          2955
+        ],
+        [
+          3,
+          2955,
+          3875
+        ],
+        [
+          4,
+          3875,
+          5355
+        ],
+        [
+          5,
+          5355,
+          6425
+        ],
+        [
+          6,
+          6425,
+          7155
+        ],
+        [
+          7,
+          7155,
+          8015
+        ],
+        [
+          8,
+          8015,
+          8795
+        ],
+        [
+          9,
+          8795,
+          11350
+        ]
+      ],
+      "filename": "019071.mp3",
+      "path": "audio/albums/019-maryam/019071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019071.mp3",
+      "sizeBytes": 193642,
+      "durationSeconds": 12.069,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 19,
+      "ayah": 73,
+      "verseKey": "19:73",
+      "title": "Maryam — Verse 73",
+      "arabicText": "ثُمَّ نُنَجِّى ٱلَّذِينَ ٱتَّقَوا۟ وَّنَذَرُ ٱلظَّٰلِمِينَ فِيهَا جِثِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1685
+        ],
+        [
+          3,
+          1685,
+          2745
+        ],
+        [
+          4,
+          2745,
+          3735
+        ],
+        [
+          5,
+          3735,
+          4615
+        ],
+        [
+          6,
+          4615,
+          6265
+        ],
+        [
+          7,
+          6265,
+          7265
+        ],
+        [
+          8,
+          7265,
+          8560
+        ]
+      ],
+      "filename": "019072.mp3",
+      "path": "audio/albums/019-maryam/019072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019072.mp3",
+      "sizeBytes": 150174,
+      "durationSeconds": 9.352,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 19,
+      "ayah": 74,
+      "verseKey": "19:74",
+      "title": "Maryam — Verse 74",
+      "arabicText": "وَإِذَا تُتْلَىٰ عَلَيْهِمْ ءَايَٰتُنَا بَيِّنَٰتٍۢ قَالَ ٱلَّذِينَ كَفَرُوا۟ لِلَّذِينَ ءَامَنُوٓا۟ أَىُّ ٱلْفَرِيقَيْنِ خَيْرٌۭ مَّقَامًۭا وَأَحْسَنُ نَدِيًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1475
+        ],
+        [
+          3,
+          1475,
+          2595
+        ],
+        [
+          4,
+          2595,
+          4235
+        ],
+        [
+          5,
+          4235,
+          6365
+        ],
+        [
+          6,
+          6365,
+          6915
+        ],
+        [
+          7,
+          6915,
+          8015
+        ],
+        [
+          8,
+          8015,
+          9095
+        ],
+        [
+          6,
+          9095,
+          10105
+        ],
+        [
+          7,
+          10105,
+          11235
+        ],
+        [
+          8,
+          11235,
+          12275
+        ],
+        [
+          9,
+          12275,
+          13485
+        ],
+        [
+          10,
+          13485,
+          16045
+        ],
+        [
+          11,
+          16045,
+          16655
+        ],
+        [
+          12,
+          16655,
+          18275
+        ],
+        [
+          13,
+          18275,
+          18975
+        ],
+        [
+          14,
+          18975,
+          20525
+        ],
+        [
+          15,
+          20525,
+          22465
+        ],
+        [
+          16,
+          22465,
+          24000
+        ]
+      ],
+      "filename": "019073.mp3",
+      "path": "audio/albums/019-maryam/019073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019073.mp3",
+      "sizeBytes": 391754,
+      "durationSeconds": 24.451,
+      "durationFormatted": "0:24"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 19,
+      "ayah": 75,
+      "verseKey": "19:75",
+      "title": "Maryam — Verse 75",
+      "arabicText": "وَكَمْ أَهْلَكْنَا قَبْلَهُم مِّن قَرْنٍ هُمْ أَحْسَنُ أَثَٰثًۭا وَرِءْيًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          665
+        ],
+        [
+          2,
+          665,
+          2055
+        ],
+        [
+          3,
+          2055,
+          3365
+        ],
+        [
+          4,
+          3365,
+          4215
+        ],
+        [
+          5,
+          4215,
+          5795
+        ],
+        [
+          6,
+          5795,
+          6155
+        ],
+        [
+          7,
+          6155,
+          7075
+        ],
+        [
+          8,
+          7075,
+          8065
+        ],
+        [
+          9,
+          8065,
+          10370
+        ]
+      ],
+      "filename": "019074.mp3",
+      "path": "audio/albums/019-maryam/019074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019074.mp3",
+      "sizeBytes": 167728,
+      "durationSeconds": 10.449,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 19,
+      "ayah": 76,
+      "verseKey": "19:76",
+      "title": "Maryam — Verse 76",
+      "arabicText": "قُلْ مَن كَانَ فِى ٱلضَّلَٰلَةِ فَلْيَمْدُدْ لَهُ ٱلرَّحْمَٰنُ مَدًّا ۚ حَتَّىٰٓ إِذَا رَأَوْا۟ مَا يُوعَدُونَ إِمَّا ٱلْعَذَابَ وَإِمَّا ٱلسَّاعَةَ فَسَيَعْلَمُونَ مَنْ هُوَ شَرٌّۭ مَّكَانًۭا وَأَضْعَفُ جُندًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          745
+        ],
+        [
+          23,
+          745,
+          2545
+        ],
+        [
+          4,
+          2545,
+          2735
+        ],
+        [
+          5,
+          2735,
+          4205
+        ],
+        [
+          6,
+          4205,
+          5595
+        ],
+        [
+          7,
+          5595,
+          6005
+        ],
+        [
+          8,
+          6005,
+          7415
+        ],
+        [
+          9,
+          7415,
+          8865
+        ],
+        [
+          10,
+          8865,
+          11495
+        ],
+        [
+          11,
+          11495,
+          12135
+        ],
+        [
+          12,
+          12135,
+          12825
+        ],
+        [
+          13,
+          12825,
+          13275
+        ],
+        [
+          14,
+          13275,
+          14625
+        ],
+        [
+          15,
+          14625,
+          15985
+        ],
+        [
+          16,
+          15985,
+          17265
+        ],
+        [
+          17,
+          17265,
+          18595
+        ],
+        [
+          18,
+          18595,
+          19845
+        ],
+        [
+          19,
+          19845,
+          23665
+        ],
+        [
+          19,
+          23665,
+          25555
+        ],
+        [
+          20,
+          25555,
+          25855
+        ],
+        [
+          21,
+          25855,
+          26405
+        ],
+        [
+          22,
+          26405,
+          27295
+        ],
+        [
+          23,
+          27295,
+          28915
+        ],
+        [
+          24,
+          28915,
+          30545
+        ],
+        [
+          25,
+          30545,
+          32770
+        ]
+      ],
+      "filename": "019075.mp3",
+      "path": "audio/albums/019-maryam/019075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019075.mp3",
+      "sizeBytes": 525919,
+      "durationSeconds": 32.836,
+      "durationFormatted": "0:33"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 19,
+      "ayah": 77,
+      "verseKey": "19:77",
+      "title": "Maryam — Verse 77",
+      "arabicText": "وَيَزِيدُ ٱللَّهُ ٱلَّذِينَ ٱهْتَدَوْا۟ هُدًۭى ۗ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌۭ مَّرَدًّا",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          2005
+        ],
+        [
+          3,
+          2005,
+          3065
+        ],
+        [
+          4,
+          3065,
+          4135
+        ],
+        [
+          5,
+          4135,
+          5285
+        ],
+        [
+          6,
+          5285,
+          7115
+        ],
+        [
+          7,
+          7115,
+          8825
+        ],
+        [
+          8,
+          8825,
+          9735
+        ],
+        [
+          9,
+          9735,
+          11345
+        ],
+        [
+          10,
+          11345,
+          12215
+        ],
+        [
+          11,
+          12215,
+          13335
+        ],
+        [
+          12,
+          13335,
+          15005
+        ],
+        [
+          13,
+          15005,
+          17100
+        ]
+      ],
+      "filename": "019076.mp3",
+      "path": "audio/albums/019-maryam/019076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019076.mp3",
+      "sizeBytes": 282249,
+      "durationSeconds": 17.607,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 19,
+      "ayah": 78,
+      "verseKey": "19:78",
+      "title": "Maryam — Verse 78",
+      "arabicText": "أَفَرَءَيْتَ ٱلَّذِى كَفَرَ بِـَٔايَٰتِنَا وَقَالَ لَأُوتَيَنَّ مَالًۭا وَوَلَدًا",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          1985
+        ],
+        [
+          3,
+          1985,
+          2745
+        ],
+        [
+          4,
+          2745,
+          4565
+        ],
+        [
+          5,
+          4565,
+          5555
+        ],
+        [
+          6,
+          5555,
+          7585
+        ],
+        [
+          7,
+          7585,
+          8625
+        ],
+        [
+          8,
+          8625,
+          10810
+        ]
+      ],
+      "filename": "019077.mp3",
+      "path": "audio/albums/019-maryam/019077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019077.mp3",
+      "sizeBytes": 181521,
+      "durationSeconds": 11.311,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 19,
+      "ayah": 79,
+      "verseKey": "19:79",
+      "title": "Maryam — Verse 79",
+      "arabicText": "أَطَّلَعَ ٱلْغَيْبَ أَمِ ٱتَّخَذَ عِندَ ٱلرَّحْمَٰنِ عَهْدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1195
+        ],
+        [
+          2,
+          1195,
+          2185
+        ],
+        [
+          3,
+          2185,
+          2585
+        ],
+        [
+          4,
+          2585,
+          3565
+        ],
+        [
+          5,
+          3565,
+          4655
+        ],
+        [
+          6,
+          4655,
+          6105
+        ],
+        [
+          7,
+          6105,
+          7510
+        ]
+      ],
+      "filename": "019078.mp3",
+      "path": "audio/albums/019-maryam/019078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019078.mp3",
+      "sizeBytes": 122171,
+      "durationSeconds": 7.602,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 80,
+      "surah": 19,
+      "ayah": 80,
+      "verseKey": "19:80",
+      "title": "Maryam — Verse 80",
+      "arabicText": "كَلَّا ۚ سَنَكْتُبُ مَا يَقُولُ وَنَمُدُّ لَهُۥ مِنَ ٱلْعَذَابِ مَدًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          2575
+        ],
+        [
+          3,
+          2575,
+          3005
+        ],
+        [
+          4,
+          3005,
+          3955
+        ],
+        [
+          5,
+          3955,
+          5125
+        ],
+        [
+          6,
+          5125,
+          5765
+        ],
+        [
+          7,
+          5765,
+          6165
+        ],
+        [
+          8,
+          6165,
+          7425
+        ],
+        [
+          9,
+          7425,
+          8480
+        ]
+      ],
+      "filename": "019079.mp3",
+      "path": "audio/albums/019-maryam/019079.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019079.mp3",
+      "sizeBytes": 142233,
+      "durationSeconds": 8.856,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 81,
+      "surah": 19,
+      "ayah": 81,
+      "verseKey": "19:81",
+      "title": "Maryam — Verse 81",
+      "arabicText": "وَنَرِثُهُۥ مَا يَقُولُ وَيَأْتِينَا فَرْدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          1485
+        ],
+        [
+          3,
+          1485,
+          2555
+        ],
+        [
+          4,
+          2555,
+          4055
+        ],
+        [
+          5,
+          4055,
+          5160
+        ]
+      ],
+      "filename": "019080.mp3",
+      "path": "audio/albums/019-maryam/019080.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019080.mp3",
+      "sizeBytes": 92496,
+      "durationSeconds": 5.747,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 82,
+      "surah": 19,
+      "ayah": 82,
+      "verseKey": "19:82",
+      "title": "Maryam — Verse 82",
+      "arabicText": "وَٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ ءَالِهَةًۭ لِّيَكُونُوا۟ لَهُمْ عِزًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2205
+        ],
+        [
+          3,
+          2205,
+          2845
+        ],
+        [
+          4,
+          2845,
+          3755
+        ],
+        [
+          5,
+          3755,
+          4955
+        ],
+        [
+          6,
+          4955,
+          6535
+        ],
+        [
+          7,
+          6535,
+          7205
+        ],
+        [
+          8,
+          7205,
+          8280
+        ]
+      ],
+      "filename": "019081.mp3",
+      "path": "audio/albums/019-maryam/019081.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019081.mp3",
+      "sizeBytes": 141397,
+      "durationSeconds": 8.803,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 83,
+      "surah": 19,
+      "ayah": 83,
+      "verseKey": "19:83",
+      "title": "Maryam — Verse 83",
+      "arabicText": "كَلَّا ۚ سَيَكْفُرُونَ بِعِبَادَتِهِمْ وَيَكُونُونَ عَلَيْهِمْ ضِدًّا",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          2775
+        ],
+        [
+          3,
+          2775,
+          4765
+        ],
+        [
+          4,
+          4765,
+          6295
+        ],
+        [
+          5,
+          6295,
+          7485
+        ],
+        [
+          6,
+          7485,
+          8500
+        ]
+      ],
+      "filename": "019082.mp3",
+      "path": "audio/albums/019-maryam/019082.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019082.mp3",
+      "sizeBytes": 147666,
+      "durationSeconds": 9.195,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 84,
+      "surah": 19,
+      "ayah": 84,
+      "verseKey": "19:84",
+      "title": "Maryam — Verse 84",
+      "arabicText": "أَلَمْ تَرَ أَنَّآ أَرْسَلْنَا ٱلشَّيَٰطِينَ عَلَى ٱلْكَٰفِرِينَ تَؤُزُّهُمْ أَزًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          195
+        ],
+        [
+          2,
+          195,
+          695
+        ],
+        [
+          3,
+          695,
+          3475
+        ],
+        [
+          4,
+          3475,
+          4585
+        ],
+        [
+          5,
+          4585,
+          6315
+        ],
+        [
+          6,
+          6315,
+          6745
+        ],
+        [
+          7,
+          6745,
+          8435
+        ],
+        [
+          8,
+          8435,
+          9845
+        ],
+        [
+          9,
+          9845,
+          10860
+        ]
+      ],
+      "filename": "019083.mp3",
+      "path": "audio/albums/019-maryam/019083.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019083.mp3",
+      "sizeBytes": 187790,
+      "durationSeconds": 11.703,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 85,
+      "surah": 19,
+      "ayah": 85,
+      "verseKey": "19:85",
+      "title": "Maryam — Verse 85",
+      "arabicText": "فَلَا تَعْجَلْ عَلَيْهِمْ ۖ إِنَّمَا نَعُدُّ لَهُمْ عَدًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1335
+        ],
+        [
+          3,
+          1335,
+          2455
+        ],
+        [
+          4,
+          2455,
+          4455
+        ],
+        [
+          5,
+          4455,
+          5285
+        ],
+        [
+          6,
+          5285,
+          6005
+        ],
+        [
+          7,
+          6005,
+          7030
+        ]
+      ],
+      "filename": "019084.mp3",
+      "path": "audio/albums/019-maryam/019084.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019084.mp3",
+      "sizeBytes": 124678,
+      "durationSeconds": 7.758,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 86,
+      "surah": 19,
+      "ayah": 86,
+      "verseKey": "19:86",
+      "title": "Maryam — Verse 86",
+      "arabicText": "يَوْمَ نَحْشُرُ ٱلْمُتَّقِينَ إِلَى ٱلرَّحْمَٰنِ وَفْدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          475
+        ],
+        [
+          2,
+          475,
+          1295
+        ],
+        [
+          3,
+          1295,
+          2865
+        ],
+        [
+          4,
+          2865,
+          3455
+        ],
+        [
+          5,
+          3455,
+          4855
+        ],
+        [
+          6,
+          4855,
+          5880
+        ]
+      ],
+      "filename": "019085.mp3",
+      "path": "audio/albums/019-maryam/019085.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019085.mp3",
+      "sizeBytes": 102109,
+      "durationSeconds": 6.348,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 87,
+      "surah": 19,
+      "ayah": 87,
+      "verseKey": "19:87",
+      "title": "Maryam — Verse 87",
+      "arabicText": "وَنَسُوقُ ٱلْمُجْرِمِينَ إِلَىٰ جَهَنَّمَ وِرْدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1235
+        ],
+        [
+          2,
+          1235,
+          2675
+        ],
+        [
+          3,
+          2675,
+          3435
+        ],
+        [
+          4,
+          3435,
+          5305
+        ],
+        [
+          5,
+          5305,
+          6390
+        ]
+      ],
+      "filename": "019086.mp3",
+      "path": "audio/albums/019-maryam/019086.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019086.mp3",
+      "sizeBytes": 109214,
+      "durationSeconds": 6.792,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 88,
+      "surah": 19,
+      "ayah": 88,
+      "verseKey": "19:88",
+      "title": "Maryam — Verse 88",
+      "arabicText": "لَّا يَمْلِكُونَ ٱلشَّفَٰعَةَ إِلَّا مَنِ ٱتَّخَذَ عِندَ ٱلرَّحْمَٰنِ عَهْدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          235
+        ],
+        [
+          2,
+          235,
+          1625
+        ],
+        [
+          3,
+          1625,
+          3125
+        ],
+        [
+          4,
+          3125,
+          4055
+        ],
+        [
+          5,
+          4055,
+          4485
+        ],
+        [
+          6,
+          4485,
+          5415
+        ],
+        [
+          7,
+          5415,
+          6585
+        ],
+        [
+          8,
+          6585,
+          8045
+        ],
+        [
+          9,
+          8045,
+          9360
+        ]
+      ],
+      "filename": "019087.mp3",
+      "path": "audio/albums/019-maryam/019087.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019087.mp3",
+      "sizeBytes": 155189,
+      "durationSeconds": 9.665,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 89,
+      "surah": 19,
+      "ayah": 89,
+      "verseKey": "19:89",
+      "title": "Maryam — Verse 89",
+      "arabicText": "وَقَالُوا۟ ٱتَّخَذَ ٱلرَّحْمَٰنُ وَلَدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          965
+        ],
+        [
+          2,
+          965,
+          1865
+        ],
+        [
+          3,
+          1865,
+          3375
+        ],
+        [
+          4,
+          3375,
+          4350
+        ]
+      ],
+      "filename": "019088.mp3",
+      "path": "audio/albums/019-maryam/019088.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019088.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 90,
+      "surah": 19,
+      "ayah": 90,
+      "verseKey": "19:90",
+      "title": "Maryam — Verse 90",
+      "arabicText": "لَّقَدْ جِئْتُمْ شَيْـًٔا إِدًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1415
+        ],
+        [
+          3,
+          1415,
+          2225
+        ],
+        [
+          4,
+          2225,
+          3380
+        ]
+      ],
+      "filename": "019089.mp3",
+      "path": "audio/albums/019-maryam/019089.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019089.mp3",
+      "sizeBytes": 64492,
+      "durationSeconds": 3.997,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 91,
+      "surah": 19,
+      "ayah": 91,
+      "verseKey": "19:91",
+      "title": "Maryam — Verse 91",
+      "arabicText": "تَكَادُ ٱلسَّمَٰوَٰتُ يَتَفَطَّرْنَ مِنْهُ وَتَنشَقُّ ٱلْأَرْضُ وَتَخِرُّ ٱلْجِبَالُ هَدًّا",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          2145
+        ],
+        [
+          3,
+          2145,
+          3665
+        ],
+        [
+          4,
+          3665,
+          4535
+        ],
+        [
+          5,
+          4535,
+          6655
+        ],
+        [
+          6,
+          6655,
+          7615
+        ],
+        [
+          7,
+          7615,
+          8635
+        ],
+        [
+          8,
+          8635,
+          9805
+        ],
+        [
+          9,
+          9805,
+          10920
+        ]
+      ],
+      "filename": "019090.mp3",
+      "path": "audio/albums/019-maryam/019090.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019090.mp3",
+      "sizeBytes": 186954,
+      "durationSeconds": 11.651,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 92,
+      "surah": 19,
+      "ayah": 92,
+      "verseKey": "19:92",
+      "title": "Maryam — Verse 92",
+      "arabicText": "أَن دَعَوْا۟ لِلرَّحْمَٰنِ وَلَدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          1605
+        ],
+        [
+          3,
+          1605,
+          3215
+        ],
+        [
+          4,
+          3215,
+          4270
+        ]
+      ],
+      "filename": "019091.mp3",
+      "path": "audio/albums/019-maryam/019091.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019091.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 93,
+      "surah": 19,
+      "ayah": 93,
+      "verseKey": "19:93",
+      "title": "Maryam — Verse 93",
+      "arabicText": "وَمَا يَنۢبَغِى لِلرَّحْمَٰنِ أَن يَتَّخِذَ وَلَدًا",
+      "segments": [
+        [
+          1,
+          0,
+          545
+        ],
+        [
+          2,
+          545,
+          2385
+        ],
+        [
+          3,
+          2385,
+          3905
+        ],
+        [
+          4,
+          3905,
+          4165
+        ],
+        [
+          5,
+          4165,
+          6275
+        ],
+        [
+          6,
+          6275,
+          7560
+        ]
+      ],
+      "filename": "019092.mp3",
+      "path": "audio/albums/019-maryam/019092.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019092.mp3",
+      "sizeBytes": 125514,
+      "durationSeconds": 7.811,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 94,
+      "surah": 19,
+      "ayah": 94,
+      "verseKey": "19:94",
+      "title": "Maryam — Verse 94",
+      "arabicText": "إِن كُلُّ مَن فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ إِلَّآ ءَاتِى ٱلرَّحْمَٰنِ عَبْدًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1575
+        ],
+        [
+          2,
+          1575,
+          2165
+        ],
+        [
+          3,
+          2165,
+          3145
+        ],
+        [
+          4,
+          3145,
+          3415
+        ],
+        [
+          5,
+          3415,
+          5025
+        ],
+        [
+          6,
+          5025,
+          6195
+        ],
+        [
+          7,
+          6195,
+          6905
+        ],
+        [
+          8,
+          6905,
+          9035
+        ],
+        [
+          9,
+          9035,
+          10405
+        ],
+        [
+          10,
+          10405,
+          11440
+        ]
+      ],
+      "filename": "019093.mp3",
+      "path": "audio/albums/019-maryam/019093.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019093.mp3",
+      "sizeBytes": 188626,
+      "durationSeconds": 11.755,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 95,
+      "surah": 19,
+      "ayah": 95,
+      "verseKey": "19:95",
+      "title": "Maryam — Verse 95",
+      "arabicText": "لَّقَدْ أَحْصَىٰهُمْ وَعَدَّهُمْ عَدًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          395
+        ],
+        [
+          2,
+          395,
+          1775
+        ],
+        [
+          3,
+          1775,
+          3155
+        ],
+        [
+          4,
+          3155,
+          4180
+        ]
+      ],
+      "filename": "019094.mp3",
+      "path": "audio/albums/019-maryam/019094.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019094.mp3",
+      "sizeBytes": 77449,
+      "durationSeconds": 4.807,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 96,
+      "surah": 19,
+      "ayah": 96,
+      "verseKey": "19:96",
+      "title": "Maryam — Verse 96",
+      "arabicText": "وَكُلُّهُمْ ءَاتِيهِ يَوْمَ ٱلْقِيَٰمَةِ فَرْدًا",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2445
+        ],
+        [
+          3,
+          2445,
+          3005
+        ],
+        [
+          4,
+          3005,
+          4745
+        ],
+        [
+          5,
+          4745,
+          6020
+        ]
+      ],
+      "filename": "019095.mp3",
+      "path": "audio/albums/019-maryam/019095.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019095.mp3",
+      "sizeBytes": 110468,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 97,
+      "surah": 19,
+      "ayah": 97,
+      "verseKey": "19:97",
+      "title": "Maryam — Verse 97",
+      "arabicText": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ سَيَجْعَلُ لَهُمُ ٱلرَّحْمَٰنُ وُدًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1835
+        ],
+        [
+          3,
+          1835,
+          3205
+        ],
+        [
+          4,
+          3205,
+          3985
+        ],
+        [
+          5,
+          3985,
+          5665
+        ],
+        [
+          6,
+          5665,
+          6845
+        ],
+        [
+          7,
+          6845,
+          7485
+        ],
+        [
+          8,
+          7485,
+          8845
+        ],
+        [
+          9,
+          8845,
+          10300
+        ]
+      ],
+      "filename": "019096.mp3",
+      "path": "audio/albums/019-maryam/019096.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019096.mp3",
+      "sizeBytes": 173998,
+      "durationSeconds": 10.841,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 98,
+      "surah": 19,
+      "ayah": 98,
+      "verseKey": "19:98",
+      "title": "Maryam — Verse 98",
+      "arabicText": "فَإِنَّمَا يَسَّرْنَٰهُ بِلِسَانِكَ لِتُبَشِّرَ بِهِ ٱلْمُتَّقِينَ وَتُنذِرَ بِهِۦ قَوْمًۭا لُّدًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1765
+        ],
+        [
+          2,
+          1765,
+          3435
+        ],
+        [
+          3,
+          3435,
+          4745
+        ],
+        [
+          4,
+          4745,
+          6195
+        ],
+        [
+          5,
+          6195,
+          6625
+        ],
+        [
+          6,
+          6625,
+          8195
+        ],
+        [
+          7,
+          8195,
+          10135
+        ],
+        [
+          8,
+          10135,
+          10745
+        ],
+        [
+          9,
+          10745,
+          11445
+        ],
+        [
+          10,
+          11445,
+          12760
+        ]
+      ],
+      "filename": "019097.mp3",
+      "path": "audio/albums/019-maryam/019097.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019097.mp3",
+      "sizeBytes": 210778,
+      "durationSeconds": 13.14,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 99,
+      "surah": 19,
+      "ayah": 99,
+      "verseKey": "19:99",
+      "title": "Maryam — Verse 99",
+      "arabicText": "وَكَمْ أَهْلَكْنَا قَبْلَهُم مِّن قَرْنٍ هَلْ تُحِسُّ مِنْهُم مِّنْ أَحَدٍ أَوْ تَسْمَعُ لَهُمْ رِكْزًۢا",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1745
+        ],
+        [
+          3,
+          1745,
+          2705
+        ],
+        [
+          4,
+          2705,
+          3825
+        ],
+        [
+          5,
+          3825,
+          5475
+        ],
+        [
+          6,
+          5475,
+          5855
+        ],
+        [
+          7,
+          5855,
+          6805
+        ],
+        [
+          8,
+          6805,
+          7695
+        ],
+        [
+          9,
+          7695,
+          8875
+        ],
+        [
+          10,
+          8875,
+          9825
+        ],
+        [
+          11,
+          9825,
+          10245
+        ],
+        [
+          12,
+          10245,
+          11275
+        ],
+        [
+          13,
+          11275,
+          12055
+        ],
+        [
+          14,
+          12055,
+          13200
+        ]
+      ],
+      "filename": "019098.mp3",
+      "path": "audio/albums/019-maryam/019098.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/019098.mp3",
+      "sizeBytes": 235438,
+      "durationSeconds": 14.681,
+      "durationFormatted": "0:15"
+    }
+  ]
+}

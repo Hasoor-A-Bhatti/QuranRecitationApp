@@ -1,0 +1,326 @@
+{
+  "id": "102",
+  "number": 102,
+  "slug": "102-at-takathur",
+  "name": "At-Takathur",
+  "arabicName": "التكاثر",
+  "englishTitle": "The Rivalry in World Increase",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 9,
+  "totalDurationSeconds": 59.9,
+  "totalDurationFormatted": "1:00",
+  "totalSizeBytes": 1020123,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 102,
+      "ayah": 1,
+      "verseKey": "102:1",
+      "title": "At-Takathur — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          674
+        ],
+        [
+          2,
+          674,
+          1638
+        ],
+        [
+          3,
+          1638,
+          2908
+        ],
+        [
+          4,
+          2908,
+          6788
+        ]
+      ],
+      "filename": "102000.mp3",
+      "path": "audio/albums/102-at-takathur/102000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102000.mp3",
+      "sizeBytes": 170654,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 102,
+      "ayah": 2,
+      "verseKey": "102:2",
+      "title": "At-Takathur — Verse 2",
+      "arabicText": "أَلْهَىٰكُمُ ٱلتَّكَاثُرُ",
+      "segments": [
+        [
+          1,
+          0,
+          1350
+        ],
+        [
+          2,
+          1350,
+          3315
+        ]
+      ],
+      "filename": "102001.mp3",
+      "path": "audio/albums/102-at-takathur/102001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102001.mp3",
+      "sizeBytes": 55297,
+      "durationSeconds": 3.422,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 102,
+      "ayah": 3,
+      "verseKey": "102:3",
+      "title": "At-Takathur — Verse 3",
+      "arabicText": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1695
+        ],
+        [
+          3,
+          1695,
+          3850
+        ]
+      ],
+      "filename": "102002.mp3",
+      "path": "audio/albums/102-at-takathur/102002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102002.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 102,
+      "ayah": 4,
+      "verseKey": "102:4",
+      "title": "At-Takathur — Verse 4",
+      "arabicText": "كَلَّا سَوْفَ تَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          1505
+        ],
+        [
+          3,
+          1505,
+          5210
+        ]
+      ],
+      "filename": "102003.mp3",
+      "path": "audio/albums/102-at-takathur/102003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102003.mp3",
+      "sizeBytes": 86644,
+      "durationSeconds": 5.381,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 102,
+      "ayah": 5,
+      "verseKey": "102:5",
+      "title": "At-Takathur — Verse 5",
+      "arabicText": "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1515
+        ],
+        [
+          2,
+          1515,
+          2425
+        ],
+        [
+          3,
+          2425,
+          3215
+        ],
+        [
+          4,
+          3215,
+          6560
+        ]
+      ],
+      "filename": "102004.mp3",
+      "path": "audio/albums/102-at-takathur/102004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102004.mp3",
+      "sizeBytes": 108378,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 102,
+      "ayah": 6,
+      "verseKey": "102:6",
+      "title": "At-Takathur — Verse 6",
+      "arabicText": "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          1195
+        ],
+        [
+          3,
+          1195,
+          2445
+        ],
+        [
+          4,
+          2445,
+          3065
+        ],
+        [
+          5,
+          3065,
+          6430
+        ]
+      ],
+      "filename": "102005.mp3",
+      "path": "audio/albums/102-at-takathur/102005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102005.mp3",
+      "sizeBytes": 105870,
+      "durationSeconds": 6.583,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 102,
+      "ayah": 7,
+      "verseKey": "102:7",
+      "title": "At-Takathur — Verse 7",
+      "arabicText": "لَتَرَوُنَّ ٱلْجَحِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          2155
+        ],
+        [
+          2,
+          2155,
+          5920
+        ]
+      ],
+      "filename": "102006.mp3",
+      "path": "audio/albums/102-at-takathur/102006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102006.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 102,
+      "ayah": 8,
+      "verseKey": "102:8",
+      "title": "At-Takathur — Verse 8",
+      "arabicText": "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          3775
+        ],
+        [
+          3,
+          3775,
+          4355
+        ],
+        [
+          4,
+          4355,
+          7900
+        ]
+      ],
+      "filename": "102007.mp3",
+      "path": "audio/albums/102-at-takathur/102007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102007.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 102,
+      "ayah": 9,
+      "verseKey": "102:9",
+      "title": "At-Takathur — Verse 9",
+      "arabicText": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1525
+        ],
+        [
+          2,
+          1525,
+          3784
+        ],
+        [
+          3,
+          3785,
+          5105
+        ],
+        [
+          4,
+          5105,
+          5585
+        ],
+        [
+          5,
+          5585,
+          11820
+        ]
+      ],
+      "filename": "102008.mp3",
+      "path": "audio/albums/102-at-takathur/102008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/102008.mp3",
+      "sizeBytes": 201165,
+      "durationSeconds": 12.539,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

@@ -1,0 +1,993 @@
+{
+  "id": "084",
+  "number": 84,
+  "slug": "084-al-inshiqaq",
+  "name": "Al-Inshiqaq",
+  "arabicName": "الإنشقاق",
+  "englishTitle": "The Sundering",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 26,
+  "totalDurationSeconds": 151.615,
+  "totalDurationFormatted": "2:32",
+  "totalSizeBytes": 2489938,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 84,
+      "ayah": 1,
+      "verseKey": "84:1",
+      "title": "Al-Inshiqaq — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          592
+        ],
+        [
+          2,
+          592,
+          1438
+        ],
+        [
+          3,
+          1438,
+          2554
+        ],
+        [
+          4,
+          2554,
+          5962
+        ]
+      ],
+      "filename": "084000.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084000.mp3",
+      "sizeBytes": 149965,
+      "durationSeconds": 6.217,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 84,
+      "ayah": 2,
+      "verseKey": "84:2",
+      "title": "Al-Inshiqaq — Verse 2",
+      "arabicText": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+      "segments": [
+        [
+          1,
+          0,
+          400
+        ],
+        [
+          2,
+          400,
+          3560
+        ],
+        [
+          3,
+          3560,
+          5515
+        ]
+      ],
+      "filename": "084001.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084001.mp3",
+      "sizeBytes": 89570,
+      "durationSeconds": 5.564,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 84,
+      "ayah": 3,
+      "verseKey": "84:3",
+      "title": "Al-Inshiqaq — Verse 3",
+      "arabicText": "وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          2155
+        ],
+        [
+          3,
+          2155,
+          3600
+        ]
+      ],
+      "filename": "084002.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084002.mp3",
+      "sizeBytes": 59895,
+      "durationSeconds": 3.709,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 84,
+      "ayah": 4,
+      "verseKey": "84:4",
+      "title": "Al-Inshiqaq — Verse 4",
+      "arabicText": "وَإِذَا ٱلْأَرْضُ مُدَّتْ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          1455
+        ],
+        [
+          3,
+          1455,
+          2660
+        ]
+      ],
+      "filename": "084003.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084003.mp3",
+      "sizeBytes": 44430,
+      "durationSeconds": 2.743,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 84,
+      "ayah": 5,
+      "verseKey": "84:5",
+      "title": "Al-Inshiqaq — Verse 5",
+      "arabicText": "وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2235
+        ],
+        [
+          4,
+          2235,
+          3940
+        ]
+      ],
+      "filename": "084004.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084004.mp3",
+      "sizeBytes": 64910,
+      "durationSeconds": 4.023,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 84,
+      "ayah": 6,
+      "verseKey": "84:6",
+      "title": "Al-Inshiqaq — Verse 6",
+      "arabicText": "وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          2165
+        ],
+        [
+          3,
+          2165,
+          3750
+        ]
+      ],
+      "filename": "084005.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084005.mp3",
+      "sizeBytes": 62402,
+      "durationSeconds": 3.866,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 84,
+      "ayah": 7,
+      "verseKey": "84:7",
+      "title": "Al-Inshiqaq — Verse 7",
+      "arabicText": "يَٰٓأَيُّهَا ٱلْإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًۭا فَمُلَٰقِيهِ",
+      "segments": [
+        [
+          1,
+          0,
+          2535
+        ],
+        [
+          2,
+          2535,
+          4785
+        ],
+        [
+          3,
+          4785,
+          6165
+        ],
+        [
+          4,
+          6165,
+          7285
+        ],
+        [
+          5,
+          7285,
+          7825
+        ],
+        [
+          6,
+          7825,
+          8685
+        ],
+        [
+          7,
+          8685,
+          10155
+        ],
+        [
+          8,
+          10155,
+          13520
+        ]
+      ],
+      "filename": "084006.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084006.mp3",
+      "sizeBytes": 218301,
+      "durationSeconds": 13.61,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 84,
+      "ayah": 8,
+      "verseKey": "84:8",
+      "title": "Al-Inshiqaq — Verse 8",
+      "arabicText": "فَأَمَّا مَنْ أُوتِىَ كِتَٰبَهُۥ بِيَمِينِهِۦ",
+      "segments": [
+        [
+          1,
+          0,
+          1815
+        ],
+        [
+          2,
+          1815,
+          2185
+        ],
+        [
+          3,
+          2185,
+          2965
+        ],
+        [
+          4,
+          2965,
+          4235
+        ],
+        [
+          5,
+          4235,
+          6030
+        ]
+      ],
+      "filename": "084007.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084007.mp3",
+      "sizeBytes": 98347,
+      "durationSeconds": 6.113,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 84,
+      "ayah": 9,
+      "verseKey": "84:9",
+      "title": "Al-Inshiqaq — Verse 9",
+      "arabicText": "فَسَوْفَ يُحَاسَبُ حِسَابًۭا يَسِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1835
+        ],
+        [
+          3,
+          1835,
+          3025
+        ],
+        [
+          4,
+          3025,
+          5220
+        ]
+      ],
+      "filename": "084008.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084008.mp3",
+      "sizeBytes": 85390,
+      "durationSeconds": 5.303,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 84,
+      "ayah": 10,
+      "verseKey": "84:10",
+      "title": "Al-Inshiqaq — Verse 10",
+      "arabicText": "وَيَنقَلِبُ إِلَىٰٓ أَهْلِهِۦ مَسْرُورًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1965
+        ],
+        [
+          2,
+          1965,
+          3795
+        ],
+        [
+          3,
+          3795,
+          4855
+        ],
+        [
+          4,
+          4855,
+          6820
+        ]
+      ],
+      "filename": "084009.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084009.mp3",
+      "sizeBytes": 110468,
+      "durationSeconds": 6.87,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 84,
+      "ayah": 11,
+      "verseKey": "84:11",
+      "title": "Al-Inshiqaq — Verse 11",
+      "arabicText": "وَأَمَّا مَنْ أُوتِىَ كِتَٰبَهُۥ وَرَآءَ ظَهْرِهِۦ",
+      "segments": [
+        [
+          1,
+          0,
+          1885
+        ],
+        [
+          2,
+          1885,
+          2275
+        ],
+        [
+          3,
+          2275,
+          3065
+        ],
+        [
+          4,
+          3065,
+          4425
+        ],
+        [
+          5,
+          4425,
+          6755
+        ],
+        [
+          6,
+          6755,
+          8080
+        ]
+      ],
+      "filename": "084010.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084010.mp3",
+      "sizeBytes": 130948,
+      "durationSeconds": 8.15,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 84,
+      "ayah": 12,
+      "verseKey": "84:12",
+      "title": "Al-Inshiqaq — Verse 12",
+      "arabicText": "فَسَوْفَ يَدْعُوا۟ ثُبُورًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1505
+        ],
+        [
+          3,
+          1505,
+          3170
+        ]
+      ],
+      "filename": "084011.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084011.mp3",
+      "sizeBytes": 52789,
+      "durationSeconds": 3.265,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 84,
+      "ayah": 13,
+      "verseKey": "84:13",
+      "title": "Al-Inshiqaq — Verse 13",
+      "arabicText": "وَيَصْلَىٰ سَعِيرًا",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          2640
+        ]
+      ],
+      "filename": "084012.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084012.mp3",
+      "sizeBytes": 44012,
+      "durationSeconds": 2.717,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 84,
+      "ayah": 14,
+      "verseKey": "84:14",
+      "title": "Al-Inshiqaq — Verse 14",
+      "arabicText": "إِنَّهُۥ كَانَ فِىٓ أَهْلِهِۦ مَسْرُورًا",
+      "segments": [
+        [
+          1,
+          0,
+          1665
+        ],
+        [
+          2,
+          1665,
+          2375
+        ],
+        [
+          3,
+          2375,
+          3965
+        ],
+        [
+          4,
+          3965,
+          4995
+        ],
+        [
+          5,
+          4995,
+          6900
+        ]
+      ],
+      "filename": "084013.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084013.mp3",
+      "sizeBytes": 112140,
+      "durationSeconds": 6.975,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 84,
+      "ayah": 15,
+      "verseKey": "84:15",
+      "title": "Al-Inshiqaq — Verse 15",
+      "arabicText": "إِنَّهُۥ ظَنَّ أَن لَّن يَحُورَ",
+      "segments": [
+        [
+          1,
+          0,
+          1485
+        ],
+        [
+          2,
+          1485,
+          3075
+        ],
+        [
+          3,
+          3075,
+          3405
+        ],
+        [
+          4,
+          3405,
+          3845
+        ],
+        [
+          5,
+          3845,
+          7860
+        ]
+      ],
+      "filename": "084014.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084014.mp3",
+      "sizeBytes": 127604,
+      "durationSeconds": 7.941,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 84,
+      "ayah": 16,
+      "verseKey": "84:16",
+      "title": "Al-Inshiqaq — Verse 16",
+      "arabicText": "بَلَىٰٓ إِنَّ رَبَّهُۥ كَانَ بِهِۦ بَصِيرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          2455
+        ],
+        [
+          3,
+          2455,
+          3445
+        ],
+        [
+          4,
+          3445,
+          4105
+        ],
+        [
+          5,
+          4105,
+          4755
+        ],
+        [
+          6,
+          4755,
+          6460
+        ]
+      ],
+      "filename": "084015.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084015.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 84,
+      "ayah": 17,
+      "verseKey": "84:17",
+      "title": "Al-Inshiqaq — Verse 17",
+      "arabicText": "فَلَآ أُقْسِمُ بِٱلشَّفَقِ",
+      "segments": [
+        [
+          1,
+          0,
+          2045
+        ],
+        [
+          2,
+          2045,
+          2865
+        ],
+        [
+          3,
+          2865,
+          4270
+        ]
+      ],
+      "filename": "084016.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084016.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 84,
+      "ayah": 18,
+      "verseKey": "84:18",
+      "title": "Al-Inshiqaq — Verse 18",
+      "arabicText": "وَٱلَّيْلِ وَمَا وَسَقَ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1615
+        ],
+        [
+          3,
+          1615,
+          2650
+        ]
+      ],
+      "filename": "084017.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084017.mp3",
+      "sizeBytes": 44012,
+      "durationSeconds": 2.717,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 84,
+      "ayah": 19,
+      "verseKey": "84:19",
+      "title": "Al-Inshiqaq — Verse 19",
+      "arabicText": "وَٱلْقَمَرِ إِذَا ٱتَّسَقَ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          1425
+        ],
+        [
+          3,
+          1425,
+          2560
+        ]
+      ],
+      "filename": "084018.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084018.mp3",
+      "sizeBytes": 42340,
+      "durationSeconds": 2.612,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 84,
+      "ayah": 20,
+      "verseKey": "84:20",
+      "title": "Al-Inshiqaq — Verse 20",
+      "arabicText": "لَتَرْكَبُنَّ طَبَقًا عَن طَبَقٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          2315
+        ],
+        [
+          2,
+          2315,
+          3095
+        ],
+        [
+          3,
+          3095,
+          4385
+        ],
+        [
+          4,
+          4385,
+          5370
+        ]
+      ],
+      "filename": "084019.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084019.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 84,
+      "ayah": 21,
+      "verseKey": "84:21",
+      "title": "Al-Inshiqaq — Verse 21",
+      "arabicText": "فَمَا لَهُمْ لَا يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1125
+        ],
+        [
+          3,
+          1125,
+          1645
+        ],
+        [
+          4,
+          1645,
+          4980
+        ]
+      ],
+      "filename": "084020.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084020.mp3",
+      "sizeBytes": 81211,
+      "durationSeconds": 5.042,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 84,
+      "ayah": 22,
+      "verseKey": "84:22",
+      "title": "Al-Inshiqaq — Verse 22",
+      "arabicText": "وَإِذَا قُرِئَ عَلَيْهِمُ ٱلْقُرْءَانُ لَا يَسْجُدُونَ ۩",
+      "segments": [
+        [
+          1,
+          0,
+          815
+        ],
+        [
+          2,
+          815,
+          1515
+        ],
+        [
+          3,
+          1515,
+          2555
+        ],
+        [
+          4,
+          2555,
+          4025
+        ],
+        [
+          5,
+          4025,
+          4505
+        ],
+        [
+          6,
+          4505,
+          8000
+        ]
+      ],
+      "filename": "084021.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084021.mp3",
+      "sizeBytes": 129276,
+      "durationSeconds": 8.046,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 84,
+      "ayah": 23,
+      "verseKey": "84:23",
+      "title": "Al-Inshiqaq — Verse 23",
+      "arabicText": "بَلِ ٱلَّذِينَ كَفَرُوا۟ يُكَذِّبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          1395
+        ],
+        [
+          3,
+          1395,
+          2225
+        ],
+        [
+          4,
+          2225,
+          6000
+        ]
+      ],
+      "filename": "084022.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084022.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 84,
+      "ayah": 24,
+      "verseKey": "84:24",
+      "title": "Al-Inshiqaq — Verse 24",
+      "arabicText": "وَٱللَّهُ أَعْلَمُ بِمَا يُوعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          1685
+        ],
+        [
+          3,
+          1685,
+          2275
+        ],
+        [
+          4,
+          2275,
+          5000
+        ]
+      ],
+      "filename": "084023.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084023.mp3",
+      "sizeBytes": 82047,
+      "durationSeconds": 5.094,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 84,
+      "ayah": 25,
+      "verseKey": "84:25",
+      "title": "Al-Inshiqaq — Verse 25",
+      "arabicText": "فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          2065
+        ],
+        [
+          2,
+          2065,
+          3215
+        ],
+        [
+          3,
+          3215,
+          6040
+        ]
+      ],
+      "filename": "084024.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084024.mp3",
+      "sizeBytes": 97929,
+      "durationSeconds": 6.087,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 84,
+      "ayah": 26,
+      "verseKey": "84:26",
+      "title": "Al-Inshiqaq — Verse 26",
+      "arabicText": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1495
+        ],
+        [
+          3,
+          1495,
+          2645
+        ],
+        [
+          4,
+          2645,
+          3375
+        ],
+        [
+          5,
+          3375,
+          4935
+        ],
+        [
+          6,
+          4935,
+          5595
+        ],
+        [
+          7,
+          5595,
+          6345
+        ],
+        [
+          8,
+          6345,
+          7125
+        ],
+        [
+          9,
+          7125,
+          12510
+        ]
+      ],
+      "filename": "084025.mp3",
+      "path": "audio/albums/084-al-inshiqaq/084025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/084025.mp3",
+      "sizeBytes": 202001,
+      "durationSeconds": 12.591,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

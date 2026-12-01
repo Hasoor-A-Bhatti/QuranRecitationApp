@@ -1,0 +1,1223 @@
+{
+  "id": "089",
+  "number": 89,
+  "slug": "089-al-fajr",
+  "name": "Al-Fajr",
+  "arabicName": "الفجر",
+  "englishTitle": "The Dawn",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 31,
+  "totalDurationSeconds": 201.533,
+  "totalDurationFormatted": "3:22",
+  "totalSizeBytes": 3291591,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 89,
+      "ayah": 1,
+      "verseKey": "89:1",
+      "title": "Al-Fajr — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          1444
+        ],
+        [
+          3,
+          1444,
+          2565
+        ],
+        [
+          4,
+          2565,
+          5987
+        ]
+      ],
+      "filename": "089000.mp3",
+      "path": "audio/albums/089-al-fajr/089000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089000.mp3",
+      "sizeBytes": 150592,
+      "durationSeconds": 6.243,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 89,
+      "ayah": 2,
+      "verseKey": "89:2",
+      "title": "Al-Fajr — Verse 2",
+      "arabicText": "وَٱلْفَجْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ]
+      ],
+      "filename": "089001.mp3",
+      "path": "audio/albums/089-al-fajr/089001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089001.mp3",
+      "sizeBytes": 23532,
+      "durationSeconds": 1.437,
+      "durationFormatted": "0:01"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 89,
+      "ayah": 3,
+      "verseKey": "89:3",
+      "title": "Al-Fajr — Verse 3",
+      "arabicText": "وَلَيَالٍ عَشْرٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1800
+        ]
+      ],
+      "filename": "089002.mp3",
+      "path": "audio/albums/089-al-fajr/089002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089002.mp3",
+      "sizeBytes": 39415,
+      "durationSeconds": 2.429,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 89,
+      "ayah": 4,
+      "verseKey": "89:4",
+      "title": "Al-Fajr — Verse 4",
+      "arabicText": "وَٱلشَّفْعِ وَٱلْوَتْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          2230
+        ]
+      ],
+      "filename": "089003.mp3",
+      "path": "audio/albums/089-al-fajr/089003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089003.mp3",
+      "sizeBytes": 38997,
+      "durationSeconds": 2.403,
+      "durationFormatted": "0:02"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 89,
+      "ayah": 5,
+      "verseKey": "89:5",
+      "title": "Al-Fajr — Verse 5",
+      "arabicText": "وَٱلَّيْلِ إِذَا يَسْرِ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2660
+        ]
+      ],
+      "filename": "089004.mp3",
+      "path": "audio/albums/089-al-fajr/089004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089004.mp3",
+      "sizeBytes": 45684,
+      "durationSeconds": 2.821,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 89,
+      "ayah": 6,
+      "verseKey": "89:6",
+      "title": "Al-Fajr — Verse 6",
+      "arabicText": "هَلْ فِى ذَٰلِكَ قَسَمٌۭ لِّذِى حِجْرٍ",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          875
+        ],
+        [
+          3,
+          875,
+          1715
+        ],
+        [
+          4,
+          1715,
+          2335
+        ],
+        [
+          5,
+          2335,
+          3215
+        ],
+        [
+          6,
+          3215,
+          4190
+        ]
+      ],
+      "filename": "089005.mp3",
+      "path": "audio/albums/089-al-fajr/089005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089005.mp3",
+      "sizeBytes": 69926,
+      "durationSeconds": 4.336,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 89,
+      "ayah": 7,
+      "verseKey": "89:7",
+      "title": "Al-Fajr — Verse 7",
+      "arabicText": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+      "segments": [
+        [
+          1,
+          0,
+          505
+        ],
+        [
+          2,
+          505,
+          925
+        ],
+        [
+          3,
+          925,
+          1605
+        ],
+        [
+          4,
+          1605,
+          2335
+        ],
+        [
+          5,
+          2335,
+          3095
+        ],
+        [
+          6,
+          3095,
+          5230
+        ]
+      ],
+      "filename": "089006.mp3",
+      "path": "audio/albums/089-al-fajr/089006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089006.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 89,
+      "ayah": 8,
+      "verseKey": "89:8",
+      "title": "Al-Fajr — Verse 8",
+      "arabicText": "إِرَمَ ذَاتِ ٱلْعِمَادِ",
+      "segments": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          575
+        ],
+        [
+          3,
+          575,
+          3490
+        ]
+      ],
+      "filename": "089007.mp3",
+      "path": "audio/albums/089-al-fajr/089007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089007.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 89,
+      "ayah": 9,
+      "verseKey": "89:9",
+      "title": "Al-Fajr — Verse 9",
+      "arabicText": "ٱلَّتِى لَمْ يُخْلَقْ مِثْلُهَا فِى ٱلْبِلَٰدِ",
+      "segments": [
+        [
+          1,
+          0,
+          895
+        ],
+        [
+          2,
+          895,
+          1295
+        ],
+        [
+          3,
+          1295,
+          2155
+        ],
+        [
+          4,
+          2155,
+          3255
+        ],
+        [
+          5,
+          3255,
+          3485
+        ],
+        [
+          6,
+          3485,
+          6460
+        ]
+      ],
+      "filename": "089008.mp3",
+      "path": "audio/albums/089-al-fajr/089008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089008.mp3",
+      "sizeBytes": 107960,
+      "durationSeconds": 6.713,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 89,
+      "ayah": 10,
+      "verseKey": "89:10",
+      "title": "Al-Fajr — Verse 10",
+      "arabicText": "وَثَمُودَ ٱلَّذِينَ جَابُوا۟ ٱلصَّخْرَ بِٱلْوَادِ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          2175
+        ],
+        [
+          3,
+          2175,
+          2815
+        ],
+        [
+          4,
+          2815,
+          3715
+        ],
+        [
+          5,
+          3715,
+          7060
+        ]
+      ],
+      "filename": "089009.mp3",
+      "path": "audio/albums/089-al-fajr/089009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089009.mp3",
+      "sizeBytes": 115483,
+      "durationSeconds": 7.184,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 89,
+      "ayah": 11,
+      "verseKey": "89:11",
+      "title": "Al-Fajr — Verse 11",
+      "arabicText": "وَفِرْعَوْنَ ذِى ٱلْأَوْتَادِ",
+      "segments": [
+        [
+          1,
+          0,
+          1225
+        ],
+        [
+          2,
+          1225,
+          1575
+        ],
+        [
+          3,
+          1575,
+          5100
+        ]
+      ],
+      "filename": "089010.mp3",
+      "path": "audio/albums/089-al-fajr/089010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089010.mp3",
+      "sizeBytes": 84554,
+      "durationSeconds": 5.251,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 89,
+      "ayah": 12,
+      "verseKey": "89:12",
+      "title": "Al-Fajr — Verse 12",
+      "arabicText": "ٱلَّذِينَ طَغَوْا۟ فِى ٱلْبِلَٰدِ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          1735
+        ],
+        [
+          3,
+          1735,
+          1985
+        ],
+        [
+          4,
+          1985,
+          5170
+        ]
+      ],
+      "filename": "089011.mp3",
+      "path": "audio/albums/089-al-fajr/089011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089011.mp3",
+      "sizeBytes": 85808,
+      "durationSeconds": 5.329,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 89,
+      "ayah": 13,
+      "verseKey": "89:13",
+      "title": "Al-Fajr — Verse 13",
+      "arabicText": "فَأَكْثَرُوا۟ فِيهَا ٱلْفَسَادَ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          1795
+        ],
+        [
+          3,
+          1795,
+          5010
+        ]
+      ],
+      "filename": "089012.mp3",
+      "path": "audio/albums/089-al-fajr/089012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089012.mp3",
+      "sizeBytes": 84136,
+      "durationSeconds": 5.224,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 89,
+      "ayah": 14,
+      "verseKey": "89:14",
+      "title": "Al-Fajr — Verse 14",
+      "arabicText": "فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ",
+      "segments": [
+        [
+          1,
+          0,
+          705
+        ],
+        [
+          2,
+          705,
+          1735
+        ],
+        [
+          3,
+          1735,
+          2595
+        ],
+        [
+          4,
+          2595,
+          3225
+        ],
+        [
+          5,
+          3225,
+          6010
+        ]
+      ],
+      "filename": "089013.mp3",
+      "path": "audio/albums/089-al-fajr/089013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089013.mp3",
+      "sizeBytes": 103780,
+      "durationSeconds": 6.452,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 89,
+      "ayah": 15,
+      "verseKey": "89:15",
+      "title": "Al-Fajr — Verse 15",
+      "arabicText": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1835
+        ],
+        [
+          3,
+          1835,
+          5940
+        ]
+      ],
+      "filename": "089014.mp3",
+      "path": "audio/albums/089-al-fajr/089014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089014.mp3",
+      "sizeBytes": 101691,
+      "durationSeconds": 6.322,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 89,
+      "ayah": 16,
+      "verseKey": "89:16",
+      "title": "Al-Fajr — Verse 16",
+      "arabicText": "فَأَمَّا ٱلْإِنسَٰنُ إِذَا مَا ٱبْتَلَىٰهُ رَبُّهُۥ فَأَكْرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّىٓ أَكْرَمَنِ",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          3545
+        ],
+        [
+          3,
+          3545,
+          4195
+        ],
+        [
+          4,
+          4195,
+          4315
+        ],
+        [
+          5,
+          4315,
+          5495
+        ],
+        [
+          6,
+          5495,
+          6505
+        ],
+        [
+          7,
+          6505,
+          8075
+        ],
+        [
+          8,
+          8075,
+          9455
+        ],
+        [
+          9,
+          9455,
+          10595
+        ],
+        [
+          10,
+          10595,
+          13134
+        ],
+        [
+          11,
+          13135,
+          14900
+        ]
+      ],
+      "filename": "089015.mp3",
+      "path": "audio/albums/089-al-fajr/089015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089015.mp3",
+      "sizeBytes": 241707,
+      "durationSeconds": 15.073,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 89,
+      "ayah": 17,
+      "verseKey": "89:17",
+      "title": "Al-Fajr — Verse 17",
+      "arabicText": "وَأَمَّآ إِذَا مَا ٱبْتَلَىٰهُ فَقَدَرَ عَلَيْهِ رِزْقَهُۥ فَيَقُولُ رَبِّىٓ أَهَٰنَنِ",
+      "segments": [
+        [
+          1,
+          0,
+          3085
+        ],
+        [
+          2,
+          3085,
+          3695
+        ],
+        [
+          3,
+          3695,
+          3825
+        ],
+        [
+          4,
+          3825,
+          4945
+        ],
+        [
+          5,
+          4945,
+          5845
+        ],
+        [
+          6,
+          5845,
+          6705
+        ],
+        [
+          7,
+          6705,
+          7715
+        ],
+        [
+          8,
+          7715,
+          8865
+        ],
+        [
+          9,
+          8865,
+          10945
+        ],
+        [
+          10,
+          10945,
+          12600
+        ]
+      ],
+      "filename": "089016.mp3",
+      "path": "audio/albums/089-al-fajr/089016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089016.mp3",
+      "sizeBytes": 204509,
+      "durationSeconds": 12.748,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 89,
+      "ayah": 18,
+      "verseKey": "89:18",
+      "title": "Al-Fajr — Verse 18",
+      "arabicText": "كَلَّا ۖ بَل لَّا تُكْرِمُونَ ٱلْيَتِيمَ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1385
+        ],
+        [
+          3,
+          1385,
+          2005
+        ],
+        [
+          4,
+          2005,
+          3285
+        ],
+        [
+          5,
+          3285,
+          6990
+        ]
+      ],
+      "filename": "089017.mp3",
+      "path": "audio/albums/089-al-fajr/089017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089017.mp3",
+      "sizeBytes": 114229,
+      "durationSeconds": 7.105,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 89,
+      "ayah": 19,
+      "verseKey": "89:19",
+      "title": "Al-Fajr — Verse 19",
+      "arabicText": "وَلَا تَحَٰٓضُّونَ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          4295
+        ],
+        [
+          3,
+          4295,
+          4925
+        ],
+        [
+          4,
+          4925,
+          5835
+        ],
+        [
+          5,
+          5835,
+          9370
+        ]
+      ],
+      "filename": "089018.mp3",
+      "path": "audio/albums/089-al-fajr/089018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089018.mp3",
+      "sizeBytes": 152264,
+      "durationSeconds": 9.482,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 89,
+      "ayah": 20,
+      "verseKey": "89:20",
+      "title": "Al-Fajr — Verse 20",
+      "arabicText": "وَتَأْكُلُونَ ٱلتُّرَاثَ أَكْلًۭا لَّمًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1375
+        ],
+        [
+          2,
+          1375,
+          2445
+        ],
+        [
+          3,
+          2445,
+          3145
+        ],
+        [
+          4,
+          3145,
+          5640
+        ]
+      ],
+      "filename": "089019.mp3",
+      "path": "audio/albums/089-al-fajr/089019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089019.mp3",
+      "sizeBytes": 92914,
+      "durationSeconds": 5.773,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 89,
+      "ayah": 21,
+      "verseKey": "89:21",
+      "title": "Al-Fajr — Verse 21",
+      "arabicText": "وَتُحِبُّونَ ٱلْمَالَ حُبًّۭا جَمًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1325
+        ],
+        [
+          2,
+          1325,
+          2235
+        ],
+        [
+          3,
+          2235,
+          4085
+        ],
+        [
+          4,
+          4085,
+          6060
+        ]
+      ],
+      "filename": "089020.mp3",
+      "path": "audio/albums/089-al-fajr/089020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089020.mp3",
+      "sizeBytes": 106706,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 89,
+      "ayah": 22,
+      "verseKey": "89:22",
+      "title": "Al-Fajr — Verse 22",
+      "arabicText": "كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّۭا دَكًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          345
+        ],
+        [
+          2,
+          345,
+          1495
+        ],
+        [
+          3,
+          1495,
+          2365
+        ],
+        [
+          4,
+          2365,
+          3185
+        ],
+        [
+          5,
+          3185,
+          4805
+        ],
+        [
+          6,
+          4805,
+          5940
+        ]
+      ],
+      "filename": "089021.mp3",
+      "path": "audio/albums/089-al-fajr/089021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089021.mp3",
+      "sizeBytes": 110050,
+      "durationSeconds": 6.844,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 89,
+      "ayah": 23,
+      "verseKey": "89:23",
+      "title": "Al-Fajr — Verse 23",
+      "arabicText": "وَجَآءَ رَبُّكَ وَٱلْمَلَكُ صَفًّۭا صَفًّۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1965
+        ],
+        [
+          2,
+          1965,
+          2845
+        ],
+        [
+          3,
+          2845,
+          3855
+        ],
+        [
+          4,
+          3855,
+          5525
+        ],
+        [
+          5,
+          5525,
+          6550
+        ]
+      ],
+      "filename": "089022.mp3",
+      "path": "audio/albums/089-al-fajr/089022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089022.mp3",
+      "sizeBytes": 119663,
+      "durationSeconds": 7.445,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 89,
+      "ayah": 24,
+      "verseKey": "89:24",
+      "title": "Al-Fajr — Verse 24",
+      "arabicText": "وَجِا۟ىٓءَ يَوْمَئِذٍۭ بِجَهَنَّمَ ۚ يَوْمَئِذٍۢ يَتَذَكَّرُ ٱلْإِنسَٰنُ وَأَنَّىٰ لَهُ ٱلذِّكْرَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1844
+        ],
+        [
+          2,
+          1845,
+          3935
+        ],
+        [
+          3,
+          3935,
+          6325
+        ],
+        [
+          4,
+          6325,
+          8865
+        ],
+        [
+          5,
+          8865,
+          10025
+        ],
+        [
+          6,
+          10025,
+          12175
+        ],
+        [
+          7,
+          12175,
+          13975
+        ],
+        [
+          8,
+          13975,
+          14385
+        ],
+        [
+          9,
+          14385,
+          15650
+        ]
+      ],
+      "filename": "089023.mp3",
+      "path": "audio/albums/089-al-fajr/089023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089023.mp3",
+      "sizeBytes": 267202,
+      "durationSeconds": 16.666,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 89,
+      "ayah": 25,
+      "verseKey": "89:25",
+      "title": "Al-Fajr — Verse 25",
+      "arabicText": "يَقُولُ يَٰلَيْتَنِى قَدَّمْتُ لِحَيَاتِى",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          1915
+        ],
+        [
+          3,
+          1915,
+          2985
+        ],
+        [
+          4,
+          2985,
+          4830
+        ]
+      ],
+      "filename": "089024.mp3",
+      "path": "audio/albums/089-al-fajr/089024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089024.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 89,
+      "ayah": 26,
+      "verseKey": "89:26",
+      "title": "Al-Fajr — Verse 26",
+      "arabicText": "فَيَوْمَئِذٍۢ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2875
+        ],
+        [
+          4,
+          2875,
+          5805
+        ],
+        [
+          5,
+          5805,
+          6760
+        ]
+      ],
+      "filename": "089025.mp3",
+      "path": "audio/albums/089-al-fajr/089025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089025.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 89,
+      "ayah": 27,
+      "verseKey": "89:27",
+      "title": "Al-Fajr — Verse 27",
+      "arabicText": "وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          1495
+        ],
+        [
+          3,
+          1495,
+          4125
+        ],
+        [
+          4,
+          4125,
+          5130
+        ]
+      ],
+      "filename": "089026.mp3",
+      "path": "audio/albums/089-al-fajr/089026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089026.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 89,
+      "ayah": 28,
+      "verseKey": "89:28",
+      "title": "Al-Fajr — Verse 28",
+      "arabicText": "يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
+      "segments": [
+        [
+          1,
+          0,
+          2985
+        ],
+        [
+          2,
+          2985,
+          4695
+        ],
+        [
+          3,
+          4695,
+          7630
+        ]
+      ],
+      "filename": "089027.mp3",
+      "path": "audio/albums/089-al-fajr/089027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089027.mp3",
+      "sizeBytes": 130112,
+      "durationSeconds": 8.098,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 89,
+      "ayah": 29,
+      "verseKey": "89:29",
+      "title": "Al-Fajr — Verse 29",
+      "arabicText": "ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرْضِيَّةًۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2034
+        ],
+        [
+          2,
+          2035,
+          2675
+        ],
+        [
+          3,
+          2675,
+          3465
+        ],
+        [
+          4,
+          3465,
+          4655
+        ],
+        [
+          5,
+          4655,
+          7140
+        ]
+      ],
+      "filename": "089028.mp3",
+      "path": "audio/albums/089-al-fajr/089028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089028.mp3",
+      "sizeBytes": 122589,
+      "durationSeconds": 7.628,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 89,
+      "ayah": 30,
+      "verseKey": "89:30",
+      "title": "Al-Fajr — Verse 30",
+      "arabicText": "فَٱدْخُلِى فِى عِبَٰدِى",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          1435
+        ],
+        [
+          3,
+          1435,
+          2610
+        ]
+      ],
+      "filename": "089029.mp3",
+      "path": "audio/albums/089-al-fajr/089029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089029.mp3",
+      "sizeBytes": 51954,
+      "durationSeconds": 3.213,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 89,
+      "ayah": 31,
+      "verseKey": "89:31",
+      "title": "Al-Fajr — Verse 31",
+      "arabicText": "وَٱدْخُلِى جَنَّتِى",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          4010
+        ]
+      ],
+      "filename": "089030.mp3",
+      "path": "audio/albums/089-al-fajr/089030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/089030.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    }
+  ]
+}

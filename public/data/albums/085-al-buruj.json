@@ -1,0 +1,955 @@
+{
+  "id": "085",
+  "number": 85,
+  "slug": "085-al-buruj",
+  "name": "Al-Buruj",
+  "arabicName": "البروج",
+  "englishTitle": "The Mansions of the Stars",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 23,
+  "totalDurationSeconds": 186.749,
+  "totalDurationFormatted": "3:07",
+  "totalSizeBytes": 3051921,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 85,
+      "ayah": 1,
+      "verseKey": "85:1",
+      "title": "Al-Buruj — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          610
+        ],
+        [
+          2,
+          610,
+          1481
+        ],
+        [
+          3,
+          1481,
+          2629
+        ],
+        [
+          4,
+          2629,
+          6137
+        ]
+      ],
+      "filename": "085000.mp3",
+      "path": "audio/albums/085-al-buruj/085000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085000.mp3",
+      "sizeBytes": 154354,
+      "durationSeconds": 6.4,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 85,
+      "ayah": 2,
+      "verseKey": "85:2",
+      "title": "Al-Buruj — Verse 2",
+      "arabicText": "وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ",
+      "segments": [
+        [
+          1,
+          0,
+          3450
+        ],
+        [
+          2,
+          3450,
+          4120
+        ],
+        [
+          3,
+          4120,
+          8325
+        ]
+      ],
+      "filename": "085001.mp3",
+      "path": "audio/albums/085-al-buruj/085001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085001.mp3",
+      "sizeBytes": 134709,
+      "durationSeconds": 8.385,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 85,
+      "ayah": 3,
+      "verseKey": "85:3",
+      "title": "Al-Buruj — Verse 3",
+      "arabicText": "وَٱلْيَوْمِ ٱلْمَوْعُودِ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          5180
+        ]
+      ],
+      "filename": "085002.mp3",
+      "path": "audio/albums/085-al-buruj/085002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085002.mp3",
+      "sizeBytes": 84972,
+      "durationSeconds": 5.277,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 85,
+      "ayah": 4,
+      "verseKey": "85:4",
+      "title": "Al-Buruj — Verse 4",
+      "arabicText": "وَشَاهِدٍۢ وَمَشْهُودٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1955
+        ],
+        [
+          2,
+          1955,
+          6670
+        ]
+      ],
+      "filename": "085003.mp3",
+      "path": "audio/albums/085-al-buruj/085003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085003.mp3",
+      "sizeBytes": 108796,
+      "durationSeconds": 6.766,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 85,
+      "ayah": 5,
+      "verseKey": "85:5",
+      "title": "Al-Buruj — Verse 5",
+      "arabicText": "قُتِلَ أَصْحَٰبُ ٱلْأُخْدُودِ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1545
+        ],
+        [
+          3,
+          1545,
+          5870
+        ]
+      ],
+      "filename": "085004.mp3",
+      "path": "audio/albums/085-al-buruj/085004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085004.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 85,
+      "ayah": 6,
+      "verseKey": "85:6",
+      "title": "Al-Buruj — Verse 6",
+      "arabicText": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ",
+      "segments": [
+        [
+          1,
+          0,
+          2045
+        ],
+        [
+          2,
+          2045,
+          2685
+        ],
+        [
+          3,
+          2685,
+          6660
+        ]
+      ],
+      "filename": "085005.mp3",
+      "path": "audio/albums/085-al-buruj/085005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085005.mp3",
+      "sizeBytes": 108796,
+      "durationSeconds": 6.766,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 85,
+      "ayah": 7,
+      "verseKey": "85:7",
+      "title": "Al-Buruj — Verse 7",
+      "arabicText": "إِذْ هُمْ عَلَيْهَا قُعُودٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          415
+        ],
+        [
+          2,
+          415,
+          745
+        ],
+        [
+          3,
+          745,
+          1755
+        ],
+        [
+          4,
+          1755,
+          5390
+        ]
+      ],
+      "filename": "085006.mp3",
+      "path": "audio/albums/085-al-buruj/085006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085006.mp3",
+      "sizeBytes": 88316,
+      "durationSeconds": 5.486,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 85,
+      "ayah": 8,
+      "verseKey": "85:8",
+      "title": "Al-Buruj — Verse 8",
+      "arabicText": "وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِٱلْمُؤْمِنِينَ شُهُودٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1265
+        ],
+        [
+          3,
+          1265,
+          1665
+        ],
+        [
+          4,
+          1665,
+          2975
+        ],
+        [
+          5,
+          2975,
+          4485
+        ],
+        [
+          6,
+          4485,
+          8490
+        ]
+      ],
+      "filename": "085007.mp3",
+      "path": "audio/albums/085-al-buruj/085007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085007.mp3",
+      "sizeBytes": 138053,
+      "durationSeconds": 8.594,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 85,
+      "ayah": 9,
+      "verseKey": "85:9",
+      "title": "Al-Buruj — Verse 9",
+      "arabicText": "وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2205
+        ],
+        [
+          4,
+          2205,
+          4435
+        ],
+        [
+          5,
+          4436,
+          4915
+        ],
+        [
+          6,
+          4915,
+          6695
+        ],
+        [
+          7,
+          6695,
+          7795
+        ],
+        [
+          8,
+          7795,
+          8875
+        ],
+        [
+          9,
+          8875,
+          12230
+        ]
+      ],
+      "filename": "085008.mp3",
+      "path": "audio/albums/085-al-buruj/085008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085008.mp3",
+      "sizeBytes": 197821,
+      "durationSeconds": 12.33,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 85,
+      "ayah": 10,
+      "verseKey": "85:10",
+      "title": "Al-Buruj — Verse 10",
+      "arabicText": "ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ شَهِيدٌ",
+      "segments": [
+        [
+          1,
+          0,
+          955
+        ],
+        [
+          2,
+          955,
+          1535
+        ],
+        [
+          3,
+          1535,
+          2215
+        ],
+        [
+          4,
+          2215,
+          3705
+        ],
+        [
+          5,
+          3705,
+          5155
+        ],
+        [
+          6,
+          5155,
+          6205
+        ],
+        [
+          7,
+          6205,
+          6775
+        ],
+        [
+          8,
+          6775,
+          7425
+        ],
+        [
+          9,
+          7425,
+          9245
+        ],
+        [
+          10,
+          9245,
+          13400
+        ]
+      ],
+      "filename": "085009.mp3",
+      "path": "audio/albums/085-al-buruj/085009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085009.mp3",
+      "sizeBytes": 217047,
+      "durationSeconds": 13.531,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 85,
+      "ayah": 11,
+      "verseKey": "85:11",
+      "title": "Al-Buruj — Verse 11",
+      "arabicText": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2275
+        ],
+        [
+          3,
+          2275,
+          2905
+        ],
+        [
+          4,
+          2905,
+          4395
+        ],
+        [
+          5,
+          4395,
+          5995
+        ],
+        [
+          6,
+          5995,
+          7495
+        ],
+        [
+          7,
+          7495,
+          7815
+        ],
+        [
+          8,
+          7815,
+          8835
+        ],
+        [
+          9,
+          8835,
+          9635
+        ],
+        [
+          10,
+          9635,
+          10515
+        ],
+        [
+          11,
+          10515,
+          12255
+        ],
+        [
+          12,
+          12255,
+          13005
+        ],
+        [
+          13,
+          13005,
+          13895
+        ],
+        [
+          14,
+          13895,
+          17890
+        ]
+      ],
+      "filename": "085010.mp3",
+      "path": "audio/albums/085-al-buruj/085010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085010.mp3",
+      "sizeBytes": 288936,
+      "durationSeconds": 18.024,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 85,
+      "ayah": 12,
+      "verseKey": "85:12",
+      "title": "Al-Buruj — Verse 12",
+      "arabicText": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمْ جَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ",
+      "segments": [
+        [
+          1,
+          0,
+          1535
+        ],
+        [
+          2,
+          1535,
+          2575
+        ],
+        [
+          3,
+          2575,
+          3765
+        ],
+        [
+          4,
+          3765,
+          4465
+        ],
+        [
+          5,
+          4465,
+          5955
+        ],
+        [
+          6,
+          5955,
+          6525
+        ],
+        [
+          7,
+          6525,
+          9294
+        ],
+        [
+          8,
+          9295,
+          10165
+        ],
+        [
+          9,
+          10165,
+          10795
+        ],
+        [
+          10,
+          10795,
+          12015
+        ],
+        [
+          11,
+          12015,
+          16075
+        ],
+        [
+          12,
+          16075,
+          16905
+        ],
+        [
+          13,
+          16905,
+          17735
+        ],
+        [
+          14,
+          17735,
+          21530
+        ]
+      ],
+      "filename": "085011.mp3",
+      "path": "audio/albums/085-al-buruj/085011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085011.mp3",
+      "sizeBytes": 349122,
+      "durationSeconds": 21.786,
+      "durationFormatted": "0:22"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 85,
+      "ayah": 13,
+      "verseKey": "85:13",
+      "title": "Al-Buruj — Verse 13",
+      "arabicText": "إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          1985
+        ],
+        [
+          3,
+          1985,
+          2755
+        ],
+        [
+          4,
+          2755,
+          6300
+        ]
+      ],
+      "filename": "085012.mp3",
+      "path": "audio/albums/085-al-buruj/085012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085012.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 85,
+      "ayah": 14,
+      "verseKey": "85:14",
+      "title": "Al-Buruj — Verse 14",
+      "arabicText": "إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ",
+      "segments": [
+        [
+          1,
+          0,
+          2105
+        ],
+        [
+          2,
+          2105,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3405
+        ],
+        [
+          4,
+          3405,
+          7140
+        ]
+      ],
+      "filename": "085013.mp3",
+      "path": "audio/albums/085-al-buruj/085013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085013.mp3",
+      "sizeBytes": 116737,
+      "durationSeconds": 7.262,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 85,
+      "ayah": 15,
+      "verseKey": "85:15",
+      "title": "Al-Buruj — Verse 15",
+      "arabicText": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          1255
+        ],
+        [
+          3,
+          1255,
+          5340
+        ]
+      ],
+      "filename": "085014.mp3",
+      "path": "audio/albums/085-al-buruj/085014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085014.mp3",
+      "sizeBytes": 88316,
+      "durationSeconds": 5.486,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 85,
+      "ayah": 16,
+      "verseKey": "85:16",
+      "title": "Al-Buruj — Verse 16",
+      "arabicText": "ذُو ٱلْعَرْشِ ٱلْمَجِيدُ",
+      "segments": [
+        [
+          1,
+          0,
+          135
+        ],
+        [
+          2,
+          135,
+          1025
+        ],
+        [
+          3,
+          1025,
+          4570
+        ]
+      ],
+      "filename": "085015.mp3",
+      "path": "audio/albums/085-al-buruj/085015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085015.mp3",
+      "sizeBytes": 76195,
+      "durationSeconds": 4.728,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 85,
+      "ayah": 17,
+      "verseKey": "85:17",
+      "title": "Al-Buruj — Verse 17",
+      "arabicText": "فَعَّالٌۭ لِّمَا يُرِيدُ",
+      "segments": [
+        [
+          1,
+          0,
+          915
+        ],
+        [
+          2,
+          915,
+          1755
+        ],
+        [
+          3,
+          1755,
+          4770
+        ]
+      ],
+      "filename": "085016.mp3",
+      "path": "audio/albums/085-al-buruj/085016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085016.mp3",
+      "sizeBytes": 78703,
+      "durationSeconds": 4.885,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 85,
+      "ayah": 18,
+      "verseKey": "85:18",
+      "title": "Al-Buruj — Verse 18",
+      "arabicText": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْجُنُودِ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1165
+        ],
+        [
+          3,
+          1165,
+          2005
+        ],
+        [
+          4,
+          2005,
+          5310
+        ]
+      ],
+      "filename": "085017.mp3",
+      "path": "audio/albums/085-al-buruj/085017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085017.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 85,
+      "ayah": 19,
+      "verseKey": "85:19",
+      "title": "Al-Buruj — Verse 19",
+      "arabicText": "فِرْعَوْنَ وَثَمُودَ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          4630
+        ]
+      ],
+      "filename": "085018.mp3",
+      "path": "audio/albums/085-al-buruj/085018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085018.mp3",
+      "sizeBytes": 77031,
+      "durationSeconds": 4.78,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 85,
+      "ayah": 20,
+      "verseKey": "85:20",
+      "title": "Al-Buruj — Verse 20",
+      "arabicText": "بَلِ ٱلَّذِينَ كَفَرُوا۟ فِى تَكْذِيبٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          255
+        ],
+        [
+          2,
+          255,
+          1225
+        ],
+        [
+          3,
+          1225,
+          2115
+        ],
+        [
+          4,
+          2115,
+          2505
+        ],
+        [
+          5,
+          2505,
+          5860
+        ]
+      ],
+      "filename": "085019.mp3",
+      "path": "audio/albums/085-al-buruj/085019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085019.mp3",
+      "sizeBytes": 96675,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 85,
+      "ayah": 21,
+      "verseKey": "85:21",
+      "title": "Al-Buruj — Verse 21",
+      "arabicText": "وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          2005
+        ],
+        [
+          3,
+          2005,
+          5465
+        ],
+        [
+          4,
+          5465,
+          8310
+        ]
+      ],
+      "filename": "085020.mp3",
+      "path": "audio/albums/085-al-buruj/085020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085020.mp3",
+      "sizeBytes": 139725,
+      "durationSeconds": 8.699,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 85,
+      "ayah": 22,
+      "verseKey": "85:22",
+      "title": "Al-Buruj — Verse 22",
+      "arabicText": "بَلْ هُوَ قُرْءَانٌۭ مَّجِيدٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          85
+        ],
+        [
+          2,
+          85,
+          545
+        ],
+        [
+          3,
+          545,
+          1455
+        ],
+        [
+          4,
+          1455,
+          5760
+        ]
+      ],
+      "filename": "085021.mp3",
+      "path": "audio/albums/085-al-buruj/085021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085021.mp3",
+      "sizeBytes": 98765,
+      "durationSeconds": 6.139,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 85,
+      "ayah": 23,
+      "verseKey": "85:23",
+      "title": "Al-Buruj — Verse 23",
+      "arabicText": "فِى لَوْحٍۢ مَّحْفُوظٍۭ",
+      "segments": [
+        [
+          1,
+          0,
+          475
+        ],
+        [
+          2,
+          475,
+          1135
+        ],
+        [
+          3,
+          1135,
+          6260
+        ]
+      ],
+      "filename": "085022.mp3",
+      "path": "audio/albums/085-al-buruj/085022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/085022.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    }
+  ]
+}

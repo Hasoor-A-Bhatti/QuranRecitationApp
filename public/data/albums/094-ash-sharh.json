@@ -1,0 +1,321 @@
+{
+  "id": "094",
+  "number": 94,
+  "slug": "094-ash-sharh",
+  "name": "Ash-Sharh",
+  "arabicName": "الشرح",
+  "englishTitle": "The Relief",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 9,
+  "totalDurationSeconds": 40.439,
+  "totalDurationFormatted": "0:40",
+  "totalSizeBytes": 702685,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 94,
+      "ayah": 1,
+      "verseKey": "94:1",
+      "title": "Ash-Sharh — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          602
+        ],
+        [
+          2,
+          602,
+          1463
+        ],
+        [
+          3,
+          1463,
+          2597
+        ],
+        [
+          4,
+          2597,
+          6062
+        ]
+      ],
+      "filename": "094000.mp3",
+      "path": "audio/albums/094-ash-sharh/094000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094000.mp3",
+      "sizeBytes": 152473,
+      "durationSeconds": 6.322,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 94,
+      "ayah": 2,
+      "verseKey": "94:2",
+      "title": "Ash-Sharh — Verse 2",
+      "arabicText": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+      "segments": [
+        [
+          1,
+          0,
+          750
+        ],
+        [
+          2,
+          750,
+          1500
+        ],
+        [
+          3,
+          1500,
+          1960
+        ],
+        [
+          4,
+          1960,
+          3515
+        ]
+      ],
+      "filename": "094001.mp3",
+      "path": "audio/albums/094-ash-sharh/094001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094001.mp3",
+      "sizeBytes": 57805,
+      "durationSeconds": 3.579,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 94,
+      "ayah": 3,
+      "verseKey": "94:3",
+      "title": "Ash-Sharh — Verse 3",
+      "arabicText": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+      "segments": [
+        [
+          1,
+          0,
+          1285
+        ],
+        [
+          2,
+          1285,
+          2905
+        ],
+        [
+          3,
+          2905,
+          4250
+        ]
+      ],
+      "filename": "094002.mp3",
+      "path": "audio/albums/094-ash-sharh/094002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094002.mp3",
+      "sizeBytes": 70762,
+      "durationSeconds": 4.389,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 94,
+      "ayah": 4,
+      "verseKey": "94:4",
+      "title": "Ash-Sharh — Verse 4",
+      "arabicText": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+      "segments": [
+        [
+          1,
+          0,
+          2625
+        ],
+        [
+          2,
+          2625,
+          4065
+        ],
+        [
+          3,
+          4065,
+          5390
+        ]
+      ],
+      "filename": "094003.mp3",
+      "path": "audio/albums/094-ash-sharh/094003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094003.mp3",
+      "sizeBytes": 89152,
+      "durationSeconds": 5.538,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 94,
+      "ayah": 5,
+      "verseKey": "94:5",
+      "title": "Ash-Sharh — Verse 5",
+      "arabicText": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          1755
+        ],
+        [
+          3,
+          1755,
+          3390
+        ]
+      ],
+      "filename": "094004.mp3",
+      "path": "audio/albums/094-ash-sharh/094004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094004.mp3",
+      "sizeBytes": 57387,
+      "durationSeconds": 3.553,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 94,
+      "ayah": 6,
+      "verseKey": "94:6",
+      "title": "Ash-Sharh — Verse 6",
+      "arabicText": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "segments": [
+        [
+          1,
+          0,
+          1555
+        ],
+        [
+          2,
+          1555,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2765
+        ],
+        [
+          4,
+          2765,
+          4360
+        ]
+      ],
+      "filename": "094005.mp3",
+      "path": "audio/albums/094-ash-sharh/094005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094005.mp3",
+      "sizeBytes": 72016,
+      "durationSeconds": 4.467,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 94,
+      "ayah": 7,
+      "verseKey": "94:7",
+      "title": "Ash-Sharh — Verse 7",
+      "arabicText": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          1375
+        ],
+        [
+          2,
+          1375,
+          1755
+        ],
+        [
+          3,
+          1755,
+          2625
+        ],
+        [
+          4,
+          2625,
+          4100
+        ]
+      ],
+      "filename": "094006.mp3",
+      "path": "audio/albums/094-ash-sharh/094006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094006.mp3",
+      "sizeBytes": 67000,
+      "durationSeconds": 4.153,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 94,
+      "ayah": 8,
+      "verseKey": "94:8",
+      "title": "Ash-Sharh — Verse 8",
+      "arabicText": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          1705
+        ],
+        [
+          3,
+          1705,
+          3540
+        ]
+      ],
+      "filename": "094007.mp3",
+      "path": "audio/albums/094-ash-sharh/094007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094007.mp3",
+      "sizeBytes": 67836,
+      "durationSeconds": 4.206,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 94,
+      "ayah": 9,
+      "verseKey": "94:9",
+      "title": "Ash-Sharh — Verse 9",
+      "arabicText": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+      "segments": [
+        [
+          1,
+          0,
+          215
+        ],
+        [
+          2,
+          215,
+          1095
+        ],
+        [
+          3,
+          1095,
+          3480
+        ]
+      ],
+      "filename": "094008.mp3",
+      "path": "audio/albums/094-ash-sharh/094008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/094008.mp3",
+      "sizeBytes": 68254,
+      "durationSeconds": 4.232,
+      "durationFormatted": "0:04"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "id": "110",
+  "number": 110,
+  "slug": "110-an-nasr",
+  "name": "An-Nasr",
+  "arabicName": "النصر",
+  "englishTitle": "The Divine Support",
+  "revelationType": "Medinan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 4,
+  "totalDurationSeconds": 32.26,
+  "totalDurationFormatted": "0:32",
+  "totalSizeBytes": 575410,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 110,
+      "ayah": 1,
+      "verseKey": "110:1",
+      "title": "An-Nasr — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          677
+        ],
+        [
+          2,
+          677,
+          1644
+        ],
+        [
+          3,
+          1644,
+          2919
+        ],
+        [
+          4,
+          2919,
+          6813
+        ]
+      ],
+      "filename": "110000.mp3",
+      "path": "audio/albums/110-an-nasr/110000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/110000.mp3",
+      "sizeBytes": 171281,
+      "durationSeconds": 7.105,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 110,
+      "ayah": 2,
+      "verseKey": "110:2",
+      "title": "An-Nasr — Verse 2",
+      "arabicText": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+      "segments": [
+        [
+          1,
+          0,
+          720
+        ],
+        [
+          2,
+          720,
+          3630
+        ],
+        [
+          3,
+          3630,
+          4190
+        ],
+        [
+          4,
+          4190,
+          5170
+        ],
+        [
+          5,
+          5170,
+          6795
+        ]
+      ],
+      "filename": "110001.mp3",
+      "path": "audio/albums/110-an-nasr/110001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/110001.mp3",
+      "sizeBytes": 111304,
+      "durationSeconds": 6.922,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 110,
+      "ayah": 3,
+      "verseKey": "110:3",
+      "title": "An-Nasr — Verse 3",
+      "arabicText": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا",
+      "segments": [
+        [
+          1,
+          0,
+          905
+        ],
+        [
+          2,
+          905,
+          2595
+        ],
+        [
+          3,
+          2595,
+          3805
+        ],
+        [
+          4,
+          3805,
+          4275
+        ],
+        [
+          5,
+          4275,
+          5215
+        ],
+        [
+          6,
+          5215,
+          5845
+        ],
+        [
+          7,
+          5845,
+          7360
+        ]
+      ],
+      "filename": "110002.mp3",
+      "path": "audio/albums/110-an-nasr/110002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/110002.mp3",
+      "sizeBytes": 131366,
+      "durationSeconds": 8.176,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 110,
+      "ayah": 4,
+      "verseKey": "110:4",
+      "title": "An-Nasr — Verse 4",
+      "arabicText": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          1155
+        ],
+        [
+          3,
+          1155,
+          2155
+        ],
+        [
+          4,
+          2155,
+          3915
+        ],
+        [
+          5,
+          3915,
+          5695
+        ],
+        [
+          6,
+          5695,
+          6445
+        ],
+        [
+          7,
+          6445,
+          8090
+        ]
+      ],
+      "filename": "110003.mp3",
+      "path": "audio/albums/110-an-nasr/110003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/110003.mp3",
+      "sizeBytes": 161459,
+      "durationSeconds": 10.057,
+      "durationFormatted": "0:10"
+    }
+  ]
+}

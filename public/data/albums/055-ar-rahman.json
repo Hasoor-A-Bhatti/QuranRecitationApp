@@ -1,0 +1,3066 @@
+{
+  "id": "055",
+  "number": 55,
+  "slug": "055-ar-rahman",
+  "name": "Ar-Rahman",
+  "arabicName": "الرحمن",
+  "englishTitle": "The Beneficent",
+  "revelationType": "Medinan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 79,
+  "totalDurationSeconds": 697.206,
+  "totalDurationFormatted": "11:37",
+  "totalSizeBytes": 11251008,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 55,
+      "ayah": 1,
+      "verseKey": "55:1",
+      "title": "Ar-Rahman — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          624
+        ],
+        [
+          2,
+          624,
+          1517
+        ],
+        [
+          3,
+          1517,
+          2694
+        ],
+        [
+          4,
+          2694,
+          6288
+        ]
+      ],
+      "filename": "055000.mp3",
+      "path": "audio/albums/055-ar-rahman/055000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055000.mp3",
+      "sizeBytes": 158115,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 55,
+      "ayah": 2,
+      "verseKey": "55:2",
+      "title": "Ar-Rahman — Verse 2",
+      "arabicText": "ٱلرَّحْمَٰنُ",
+      "segments": [
+        [
+          1,
+          0,
+          4545
+        ]
+      ],
+      "filename": "055001.mp3",
+      "path": "audio/albums/055-ar-rahman/055001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055001.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 55,
+      "ayah": 3,
+      "verseKey": "55:3",
+      "title": "Ar-Rahman — Verse 3",
+      "arabicText": "عَلَّمَ ٱلْقُرْءَانَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          4650
+        ]
+      ],
+      "filename": "055002.mp3",
+      "path": "audio/albums/055-ar-rahman/055002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055002.mp3",
+      "sizeBytes": 77449,
+      "durationSeconds": 4.807,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 55,
+      "ayah": 4,
+      "verseKey": "55:4",
+      "title": "Ar-Rahman — Verse 4",
+      "arabicText": "خَلَقَ ٱلْإِنسَٰنَ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          5390
+        ]
+      ],
+      "filename": "055003.mp3",
+      "path": "audio/albums/055-ar-rahman/055003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055003.mp3",
+      "sizeBytes": 89152,
+      "durationSeconds": 5.538,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 55,
+      "ayah": 5,
+      "verseKey": "55:5",
+      "title": "Ar-Rahman — Verse 5",
+      "arabicText": "عَلَّمَهُ ٱلْبَيَانَ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          4810
+        ]
+      ],
+      "filename": "055004.mp3",
+      "path": "audio/albums/055-ar-rahman/055004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055004.mp3",
+      "sizeBytes": 79539,
+      "durationSeconds": 4.937,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 55,
+      "ayah": 6,
+      "verseKey": "55:6",
+      "title": "Ar-Rahman — Verse 6",
+      "arabicText": "ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2115
+        ],
+        [
+          3,
+          2115,
+          6200
+        ]
+      ],
+      "filename": "055005.mp3",
+      "path": "audio/albums/055-ar-rahman/055005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055005.mp3",
+      "sizeBytes": 101691,
+      "durationSeconds": 6.322,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 55,
+      "ayah": 7,
+      "verseKey": "55:7",
+      "title": "Ar-Rahman — Verse 7",
+      "arabicText": "وَٱلنَّجْمُ وَٱلشَّجَرُ يَسْجُدَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2655
+        ],
+        [
+          3,
+          2655,
+          6290
+        ]
+      ],
+      "filename": "055006.mp3",
+      "path": "audio/albums/055-ar-rahman/055006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055006.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 55,
+      "ayah": 8,
+      "verseKey": "55:8",
+      "title": "Ar-Rahman — Verse 8",
+      "arabicText": "وَٱلسَّمَآءَ رَفَعَهَا وَوَضَعَ ٱلْمِيزَانَ",
+      "segments": [
+        [
+          1,
+          0,
+          2855
+        ],
+        [
+          2,
+          2855,
+          3935
+        ],
+        [
+          3,
+          3935,
+          4795
+        ],
+        [
+          4,
+          4795,
+          8380
+        ]
+      ],
+      "filename": "055007.mp3",
+      "path": "audio/albums/055-ar-rahman/055007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055007.mp3",
+      "sizeBytes": 135963,
+      "durationSeconds": 8.464,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 55,
+      "ayah": 9,
+      "verseKey": "55:9",
+      "title": "Ar-Rahman — Verse 9",
+      "arabicText": "أَلَّا تَطْغَوْا۟ فِى ٱلْمِيزَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          835
+        ],
+        [
+          2,
+          835,
+          1725
+        ],
+        [
+          3,
+          1725,
+          1975
+        ],
+        [
+          4,
+          1975,
+          5860
+        ]
+      ],
+      "filename": "055008.mp3",
+      "path": "audio/albums/055-ar-rahman/055008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055008.mp3",
+      "sizeBytes": 95839,
+      "durationSeconds": 5.956,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 55,
+      "ayah": 10,
+      "verseKey": "55:10",
+      "title": "Ar-Rahman — Verse 10",
+      "arabicText": "وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1965
+        ],
+        [
+          3,
+          1965,
+          3155
+        ],
+        [
+          4,
+          3155,
+          3775
+        ],
+        [
+          5,
+          3775,
+          4655
+        ],
+        [
+          6,
+          4655,
+          8330
+        ]
+      ],
+      "filename": "055009.mp3",
+      "path": "audio/albums/055-ar-rahman/055009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055009.mp3",
+      "sizeBytes": 135545,
+      "durationSeconds": 8.438,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 55,
+      "ayah": 11,
+      "verseKey": "55:11",
+      "title": "Ar-Rahman — Verse 11",
+      "arabicText": "وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ",
+      "segments": [
+        [
+          1,
+          0,
+          1165
+        ],
+        [
+          2,
+          1165,
+          2195
+        ],
+        [
+          3,
+          2195,
+          5570
+        ]
+      ],
+      "filename": "055010.mp3",
+      "path": "audio/albums/055-ar-rahman/055010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055010.mp3",
+      "sizeBytes": 94585,
+      "durationSeconds": 5.878,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 55,
+      "ayah": 12,
+      "verseKey": "55:12",
+      "title": "Ar-Rahman — Verse 12",
+      "arabicText": "فِيهَا فَٰكِهَةٌۭ وَٱلنَّخْلُ ذَاتُ ٱلْأَكْمَامِ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          1845
+        ],
+        [
+          3,
+          1845,
+          4665
+        ],
+        [
+          4,
+          4665,
+          5365
+        ],
+        [
+          5,
+          5365,
+          9130
+        ]
+      ],
+      "filename": "055011.mp3",
+      "path": "audio/albums/055-ar-rahman/055011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055011.mp3",
+      "sizeBytes": 155607,
+      "durationSeconds": 9.691,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 55,
+      "ayah": 13,
+      "verseKey": "55:13",
+      "title": "Ar-Rahman — Verse 13",
+      "arabicText": "وَٱلْحَبُّ ذُو ٱلْعَصْفِ وَٱلرَّيْحَانُ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          985
+        ],
+        [
+          3,
+          985,
+          1985
+        ],
+        [
+          4,
+          1985,
+          6250
+        ]
+      ],
+      "filename": "055012.mp3",
+      "path": "audio/albums/055-ar-rahman/055012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055012.mp3",
+      "sizeBytes": 106706,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 55,
+      "ayah": 14,
+      "verseKey": "55:14",
+      "title": "Ar-Rahman — Verse 14",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          3795
+        ],
+        [
+          3,
+          3795,
+          5145
+        ],
+        [
+          4,
+          5145,
+          9510
+        ]
+      ],
+      "filename": "055013.mp3",
+      "path": "audio/albums/055-ar-rahman/055013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055013.mp3",
+      "sizeBytes": 154771,
+      "durationSeconds": 9.639,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 55,
+      "ayah": 15,
+      "verseKey": "55:15",
+      "title": "Ar-Rahman — Verse 15",
+      "arabicText": "خَلَقَ ٱلْإِنسَٰنَ مِن صَلْصَٰلٍۢ كَٱلْفَخَّارِ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          2845
+        ],
+        [
+          3,
+          2845,
+          4125
+        ],
+        [
+          4,
+          4125,
+          6325
+        ],
+        [
+          5,
+          6325,
+          10800
+        ]
+      ],
+      "filename": "055014.mp3",
+      "path": "audio/albums/055-ar-rahman/055014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055014.mp3",
+      "sizeBytes": 175251,
+      "durationSeconds": 10.919,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 55,
+      "ayah": 16,
+      "verseKey": "55:16",
+      "title": "Ar-Rahman — Verse 16",
+      "arabicText": "وَخَلَقَ ٱلْجَآنَّ مِن مَّارِجٍۢ مِّن نَّارٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          4875
+        ],
+        [
+          3,
+          4875,
+          5135
+        ],
+        [
+          4,
+          5135,
+          6955
+        ],
+        [
+          5,
+          6955,
+          8235
+        ],
+        [
+          6,
+          8235,
+          11810
+        ]
+      ],
+      "filename": "055015.mp3",
+      "path": "audio/albums/055-ar-rahman/055015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055015.mp3",
+      "sizeBytes": 192388,
+      "durationSeconds": 11.99,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 55,
+      "ayah": 17,
+      "verseKey": "55:17",
+      "title": "Ar-Rahman — Verse 17",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          3655
+        ],
+        [
+          3,
+          3655,
+          5015
+        ],
+        [
+          4,
+          5015,
+          8330
+        ]
+      ],
+      "filename": "055016.mp3",
+      "path": "audio/albums/055-ar-rahman/055016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055016.mp3",
+      "sizeBytes": 140561,
+      "durationSeconds": 8.751,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 55,
+      "ayah": 18,
+      "verseKey": "55:18",
+      "title": "Ar-Rahman — Verse 18",
+      "arabicText": "رَبُّ ٱلْمَشْرِقَيْنِ وَرَبُّ ٱلْمَغْرِبَيْنِ",
+      "segments": [
+        [
+          1,
+          0,
+          335
+        ],
+        [
+          2,
+          335,
+          1855
+        ],
+        [
+          3,
+          1855,
+          2675
+        ],
+        [
+          4,
+          2675,
+          6270
+        ]
+      ],
+      "filename": "055017.mp3",
+      "path": "audio/albums/055-ar-rahman/055017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055017.mp3",
+      "sizeBytes": 106706,
+      "durationSeconds": 6.635,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 55,
+      "ayah": 19,
+      "verseKey": "55:19",
+      "title": "Ar-Rahman — Verse 19",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          3485
+        ],
+        [
+          3,
+          3485,
+          4755
+        ],
+        [
+          4,
+          4755,
+          8230
+        ]
+      ],
+      "filename": "055018.mp3",
+      "path": "audio/albums/055-ar-rahman/055018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055018.mp3",
+      "sizeBytes": 134291,
+      "durationSeconds": 8.359,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 55,
+      "ayah": 20,
+      "verseKey": "55:20",
+      "title": "Ar-Rahman — Verse 20",
+      "arabicText": "مَرَجَ ٱلْبَحْرَيْنِ يَلْتَقِيَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          1905
+        ],
+        [
+          3,
+          1905,
+          5520
+        ]
+      ],
+      "filename": "055019.mp3",
+      "path": "audio/albums/055-ar-rahman/055019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055019.mp3",
+      "sizeBytes": 90824,
+      "durationSeconds": 5.642,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 55,
+      "ayah": 21,
+      "verseKey": "55:21",
+      "title": "Ar-Rahman — Verse 21",
+      "arabicText": "بَيْنَهُمَا بَرْزَخٌۭ لَّا يَبْغِيَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          2425
+        ],
+        [
+          3,
+          2425,
+          2785
+        ],
+        [
+          4,
+          2785,
+          6410
+        ]
+      ],
+      "filename": "055020.mp3",
+      "path": "audio/albums/055-ar-rahman/055020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055020.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 55,
+      "ayah": 22,
+      "verseKey": "55:22",
+      "title": "Ar-Rahman — Verse 22",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          4055
+        ],
+        [
+          3,
+          4055,
+          5315
+        ],
+        [
+          4,
+          5315,
+          9300
+        ]
+      ],
+      "filename": "055021.mp3",
+      "path": "audio/albums/055-ar-rahman/055021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055021.mp3",
+      "sizeBytes": 151010,
+      "durationSeconds": 9.404,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 55,
+      "ayah": 23,
+      "verseKey": "55:23",
+      "title": "Ar-Rahman — Verse 23",
+      "arabicText": "يَخْرُجُ مِنْهُمَا ٱللُّؤْلُؤُ وَٱلْمَرْجَانُ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1665
+        ],
+        [
+          3,
+          1665,
+          2855
+        ],
+        [
+          4,
+          2855,
+          7010
+        ]
+      ],
+      "filename": "055022.mp3",
+      "path": "audio/albums/055-ar-rahman/055022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055022.mp3",
+      "sizeBytes": 115065,
+      "durationSeconds": 7.158,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 55,
+      "ayah": 24,
+      "verseKey": "55:24",
+      "title": "Ar-Rahman — Verse 24",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          3685
+        ],
+        [
+          3,
+          3685,
+          4965
+        ],
+        [
+          4,
+          4965,
+          8480
+        ]
+      ],
+      "filename": "055023.mp3",
+      "path": "audio/albums/055-ar-rahman/055023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055023.mp3",
+      "sizeBytes": 138471,
+      "durationSeconds": 8.62,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 55,
+      "ayah": 25,
+      "verseKey": "55:25",
+      "title": "Ar-Rahman — Verse 25",
+      "arabicText": "وَلَهُ ٱلْجَوَارِ ٱلْمُنشَـَٔاتُ فِى ٱلْبَحْرِ كَٱلْأَعْلَٰمِ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1815
+        ],
+        [
+          3,
+          1815,
+          4095
+        ],
+        [
+          4,
+          4095,
+          4385
+        ],
+        [
+          5,
+          4385,
+          5285
+        ],
+        [
+          6,
+          5285,
+          8800
+        ]
+      ],
+      "filename": "055024.mp3",
+      "path": "audio/albums/055-ar-rahman/055024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055024.mp3",
+      "sizeBytes": 143905,
+      "durationSeconds": 8.96,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 55,
+      "ayah": 26,
+      "verseKey": "55:26",
+      "title": "Ar-Rahman — Verse 26",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          3425
+        ],
+        [
+          3,
+          3425,
+          4735
+        ],
+        [
+          4,
+          4735,
+          9050
+        ]
+      ],
+      "filename": "055025.mp3",
+      "path": "audio/albums/055-ar-rahman/055025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055025.mp3",
+      "sizeBytes": 148084,
+      "durationSeconds": 9.221,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 55,
+      "ayah": 27,
+      "verseKey": "55:27",
+      "title": "Ar-Rahman — Verse 27",
+      "arabicText": "كُلُّ مَنْ عَلَيْهَا فَانٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          905
+        ],
+        [
+          3,
+          905,
+          2035
+        ],
+        [
+          4,
+          2035,
+          5320
+        ]
+      ],
+      "filename": "055026.mp3",
+      "path": "audio/albums/055-ar-rahman/055026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055026.mp3",
+      "sizeBytes": 87480,
+      "durationSeconds": 5.433,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 55,
+      "ayah": 28,
+      "verseKey": "55:28",
+      "title": "Ar-Rahman — Verse 28",
+      "arabicText": "وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1655
+        ],
+        [
+          3,
+          1655,
+          2495
+        ],
+        [
+          4,
+          2495,
+          2705
+        ],
+        [
+          5,
+          2705,
+          3805
+        ],
+        [
+          6,
+          3805,
+          8280
+        ]
+      ],
+      "filename": "055027.mp3",
+      "path": "audio/albums/055-ar-rahman/055027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055027.mp3",
+      "sizeBytes": 135127,
+      "durationSeconds": 8.411,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 55,
+      "ayah": 29,
+      "verseKey": "55:29",
+      "title": "Ar-Rahman — Verse 29",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          3705
+        ],
+        [
+          3,
+          3705,
+          5045
+        ],
+        [
+          4,
+          5045,
+          9130
+        ]
+      ],
+      "filename": "055028.mp3",
+      "path": "audio/albums/055-ar-rahman/055028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055028.mp3",
+      "sizeBytes": 149338,
+      "durationSeconds": 9.3,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 55,
+      "ayah": 30,
+      "verseKey": "55:30",
+      "title": "Ar-Rahman — Verse 30",
+      "arabicText": "يَسْـَٔلُهُۥ مَن فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ كُلَّ يَوْمٍ هُوَ فِى شَأْنٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1145
+        ],
+        [
+          2,
+          1145,
+          2395
+        ],
+        [
+          3,
+          2395,
+          2535
+        ],
+        [
+          4,
+          2535,
+          4225
+        ],
+        [
+          5,
+          4225,
+          5615
+        ],
+        [
+          6,
+          5615,
+          6115
+        ],
+        [
+          7,
+          6115,
+          7055
+        ],
+        [
+          8,
+          7055,
+          7405
+        ],
+        [
+          9,
+          7405,
+          7915
+        ],
+        [
+          10,
+          7915,
+          8930
+        ]
+      ],
+      "filename": "055029.mp3",
+      "path": "audio/albums/055-ar-rahman/055029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055029.mp3",
+      "sizeBytes": 145994,
+      "durationSeconds": 9.091,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 55,
+      "ayah": 31,
+      "verseKey": "55:31",
+      "title": "Ar-Rahman — Verse 31",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          3384
+        ],
+        [
+          3,
+          3385,
+          4675
+        ],
+        [
+          4,
+          4675,
+          8700
+        ]
+      ],
+      "filename": "055030.mp3",
+      "path": "audio/albums/055-ar-rahman/055030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055030.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 55,
+      "ayah": 32,
+      "verseKey": "55:32",
+      "title": "Ar-Rahman — Verse 32",
+      "arabicText": "سَنَفْرُغُ لَكُمْ أَيُّهَ ٱلثَّقَلَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          1705
+        ],
+        [
+          3,
+          1705,
+          2595
+        ],
+        [
+          4,
+          2595,
+          6410
+        ]
+      ],
+      "filename": "055031.mp3",
+      "path": "audio/albums/055-ar-rahman/055031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055031.mp3",
+      "sizeBytes": 105034,
+      "durationSeconds": 6.531,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 55,
+      "ayah": 33,
+      "verseKey": "55:33",
+      "title": "Ar-Rahman — Verse 33",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          3315
+        ],
+        [
+          3,
+          3315,
+          4555
+        ],
+        [
+          4,
+          4555,
+          8670
+        ]
+      ],
+      "filename": "055032.mp3",
+      "path": "audio/albums/055-ar-rahman/055032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055032.mp3",
+      "sizeBytes": 141397,
+      "durationSeconds": 8.803,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 55,
+      "ayah": 34,
+      "verseKey": "55:34",
+      "title": "Ar-Rahman — Verse 34",
+      "arabicText": "يَٰمَعْشَرَ ٱلْجِنِّ وَٱلْإِنسِ إِنِ ٱسْتَطَعْتُمْ أَن تَنفُذُوا۟ مِنْ أَقْطَارِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ فَٱنفُذُوا۟ ۚ لَا تَنفُذُونَ إِلَّا بِسُلْطَٰنٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          2945
+        ],
+        [
+          3,
+          2945,
+          5025
+        ],
+        [
+          4,
+          5025,
+          5385
+        ],
+        [
+          5,
+          5385,
+          6705
+        ],
+        [
+          6,
+          6705,
+          7735
+        ],
+        [
+          7,
+          7735,
+          9595
+        ],
+        [
+          8,
+          9595,
+          10015
+        ],
+        [
+          9,
+          10015,
+          11085
+        ],
+        [
+          10,
+          11085,
+          12735
+        ],
+        [
+          11,
+          12735,
+          13845
+        ],
+        [
+          12,
+          13845,
+          15635
+        ],
+        [
+          13,
+          15635,
+          16795
+        ],
+        [
+          14,
+          16795,
+          18665
+        ],
+        [
+          15,
+          18665,
+          19565
+        ],
+        [
+          16,
+          19565,
+          23450
+        ]
+      ],
+      "filename": "055033.mp3",
+      "path": "audio/albums/055-ar-rahman/055033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055033.mp3",
+      "sizeBytes": 383813,
+      "durationSeconds": 23.954,
+      "durationFormatted": "0:24"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 55,
+      "ayah": 35,
+      "verseKey": "55:35",
+      "title": "Ar-Rahman — Verse 35",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          3115
+        ],
+        [
+          3,
+          3115,
+          4435
+        ],
+        [
+          4,
+          4435,
+          8330
+        ]
+      ],
+      "filename": "055034.mp3",
+      "path": "audio/albums/055-ar-rahman/055034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055034.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 55,
+      "ayah": 36,
+      "verseKey": "55:36",
+      "title": "Ar-Rahman — Verse 36",
+      "arabicText": "يُرْسَلُ عَلَيْكُمَا شُوَاظٌۭ مِّن نَّارٍۢ وَنُحَاسٌۭ فَلَا تَنتَصِرَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          885
+        ],
+        [
+          2,
+          885,
+          2125
+        ],
+        [
+          3,
+          2125,
+          3125
+        ],
+        [
+          4,
+          3125,
+          4515
+        ],
+        [
+          5,
+          4515,
+          6305
+        ],
+        [
+          6,
+          6305,
+          8895
+        ],
+        [
+          7,
+          8895,
+          9565
+        ],
+        [
+          8,
+          9565,
+          14340
+        ]
+      ],
+      "filename": "055035.mp3",
+      "path": "audio/albums/055-ar-rahman/055035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055035.mp3",
+      "sizeBytes": 233348,
+      "durationSeconds": 14.55,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 55,
+      "ayah": 37,
+      "verseKey": "55:37",
+      "title": "Ar-Rahman — Verse 37",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          935
+        ],
+        [
+          2,
+          935,
+          3745
+        ],
+        [
+          3,
+          3745,
+          5085
+        ],
+        [
+          4,
+          5085,
+          9530
+        ]
+      ],
+      "filename": "055036.mp3",
+      "path": "audio/albums/055-ar-rahman/055036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055036.mp3",
+      "sizeBytes": 156443,
+      "durationSeconds": 9.744,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 55,
+      "ayah": 38,
+      "verseKey": "55:38",
+      "title": "Ar-Rahman — Verse 38",
+      "arabicText": "فَإِذَا ٱنشَقَّتِ ٱلسَّمَآءُ فَكَانَتْ وَرْدَةًۭ كَٱلدِّهَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          615
+        ],
+        [
+          2,
+          615,
+          2625
+        ],
+        [
+          3,
+          2625,
+          5425
+        ],
+        [
+          4,
+          5425,
+          6565
+        ],
+        [
+          5,
+          6565,
+          8475
+        ],
+        [
+          6,
+          8475,
+          12110
+        ]
+      ],
+      "filename": "055037.mp3",
+      "path": "audio/albums/055-ar-rahman/055037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055037.mp3",
+      "sizeBytes": 196149,
+      "durationSeconds": 12.225,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 55,
+      "ayah": 39,
+      "verseKey": "55:39",
+      "title": "Ar-Rahman — Verse 39",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          3645
+        ],
+        [
+          3,
+          3645,
+          4835
+        ],
+        [
+          4,
+          4835,
+          8690
+        ]
+      ],
+      "filename": "055038.mp3",
+      "path": "audio/albums/055-ar-rahman/055038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055038.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 55,
+      "ayah": 40,
+      "verseKey": "55:40",
+      "title": "Ar-Rahman — Verse 40",
+      "arabicText": "فَيَوْمَئِذٍۢ لَّا يُسْـَٔلُ عَن ذَنۢبِهِۦٓ إِنسٌۭ وَلَا جَآنٌّۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          1915
+        ],
+        [
+          3,
+          1915,
+          2755
+        ],
+        [
+          4,
+          2755,
+          3925
+        ],
+        [
+          5,
+          3925,
+          7205
+        ],
+        [
+          6,
+          7205,
+          9754
+        ],
+        [
+          7,
+          9755,
+          10395
+        ],
+        [
+          8,
+          10395,
+          14600
+        ]
+      ],
+      "filename": "055039.mp3",
+      "path": "audio/albums/055-ar-rahman/055039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055039.mp3",
+      "sizeBytes": 241707,
+      "durationSeconds": 15.073,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 55,
+      "ayah": 41,
+      "verseKey": "55:41",
+      "title": "Ar-Rahman — Verse 41",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          3495
+        ],
+        [
+          3,
+          3495,
+          4805
+        ],
+        [
+          4,
+          4805,
+          9110
+        ]
+      ],
+      "filename": "055040.mp3",
+      "path": "audio/albums/055-ar-rahman/055040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055040.mp3",
+      "sizeBytes": 154771,
+      "durationSeconds": 9.639,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 55,
+      "ayah": 42,
+      "verseKey": "55:42",
+      "title": "Ar-Rahman — Verse 42",
+      "arabicText": "يُعْرَفُ ٱلْمُجْرِمُونَ بِسِيمَٰهُمْ فَيُؤْخَذُ بِٱلنَّوَٰصِى وَٱلْأَقْدَامِ",
+      "segments": [
+        [
+          1,
+          0,
+          745
+        ],
+        [
+          2,
+          745,
+          2315
+        ],
+        [
+          3,
+          2315,
+          3925
+        ],
+        [
+          4,
+          3925,
+          5135
+        ],
+        [
+          5,
+          5135,
+          7385
+        ],
+        [
+          6,
+          7385,
+          11120
+        ]
+      ],
+      "filename": "055041.mp3",
+      "path": "audio/albums/055-ar-rahman/055041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055041.mp3",
+      "sizeBytes": 186118,
+      "durationSeconds": 11.598,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 55,
+      "ayah": 43,
+      "verseKey": "55:43",
+      "title": "Ar-Rahman — Verse 43",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          805
+        ],
+        [
+          2,
+          805,
+          3285
+        ],
+        [
+          3,
+          3285,
+          4595
+        ],
+        [
+          4,
+          4595,
+          8900
+        ]
+      ],
+      "filename": "055042.mp3",
+      "path": "audio/albums/055-ar-rahman/055042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055042.mp3",
+      "sizeBytes": 149338,
+      "durationSeconds": 9.3,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 55,
+      "ayah": 44,
+      "verseKey": "55:44",
+      "title": "Ar-Rahman — Verse 44",
+      "arabicText": "هَٰذِهِۦ جَهَنَّمُ ٱلَّتِى يُكَذِّبُ بِهَا ٱلْمُجْرِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          2725
+        ],
+        [
+          3,
+          2725,
+          3705
+        ],
+        [
+          4,
+          3705,
+          4845
+        ],
+        [
+          5,
+          4845,
+          5235
+        ],
+        [
+          6,
+          5235,
+          8820
+        ]
+      ],
+      "filename": "055043.mp3",
+      "path": "audio/albums/055-ar-rahman/055043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055043.mp3",
+      "sizeBytes": 143905,
+      "durationSeconds": 8.96,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 55,
+      "ayah": 45,
+      "verseKey": "55:45",
+      "title": "Ar-Rahman — Verse 45",
+      "arabicText": "يَطُوفُونَ بَيْنَهَا وَبَيْنَ حَمِيمٍ ءَانٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          2575
+        ],
+        [
+          3,
+          2575,
+          3325
+        ],
+        [
+          4,
+          3325,
+          4615
+        ],
+        [
+          5,
+          4615,
+          8040
+        ]
+      ],
+      "filename": "055044.mp3",
+      "path": "audio/albums/055-ar-rahman/055044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055044.mp3",
+      "sizeBytes": 131784,
+      "durationSeconds": 8.202,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 55,
+      "ayah": 46,
+      "verseKey": "55:46",
+      "title": "Ar-Rahman — Verse 46",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          3765
+        ],
+        [
+          3,
+          3765,
+          5085
+        ],
+        [
+          4,
+          5085,
+          9440
+        ]
+      ],
+      "filename": "055045.mp3",
+      "path": "audio/albums/055-ar-rahman/055045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055045.mp3",
+      "sizeBytes": 153936,
+      "durationSeconds": 9.587,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 55,
+      "ayah": 47,
+      "verseKey": "55:47",
+      "title": "Ar-Rahman — Verse 47",
+      "arabicText": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          635
+        ],
+        [
+          2,
+          635,
+          1465
+        ],
+        [
+          3,
+          1465,
+          2385
+        ],
+        [
+          4,
+          2385,
+          3495
+        ],
+        [
+          5,
+          3495,
+          7990
+        ]
+      ],
+      "filename": "055046.mp3",
+      "path": "audio/albums/055-ar-rahman/055046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055046.mp3",
+      "sizeBytes": 130530,
+      "durationSeconds": 8.124,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 55,
+      "ayah": 48,
+      "verseKey": "55:48",
+      "title": "Ar-Rahman — Verse 48",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          3775
+        ],
+        [
+          3,
+          3775,
+          5075
+        ],
+        [
+          4,
+          5075,
+          9200
+        ]
+      ],
+      "filename": "055047.mp3",
+      "path": "audio/albums/055-ar-rahman/055047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055047.mp3",
+      "sizeBytes": 149756,
+      "durationSeconds": 9.326,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 55,
+      "ayah": 49,
+      "verseKey": "55:49",
+      "title": "Ar-Rahman — Verse 49",
+      "arabicText": "ذَوَاتَآ أَفْنَانٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          775
+        ],
+        [
+          2,
+          775,
+          2675
+        ],
+        [
+          2,
+          2675,
+          5860
+        ]
+      ],
+      "filename": "055048.mp3",
+      "path": "audio/albums/055-ar-rahman/055048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055048.mp3",
+      "sizeBytes": 97093,
+      "durationSeconds": 6.034,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 55,
+      "ayah": 50,
+      "verseKey": "55:50",
+      "title": "Ar-Rahman — Verse 50",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          995
+        ],
+        [
+          2,
+          995,
+          3405
+        ],
+        [
+          3,
+          3405,
+          4675
+        ],
+        [
+          4,
+          4675,
+          8740
+        ]
+      ],
+      "filename": "055049.mp3",
+      "path": "audio/albums/055-ar-rahman/055049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055049.mp3",
+      "sizeBytes": 143069,
+      "durationSeconds": 8.908,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 55,
+      "ayah": 51,
+      "verseKey": "55:51",
+      "title": "Ar-Rahman — Verse 51",
+      "arabicText": "فِيهِمَا عَيْنَانِ تَجْرِيَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          2305
+        ],
+        [
+          3,
+          2305,
+          5930
+        ]
+      ],
+      "filename": "055050.mp3",
+      "path": "audio/albums/055-ar-rahman/055050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055050.mp3",
+      "sizeBytes": 97093,
+      "durationSeconds": 6.034,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 55,
+      "ayah": 52,
+      "verseKey": "55:52",
+      "title": "Ar-Rahman — Verse 52",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          3625
+        ],
+        [
+          3,
+          3625,
+          4925
+        ],
+        [
+          4,
+          4925,
+          8450
+        ]
+      ],
+      "filename": "055051.mp3",
+      "path": "audio/albums/055-ar-rahman/055051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055051.mp3",
+      "sizeBytes": 137217,
+      "durationSeconds": 8.542,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 55,
+      "ayah": 53,
+      "verseKey": "55:53",
+      "title": "Ar-Rahman — Verse 53",
+      "arabicText": "فِيهِمَا مِن كُلِّ فَٰكِهَةٍۢ زَوْجَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2415
+        ],
+        [
+          3,
+          2415,
+          3045
+        ],
+        [
+          4,
+          3045,
+          5235
+        ],
+        [
+          5,
+          5235,
+          8500
+        ]
+      ],
+      "filename": "055052.mp3",
+      "path": "audio/albums/055-ar-rahman/055052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055052.mp3",
+      "sizeBytes": 138053,
+      "durationSeconds": 8.594,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 55,
+      "ayah": 54,
+      "verseKey": "55:54",
+      "title": "Ar-Rahman — Verse 54",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          3585
+        ],
+        [
+          3,
+          3585,
+          4815
+        ],
+        [
+          4,
+          4815,
+          8360
+        ]
+      ],
+      "filename": "055053.mp3",
+      "path": "audio/albums/055-ar-rahman/055053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055053.mp3",
+      "sizeBytes": 135963,
+      "durationSeconds": 8.464,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 55,
+      "ayah": 55,
+      "verseKey": "55:55",
+      "title": "Ar-Rahman — Verse 55",
+      "arabicText": "مُتَّكِـِٔينَ عَلَىٰ فُرُشٍۭ بَطَآئِنُهَا مِنْ إِسْتَبْرَقٍۢ ۚ وَجَنَى ٱلْجَنَّتَيْنِ دَانٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1425
+        ],
+        [
+          2,
+          1425,
+          2105
+        ],
+        [
+          3,
+          2105,
+          3645
+        ],
+        [
+          4,
+          3645,
+          6555
+        ],
+        [
+          5,
+          6555,
+          7005
+        ],
+        [
+          6,
+          7005,
+          8635
+        ],
+        [
+          7,
+          8635,
+          9235
+        ],
+        [
+          8,
+          9235,
+          11655
+        ],
+        [
+          9,
+          11655,
+          14620
+        ]
+      ],
+      "filename": "055054.mp3",
+      "path": "audio/albums/055-ar-rahman/055054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055054.mp3",
+      "sizeBytes": 235856,
+      "durationSeconds": 14.707,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 55,
+      "ayah": 56,
+      "verseKey": "55:56",
+      "title": "Ar-Rahman — Verse 56",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          3455
+        ],
+        [
+          3,
+          3455,
+          4725
+        ],
+        [
+          4,
+          4725,
+          8910
+        ]
+      ],
+      "filename": "055055.mp3",
+      "path": "audio/albums/055-ar-rahman/055055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055055.mp3",
+      "sizeBytes": 145158,
+      "durationSeconds": 9.038,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 55,
+      "ayah": 57,
+      "verseKey": "55:57",
+      "title": "Ar-Rahman — Verse 57",
+      "arabicText": "فِيهِنَّ قَٰصِرَٰتُ ٱلطَّرْفِ لَمْ يَطْمِثْهُنَّ إِنسٌۭ قَبْلَهُمْ وَلَا جَآنٌّۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1615
+        ],
+        [
+          2,
+          1615,
+          2915
+        ],
+        [
+          3,
+          2915,
+          3925
+        ],
+        [
+          4,
+          3925,
+          4235
+        ],
+        [
+          5,
+          4235,
+          6565
+        ],
+        [
+          6,
+          6565,
+          9255
+        ],
+        [
+          7,
+          9255,
+          10465
+        ],
+        [
+          8,
+          10465,
+          11105
+        ],
+        [
+          9,
+          11105,
+          15060
+        ]
+      ],
+      "filename": "055056.mp3",
+      "path": "audio/albums/055-ar-rahman/055056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055056.mp3",
+      "sizeBytes": 249230,
+      "durationSeconds": 15.543,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 55,
+      "ayah": 58,
+      "verseKey": "55:58",
+      "title": "Ar-Rahman — Verse 58",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          3235
+        ],
+        [
+          3,
+          3235,
+          4585
+        ],
+        [
+          4,
+          4585,
+          8490
+        ]
+      ],
+      "filename": "055057.mp3",
+      "path": "audio/albums/055-ar-rahman/055057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055057.mp3",
+      "sizeBytes": 143905,
+      "durationSeconds": 8.96,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 55,
+      "ayah": 59,
+      "verseKey": "55:59",
+      "title": "Ar-Rahman — Verse 59",
+      "arabicText": "كَأَنَّهُنَّ ٱلْيَاقُوتُ وَٱلْمَرْجَانُ",
+      "segments": [
+        [
+          1,
+          0,
+          2815
+        ],
+        [
+          2,
+          2815,
+          4205
+        ],
+        [
+          3,
+          4205,
+          8150
+        ]
+      ],
+      "filename": "055058.mp3",
+      "path": "audio/albums/055-ar-rahman/055058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055058.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 55,
+      "ayah": 60,
+      "verseKey": "55:60",
+      "title": "Ar-Rahman — Verse 60",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          3645
+        ],
+        [
+          3,
+          3645,
+          5035
+        ],
+        [
+          4,
+          5035,
+          8580
+        ]
+      ],
+      "filename": "055059.mp3",
+      "path": "audio/albums/055-ar-rahman/055059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055059.mp3",
+      "sizeBytes": 139725,
+      "durationSeconds": 8.699,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 55,
+      "ayah": 61,
+      "verseKey": "55:61",
+      "title": "Ar-Rahman — Verse 61",
+      "arabicText": "هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ",
+      "segments": [
+        [
+          1,
+          0,
+          285
+        ],
+        [
+          2,
+          285,
+          2585
+        ],
+        [
+          3,
+          2585,
+          3925
+        ],
+        [
+          4,
+          3925,
+          4595
+        ],
+        [
+          5,
+          4595,
+          8320
+        ]
+      ],
+      "filename": "055060.mp3",
+      "path": "audio/albums/055-ar-rahman/055060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055060.mp3",
+      "sizeBytes": 135545,
+      "durationSeconds": 8.438,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 55,
+      "ayah": 62,
+      "verseKey": "55:62",
+      "title": "Ar-Rahman — Verse 62",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          3735
+        ],
+        [
+          3,
+          3735,
+          5015
+        ],
+        [
+          4,
+          5015,
+          9030
+        ]
+      ],
+      "filename": "055061.mp3",
+      "path": "audio/albums/055-ar-rahman/055061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055061.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 9.143,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 55,
+      "ayah": 63,
+      "verseKey": "55:63",
+      "title": "Ar-Rahman — Verse 63",
+      "arabicText": "وَمِن دُونِهِمَا جَنَّتَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          2725
+        ],
+        [
+          3,
+          2725,
+          6860
+        ]
+      ],
+      "filename": "055062.mp3",
+      "path": "audio/albums/055-ar-rahman/055062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055062.mp3",
+      "sizeBytes": 111722,
+      "durationSeconds": 6.949,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 55,
+      "ayah": 64,
+      "verseKey": "55:64",
+      "title": "Ar-Rahman — Verse 64",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          3345
+        ],
+        [
+          3,
+          3345,
+          4625
+        ],
+        [
+          4,
+          4625,
+          8840
+        ]
+      ],
+      "filename": "055063.mp3",
+      "path": "audio/albums/055-ar-rahman/055063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055063.mp3",
+      "sizeBytes": 143905,
+      "durationSeconds": 8.96,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 55,
+      "ayah": 65,
+      "verseKey": "55:65",
+      "title": "Ar-Rahman — Verse 65",
+      "arabicText": "مُدْهَآمَّتَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          7640
+        ]
+      ],
+      "filename": "055064.mp3",
+      "path": "audio/albums/055-ar-rahman/055064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055064.mp3",
+      "sizeBytes": 125096,
+      "durationSeconds": 7.784,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 55,
+      "ayah": 66,
+      "verseKey": "55:66",
+      "title": "Ar-Rahman — Verse 66",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          3735
+        ],
+        [
+          3,
+          3735,
+          5055
+        ],
+        [
+          4,
+          5055,
+          9030
+        ]
+      ],
+      "filename": "055065.mp3",
+      "path": "audio/albums/055-ar-rahman/055065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055065.mp3",
+      "sizeBytes": 147248,
+      "durationSeconds": 9.169,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 55,
+      "ayah": 67,
+      "verseKey": "55:67",
+      "title": "Ar-Rahman — Verse 67",
+      "arabicText": "فِيهِمَا عَيْنَانِ نَضَّاخَتَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          2215
+        ],
+        [
+          3,
+          2215,
+          6360
+        ]
+      ],
+      "filename": "055066.mp3",
+      "path": "audio/albums/055-ar-rahman/055066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055066.mp3",
+      "sizeBytes": 104616,
+      "durationSeconds": 6.504,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 55,
+      "ayah": 68,
+      "verseKey": "55:68",
+      "title": "Ar-Rahman — Verse 68",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          975
+        ],
+        [
+          2,
+          975,
+          3334
+        ],
+        [
+          3,
+          3335,
+          4645
+        ],
+        [
+          4,
+          4645,
+          8680
+        ]
+      ],
+      "filename": "055067.mp3",
+      "path": "audio/albums/055-ar-rahman/055067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055067.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 55,
+      "ayah": 69,
+      "verseKey": "55:69",
+      "title": "Ar-Rahman — Verse 69",
+      "arabicText": "فِيهِمَا فَٰكِهَةٌۭ وَنَخْلٌۭ وَرُمَّانٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          2835
+        ],
+        [
+          3,
+          2835,
+          4755
+        ],
+        [
+          4,
+          4755,
+          8720
+        ]
+      ],
+      "filename": "055068.mp3",
+      "path": "audio/albums/055-ar-rahman/055068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055068.mp3",
+      "sizeBytes": 147248,
+      "durationSeconds": 9.169,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 55,
+      "ayah": 70,
+      "verseKey": "55:70",
+      "title": "Ar-Rahman — Verse 70",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          3075
+        ],
+        [
+          3,
+          3075,
+          4385
+        ],
+        [
+          4,
+          4385,
+          8320
+        ]
+      ],
+      "filename": "055069.mp3",
+      "path": "audio/albums/055-ar-rahman/055069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055069.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 55,
+      "ayah": 71,
+      "verseKey": "55:71",
+      "title": "Ar-Rahman — Verse 71",
+      "arabicText": "فِيهِنَّ خَيْرَٰتٌ حِسَانٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          1875
+        ],
+        [
+          2,
+          1875,
+          3145
+        ],
+        [
+          3,
+          3145,
+          6970
+        ]
+      ],
+      "filename": "055070.mp3",
+      "path": "audio/albums/055-ar-rahman/055070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055070.mp3",
+      "sizeBytes": 113811,
+      "durationSeconds": 7.079,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 55,
+      "ayah": 72,
+      "verseKey": "55:72",
+      "title": "Ar-Rahman — Verse 72",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          3545
+        ],
+        [
+          3,
+          3545,
+          4675
+        ],
+        [
+          4,
+          4675,
+          8990
+        ]
+      ],
+      "filename": "055071.mp3",
+      "path": "audio/albums/055-ar-rahman/055071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055071.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 9.143,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 55,
+      "ayah": 73,
+      "verseKey": "55:73",
+      "title": "Ar-Rahman — Verse 73",
+      "arabicText": "حُورٌۭ مَّقْصُورَٰتٌۭ فِى ٱلْخِيَامِ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          3855
+        ],
+        [
+          3,
+          3855,
+          4215
+        ],
+        [
+          4,
+          4215,
+          7300
+        ]
+      ],
+      "filename": "055072.mp3",
+      "path": "audio/albums/055-ar-rahman/055072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055072.mp3",
+      "sizeBytes": 124260,
+      "durationSeconds": 7.732,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 55,
+      "ayah": 74,
+      "verseKey": "55:74",
+      "title": "Ar-Rahman — Verse 74",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          3345
+        ],
+        [
+          3,
+          3345,
+          4635
+        ],
+        [
+          4,
+          4635,
+          8550
+        ]
+      ],
+      "filename": "055073.mp3",
+      "path": "audio/albums/055-ar-rahman/055073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055073.mp3",
+      "sizeBytes": 143487,
+      "durationSeconds": 8.934,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 55,
+      "ayah": 75,
+      "verseKey": "55:75",
+      "title": "Ar-Rahman — Verse 75",
+      "arabicText": "لَمْ يَطْمِثْهُنَّ إِنسٌۭ قَبْلَهُمْ وَلَا جَآنٌّۭ",
+      "segments": [
+        [
+          1,
+          0,
+          355
+        ],
+        [
+          2,
+          355,
+          2525
+        ],
+        [
+          3,
+          2525,
+          5015
+        ],
+        [
+          4,
+          5015,
+          6195
+        ],
+        [
+          5,
+          6195,
+          6865
+        ],
+        [
+          6,
+          6865,
+          10590
+        ]
+      ],
+      "filename": "055074.mp3",
+      "path": "audio/albums/055-ar-rahman/055074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055074.mp3",
+      "sizeBytes": 175251,
+      "durationSeconds": 10.919,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 55,
+      "ayah": 76,
+      "verseKey": "55:76",
+      "title": "Ar-Rahman — Verse 76",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          825
+        ],
+        [
+          2,
+          825,
+          3125
+        ],
+        [
+          3,
+          3125,
+          4365
+        ],
+        [
+          4,
+          4365,
+          8500
+        ]
+      ],
+      "filename": "055075.mp3",
+      "path": "audio/albums/055-ar-rahman/055075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055075.mp3",
+      "sizeBytes": 141815,
+      "durationSeconds": 8.829,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 55,
+      "ayah": 77,
+      "verseKey": "55:77",
+      "title": "Ar-Rahman — Verse 77",
+      "arabicText": "مُتَّكِـِٔينَ عَلَىٰ رَفْرَفٍ خُضْرٍۢ وَعَبْقَرِىٍّ حِسَانٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          2075
+        ],
+        [
+          3,
+          2075,
+          3105
+        ],
+        [
+          4,
+          3105,
+          3935
+        ],
+        [
+          5,
+          3935,
+          6245
+        ],
+        [
+          6,
+          6245,
+          9410
+        ]
+      ],
+      "filename": "055076.mp3",
+      "path": "audio/albums/055-ar-rahman/055076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055076.mp3",
+      "sizeBytes": 152682,
+      "durationSeconds": 9.509,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 55,
+      "ayah": 78,
+      "verseKey": "55:78",
+      "title": "Ar-Rahman — Verse 78",
+      "arabicText": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "segments": [
+        [
+          1,
+          0,
+          1045
+        ],
+        [
+          2,
+          1045,
+          3725
+        ],
+        [
+          3,
+          3725,
+          4955
+        ],
+        [
+          4,
+          4955,
+          8820
+        ]
+      ],
+      "filename": "055077.mp3",
+      "path": "audio/albums/055-ar-rahman/055077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055077.mp3",
+      "sizeBytes": 143069,
+      "durationSeconds": 8.908,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 55,
+      "ayah": 79,
+      "verseKey": "55:79",
+      "title": "Ar-Rahman — Verse 79",
+      "arabicText": "تَبَٰرَكَ ٱسْمُ رَبِّكَ ذِى ٱلْجَلَٰلِ وَٱلْإِكْرَامِ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          1625
+        ],
+        [
+          3,
+          1625,
+          2395
+        ],
+        [
+          4,
+          2395,
+          2705
+        ],
+        [
+          5,
+          2705,
+          3895
+        ],
+        [
+          6,
+          3895,
+          10100
+        ]
+      ],
+      "filename": "055078.mp3",
+      "path": "audio/albums/055-ar-rahman/055078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/055078.mp3",
+      "sizeBytes": 164802,
+      "durationSeconds": 10.266,
+      "durationFormatted": "0:10"
+    }
+  ]
+}

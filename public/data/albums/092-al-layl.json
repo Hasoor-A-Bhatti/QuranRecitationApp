@@ -1,0 +1,749 @@
+{
+  "id": "092",
+  "number": 92,
+  "slug": "092-al-layl",
+  "name": "Al-Layl",
+  "arabicName": "الليل",
+  "englishTitle": "The Night",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 22,
+  "totalDurationSeconds": 105.797,
+  "totalDurationFormatted": "1:46",
+  "totalSizeBytes": 1752990,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 92,
+      "ayah": 1,
+      "verseKey": "92:1",
+      "title": "Al-Layl — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          572
+        ],
+        [
+          2,
+          572,
+          1390
+        ],
+        [
+          3,
+          1390,
+          2468
+        ],
+        [
+          4,
+          2468,
+          5761
+        ]
+      ],
+      "filename": "092000.mp3",
+      "path": "audio/albums/092-al-layl/092000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092000.mp3",
+      "sizeBytes": 144949,
+      "durationSeconds": 6.008,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 92,
+      "ayah": 2,
+      "verseKey": "92:2",
+      "title": "Al-Layl — Verse 2",
+      "arabicText": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          980
+        ],
+        [
+          2,
+          980,
+          1640
+        ],
+        [
+          3,
+          1640,
+          2775
+        ]
+      ],
+      "filename": "092001.mp3",
+      "path": "audio/albums/092-al-layl/092001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092001.mp3",
+      "sizeBytes": 53625,
+      "durationSeconds": 3.318,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 92,
+      "ayah": 3,
+      "verseKey": "92:3",
+      "title": "Al-Layl — Verse 3",
+      "arabicText": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1455
+        ],
+        [
+          2,
+          1455,
+          2025
+        ],
+        [
+          3,
+          2025,
+          3310
+        ]
+      ],
+      "filename": "092002.mp3",
+      "path": "audio/albums/092-al-layl/092002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092002.mp3",
+      "sizeBytes": 71180,
+      "durationSeconds": 4.415,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 92,
+      "ayah": 4,
+      "verseKey": "92:4",
+      "title": "Al-Layl — Verse 4",
+      "arabicText": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          85
+        ],
+        [
+          2,
+          85,
+          695
+        ],
+        [
+          3,
+          695,
+          1605
+        ],
+        [
+          4,
+          1605,
+          3850
+        ]
+      ],
+      "filename": "092003.mp3",
+      "path": "audio/albums/092-al-layl/092003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092003.mp3",
+      "sizeBytes": 80793,
+      "durationSeconds": 5.016,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 92,
+      "ayah": 5,
+      "verseKey": "92:5",
+      "title": "Al-Layl — Verse 5",
+      "arabicText": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          685
+        ],
+        [
+          2,
+          685,
+          1725
+        ],
+        [
+          3,
+          1725,
+          3050
+        ]
+      ],
+      "filename": "092004.mp3",
+      "path": "audio/albums/092-al-layl/092004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092004.mp3",
+      "sizeBytes": 69090,
+      "durationSeconds": 4.284,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 92,
+      "ayah": 6,
+      "verseKey": "92:6",
+      "title": "Al-Layl — Verse 6",
+      "arabicText": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1105
+        ],
+        [
+          2,
+          1105,
+          1515
+        ],
+        [
+          3,
+          1515,
+          2415
+        ],
+        [
+          4,
+          2415,
+          4090
+        ]
+      ],
+      "filename": "092005.mp3",
+      "path": "audio/albums/092-al-layl/092005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092005.mp3",
+      "sizeBytes": 77031,
+      "durationSeconds": 4.78,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 92,
+      "ayah": 7,
+      "verseKey": "92:7",
+      "title": "Al-Layl — Verse 7",
+      "arabicText": "وَصَدَّقَ بِٱلْحُسْنَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          2370
+        ]
+      ],
+      "filename": "092006.mp3",
+      "path": "audio/albums/092-al-layl/092006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092006.mp3",
+      "sizeBytes": 47774,
+      "durationSeconds": 2.952,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 92,
+      "ayah": 8,
+      "verseKey": "92:8",
+      "title": "Al-Layl — Verse 8",
+      "arabicText": "فَسَنُيَسِّرُهُۥ لِلْيُسْرَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1265
+        ],
+        [
+          2,
+          1265,
+          3200
+        ]
+      ],
+      "filename": "092007.mp3",
+      "path": "audio/albums/092-al-layl/092007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092007.mp3",
+      "sizeBytes": 61149,
+      "durationSeconds": 3.788,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 92,
+      "ayah": 9,
+      "verseKey": "92:9",
+      "title": "Al-Layl — Verse 9",
+      "arabicText": "وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1655
+        ],
+        [
+          2,
+          1655,
+          2565
+        ],
+        [
+          3,
+          2565,
+          3185
+        ],
+        [
+          4,
+          3185,
+          4490
+        ]
+      ],
+      "filename": "092008.mp3",
+      "path": "audio/albums/092-al-layl/092008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092008.mp3",
+      "sizeBytes": 79957,
+      "durationSeconds": 4.963,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 92,
+      "ayah": 10,
+      "verseKey": "92:10",
+      "title": "Al-Layl — Verse 10",
+      "arabicText": "وَكَذَّبَ بِٱلْحُسْنَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          2050
+        ]
+      ],
+      "filename": "092009.mp3",
+      "path": "audio/albums/092-al-layl/092009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092009.mp3",
+      "sizeBytes": 46520,
+      "durationSeconds": 2.873,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 92,
+      "ayah": 11,
+      "verseKey": "92:11",
+      "title": "Al-Layl — Verse 11",
+      "arabicText": "فَسَنُيَسِّرُهُۥ لِلْعُسْرَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1345
+        ],
+        [
+          2,
+          1345,
+          3140
+        ]
+      ],
+      "filename": "092010.mp3",
+      "path": "audio/albums/092-al-layl/092010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092010.mp3",
+      "sizeBytes": 58223,
+      "durationSeconds": 3.605,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 92,
+      "ayah": 12,
+      "verseKey": "92:12",
+      "title": "Al-Layl — Verse 12",
+      "arabicText": "وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1485
+        ],
+        [
+          3,
+          1485,
+          2075
+        ],
+        [
+          4,
+          2075,
+          4615
+        ],
+        [
+          5,
+          4615,
+          5225
+        ],
+        [
+          6,
+          5225,
+          6540
+        ]
+      ],
+      "filename": "092011.mp3",
+      "path": "audio/albums/092-al-layl/092011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092011.mp3",
+      "sizeBytes": 112140,
+      "durationSeconds": 6.975,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 92,
+      "ayah": 13,
+      "verseKey": "92:13",
+      "title": "Al-Layl — Verse 13",
+      "arabicText": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          695
+        ],
+        [
+          2,
+          695,
+          1865
+        ],
+        [
+          3,
+          1865,
+          3050
+        ]
+      ],
+      "filename": "092012.mp3",
+      "path": "audio/albums/092-al-layl/092012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092012.mp3",
+      "sizeBytes": 61149,
+      "durationSeconds": 3.788,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 92,
+      "ayah": 14,
+      "verseKey": "92:14",
+      "title": "Al-Layl — Verse 14",
+      "arabicText": "وَإِنَّ لَنَا لَلْءَاخِرَةَ وَٱلْأُولَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1005
+        ],
+        [
+          2,
+          1005,
+          1755
+        ],
+        [
+          3,
+          1755,
+          3195
+        ],
+        [
+          4,
+          3195,
+          4670
+        ]
+      ],
+      "filename": "092013.mp3",
+      "path": "audio/albums/092-al-layl/092013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092013.mp3",
+      "sizeBytes": 91660,
+      "durationSeconds": 5.695,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 92,
+      "ayah": 15,
+      "verseKey": "92:15",
+      "title": "Al-Layl — Verse 15",
+      "arabicText": "فَأَنذَرْتُكُمْ نَارًۭا تَلَظَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1975
+        ],
+        [
+          2,
+          1975,
+          3335
+        ],
+        [
+          3,
+          3335,
+          4880
+        ]
+      ],
+      "filename": "092014.mp3",
+      "path": "audio/albums/092-al-layl/092014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092014.mp3",
+      "sizeBytes": 92914,
+      "durationSeconds": 5.773,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 92,
+      "ayah": 16,
+      "verseKey": "92:16",
+      "title": "Al-Layl — Verse 16",
+      "arabicText": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+      "segments": [
+        [
+          1,
+          0,
+          255
+        ],
+        [
+          2,
+          255,
+          3064
+        ],
+        [
+          3,
+          3065,
+          3685
+        ],
+        [
+          4,
+          3685,
+          5310
+        ]
+      ],
+      "filename": "092015.mp3",
+      "path": "audio/albums/092-al-layl/092015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092015.mp3",
+      "sizeBytes": 89988,
+      "durationSeconds": 5.59,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 92,
+      "ayah": 17,
+      "verseKey": "92:17",
+      "title": "Al-Layl — Verse 17",
+      "arabicText": "ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          1935
+        ],
+        [
+          3,
+          1935,
+          3340
+        ]
+      ],
+      "filename": "092016.mp3",
+      "path": "audio/albums/092-al-layl/092016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092016.mp3",
+      "sizeBytes": 65328,
+      "durationSeconds": 4.049,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 92,
+      "ayah": 18,
+      "verseKey": "92:18",
+      "title": "Al-Layl — Verse 18",
+      "arabicText": "وَسَيُجَنَّبُهَا ٱلْأَتْقَى",
+      "segments": [
+        [
+          1,
+          0,
+          2395
+        ],
+        [
+          2,
+          2395,
+          3940
+        ]
+      ],
+      "filename": "092017.mp3",
+      "path": "audio/albums/092-al-layl/092017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092017.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 92,
+      "ayah": 19,
+      "verseKey": "92:19",
+      "title": "Al-Layl — Verse 19",
+      "arabicText": "ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1855
+        ],
+        [
+          3,
+          1855,
+          2965
+        ],
+        [
+          4,
+          2965,
+          4480
+        ]
+      ],
+      "filename": "092018.mp3",
+      "path": "audio/albums/092-al-layl/092018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092018.mp3",
+      "sizeBytes": 79539,
+      "durationSeconds": 4.937,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 92,
+      "ayah": 20,
+      "verseKey": "92:20",
+      "title": "Al-Layl — Verse 20",
+      "arabicText": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍۢ تُجْزَىٰٓ",
+      "segments": [
+        [
+          1,
+          0,
+          225
+        ],
+        [
+          2,
+          225,
+          1225
+        ],
+        [
+          3,
+          1225,
+          2895
+        ],
+        [
+          4,
+          2895,
+          3195
+        ],
+        [
+          5,
+          3195,
+          5885
+        ],
+        [
+          6,
+          5885,
+          6980
+        ]
+      ],
+      "filename": "092019.mp3",
+      "path": "audio/albums/092-al-layl/092019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092019.mp3",
+      "sizeBytes": 126768,
+      "durationSeconds": 7.889,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 92,
+      "ayah": 21,
+      "verseKey": "92:21",
+      "title": "Al-Layl — Verse 21",
+      "arabicText": "إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          115
+        ],
+        [
+          2,
+          115,
+          2924
+        ],
+        [
+          3,
+          2925,
+          3485
+        ],
+        [
+          4,
+          3485,
+          4395
+        ],
+        [
+          5,
+          4395,
+          5570
+        ]
+      ],
+      "filename": "092020.mp3",
+      "path": "audio/albums/092-al-layl/092020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092020.mp3",
+      "sizeBytes": 103362,
+      "durationSeconds": 6.426,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 92,
+      "ayah": 22,
+      "verseKey": "92:22",
+      "title": "Al-Layl — Verse 22",
+      "arabicText": "وَلَسَوْفَ يَرْضَىٰ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1910
+        ]
+      ],
+      "filename": "092021.mp3",
+      "path": "audio/albums/092-al-layl/092021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/092021.mp3",
+      "sizeBytes": 65328,
+      "durationSeconds": 4.049,
+      "durationFormatted": "0:04"
+    }
+  ]
+}

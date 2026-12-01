@@ -1,0 +1,5046 @@
+{
+  "id": "036",
+  "number": 36,
+  "slug": "036-ya-sin",
+  "name": "Ya-Sin",
+  "arabicName": "يس",
+  "englishTitle": "Ya-Sin",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 84,
+  "totalDurationSeconds": 1063.133,
+  "totalDurationFormatted": "17:43",
+  "totalSizeBytes": 17109967,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 36,
+      "ayah": 1,
+      "verseKey": "36:1",
+      "title": "Ya-Sin — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          642
+        ],
+        [
+          2,
+          642,
+          1559
+        ],
+        [
+          3,
+          1559,
+          2769
+        ],
+        [
+          4,
+          2769,
+          6463
+        ]
+      ],
+      "filename": "036000.mp3",
+      "path": "audio/albums/036-ya-sin/036000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036000.mp3",
+      "sizeBytes": 162504,
+      "durationSeconds": 6.74,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 36,
+      "ayah": 2,
+      "verseKey": "36:2",
+      "title": "Ya-Sin — Verse 2",
+      "arabicText": "يسٓ",
+      "segments": [
+        [
+          1,
+          0,
+          4465
+        ]
+      ],
+      "filename": "036001.mp3",
+      "path": "audio/albums/036-ya-sin/036001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036001.mp3",
+      "sizeBytes": 74523,
+      "durationSeconds": 4.624,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 36,
+      "ayah": 3,
+      "verseKey": "36:3",
+      "title": "Ya-Sin — Verse 3",
+      "arabicText": "وَٱلْقُرْءَانِ ٱلْحَكِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          4620
+        ]
+      ],
+      "filename": "036002.mp3",
+      "path": "audio/albums/036-ya-sin/036002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036002.mp3",
+      "sizeBytes": 77867,
+      "durationSeconds": 4.833,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 36,
+      "ayah": 4,
+      "verseKey": "36:4",
+      "title": "Ya-Sin — Verse 4",
+      "arabicText": "إِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1495
+        ],
+        [
+          2,
+          1495,
+          2035
+        ],
+        [
+          3,
+          2035,
+          5740
+        ]
+      ],
+      "filename": "036003.mp3",
+      "path": "audio/albums/036-ya-sin/036003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036003.mp3",
+      "sizeBytes": 94167,
+      "durationSeconds": 5.851,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 36,
+      "ayah": 5,
+      "verseKey": "36:5",
+      "title": "Ya-Sin — Verse 5",
+      "arabicText": "عَلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          575
+        ],
+        [
+          2,
+          575,
+          1535
+        ],
+        [
+          3,
+          1535,
+          6140
+        ]
+      ],
+      "filename": "036004.mp3",
+      "path": "audio/albums/036-ya-sin/036004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036004.mp3",
+      "sizeBytes": 100855,
+      "durationSeconds": 6.269,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 36,
+      "ayah": 6,
+      "verseKey": "36:6",
+      "title": "Ya-Sin — Verse 6",
+      "arabicText": "تَنزِيلَ ٱلْعَزِيزِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1895
+        ],
+        [
+          2,
+          1895,
+          2925
+        ],
+        [
+          3,
+          2925,
+          6430
+        ]
+      ],
+      "filename": "036005.mp3",
+      "path": "audio/albums/036-ya-sin/036005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036005.mp3",
+      "sizeBytes": 105452,
+      "durationSeconds": 6.557,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 36,
+      "ayah": 7,
+      "verseKey": "36:7",
+      "title": "Ya-Sin — Verse 7",
+      "arabicText": "لِتُنذِرَ قَوْمًۭا مَّآ أُنذِرَ ءَابَآؤُهُمْ فَهُمْ غَٰفِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1765
+        ],
+        [
+          2,
+          1765,
+          2435
+        ],
+        [
+          3,
+          2435,
+          4985
+        ],
+        [
+          4,
+          4985,
+          6555
+        ],
+        [
+          5,
+          6555,
+          9395
+        ],
+        [
+          6,
+          9395,
+          10015
+        ],
+        [
+          7,
+          10015,
+          13710
+        ]
+      ],
+      "filename": "036006.mp3",
+      "path": "audio/albums/036-ya-sin/036006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036006.mp3",
+      "sizeBytes": 222063,
+      "durationSeconds": 13.845,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 36,
+      "ayah": 8,
+      "verseKey": "36:8",
+      "title": "Ya-Sin — Verse 8",
+      "arabicText": "لَقَدْ حَقَّ ٱلْقَوْلُ عَلَىٰٓ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          1055
+        ],
+        [
+          3,
+          1055,
+          1935
+        ],
+        [
+          4,
+          1935,
+          3705
+        ],
+        [
+          5,
+          3705,
+          4825
+        ],
+        [
+          6,
+          4825,
+          5425
+        ],
+        [
+          7,
+          5425,
+          5855
+        ],
+        [
+          8,
+          5855,
+          9000
+        ]
+      ],
+      "filename": "036007.mp3",
+      "path": "audio/albums/036-ya-sin/036007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036007.mp3",
+      "sizeBytes": 146830,
+      "durationSeconds": 9.143,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 36,
+      "ayah": 9,
+      "verseKey": "36:9",
+      "title": "Ya-Sin — Verse 9",
+      "arabicText": "إِنَّا جَعَلْنَا فِىٓ أَعْنَٰقِهِمْ أَغْلَٰلًۭا فَهِىَ إِلَى ٱلْأَذْقَانِ فَهُم مُّقْمَحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1315
+        ],
+        [
+          2,
+          1315,
+          2345
+        ],
+        [
+          3,
+          2345,
+          4515
+        ],
+        [
+          4,
+          4515,
+          5915
+        ],
+        [
+          5,
+          5915,
+          7865
+        ],
+        [
+          6,
+          7865,
+          8555
+        ],
+        [
+          7,
+          8555,
+          8895
+        ],
+        [
+          8,
+          8895,
+          10135
+        ],
+        [
+          9,
+          10135,
+          11015
+        ],
+        [
+          10,
+          11015,
+          15070
+        ]
+      ],
+      "filename": "036008.mp3",
+      "path": "audio/albums/036-ya-sin/036008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036008.mp3",
+      "sizeBytes": 243797,
+      "durationSeconds": 15.203,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 36,
+      "ayah": 10,
+      "verseKey": "36:10",
+      "title": "Ya-Sin — Verse 10",
+      "arabicText": "وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّۭا وَمِنْ خَلْفِهِمْ سَدًّۭا فَأَغْشَيْنَٰهُمْ فَهُمْ لَا يُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1225
+        ],
+        [
+          2,
+          1225,
+          2275
+        ],
+        [
+          3,
+          2275,
+          2945
+        ],
+        [
+          4,
+          2945,
+          4085
+        ],
+        [
+          5,
+          4085,
+          5875
+        ],
+        [
+          6,
+          5875,
+          6315
+        ],
+        [
+          7,
+          6315,
+          7385
+        ],
+        [
+          8,
+          7385,
+          9105
+        ],
+        [
+          9,
+          9105,
+          11005
+        ],
+        [
+          10,
+          11005,
+          11555
+        ],
+        [
+          11,
+          11555,
+          11985
+        ],
+        [
+          12,
+          11985,
+          15460
+        ]
+      ],
+      "filename": "036009.mp3",
+      "path": "audio/albums/036-ya-sin/036009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036009.mp3",
+      "sizeBytes": 250484,
+      "durationSeconds": 15.621,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 36,
+      "ayah": 11,
+      "verseKey": "36:11",
+      "title": "Ya-Sin — Verse 11",
+      "arabicText": "وَسَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          2815
+        ],
+        [
+          2,
+          2815,
+          3905
+        ],
+        [
+          3,
+          3905,
+          6115
+        ],
+        [
+          4,
+          6115,
+          6485
+        ],
+        [
+          5,
+          6485,
+          6915
+        ],
+        [
+          6,
+          6915,
+          8845
+        ],
+        [
+          7,
+          8845,
+          9245
+        ],
+        [
+          8,
+          9245,
+          12860
+        ]
+      ],
+      "filename": "036010.mp3",
+      "path": "audio/albums/036-ya-sin/036010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036010.mp3",
+      "sizeBytes": 208688,
+      "durationSeconds": 13.009,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 36,
+      "ayah": 12,
+      "verseKey": "36:12",
+      "title": "Ya-Sin — Verse 12",
+      "arabicText": "إِنَّمَا تُنذِرُ مَنِ ٱتَّبَعَ ٱلذِّكْرَ وَخَشِىَ ٱلرَّحْمَٰنَ بِٱلْغَيْبِ ۖ فَبَشِّرْهُ بِمَغْفِرَةٍۢ وَأَجْرٍۢ كَرِيمٍ",
+      "segments": [
+        [
+          1,
+          0,
+          1675
+        ],
+        [
+          2,
+          1675,
+          3325
+        ],
+        [
+          3,
+          3325,
+          3745
+        ],
+        [
+          4,
+          3745,
+          4545
+        ],
+        [
+          5,
+          4545,
+          5425
+        ],
+        [
+          6,
+          5425,
+          6255
+        ],
+        [
+          7,
+          6255,
+          7475
+        ],
+        [
+          8,
+          7475,
+          10835
+        ],
+        [
+          9,
+          10835,
+          12015
+        ],
+        [
+          10,
+          12015,
+          14285
+        ],
+        [
+          11,
+          14285,
+          16075
+        ],
+        [
+          12,
+          16075,
+          19420
+        ]
+      ],
+      "filename": "036011.mp3",
+      "path": "audio/albums/036-ya-sin/036011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036011.mp3",
+      "sizeBytes": 313596,
+      "durationSeconds": 19.566,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 36,
+      "ayah": 13,
+      "verseKey": "36:13",
+      "title": "Ya-Sin — Verse 13",
+      "arabicText": "إِنَّا نَحْنُ نُحْىِ ٱلْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا۟ وَءَاثَٰرَهُمْ ۚ وَكُلَّ شَىْءٍ أَحْصَيْنَٰهُ فِىٓ إِمَامٍۢ مُّبِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          1945
+        ],
+        [
+          3,
+          1945,
+          2585
+        ],
+        [
+          4,
+          2585,
+          3625
+        ],
+        [
+          5,
+          3625,
+          4675
+        ],
+        [
+          6,
+          4675,
+          4975
+        ],
+        [
+          7,
+          4975,
+          6115
+        ],
+        [
+          8,
+          6115,
+          7715
+        ],
+        [
+          9,
+          7715,
+          8915
+        ],
+        [
+          10,
+          8915,
+          9865
+        ],
+        [
+          11,
+          9865,
+          11235
+        ],
+        [
+          12,
+          11235,
+          12805
+        ],
+        [
+          13,
+          12805,
+          13665
+        ],
+        [
+          14,
+          13665,
+          17170
+        ]
+      ],
+      "filename": "036012.mp3",
+      "path": "audio/albums/036-ya-sin/036012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036012.mp3",
+      "sizeBytes": 277651,
+      "durationSeconds": 17.319,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 36,
+      "ayah": 14,
+      "verseKey": "36:14",
+      "title": "Ya-Sin — Verse 14",
+      "arabicText": "وَٱضْرِبْ لَهُم مَّثَلًا أَصْحَٰبَ ٱلْقَرْيَةِ إِذْ جَآءَهَا ٱلْمُرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          845
+        ],
+        [
+          2,
+          845,
+          1265
+        ],
+        [
+          3,
+          1265,
+          2645
+        ],
+        [
+          4,
+          2645,
+          3625
+        ],
+        [
+          5,
+          3625,
+          4805
+        ],
+        [
+          6,
+          4805,
+          5105
+        ],
+        [
+          7,
+          5105,
+          7485
+        ],
+        [
+          8,
+          7485,
+          11730
+        ]
+      ],
+      "filename": "036013.mp3",
+      "path": "audio/albums/036-ya-sin/036013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036013.mp3",
+      "sizeBytes": 190716,
+      "durationSeconds": 11.886,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 36,
+      "ayah": 15,
+      "verseKey": "36:15",
+      "title": "Ya-Sin — Verse 15",
+      "arabicText": "إِذْ أَرْسَلْنَآ إِلَيْهِمُ ٱثْنَيْنِ فَكَذَّبُوهُمَا فَعَزَّزْنَا بِثَالِثٍۢ فَقَالُوٓا۟ إِنَّآ إِلَيْكُم مُّرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          315
+        ],
+        [
+          2,
+          315,
+          2835
+        ],
+        [
+          3,
+          2835,
+          3755
+        ],
+        [
+          4,
+          3755,
+          4625
+        ],
+        [
+          5,
+          4625,
+          6435
+        ],
+        [
+          6,
+          6435,
+          7905
+        ],
+        [
+          7,
+          7905,
+          9895
+        ],
+        [
+          8,
+          9895,
+          11045
+        ],
+        [
+          8,
+          11045,
+          13815
+        ],
+        [
+          9,
+          13815,
+          16845
+        ],
+        [
+          10,
+          16845,
+          17745
+        ],
+        [
+          11,
+          17745,
+          21780
+        ]
+      ],
+      "filename": "036014.mp3",
+      "path": "audio/albums/036-ya-sin/036014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036014.mp3",
+      "sizeBytes": 351630,
+      "durationSeconds": 21.943,
+      "durationFormatted": "0:22"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 36,
+      "ayah": 16,
+      "verseKey": "36:16",
+      "title": "Ya-Sin — Verse 16",
+      "arabicText": "قَالُوا۟ مَآ أَنتُمْ إِلَّا بَشَرٌۭ مِّثْلُنَا وَمَآ أَنزَلَ ٱلرَّحْمَٰنُ مِن شَىْءٍ إِنْ أَنتُمْ إِلَّا تَكْذِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          2635
+        ],
+        [
+          3,
+          2635,
+          4175
+        ],
+        [
+          4,
+          4175,
+          4975
+        ],
+        [
+          5,
+          4975,
+          5845
+        ],
+        [
+          6,
+          5845,
+          7495
+        ],
+        [
+          7,
+          7495,
+          9425
+        ],
+        [
+          8,
+          9425,
+          10725
+        ],
+        [
+          9,
+          10725,
+          11985
+        ],
+        [
+          10,
+          11985,
+          13095
+        ],
+        [
+          11,
+          13095,
+          13995
+        ],
+        [
+          12,
+          13995,
+          14345
+        ],
+        [
+          13,
+          14345,
+          15955
+        ],
+        [
+          14,
+          15955,
+          16705
+        ],
+        [
+          15,
+          16705,
+          20020
+        ]
+      ],
+      "filename": "036015.mp3",
+      "path": "audio/albums/036-ya-sin/036015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036015.mp3",
+      "sizeBytes": 323627,
+      "durationSeconds": 20.193,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 36,
+      "ayah": 17,
+      "verseKey": "36:17",
+      "title": "Ya-Sin — Verse 17",
+      "arabicText": "قَالُوا۟ رَبُّنَا يَعْلَمُ إِنَّآ إِلَيْكُمْ لَمُرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1705
+        ],
+        [
+          3,
+          1705,
+          2585
+        ],
+        [
+          4,
+          2585,
+          5515
+        ],
+        [
+          5,
+          5515,
+          6585
+        ],
+        [
+          6,
+          6585,
+          9910
+        ]
+      ],
+      "filename": "036016.mp3",
+      "path": "audio/albums/036-ya-sin/036016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036016.mp3",
+      "sizeBytes": 161877,
+      "durationSeconds": 10.083,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 36,
+      "ayah": 18,
+      "verseKey": "36:18",
+      "title": "Ya-Sin — Verse 18",
+      "arabicText": "وَمَا عَلَيْنَآ إِلَّا ٱلْبَلَٰغُ ٱلْمُبِينُ",
+      "segments": [
+        [
+          1,
+          0,
+          725
+        ],
+        [
+          2,
+          725,
+          2935
+        ],
+        [
+          3,
+          2935,
+          3545
+        ],
+        [
+          4,
+          3545,
+          4565
+        ],
+        [
+          5,
+          4565,
+          7810
+        ]
+      ],
+      "filename": "036017.mp3",
+      "path": "audio/albums/036-ya-sin/036017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036017.mp3",
+      "sizeBytes": 127604,
+      "durationSeconds": 7.941,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 36,
+      "ayah": 19,
+      "verseKey": "36:19",
+      "title": "Ya-Sin — Verse 19",
+      "arabicText": "قَالُوٓا۟ إِنَّا تَطَيَّرْنَا بِكُمْ ۖ لَئِن لَّمْ تَنتَهُوا۟ لَنَرْجُمَنَّكُمْ وَلَيَمَسَّنَّكُم مِّنَّا عَذَابٌ أَلِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          2325
+        ],
+        [
+          2,
+          2325,
+          3655
+        ],
+        [
+          3,
+          3655,
+          5145
+        ],
+        [
+          4,
+          5145,
+          6305
+        ],
+        [
+          5,
+          6305,
+          6825
+        ],
+        [
+          6,
+          6825,
+          7295
+        ],
+        [
+          7,
+          7295,
+          9075
+        ],
+        [
+          8,
+          9075,
+          11575
+        ],
+        [
+          9,
+          11575,
+          14305
+        ],
+        [
+          10,
+          14305,
+          16665
+        ],
+        [
+          11,
+          16665,
+          17705
+        ],
+        [
+          12,
+          17705,
+          20260
+        ]
+      ],
+      "filename": "036018.mp3",
+      "path": "audio/albums/036-ya-sin/036018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036018.mp3",
+      "sizeBytes": 326971,
+      "durationSeconds": 20.402,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 36,
+      "ayah": 20,
+      "verseKey": "36:20",
+      "title": "Ya-Sin — Verse 20",
+      "arabicText": "قَالُوا۟ طَٰٓئِرُكُم مَّعَكُمْ ۚ أَئِن ذُكِّرْتُم ۚ بَلْ أَنتُمْ قَوْمٌۭ مُّسْرِفُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          3285
+        ],
+        [
+          3,
+          3285,
+          5695
+        ],
+        [
+          4,
+          5695,
+          6605
+        ],
+        [
+          5,
+          6605,
+          8075
+        ],
+        [
+          3,
+          8075,
+          9345
+        ],
+        [
+          7,
+          9345,
+          11055
+        ],
+        [
+          8,
+          11055,
+          11895
+        ],
+        [
+          9,
+          11895,
+          16270
+        ]
+      ],
+      "filename": "036019.mp3",
+      "path": "audio/albums/036-ya-sin/036019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036019.mp3",
+      "sizeBytes": 263023,
+      "durationSeconds": 16.405,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 21,
+      "surah": 36,
+      "ayah": 21,
+      "verseKey": "36:21",
+      "title": "Ya-Sin — Verse 21",
+      "arabicText": "وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          2255
+        ],
+        [
+          2,
+          2255,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3245
+        ],
+        [
+          4,
+          3245,
+          4505
+        ],
+        [
+          5,
+          4505,
+          5145
+        ],
+        [
+          2,
+          5145,
+          5945
+        ],
+        [
+          6,
+          5945,
+          6695
+        ],
+        [
+          7,
+          6695,
+          7435
+        ],
+        [
+          8,
+          7435,
+          8465
+        ],
+        [
+          9,
+          8465,
+          9225
+        ],
+        [
+          10,
+          9225,
+          12850
+        ]
+      ],
+      "filename": "036020.mp3",
+      "path": "audio/albums/036-ya-sin/036020.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036020.mp3",
+      "sizeBytes": 208270,
+      "durationSeconds": 12.983,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 22,
+      "surah": 36,
+      "ayah": 22,
+      "verseKey": "36:22",
+      "title": "Ya-Sin — Verse 22",
+      "arabicText": "ٱتَّبِعُوا۟ مَن لَّا يَسْـَٔلُكُمْ أَجْرًۭا وَهُم مُّهْتَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          1405
+        ],
+        [
+          3,
+          1405,
+          1995
+        ],
+        [
+          4,
+          1995,
+          3195
+        ],
+        [
+          5,
+          3195,
+          4895
+        ],
+        [
+          6,
+          4895,
+          5365
+        ],
+        [
+          7,
+          5365,
+          10080
+        ]
+      ],
+      "filename": "036021.mp3",
+      "path": "audio/albums/036-ya-sin/036021.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036021.mp3",
+      "sizeBytes": 163967,
+      "durationSeconds": 10.214,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 23,
+      "surah": 36,
+      "ayah": 23,
+      "verseKey": "36:23",
+      "title": "Ya-Sin — Verse 23",
+      "arabicText": "وَمَا لِىَ لَآ أَعْبُدُ ٱلَّذِى فَطَرَنِى وَإِلَيْهِ تُرْجَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          1075
+        ],
+        [
+          3,
+          1075,
+          2595
+        ],
+        [
+          4,
+          2595,
+          3375
+        ],
+        [
+          5,
+          3375,
+          4195
+        ],
+        [
+          6,
+          4195,
+          5285
+        ],
+        [
+          7,
+          5285,
+          6345
+        ],
+        [
+          8,
+          6345,
+          10350
+        ]
+      ],
+      "filename": "036022.mp3",
+      "path": "audio/albums/036-ya-sin/036022.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036022.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 24,
+      "surah": 36,
+      "ayah": 24,
+      "verseKey": "36:24",
+      "title": "Ya-Sin — Verse 24",
+      "arabicText": "ءَأَتَّخِذُ مِن دُونِهِۦٓ ءَالِهَةً إِن يُرِدْنِ ٱلرَّحْمَٰنُ بِضُرٍّۢ لَّا تُغْنِ عَنِّى شَفَٰعَتُهُمْ شَيْـًۭٔا وَلَا يُنقِذُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1205
+        ],
+        [
+          2,
+          1205,
+          1615
+        ],
+        [
+          3,
+          1615,
+          4665
+        ],
+        [
+          4,
+          4665,
+          5865
+        ],
+        [
+          5,
+          5865,
+          6155
+        ],
+        [
+          6,
+          6155,
+          7565
+        ],
+        [
+          7,
+          7565,
+          8875
+        ],
+        [
+          8,
+          8875,
+          9725
+        ],
+        [
+          9,
+          9725,
+          10315
+        ],
+        [
+          10,
+          10315,
+          10945
+        ],
+        [
+          11,
+          10945,
+          12135
+        ],
+        [
+          12,
+          12135,
+          13625
+        ],
+        [
+          13,
+          13625,
+          15025
+        ],
+        [
+          14,
+          15025,
+          15555
+        ],
+        [
+          15,
+          15555,
+          19370
+        ]
+      ],
+      "filename": "036023.mp3",
+      "path": "audio/albums/036-ya-sin/036023.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036023.mp3",
+      "sizeBytes": 313178,
+      "durationSeconds": 19.54,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 25,
+      "surah": 36,
+      "ayah": 25,
+      "verseKey": "36:25",
+      "title": "Ya-Sin — Verse 25",
+      "arabicText": "إِنِّىٓ إِذًۭا لَّفِى ضَلَٰلٍۢ مُّبِينٍ",
+      "segments": [
+        [
+          1,
+          0,
+          2935
+        ],
+        [
+          2,
+          2935,
+          3365
+        ],
+        [
+          3,
+          3365,
+          4155
+        ],
+        [
+          4,
+          4155,
+          5705
+        ],
+        [
+          5,
+          5705,
+          9570
+        ]
+      ],
+      "filename": "036024.mp3",
+      "path": "audio/albums/036-ya-sin/036024.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036024.mp3",
+      "sizeBytes": 156443,
+      "durationSeconds": 9.744,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 26,
+      "surah": 36,
+      "ayah": 26,
+      "verseKey": "36:26",
+      "title": "Ya-Sin — Verse 26",
+      "arabicText": "إِنِّىٓ ءَامَنتُ بِرَبِّكُمْ فَٱسْمَعُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          2865
+        ],
+        [
+          2,
+          2865,
+          4505
+        ],
+        [
+          3,
+          4505,
+          5665
+        ],
+        [
+          4,
+          5665,
+          9990
+        ]
+      ],
+      "filename": "036025.mp3",
+      "path": "audio/albums/036-ya-sin/036025.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036025.mp3",
+      "sizeBytes": 162295,
+      "durationSeconds": 10.109,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 27,
+      "surah": 36,
+      "ayah": 27,
+      "verseKey": "36:27",
+      "title": "Ya-Sin — Verse 27",
+      "arabicText": "قِيلَ ٱدْخُلِ ٱلْجَنَّةَ ۖ قَالَ يَٰلَيْتَ قَوْمِى يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          485
+        ],
+        [
+          2,
+          485,
+          1215
+        ],
+        [
+          3,
+          1215,
+          3165
+        ],
+        [
+          4,
+          3165,
+          3865
+        ],
+        [
+          5,
+          3865,
+          4915
+        ],
+        [
+          6,
+          4915,
+          5795
+        ],
+        [
+          7,
+          5795,
+          9780
+        ]
+      ],
+      "filename": "036026.mp3",
+      "path": "audio/albums/036-ya-sin/036026.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036026.mp3",
+      "sizeBytes": 158951,
+      "durationSeconds": 9.9,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 28,
+      "surah": 36,
+      "ayah": 28,
+      "verseKey": "36:28",
+      "title": "Ya-Sin — Verse 28",
+      "arabicText": "بِمَا غَفَرَ لِى رَبِّى وَجَعَلَنِى مِنَ ٱلْمُكْرَمِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          1345
+        ],
+        [
+          3,
+          1345,
+          1575
+        ],
+        [
+          4,
+          1575,
+          2545
+        ],
+        [
+          5,
+          2545,
+          3855
+        ],
+        [
+          6,
+          3855,
+          4215
+        ],
+        [
+          7,
+          4215,
+          7950
+        ]
+      ],
+      "filename": "036027.mp3",
+      "path": "audio/albums/036-ya-sin/036027.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036027.mp3",
+      "sizeBytes": 130112,
+      "durationSeconds": 8.098,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 29,
+      "surah": 36,
+      "ayah": 29,
+      "verseKey": "36:29",
+      "title": "Ya-Sin — Verse 29",
+      "arabicText": "۞ وَمَآ أَنزَلْنَا عَلَىٰ قَوْمِهِۦ مِنۢ بَعْدِهِۦ مِن جُندٍۢ مِّنَ ٱلسَّمَآءِ وَمَا كُنَّا مُنزِلِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1965
+        ],
+        [
+          2,
+          1965,
+          4005
+        ],
+        [
+          3,
+          4005,
+          4615
+        ],
+        [
+          4,
+          4615,
+          5725
+        ],
+        [
+          5,
+          5725,
+          6875
+        ],
+        [
+          6,
+          6875,
+          7955
+        ],
+        [
+          7,
+          7955,
+          9015
+        ],
+        [
+          8,
+          9015,
+          10405
+        ],
+        [
+          9,
+          10405,
+          11595
+        ],
+        [
+          10,
+          11595,
+          13935
+        ],
+        [
+          11,
+          13935,
+          14465
+        ],
+        [
+          12,
+          14465,
+          15985
+        ],
+        [
+          13,
+          15985,
+          19970
+        ]
+      ],
+      "filename": "036028.mp3",
+      "path": "audio/albums/036-ya-sin/036028.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036028.mp3",
+      "sizeBytes": 322373,
+      "durationSeconds": 20.114,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 30,
+      "surah": 36,
+      "ayah": 30,
+      "verseKey": "36:30",
+      "title": "Ya-Sin — Verse 30",
+      "arabicText": "إِن كَانَتْ إِلَّا صَيْحَةًۭ وَٰحِدَةًۭ فَإِذَا هُمْ خَٰمِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          2015
+        ],
+        [
+          3,
+          2015,
+          2805
+        ],
+        [
+          4,
+          2805,
+          4745
+        ],
+        [
+          5,
+          4745,
+          6795
+        ],
+        [
+          6,
+          6795,
+          7765
+        ],
+        [
+          7,
+          7765,
+          8145
+        ],
+        [
+          8,
+          8145,
+          11770
+        ]
+      ],
+      "filename": "036029.mp3",
+      "path": "audio/albums/036-ya-sin/036029.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036029.mp3",
+      "sizeBytes": 191134,
+      "durationSeconds": 11.912,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 31,
+      "surah": 36,
+      "ayah": 31,
+      "verseKey": "36:31",
+      "title": "Ya-Sin — Verse 31",
+      "arabicText": "يَٰحَسْرَةً عَلَى ٱلْعِبَادِ ۚ مَا يَأْتِيهِم مِّن رَّسُولٍ إِلَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1465
+        ],
+        [
+          2,
+          1465,
+          1925
+        ],
+        [
+          3,
+          1925,
+          2585
+        ],
+        [
+          4,
+          2585,
+          4855
+        ],
+        [
+          4,
+          4855,
+          5945
+        ],
+        [
+          5,
+          5945,
+          7055
+        ],
+        [
+          6,
+          7055,
+          7915
+        ],
+        [
+          7,
+          7915,
+          9335
+        ],
+        [
+          8,
+          9335,
+          10055
+        ],
+        [
+          9,
+          10055,
+          10925
+        ],
+        [
+          10,
+          10925,
+          11645
+        ],
+        [
+          11,
+          11645,
+          15550
+        ]
+      ],
+      "filename": "036030.mp3",
+      "path": "audio/albums/036-ya-sin/036030.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036030.mp3",
+      "sizeBytes": 252156,
+      "durationSeconds": 15.726,
+      "durationFormatted": "0:16"
+    },
+    {
+      "trackNumber": 32,
+      "surah": 36,
+      "ayah": 32,
+      "verseKey": "36:32",
+      "title": "Ya-Sin — Verse 32",
+      "arabicText": "أَلَمْ يَرَوْا۟ كَمْ أَهْلَكْنَا قَبْلَهُم مِّنَ ٱلْقُرُونِ أَنَّهُمْ إِلَيْهِمْ لَا يَرْجِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          1185
+        ],
+        [
+          3,
+          1185,
+          1605
+        ],
+        [
+          4,
+          1605,
+          2795
+        ],
+        [
+          5,
+          2795,
+          3745
+        ],
+        [
+          6,
+          3745,
+          4885
+        ],
+        [
+          7,
+          4885,
+          6005
+        ],
+        [
+          8,
+          6005,
+          7685
+        ],
+        [
+          9,
+          7685,
+          8765
+        ],
+        [
+          10,
+          8765,
+          9155
+        ],
+        [
+          11,
+          9155,
+          12360
+        ]
+      ],
+      "filename": "036031.mp3",
+      "path": "audio/albums/036-ya-sin/036031.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036031.mp3",
+      "sizeBytes": 201165,
+      "durationSeconds": 12.539,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 33,
+      "surah": 36,
+      "ayah": 33,
+      "verseKey": "36:33",
+      "title": "Ya-Sin — Verse 33",
+      "arabicText": "وَإِن كُلٌّۭ لَّمَّا جَمِيعٌۭ لَّدَيْنَا مُحْضَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          1655
+        ],
+        [
+          3,
+          1655,
+          3395
+        ],
+        [
+          4,
+          3395,
+          4475
+        ],
+        [
+          5,
+          4475,
+          5575
+        ],
+        [
+          6,
+          5575,
+          9420
+        ]
+      ],
+      "filename": "036032.mp3",
+      "path": "audio/albums/036-ya-sin/036032.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036032.mp3",
+      "sizeBytes": 153518,
+      "durationSeconds": 9.561,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 34,
+      "surah": 36,
+      "ayah": 34,
+      "verseKey": "36:34",
+      "title": "Ya-Sin — Verse 34",
+      "arabicText": "وَءَايَةٌۭ لَّهُمُ ٱلْأَرْضُ ٱلْمَيْتَةُ أَحْيَيْنَٰهَا وَأَخْرَجْنَا مِنْهَا حَبًّۭا فَمِنْهُ يَأْكُلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          1905
+        ],
+        [
+          3,
+          1905,
+          2775
+        ],
+        [
+          4,
+          2775,
+          3885
+        ],
+        [
+          5,
+          3885,
+          5515
+        ],
+        [
+          6,
+          5515,
+          6965
+        ],
+        [
+          7,
+          6965,
+          7715
+        ],
+        [
+          8,
+          7715,
+          9315
+        ],
+        [
+          9,
+          9315,
+          10125
+        ],
+        [
+          10,
+          10125,
+          13370
+        ]
+      ],
+      "filename": "036033.mp3",
+      "path": "audio/albums/036-ya-sin/036033.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036033.mp3",
+      "sizeBytes": 217047,
+      "durationSeconds": 13.531,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 35,
+      "surah": 36,
+      "ayah": 35,
+      "verseKey": "36:35",
+      "title": "Ya-Sin — Verse 35",
+      "arabicText": "وَجَعَلْنَا فِيهَا جَنَّٰتٍۢ مِّن نَّخِيلٍۢ وَأَعْنَٰبٍۢ وَفَجَّرْنَا فِيهَا مِنَ ٱلْعُيُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1275
+        ],
+        [
+          2,
+          1275,
+          2085
+        ],
+        [
+          3,
+          2085,
+          3835
+        ],
+        [
+          4,
+          3835,
+          4815
+        ],
+        [
+          5,
+          4815,
+          6885
+        ],
+        [
+          6,
+          6885,
+          8725
+        ],
+        [
+          7,
+          8725,
+          10115
+        ],
+        [
+          8,
+          10115,
+          11045
+        ],
+        [
+          9,
+          11045,
+          11375
+        ],
+        [
+          10,
+          11375,
+          14550
+        ]
+      ],
+      "filename": "036034.mp3",
+      "path": "audio/albums/036-ya-sin/036034.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036034.mp3",
+      "sizeBytes": 236274,
+      "durationSeconds": 14.733,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 36,
+      "surah": 36,
+      "ayah": 36,
+      "verseKey": "36:36",
+      "title": "Ya-Sin — Verse 36",
+      "arabicText": "لِيَأْكُلُوا۟ مِن ثَمَرِهِۦ وَمَا عَمِلَتْهُ أَيْدِيهِمْ ۖ أَفَلَا يَشْكُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          1575
+        ],
+        [
+          3,
+          1575,
+          3315
+        ],
+        [
+          4,
+          3315,
+          3925
+        ],
+        [
+          5,
+          3925,
+          4945
+        ],
+        [
+          6,
+          4945,
+          6175
+        ],
+        [
+          7,
+          6175,
+          7055
+        ],
+        [
+          8,
+          7055,
+          10300
+        ]
+      ],
+      "filename": "036035.mp3",
+      "path": "audio/albums/036-ya-sin/036035.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036035.mp3",
+      "sizeBytes": 167728,
+      "durationSeconds": 10.449,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 37,
+      "surah": 36,
+      "ayah": 37,
+      "verseKey": "36:37",
+      "title": "Ya-Sin — Verse 37",
+      "arabicText": "سُبْحَٰنَ ٱلَّذِى خَلَقَ ٱلْأَزْوَٰجَ كُلَّهَا مِمَّا تُنۢبِتُ ٱلْأَرْضُ وَمِنْ أَنفُسِهِمْ وَمِمَّا لَا يَعْلَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1015
+        ],
+        [
+          2,
+          1015,
+          1865
+        ],
+        [
+          3,
+          1865,
+          2515
+        ],
+        [
+          4,
+          2515,
+          3785
+        ],
+        [
+          5,
+          3785,
+          4855
+        ],
+        [
+          6,
+          4855,
+          6365
+        ],
+        [
+          7,
+          6365,
+          7845
+        ],
+        [
+          8,
+          7845,
+          8695
+        ],
+        [
+          9,
+          8695,
+          9265
+        ],
+        [
+          10,
+          9265,
+          11165
+        ],
+        [
+          11,
+          11165,
+          12885
+        ],
+        [
+          12,
+          12885,
+          13285
+        ],
+        [
+          13,
+          13285,
+          16390
+        ]
+      ],
+      "filename": "036036.mp3",
+      "path": "audio/albums/036-ya-sin/036036.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036036.mp3",
+      "sizeBytes": 264695,
+      "durationSeconds": 16.509,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 38,
+      "surah": 36,
+      "ayah": 38,
+      "verseKey": "36:38",
+      "title": "Ya-Sin — Verse 38",
+      "arabicText": "وَءَايَةٌۭ لَّهُمُ ٱلَّيْلُ نَسْلَخُ مِنْهُ ٱلنَّهَارَ فَإِذَا هُم مُّظْلِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1115
+        ],
+        [
+          2,
+          1115,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2675
+        ],
+        [
+          4,
+          2675,
+          3545
+        ],
+        [
+          5,
+          3545,
+          4095
+        ],
+        [
+          6,
+          4095,
+          5865
+        ],
+        [
+          7,
+          5865,
+          6655
+        ],
+        [
+          8,
+          6655,
+          7085
+        ],
+        [
+          9,
+          7085,
+          11850
+        ]
+      ],
+      "filename": "036037.mp3",
+      "path": "audio/albums/036-ya-sin/036037.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036037.mp3",
+      "sizeBytes": 191970,
+      "durationSeconds": 11.964,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 39,
+      "surah": 36,
+      "ayah": 39,
+      "verseKey": "36:39",
+      "title": "Ya-Sin — Verse 39",
+      "arabicText": "وَٱلشَّمْسُ تَجْرِى لِمُسْتَقَرٍّۢ لَّهَا ۚ ذَٰلِكَ تَقْدِيرُ ٱلْعَزِيزِ ٱلْعَلِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          1765
+        ],
+        [
+          3,
+          1765,
+          3245
+        ],
+        [
+          4,
+          3245,
+          4165
+        ],
+        [
+          4,
+          4165,
+          4315
+        ],
+        [
+          5,
+          4315,
+          5395
+        ],
+        [
+          6,
+          5395,
+          6275
+        ],
+        [
+          7,
+          6275,
+          7495
+        ],
+        [
+          8,
+          7495,
+          10770
+        ]
+      ],
+      "filename": "036038.mp3",
+      "path": "audio/albums/036-ya-sin/036038.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036038.mp3",
+      "sizeBytes": 175251,
+      "durationSeconds": 10.919,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 40,
+      "surah": 36,
+      "ayah": 40,
+      "verseKey": "36:40",
+      "title": "Ya-Sin — Verse 40",
+      "arabicText": "وَٱلْقَمَرَ قَدَّرْنَٰهُ مَنَازِلَ حَتَّىٰ عَادَ كَٱلْعُرْجُونِ ٱلْقَدِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          2535
+        ],
+        [
+          3,
+          2535,
+          3535
+        ],
+        [
+          4,
+          3535,
+          4385
+        ],
+        [
+          5,
+          4385,
+          4985
+        ],
+        [
+          6,
+          4985,
+          6455
+        ],
+        [
+          7,
+          6455,
+          9580
+        ]
+      ],
+      "filename": "036039.mp3",
+      "path": "audio/albums/036-ya-sin/036039.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036039.mp3",
+      "sizeBytes": 156025,
+      "durationSeconds": 9.718,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 41,
+      "surah": 36,
+      "ayah": 41,
+      "verseKey": "36:41",
+      "title": "Ya-Sin — Verse 41",
+      "arabicText": "لَا ٱلشَّمْسُ يَنۢبَغِى لَهَآ أَن تُدْرِكَ ٱلْقَمَرَ وَلَا ٱلَّيْلُ سَابِقُ ٱلنَّهَارِ ۚ وَكُلٌّۭ فِى فَلَكٍۢ يَسْبَحُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          205
+        ],
+        [
+          2,
+          205,
+          1025
+        ],
+        [
+          3,
+          1025,
+          2675
+        ],
+        [
+          4,
+          2675,
+          4465
+        ],
+        [
+          5,
+          4465,
+          5305
+        ],
+        [
+          6,
+          5305,
+          6165
+        ],
+        [
+          7,
+          6165,
+          7085
+        ],
+        [
+          8,
+          7085,
+          7375
+        ],
+        [
+          9,
+          7375,
+          8185
+        ],
+        [
+          10,
+          8185,
+          9085
+        ],
+        [
+          11,
+          9085,
+          12895
+        ],
+        [
+          12,
+          12895,
+          14585
+        ],
+        [
+          13,
+          14585,
+          15165
+        ],
+        [
+          14,
+          15165,
+          17005
+        ],
+        [
+          15,
+          17005,
+          20060
+        ]
+      ],
+      "filename": "036040.mp3",
+      "path": "audio/albums/036-ya-sin/036040.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036040.mp3",
+      "sizeBytes": 323209,
+      "durationSeconds": 20.167,
+      "durationFormatted": "0:20"
+    },
+    {
+      "trackNumber": 42,
+      "surah": 36,
+      "ayah": 42,
+      "verseKey": "36:42",
+      "title": "Ya-Sin — Verse 42",
+      "arabicText": "وَءَايَةٌۭ لَّهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِى ٱلْفُلْكِ ٱلْمَشْحُونِ",
+      "segments": [
+        [
+          1,
+          0,
+          1285
+        ],
+        [
+          2,
+          1285,
+          1865
+        ],
+        [
+          3,
+          1865,
+          3255
+        ],
+        [
+          4,
+          3255,
+          4345
+        ],
+        [
+          5,
+          4345,
+          5885
+        ],
+        [
+          6,
+          5885,
+          6135
+        ],
+        [
+          7,
+          6135,
+          6995
+        ],
+        [
+          8,
+          6995,
+          10510
+        ]
+      ],
+      "filename": "036041.mp3",
+      "path": "audio/albums/036-ya-sin/036041.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036041.mp3",
+      "sizeBytes": 170654,
+      "durationSeconds": 10.632,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 43,
+      "surah": 36,
+      "ayah": 43,
+      "verseKey": "36:43",
+      "title": "Ya-Sin — Verse 43",
+      "arabicText": "وَخَلَقْنَا لَهُم مِّن مِّثْلِهِۦ مَا يَرْكَبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1245
+        ],
+        [
+          2,
+          1245,
+          1835
+        ],
+        [
+          3,
+          1835,
+          2655
+        ],
+        [
+          4,
+          2655,
+          4205
+        ],
+        [
+          5,
+          4205,
+          4625
+        ],
+        [
+          6,
+          4625,
+          8050
+        ]
+      ],
+      "filename": "036042.mp3",
+      "path": "audio/albums/036-ya-sin/036042.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036042.mp3",
+      "sizeBytes": 131366,
+      "durationSeconds": 8.176,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 44,
+      "surah": 36,
+      "ayah": 44,
+      "verseKey": "36:44",
+      "title": "Ya-Sin — Verse 44",
+      "arabicText": "وَإِن نَّشَأْ نُغْرِقْهُمْ فَلَا صَرِيخَ لَهُمْ وَلَا هُمْ يُنقَذُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          1795
+        ],
+        [
+          3,
+          1795,
+          3035
+        ],
+        [
+          4,
+          3035,
+          3645
+        ],
+        [
+          5,
+          3645,
+          4595
+        ],
+        [
+          6,
+          4595,
+          5185
+        ],
+        [
+          7,
+          5185,
+          5745
+        ],
+        [
+          8,
+          5745,
+          6205
+        ],
+        [
+          9,
+          6205,
+          10370
+        ]
+      ],
+      "filename": "036043.mp3",
+      "path": "audio/albums/036-ya-sin/036043.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036043.mp3",
+      "sizeBytes": 168982,
+      "durationSeconds": 10.527,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 45,
+      "surah": 36,
+      "ayah": 45,
+      "verseKey": "36:45",
+      "title": "Ya-Sin — Verse 45",
+      "arabicText": "إِلَّا رَحْمَةًۭ مِّنَّا وَمَتَٰعًا إِلَىٰ حِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          735
+        ],
+        [
+          2,
+          735,
+          2035
+        ],
+        [
+          3,
+          2035,
+          4115
+        ],
+        [
+          4,
+          4115,
+          5375
+        ],
+        [
+          5,
+          5375,
+          5955
+        ],
+        [
+          6,
+          5955,
+          8620
+        ]
+      ],
+      "filename": "036044.mp3",
+      "path": "audio/albums/036-ya-sin/036044.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036044.mp3",
+      "sizeBytes": 140979,
+      "durationSeconds": 8.777,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 46,
+      "surah": 36,
+      "ayah": 46,
+      "verseKey": "36:46",
+      "title": "Ya-Sin — Verse 46",
+      "arabicText": "وَإِذَا قِيلَ لَهُمُ ٱتَّقُوا۟ مَا بَيْنَ أَيْدِيكُمْ وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          785
+        ],
+        [
+          2,
+          785,
+          1445
+        ],
+        [
+          3,
+          1445,
+          1945
+        ],
+        [
+          4,
+          1945,
+          2805
+        ],
+        [
+          5,
+          2805,
+          3225
+        ],
+        [
+          6,
+          3225,
+          3765
+        ],
+        [
+          7,
+          3765,
+          5065
+        ],
+        [
+          8,
+          5065,
+          5575
+        ],
+        [
+          9,
+          5575,
+          6665
+        ],
+        [
+          10,
+          6665,
+          7955
+        ],
+        [
+          11,
+          7955,
+          11660
+        ]
+      ],
+      "filename": "036045.mp3",
+      "path": "audio/albums/036-ya-sin/036045.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036045.mp3",
+      "sizeBytes": 189462,
+      "durationSeconds": 11.807,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 47,
+      "surah": 36,
+      "ayah": 47,
+      "verseKey": "36:47",
+      "title": "Ya-Sin — Verse 47",
+      "arabicText": "وَمَا تَأْتِيهِم مِّنْ ءَايَةٍۢ مِّنْ ءَايَٰتِ رَبِّهِمْ إِلَّا كَانُوا۟ عَنْهَا مُعْرِضِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1675
+        ],
+        [
+          3,
+          1675,
+          2665
+        ],
+        [
+          4,
+          2665,
+          3585
+        ],
+        [
+          5,
+          3585,
+          4605
+        ],
+        [
+          6,
+          4605,
+          5645
+        ],
+        [
+          7,
+          5645,
+          6665
+        ],
+        [
+          8,
+          6665,
+          7425
+        ],
+        [
+          9,
+          7425,
+          8305
+        ],
+        [
+          10,
+          8305,
+          9085
+        ],
+        [
+          11,
+          9085,
+          12260
+        ]
+      ],
+      "filename": "036046.mp3",
+      "path": "audio/albums/036-ya-sin/036046.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036046.mp3",
+      "sizeBytes": 199493,
+      "durationSeconds": 12.434,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 48,
+      "surah": 36,
+      "ayah": 48,
+      "verseKey": "36:48",
+      "title": "Ya-Sin — Verse 48",
+      "arabicText": "وَإِذَا قِيلَ لَهُمْ أَنفِقُوا۟ مِمَّا رَزَقَكُمُ ٱللَّهُ قَالَ ٱلَّذِينَ كَفَرُوا۟ لِلَّذِينَ ءَامَنُوٓا۟ أَنُطْعِمُ مَن لَّوْ يَشَآءُ ٱللَّهُ أَطْعَمَهُۥٓ إِنْ أَنتُمْ إِلَّا فِى ضَلَٰلٍۢ مُّبِينٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          1425
+        ],
+        [
+          3,
+          1425,
+          1965
+        ],
+        [
+          4,
+          1965,
+          3555
+        ],
+        [
+          5,
+          3555,
+          5065
+        ],
+        [
+          6,
+          5065,
+          6015
+        ],
+        [
+          7,
+          6015,
+          7005
+        ],
+        [
+          8,
+          7005,
+          7555
+        ],
+        [
+          9,
+          7555,
+          8615
+        ],
+        [
+          10,
+          8615,
+          9625
+        ],
+        [
+          8,
+          9625,
+          10805
+        ],
+        [
+          9,
+          10805,
+          11815
+        ],
+        [
+          10,
+          11815,
+          12725
+        ],
+        [
+          11,
+          12725,
+          13855
+        ],
+        [
+          12,
+          13855,
+          15865
+        ],
+        [
+          13,
+          15865,
+          16855
+        ],
+        [
+          14,
+          16855,
+          17055
+        ],
+        [
+          15,
+          17055,
+          17645
+        ],
+        [
+          16,
+          17645,
+          19795
+        ],
+        [
+          17,
+          19795,
+          20655
+        ],
+        [
+          18,
+          20655,
+          23355
+        ],
+        [
+          19,
+          23355,
+          23735
+        ],
+        [
+          20,
+          23735,
+          25165
+        ],
+        [
+          21,
+          25165,
+          25905
+        ],
+        [
+          22,
+          25905,
+          26315
+        ],
+        [
+          23,
+          26315,
+          27215
+        ],
+        [
+          24,
+          27215,
+          30470
+        ]
+      ],
+      "filename": "036047.mp3",
+      "path": "audio/albums/036-ya-sin/036047.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036047.mp3",
+      "sizeBytes": 492065,
+      "durationSeconds": 30.72,
+      "durationFormatted": "0:31"
+    },
+    {
+      "trackNumber": 49,
+      "surah": 36,
+      "ayah": 49,
+      "verseKey": "36:49",
+      "title": "Ya-Sin — Verse 49",
+      "arabicText": "وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَٰدِقِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          2145
+        ],
+        [
+          3,
+          2145,
+          2705
+        ],
+        [
+          4,
+          2705,
+          3585
+        ],
+        [
+          5,
+          3585,
+          4695
+        ],
+        [
+          6,
+          4695,
+          6155
+        ],
+        [
+          7,
+          6155,
+          9780
+        ]
+      ],
+      "filename": "036048.mp3",
+      "path": "audio/albums/036-ya-sin/036048.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036048.mp3",
+      "sizeBytes": 158533,
+      "durationSeconds": 9.874,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 50,
+      "surah": 36,
+      "ayah": 50,
+      "verseKey": "36:50",
+      "title": "Ya-Sin — Verse 50",
+      "arabicText": "مَا يَنظُرُونَ إِلَّا صَيْحَةًۭ وَٰحِدَةًۭ تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          425
+        ],
+        [
+          2,
+          425,
+          2305
+        ],
+        [
+          3,
+          2305,
+          3085
+        ],
+        [
+          4,
+          3085,
+          4895
+        ],
+        [
+          5,
+          4895,
+          6235
+        ],
+        [
+          6,
+          6235,
+          7855
+        ],
+        [
+          7,
+          7855,
+          8435
+        ],
+        [
+          8,
+          8435,
+          12450
+        ]
+      ],
+      "filename": "036049.mp3",
+      "path": "audio/albums/036-ya-sin/036049.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036049.mp3",
+      "sizeBytes": 202001,
+      "durationSeconds": 12.591,
+      "durationFormatted": "0:13"
+    },
+    {
+      "trackNumber": 51,
+      "surah": 36,
+      "ayah": 51,
+      "verseKey": "36:51",
+      "title": "Ya-Sin — Verse 51",
+      "arabicText": "فَلَا يَسْتَطِيعُونَ تَوْصِيَةًۭ وَلَآ إِلَىٰٓ أَهْلِهِمْ يَرْجِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          2195
+        ],
+        [
+          3,
+          2195,
+          3395
+        ],
+        [
+          4,
+          3395,
+          5865
+        ],
+        [
+          5,
+          5865,
+          7995
+        ],
+        [
+          6,
+          7995,
+          9025
+        ],
+        [
+          7,
+          9025,
+          12240
+        ]
+      ],
+      "filename": "036050.mp3",
+      "path": "audio/albums/036-ya-sin/036050.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036050.mp3",
+      "sizeBytes": 198657,
+      "durationSeconds": 12.382,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 52,
+      "surah": 36,
+      "ayah": 52,
+      "verseKey": "36:52",
+      "title": "Ya-Sin — Verse 52",
+      "arabicText": "وَنُفِخَ فِى ٱلصُّورِ فَإِذَا هُم مِّنَ ٱلْأَجْدَاثِ إِلَىٰ رَبِّهِمْ يَنسِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1005
+        ],
+        [
+          3,
+          1005,
+          1875
+        ],
+        [
+          4,
+          1875,
+          2745
+        ],
+        [
+          5,
+          2745,
+          3045
+        ],
+        [
+          6,
+          3045,
+          4065
+        ],
+        [
+          7,
+          4065,
+          5435
+        ],
+        [
+          8,
+          5435,
+          5965
+        ],
+        [
+          9,
+          5965,
+          7035
+        ],
+        [
+          10,
+          7035,
+          11930
+        ]
+      ],
+      "filename": "036051.mp3",
+      "path": "audio/albums/036-ya-sin/036051.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036051.mp3",
+      "sizeBytes": 193642,
+      "durationSeconds": 12.069,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 53,
+      "surah": 36,
+      "ayah": 53,
+      "verseKey": "36:53",
+      "title": "Ya-Sin — Verse 53",
+      "arabicText": "قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا ۜ ۗ هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          795
+        ],
+        [
+          2,
+          795,
+          2355
+        ],
+        [
+          3,
+          2355,
+          3515
+        ],
+        [
+          4,
+          3515,
+          4675
+        ],
+        [
+          5,
+          4675,
+          4985
+        ],
+        [
+          6,
+          4985,
+          7385
+        ],
+        [
+          7,
+          7385,
+          8625
+        ],
+        [
+          8,
+          8625,
+          9035
+        ],
+        [
+          9,
+          9035,
+          9715
+        ],
+        [
+          10,
+          9715,
+          11085
+        ],
+        [
+          11,
+          11085,
+          11895
+        ],
+        [
+          12,
+          11895,
+          16360
+        ]
+      ],
+      "filename": "036052.mp3",
+      "path": "audio/albums/036-ya-sin/036052.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036052.mp3",
+      "sizeBytes": 264695,
+      "durationSeconds": 16.509,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 54,
+      "surah": 36,
+      "ayah": 54,
+      "verseKey": "36:54",
+      "title": "Ya-Sin — Verse 54",
+      "arabicText": "إِن كَانَتْ إِلَّا صَيْحَةًۭ وَٰحِدَةًۭ فَإِذَا هُمْ جَمِيعٌۭ لَّدَيْنَا مُحْضَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1335
+        ],
+        [
+          2,
+          1335,
+          2275
+        ],
+        [
+          3,
+          2275,
+          3025
+        ],
+        [
+          4,
+          3025,
+          4885
+        ],
+        [
+          5,
+          4885,
+          7025
+        ],
+        [
+          6,
+          7025,
+          7895
+        ],
+        [
+          7,
+          7895,
+          8345
+        ],
+        [
+          8,
+          8345,
+          9365
+        ],
+        [
+          9,
+          9365,
+          10525
+        ],
+        [
+          10,
+          10525,
+          13810
+        ]
+      ],
+      "filename": "036053.mp3",
+      "path": "audio/albums/036-ya-sin/036053.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036053.mp3",
+      "sizeBytes": 224153,
+      "durationSeconds": 13.976,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 55,
+      "surah": 36,
+      "ayah": 55,
+      "verseKey": "36:55",
+      "title": "Ya-Sin — Verse 55",
+      "arabicText": "فَٱلْيَوْمَ لَا تُظْلَمُ نَفْسٌۭ شَيْـًۭٔا وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1085
+        ],
+        [
+          2,
+          1085,
+          1385
+        ],
+        [
+          3,
+          1385,
+          2225
+        ],
+        [
+          4,
+          2225,
+          3535
+        ],
+        [
+          5,
+          3535,
+          5895
+        ],
+        [
+          6,
+          5895,
+          6415
+        ],
+        [
+          7,
+          6415,
+          7425
+        ],
+        [
+          8,
+          7425,
+          8315
+        ],
+        [
+          9,
+          8315,
+          8685
+        ],
+        [
+          10,
+          8685,
+          10585
+        ],
+        [
+          11,
+          10585,
+          14600
+        ]
+      ],
+      "filename": "036054.mp3",
+      "path": "audio/albums/036-ya-sin/036054.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036054.mp3",
+      "sizeBytes": 237109,
+      "durationSeconds": 14.785,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 56,
+      "surah": 36,
+      "ayah": 56,
+      "verseKey": "36:56",
+      "title": "Ya-Sin — Verse 56",
+      "arabicText": "إِنَّ أَصْحَٰبَ ٱلْجَنَّةِ ٱلْيَوْمَ فِى شُغُلٍۢ فَٰكِهُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1835
+        ],
+        [
+          2,
+          1835,
+          2855
+        ],
+        [
+          3,
+          2855,
+          4825
+        ],
+        [
+          4,
+          4825,
+          5625
+        ],
+        [
+          5,
+          5625,
+          6135
+        ],
+        [
+          6,
+          6135,
+          7345
+        ],
+        [
+          7,
+          7345,
+          11490
+        ]
+      ],
+      "filename": "036055.mp3",
+      "path": "audio/albums/036-ya-sin/036055.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036055.mp3",
+      "sizeBytes": 187372,
+      "durationSeconds": 11.677,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 57,
+      "surah": 36,
+      "ayah": 57,
+      "verseKey": "36:57",
+      "title": "Ya-Sin — Verse 57",
+      "arabicText": "هُمْ وَأَزْوَٰجُهُمْ فِى ظِلَٰلٍ عَلَى ٱلْأَرَآئِكِ مُتَّكِـُٔونَ",
+      "segments": [
+        [
+          1,
+          0,
+          465
+        ],
+        [
+          2,
+          465,
+          2285
+        ],
+        [
+          3,
+          2285,
+          2705
+        ],
+        [
+          4,
+          2705,
+          3775
+        ],
+        [
+          5,
+          3775,
+          4235
+        ],
+        [
+          6,
+          4235,
+          6975
+        ],
+        [
+          7,
+          6975,
+          10890
+        ]
+      ],
+      "filename": "036056.mp3",
+      "path": "audio/albums/036-ya-sin/036056.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036056.mp3",
+      "sizeBytes": 177341,
+      "durationSeconds": 11.05,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 58,
+      "surah": 36,
+      "ayah": 58,
+      "verseKey": "36:58",
+      "title": "Ya-Sin — Verse 58",
+      "arabicText": "لَهُمْ فِيهَا فَٰكِهَةٌۭ وَلَهُم مَّا يَدَّعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          1495
+        ],
+        [
+          3,
+          1495,
+          3945
+        ],
+        [
+          4,
+          3945,
+          4805
+        ],
+        [
+          5,
+          4805,
+          6005
+        ],
+        [
+          6,
+          6005,
+          10120
+        ]
+      ],
+      "filename": "036057.mp3",
+      "path": "audio/albums/036-ya-sin/036057.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036057.mp3",
+      "sizeBytes": 164802,
+      "durationSeconds": 10.266,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 59,
+      "surah": 36,
+      "ayah": 59,
+      "verseKey": "36:59",
+      "title": "Ya-Sin — Verse 59",
+      "arabicText": "سَلَٰمٌۭ قَوْلًۭا مِّن رَّبٍّۢ رَّحِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1385
+        ],
+        [
+          2,
+          1385,
+          3175
+        ],
+        [
+          3,
+          3175,
+          3505
+        ],
+        [
+          4,
+          3505,
+          4435
+        ],
+        [
+          5,
+          4435,
+          7860
+        ]
+      ],
+      "filename": "036058.mp3",
+      "path": "audio/albums/036-ya-sin/036058.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036058.mp3",
+      "sizeBytes": 128440,
+      "durationSeconds": 7.993,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 60,
+      "surah": 36,
+      "ayah": 60,
+      "verseKey": "36:60",
+      "title": "Ya-Sin — Verse 60",
+      "arabicText": "وَٱمْتَٰزُوا۟ ٱلْيَوْمَ أَيُّهَا ٱلْمُجْرِمُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1135
+        ],
+        [
+          2,
+          1135,
+          1975
+        ],
+        [
+          3,
+          1975,
+          2835
+        ],
+        [
+          4,
+          2835,
+          7310
+        ]
+      ],
+      "filename": "036059.mp3",
+      "path": "audio/albums/036-ya-sin/036059.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036059.mp3",
+      "sizeBytes": 119245,
+      "durationSeconds": 7.419,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 61,
+      "surah": 36,
+      "ayah": 61,
+      "verseKey": "36:61",
+      "title": "Ya-Sin — Verse 61",
+      "arabicText": "۞ أَلَمْ أَعْهَدْ إِلَيْكُمْ يَٰبَنِىٓ ءَادَمَ أَن لَّا تَعْبُدُوا۟ ٱلشَّيْطَٰنَ ۖ إِنَّهُۥ لَكُمْ عَدُوٌّۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          535
+        ],
+        [
+          2,
+          535,
+          1405
+        ],
+        [
+          3,
+          1405,
+          2355
+        ],
+        [
+          4,
+          2355,
+          5035
+        ],
+        [
+          5,
+          5035,
+          5795
+        ],
+        [
+          6,
+          5795,
+          6165
+        ],
+        [
+          7,
+          6165,
+          6695
+        ],
+        [
+          8,
+          6695,
+          7545
+        ],
+        [
+          9,
+          7545,
+          11275
+        ],
+        [
+          10,
+          11275,
+          13375
+        ],
+        [
+          11,
+          13375,
+          14025
+        ],
+        [
+          12,
+          14025,
+          14955
+        ],
+        [
+          13,
+          14955,
+          19230
+        ]
+      ],
+      "filename": "036060.mp3",
+      "path": "audio/albums/036-ya-sin/036060.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036060.mp3",
+      "sizeBytes": 310252,
+      "durationSeconds": 19.357,
+      "durationFormatted": "0:19"
+    },
+    {
+      "trackNumber": 62,
+      "surah": 36,
+      "ayah": 62,
+      "verseKey": "36:62",
+      "title": "Ya-Sin — Verse 62",
+      "arabicText": "وَأَنِ ٱعْبُدُونِى ۚ هَٰذَا صِرَٰطٌۭ مُّسْتَقِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          585
+        ],
+        [
+          2,
+          585,
+          2435
+        ],
+        [
+          3,
+          2435,
+          3225
+        ],
+        [
+          4,
+          3225,
+          4585
+        ],
+        [
+          5,
+          4585,
+          9250
+        ]
+      ],
+      "filename": "036061.mp3",
+      "path": "audio/albums/036-ya-sin/036061.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036061.mp3",
+      "sizeBytes": 150174,
+      "durationSeconds": 9.352,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 63,
+      "surah": 36,
+      "ayah": 63,
+      "verseKey": "36:63",
+      "title": "Ya-Sin — Verse 63",
+      "arabicText": "وَلَقَدْ أَضَلَّ مِنكُمْ جِبِلًّۭا كَثِيرًا ۖ أَفَلَمْ تَكُونُوا۟ تَعْقِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          865
+        ],
+        [
+          2,
+          865,
+          1685
+        ],
+        [
+          3,
+          1685,
+          3135
+        ],
+        [
+          4,
+          3135,
+          4695
+        ],
+        [
+          5,
+          4695,
+          6565
+        ],
+        [
+          6,
+          6565,
+          7295
+        ],
+        [
+          7,
+          7295,
+          8345
+        ],
+        [
+          8,
+          8345,
+          12160
+        ]
+      ],
+      "filename": "036062.mp3",
+      "path": "audio/albums/036-ya-sin/036062.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036062.mp3",
+      "sizeBytes": 196567,
+      "durationSeconds": 12.251,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 64,
+      "surah": 36,
+      "ayah": 64,
+      "verseKey": "36:64",
+      "title": "Ya-Sin — Verse 64",
+      "arabicText": "هَٰذِهِۦ جَهَنَّمُ ٱلَّتِى كُنتُمْ تُوعَدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1065
+        ],
+        [
+          2,
+          1065,
+          2735
+        ],
+        [
+          3,
+          2735,
+          3605
+        ],
+        [
+          4,
+          3605,
+          5265
+        ],
+        [
+          5,
+          5265,
+          8710
+        ]
+      ],
+      "filename": "036063.mp3",
+      "path": "audio/albums/036-ya-sin/036063.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036063.mp3",
+      "sizeBytes": 142233,
+      "durationSeconds": 8.856,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 65,
+      "surah": 36,
+      "ayah": 65,
+      "verseKey": "36:65",
+      "title": "Ya-Sin — Verse 65",
+      "arabicText": "ٱصْلَوْهَا ٱلْيَوْمَ بِمَا كُنتُمْ تَكْفُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1035
+        ],
+        [
+          2,
+          1035,
+          1845
+        ],
+        [
+          3,
+          1845,
+          2445
+        ],
+        [
+          4,
+          2445,
+          4245
+        ],
+        [
+          5,
+          4245,
+          8140
+        ]
+      ],
+      "filename": "036064.mp3",
+      "path": "audio/albums/036-ya-sin/036064.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036064.mp3",
+      "sizeBytes": 133038,
+      "durationSeconds": 8.281,
+      "durationFormatted": "0:08"
+    },
+    {
+      "trackNumber": 66,
+      "surah": 36,
+      "ayah": 66,
+      "verseKey": "36:66",
+      "title": "Ya-Sin — Verse 66",
+      "arabicText": "ٱلْيَوْمَ نَخْتِمُ عَلَىٰٓ أَفْوَٰهِهِمْ وَتُكَلِّمُنَآ أَيْدِيهِمْ وَتَشْهَدُ أَرْجُلُهُم بِمَا كَانُوا۟ يَكْسِبُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1155
+        ],
+        [
+          2,
+          1155,
+          1905
+        ],
+        [
+          3,
+          1905,
+          4205
+        ],
+        [
+          4,
+          4205,
+          5695
+        ],
+        [
+          5,
+          5695,
+          8644
+        ],
+        [
+          6,
+          8645,
+          9895
+        ],
+        [
+          7,
+          9895,
+          10975
+        ],
+        [
+          8,
+          10975,
+          12785
+        ],
+        [
+          9,
+          12785,
+          13305
+        ],
+        [
+          10,
+          13305,
+          14175
+        ],
+        [
+          11,
+          14175,
+          17040
+        ]
+      ],
+      "filename": "036065.mp3",
+      "path": "audio/albums/036-ya-sin/036065.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036065.mp3",
+      "sizeBytes": 275562,
+      "durationSeconds": 17.189,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 67,
+      "surah": 36,
+      "ayah": 67,
+      "verseKey": "36:67",
+      "title": "Ya-Sin — Verse 67",
+      "arabicText": "وَلَوْ نَشَآءُ لَطَمَسْنَا عَلَىٰٓ أَعْيُنِهِمْ فَٱسْتَبَقُوا۟ ٱلصِّرَٰطَ فَأَنَّىٰ يُبْصِرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          475
+        ],
+        [
+          2,
+          475,
+          3225
+        ],
+        [
+          3,
+          3225,
+          4385
+        ],
+        [
+          4,
+          4385,
+          6495
+        ],
+        [
+          5,
+          6495,
+          7655
+        ],
+        [
+          6,
+          7655,
+          8685
+        ],
+        [
+          7,
+          8685,
+          9715
+        ],
+        [
+          8,
+          9715,
+          11365
+        ],
+        [
+          9,
+          11365,
+          14270
+        ]
+      ],
+      "filename": "036066.mp3",
+      "path": "audio/albums/036-ya-sin/036066.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036066.mp3",
+      "sizeBytes": 231676,
+      "durationSeconds": 14.446,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 68,
+      "surah": 36,
+      "ayah": 68,
+      "verseKey": "36:68",
+      "title": "Ya-Sin — Verse 68",
+      "arabicText": "وَلَوْ نَشَآءُ لَمَسَخْنَٰهُمْ عَلَىٰ مَكَانَتِهِمْ فَمَا ٱسْتَطَٰعُوا۟ مُضِيًّۭا وَلَا يَرْجِعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          555
+        ],
+        [
+          2,
+          555,
+          2895
+        ],
+        [
+          3,
+          2895,
+          4465
+        ],
+        [
+          4,
+          4465,
+          5115
+        ],
+        [
+          5,
+          5115,
+          6535
+        ],
+        [
+          6,
+          6535,
+          6925
+        ],
+        [
+          7,
+          6925,
+          8205
+        ],
+        [
+          8,
+          8205,
+          9185
+        ],
+        [
+          9,
+          9185,
+          10605
+        ],
+        [
+          10,
+          10605,
+          13960
+        ]
+      ],
+      "filename": "036067.mp3",
+      "path": "audio/albums/036-ya-sin/036067.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036067.mp3",
+      "sizeBytes": 226242,
+      "durationSeconds": 14.106,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 69,
+      "surah": 36,
+      "ayah": 69,
+      "verseKey": "36:69",
+      "title": "Ya-Sin — Verse 69",
+      "arabicText": "وَمَن نُّعَمِّرْهُ نُنَكِّسْهُ فِى ٱلْخَلْقِ ۖ أَفَلَا يَعْقِلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          3465
+        ],
+        [
+          3,
+          3465,
+          4665
+        ],
+        [
+          4,
+          4665,
+          4905
+        ],
+        [
+          5,
+          4905,
+          5745
+        ],
+        [
+          6,
+          5745,
+          6575
+        ],
+        [
+          7,
+          6575,
+          10230
+        ]
+      ],
+      "filename": "036068.mp3",
+      "path": "audio/albums/036-ya-sin/036068.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036068.mp3",
+      "sizeBytes": 166474,
+      "durationSeconds": 10.371,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 70,
+      "surah": 36,
+      "ayah": 70,
+      "verseKey": "36:70",
+      "title": "Ya-Sin — Verse 70",
+      "arabicText": "وَمَا عَلَّمْنَٰهُ ٱلشِّعْرَ وَمَا يَنۢبَغِى لَهُۥٓ ۚ إِنْ هُوَ إِلَّا ذِكْرٌۭ وَقُرْءَانٌۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          605
+        ],
+        [
+          2,
+          605,
+          2065
+        ],
+        [
+          3,
+          2065,
+          2985
+        ],
+        [
+          4,
+          2985,
+          3545
+        ],
+        [
+          5,
+          3545,
+          5275
+        ],
+        [
+          6,
+          5275,
+          6315
+        ],
+        [
+          7,
+          6315,
+          6775
+        ],
+        [
+          8,
+          6775,
+          6985
+        ],
+        [
+          9,
+          6985,
+          7875
+        ],
+        [
+          10,
+          7875,
+          9465
+        ],
+        [
+          11,
+          9465,
+          10955
+        ],
+        [
+          12,
+          10955,
+          14700
+        ]
+      ],
+      "filename": "036069.mp3",
+      "path": "audio/albums/036-ya-sin/036069.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036069.mp3",
+      "sizeBytes": 238363,
+      "durationSeconds": 14.864,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 71,
+      "surah": 36,
+      "ayah": 71,
+      "verseKey": "36:71",
+      "title": "Ya-Sin — Verse 71",
+      "arabicText": "لِّيُنذِرَ مَن كَانَ حَيًّۭا وَيَحِقَّ ٱلْقَوْلُ عَلَى ٱلْكَٰفِرِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1775
+        ],
+        [
+          2,
+          1775,
+          2795
+        ],
+        [
+          3,
+          2795,
+          3555
+        ],
+        [
+          4,
+          3555,
+          4445
+        ],
+        [
+          5,
+          4445,
+          6155
+        ],
+        [
+          6,
+          6155,
+          7045
+        ],
+        [
+          7,
+          7045,
+          7415
+        ],
+        [
+          8,
+          7415,
+          11140
+        ]
+      ],
+      "filename": "036070.mp3",
+      "path": "audio/albums/036-ya-sin/036070.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036070.mp3",
+      "sizeBytes": 181521,
+      "durationSeconds": 11.311,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 72,
+      "surah": 36,
+      "ayah": 72,
+      "verseKey": "36:72",
+      "title": "Ya-Sin — Verse 72",
+      "arabicText": "أَوَلَمْ يَرَوْا۟ أَنَّا خَلَقْنَا لَهُم مِّمَّا عَمِلَتْ أَيْدِينَآ أَنْعَٰمًۭا فَهُمْ لَهَا مَٰلِكُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          755
+        ],
+        [
+          2,
+          755,
+          1515
+        ],
+        [
+          3,
+          1515,
+          3075
+        ],
+        [
+          4,
+          3075,
+          4175
+        ],
+        [
+          5,
+          4175,
+          5015
+        ],
+        [
+          6,
+          5015,
+          7015
+        ],
+        [
+          7,
+          7015,
+          7895
+        ],
+        [
+          8,
+          7895,
+          10115
+        ],
+        [
+          9,
+          10115,
+          12275
+        ],
+        [
+          10,
+          12275,
+          12845
+        ],
+        [
+          11,
+          12845,
+          13635
+        ],
+        [
+          12,
+          13635,
+          16760
+        ]
+      ],
+      "filename": "036071.mp3",
+      "path": "audio/albums/036-ya-sin/036071.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036071.mp3",
+      "sizeBytes": 271382,
+      "durationSeconds": 16.927,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 73,
+      "surah": 36,
+      "ayah": 73,
+      "verseKey": "36:73",
+      "title": "Ya-Sin — Verse 73",
+      "arabicText": "وَذَلَّلْنَٰهَا لَهُمْ فَمِنْهَا رَكُوبُهُمْ وَمِنْهَا يَأْكُلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1845
+        ],
+        [
+          2,
+          1845,
+          2375
+        ],
+        [
+          3,
+          2375,
+          3455
+        ],
+        [
+          4,
+          3455,
+          4825
+        ],
+        [
+          5,
+          4825,
+          5845
+        ],
+        [
+          6,
+          5845,
+          9540
+        ]
+      ],
+      "filename": "036072.mp3",
+      "path": "audio/albums/036-ya-sin/036072.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036072.mp3",
+      "sizeBytes": 155607,
+      "durationSeconds": 9.691,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 74,
+      "surah": 36,
+      "ayah": 74,
+      "verseKey": "36:74",
+      "title": "Ya-Sin — Verse 74",
+      "arabicText": "وَلَهُمْ فِيهَا مَنَٰفِعُ وَمَشَارِبُ ۖ أَفَلَا يَشْكُرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1695
+        ],
+        [
+          3,
+          1695,
+          2755
+        ],
+        [
+          4,
+          2755,
+          3875
+        ],
+        [
+          5,
+          3875,
+          4685
+        ],
+        [
+          6,
+          4685,
+          8490
+        ]
+      ],
+      "filename": "036073.mp3",
+      "path": "audio/albums/036-ya-sin/036073.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036073.mp3",
+      "sizeBytes": 138471,
+      "durationSeconds": 8.62,
+      "durationFormatted": "0:09"
+    },
+    {
+      "trackNumber": 75,
+      "surah": 36,
+      "ayah": 75,
+      "verseKey": "36:75",
+      "title": "Ya-Sin — Verse 75",
+      "arabicText": "وَٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ ءَالِهَةًۭ لَّعَلَّهُمْ يُنصَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1215
+        ],
+        [
+          2,
+          1215,
+          1815
+        ],
+        [
+          3,
+          1815,
+          2985
+        ],
+        [
+          4,
+          2985,
+          3815
+        ],
+        [
+          5,
+          3815,
+          4785
+        ],
+        [
+          6,
+          4785,
+          6255
+        ],
+        [
+          7,
+          6255,
+          10470
+        ]
+      ],
+      "filename": "036074.mp3",
+      "path": "audio/albums/036-ya-sin/036074.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036074.mp3",
+      "sizeBytes": 170236,
+      "durationSeconds": 10.606,
+      "durationFormatted": "0:11"
+    },
+    {
+      "trackNumber": 76,
+      "surah": 36,
+      "ayah": 76,
+      "verseKey": "36:76",
+      "title": "Ya-Sin — Verse 76",
+      "arabicText": "لَا يَسْتَطِيعُونَ نَصْرَهُمْ وَهُمْ لَهُمْ جُندٌۭ مُّحْضَرُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          455
+        ],
+        [
+          2,
+          455,
+          2075
+        ],
+        [
+          3,
+          2075,
+          3065
+        ],
+        [
+          4,
+          3065,
+          3615
+        ],
+        [
+          5,
+          3615,
+          4245
+        ],
+        [
+          6,
+          4245,
+          5625
+        ],
+        [
+          7,
+          5625,
+          10320
+        ]
+      ],
+      "filename": "036075.mp3",
+      "path": "audio/albums/036-ya-sin/036075.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036075.mp3",
+      "sizeBytes": 168146,
+      "durationSeconds": 10.475,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 77,
+      "surah": 36,
+      "ayah": 77,
+      "verseKey": "36:77",
+      "title": "Ya-Sin — Verse 77",
+      "arabicText": "فَلَا يَحْزُنكَ قَوْلُهُمْ ۘ إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          595
+        ],
+        [
+          2,
+          595,
+          2535
+        ],
+        [
+          3,
+          2535,
+          4095
+        ],
+        [
+          4,
+          4095,
+          5585
+        ],
+        [
+          5,
+          5585,
+          6445
+        ],
+        [
+          6,
+          6445,
+          6775
+        ],
+        [
+          7,
+          6775,
+          8115
+        ],
+        [
+          8,
+          8115,
+          8765
+        ],
+        [
+          9,
+          8765,
+          12150
+        ]
+      ],
+      "filename": "036076.mp3",
+      "path": "audio/albums/036-ya-sin/036076.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036076.mp3",
+      "sizeBytes": 197821,
+      "durationSeconds": 12.33,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 78,
+      "surah": 36,
+      "ayah": 78,
+      "verseKey": "36:78",
+      "title": "Ya-Sin — Verse 78",
+      "arabicText": "أَوَلَمْ يَرَ ٱلْإِنسَٰنُ أَنَّا خَلَقْنَٰهُ مِن نُّطْفَةٍۢ فَإِذَا هُوَ خَصِيمٌۭ مُّبِينٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          715
+        ],
+        [
+          2,
+          715,
+          1115
+        ],
+        [
+          3,
+          1115,
+          3275
+        ],
+        [
+          4,
+          3275,
+          4605
+        ],
+        [
+          5,
+          4605,
+          5875
+        ],
+        [
+          6,
+          5875,
+          6135
+        ],
+        [
+          7,
+          6135,
+          8275
+        ],
+        [
+          8,
+          8275,
+          9495
+        ],
+        [
+          9,
+          9495,
+          9935
+        ],
+        [
+          10,
+          9935,
+          10765
+        ],
+        [
+          11,
+          10765,
+          14750
+        ]
+      ],
+      "filename": "036077.mp3",
+      "path": "audio/albums/036-ya-sin/036077.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036077.mp3",
+      "sizeBytes": 238781,
+      "durationSeconds": 14.89,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 79,
+      "surah": 36,
+      "ayah": 79,
+      "verseKey": "36:79",
+      "title": "Ya-Sin — Verse 79",
+      "arabicText": "وَضَرَبَ لَنَا مَثَلًۭا وَنَسِىَ خَلْقَهُۥ ۖ قَالَ مَن يُحْىِ ٱلْعِظَٰمَ وَهِىَ رَمِيمٌۭ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1465
+        ],
+        [
+          3,
+          1465,
+          3135
+        ],
+        [
+          4,
+          3135,
+          3905
+        ],
+        [
+          5,
+          3905,
+          5275
+        ],
+        [
+          6,
+          5275,
+          5915
+        ],
+        [
+          7,
+          5915,
+          6215
+        ],
+        [
+          8,
+          6215,
+          7425
+        ],
+        [
+          9,
+          7425,
+          8465
+        ],
+        [
+          10,
+          8465,
+          9225
+        ],
+        [
+          11,
+          9225,
+          12320
+        ]
+      ],
+      "filename": "036078.mp3",
+      "path": "audio/albums/036-ya-sin/036078.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036078.mp3",
+      "sizeBytes": 199493,
+      "durationSeconds": 12.434,
+      "durationFormatted": "0:12"
+    },
+    {
+      "trackNumber": 80,
+      "surah": 36,
+      "ayah": 80,
+      "verseKey": "36:80",
+      "title": "Ya-Sin — Verse 80",
+      "arabicText": "قُلْ يُحْيِيهَا ٱلَّذِىٓ أَنشَأَهَآ أَوَّلَ مَرَّةٍۢ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ",
+      "segments": [
+        [
+          1,
+          0,
+          295
+        ],
+        [
+          2,
+          295,
+          1395
+        ],
+        [
+          3,
+          1395,
+          3505
+        ],
+        [
+          4,
+          3505,
+          6625
+        ],
+        [
+          5,
+          6625,
+          7485
+        ],
+        [
+          6,
+          7485,
+          8725
+        ],
+        [
+          7,
+          8725,
+          9295
+        ],
+        [
+          8,
+          9295,
+          10155
+        ],
+        [
+          9,
+          10155,
+          10975
+        ],
+        [
+          10,
+          10975,
+          13960
+        ]
+      ],
+      "filename": "036079.mp3",
+      "path": "audio/albums/036-ya-sin/036079.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036079.mp3",
+      "sizeBytes": 225825,
+      "durationSeconds": 14.08,
+      "durationFormatted": "0:14"
+    },
+    {
+      "trackNumber": 81,
+      "surah": 36,
+      "ayah": 81,
+      "verseKey": "36:81",
+      "title": "Ya-Sin — Verse 81",
+      "arabicText": "ٱلَّذِى جَعَلَ لَكُم مِّنَ ٱلشَّجَرِ ٱلْأَخْضَرِ نَارًۭا فَإِذَآ أَنتُم مِّنْهُ تُوقِدُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1055
+        ],
+        [
+          2,
+          1055,
+          1715
+        ],
+        [
+          3,
+          1715,
+          2265
+        ],
+        [
+          4,
+          2265,
+          3065
+        ],
+        [
+          5,
+          3065,
+          3945
+        ],
+        [
+          6,
+          3945,
+          4945
+        ],
+        [
+          7,
+          4945,
+          6355
+        ],
+        [
+          8,
+          6355,
+          8615
+        ],
+        [
+          9,
+          8615,
+          10155
+        ],
+        [
+          10,
+          10155,
+          11515
+        ],
+        [
+          11,
+          11515,
+          14620
+        ]
+      ],
+      "filename": "036080.mp3",
+      "path": "audio/albums/036-ya-sin/036080.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036080.mp3",
+      "sizeBytes": 236274,
+      "durationSeconds": 14.733,
+      "durationFormatted": "0:15"
+    },
+    {
+      "trackNumber": 82,
+      "surah": 36,
+      "ayah": 82,
+      "verseKey": "36:82",
+      "title": "Ya-Sin — Verse 82",
+      "arabicText": "أَوَلَيْسَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِقَٰدِرٍ عَلَىٰٓ أَن يَخْلُقَ مِثْلَهُم ۚ بَلَىٰ وَهُوَ ٱلْخَلَّٰقُ ٱلْعَلِيمُ",
+      "segments": [
+        [
+          1,
+          0,
+          1025
+        ],
+        [
+          2,
+          1025,
+          1765
+        ],
+        [
+          3,
+          1765,
+          2375
+        ],
+        [
+          4,
+          2375,
+          3945
+        ],
+        [
+          5,
+          3945,
+          4885
+        ],
+        [
+          6,
+          4885,
+          6015
+        ],
+        [
+          7,
+          6015,
+          8175
+        ],
+        [
+          8,
+          8175,
+          8635
+        ],
+        [
+          9,
+          8635,
+          10005
+        ],
+        [
+          10,
+          10005,
+          11515
+        ],
+        [
+          11,
+          11515,
+          12265
+        ],
+        [
+          12,
+          12265,
+          13245
+        ],
+        [
+          13,
+          13245,
+          14575
+        ],
+        [
+          14,
+          14575,
+          17950
+        ]
+      ],
+      "filename": "036081.mp3",
+      "path": "audio/albums/036-ya-sin/036081.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036081.mp3",
+      "sizeBytes": 289772,
+      "durationSeconds": 18.077,
+      "durationFormatted": "0:18"
+    },
+    {
+      "trackNumber": 83,
+      "surah": 36,
+      "ayah": 83,
+      "verseKey": "36:83",
+      "title": "Ya-Sin — Verse 83",
+      "arabicText": "إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ",
+      "segments": [
+        [
+          1,
+          0,
+          3355
+        ],
+        [
+          2,
+          3355,
+          5785
+        ],
+        [
+          3,
+          5785,
+          7815
+        ],
+        [
+          4,
+          7815,
+          8625
+        ],
+        [
+          5,
+          8625,
+          9485
+        ],
+        [
+          6,
+          9485,
+          9695
+        ],
+        [
+          7,
+          9695,
+          11395
+        ],
+        [
+          8,
+          11395,
+          11905
+        ],
+        [
+          9,
+          11905,
+          13325
+        ],
+        [
+          10,
+          13325,
+          17160
+        ]
+      ],
+      "filename": "036082.mp3",
+      "path": "audio/albums/036-ya-sin/036082.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036082.mp3",
+      "sizeBytes": 277651,
+      "durationSeconds": 17.319,
+      "durationFormatted": "0:17"
+    },
+    {
+      "trackNumber": 84,
+      "surah": 36,
+      "ayah": 84,
+      "verseKey": "36:84",
+      "title": "Ya-Sin — Verse 84",
+      "arabicText": "فَسُبْحَٰنَ ٱلَّذِى بِيَدِهِۦ مَلَكُوتُ كُلِّ شَىْءٍۢ وَإِلَيْهِ تُرْجَعُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1125
+        ],
+        [
+          2,
+          1125,
+          2065
+        ],
+        [
+          3,
+          2065,
+          3065
+        ],
+        [
+          4,
+          3065,
+          4165
+        ],
+        [
+          5,
+          4165,
+          4745
+        ],
+        [
+          6,
+          4745,
+          5425
+        ],
+        [
+          7,
+          5425,
+          7685
+        ],
+        [
+          8,
+          7685,
+          12390
+        ]
+      ],
+      "filename": "036083.mp3",
+      "path": "audio/albums/036-ya-sin/036083.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/036083.mp3",
+      "sizeBytes": 201583,
+      "durationSeconds": 12.565,
+      "durationFormatted": "0:13"
+    }
+  ]
+}

@@ -1,0 +1,819 @@
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { buildAlbumQueue, fetchAlbumManifest } from '../data/catalogService';
+import type {
+  AlbumManifest,
+  AlbumSummary,
+  LikedVerse,
+  QueueTrack,
+  RepeatMode,
+} from '../types/quran';
+import { getMediaArtworkUrl } from '../utils/artwork';
+import { resolveAudioUrl } from '../utils/format';
+
+const STORAGE_KEYS = {
+  favorites: 'qiraah:favoriteChapters:v1',
+  likedVerses: 'qiraah:likedVerses:v1',
+  recent: 'qiraah:recentChapters:v1',
+  prefs: 'qiraah:prefs:v1',
+  lastPlayed: 'qiraah:lastPlayed:v1',
+} as const;
+
+interface StoredPrefs {
+  volume: number;
+  playbackRate: number;
+  repeatMode: RepeatMode;
+}
+
+interface StoredLastPlayed {
+  albumSlug: string;
+  ayah: number;
+}
+
+function readStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export type NowPlayingTab = 'artwork' | 'lyrics' | 'queue';
+
+interface PlaybackTimeContextValue {
+  currentTime: number;
+  duration: number;
+}
+
+interface PlayerContextValue {
+  queue: QueueTrack[];
+  currentIndex: number;
+  currentTrack: QueueTrack | null;
+  activeAlbumSlug: string | null;
+  isPlaying: boolean;
+  isBuffering: boolean;
+  volume: number;
+  isMuted: boolean;
+  playbackRate: number;
+  shuffle: boolean;
+  repeatMode: RepeatMode;
+  audioError: string | null;
+  isNowPlayingOpen: boolean;
+  nowPlayingTab: NowPlayingTab;
+  isQueueOpen: boolean;
+  isLyricsOpen: boolean;
+  favoriteChapters: string[];
+  likedVerses: LikedVerse[];
+  recentChapters: string[];
+  setNowPlayingOpen: (open: boolean, tab?: NowPlayingTab) => void;
+  setNowPlayingTab: (tab: NowPlayingTab) => void;
+  setQueueOpen: (open: boolean) => void;
+  setLyricsOpen: (open: boolean) => void;
+  playAlbum: (slug: string, startAyah?: number) => Promise<void>;
+  playAlbumManifest: (manifest: AlbumManifest, startAyah?: number) => void;
+  playQueueIndex: (index: number) => void;
+  togglePlay: () => void;
+  playNext: () => void;
+  playPrevious: () => void;
+  seek: (timeSeconds: number) => void;
+  setVolume: (vol: number) => void;
+  toggleMute: () => void;
+  setPlaybackRate: (rate: number) => void;
+  toggleShuffle: () => void;
+  cycleRepeatMode: () => void;
+  toggleFavoriteChapter: (slug: string) => void;
+  isFavoriteChapter: (slug: string) => boolean;
+  toggleLikeVerse: (track: QueueTrack) => void;
+  isVerseLiked: (verseKey: string) => boolean;
+  registerCatalogAlbums: (albums: AlbumSummary[]) => void;
+}
+
+const PlayerContext = createContext<PlayerContextValue | null>(null);
+const PlaybackTimeContext = createContext<PlaybackTimeContextValue>({
+  currentTime: 0,
+  duration: 0,
+});
+
+export function PlayerProvider({ children }: { children: React.ReactNode }) {
+  const initialPrefs = useMemo(
+    () =>
+      readStorage<StoredPrefs>(STORAGE_KEYS.prefs, {
+        volume: 0.9,
+        playbackRate: 1,
+        repeatMode: 'off',
+      }),
+    []
+  );
+
+  const [queue, setQueue] = useState<QueueTrack[]>([]);
+  const [currentIndex, setCurrentIndex] = useState<number>(-1);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolumeState] = useState(initialPrefs.volume);
+  const [isMuted, setIsMuted] = useState(false);
+  const [playbackRate, setPlaybackRateState] = useState(initialPrefs.playbackRate);
+  const [shuffle, setShuffle] = useState(false);
+  const [repeatMode, setRepeatMode] = useState<RepeatMode>(initialPrefs.repeatMode);
+  const [audioError, setAudioError] = useState<string | null>(null);
+  const [isNowPlayingOpen, setNowPlayingOpenState] = useState(false);
+  const [nowPlayingTab, setNowPlayingTab] = useState<NowPlayingTab>('artwork');
+  const [isQueueOpen, setQueueOpen] = useState(false);
+  const [isLyricsOpen, setLyricsOpen] = useState(false);
+
+  const setNowPlayingOpen = useCallback((open: boolean, tab?: NowPlayingTab) => {
+    if (tab) setNowPlayingTab(tab);
+    setNowPlayingOpenState(open);
+  }, []);
+
+  const [favoriteChapters, setFavoriteChapters] = useState<string[]>(() =>
+    readStorage<string[]>(STORAGE_KEYS.favorites, [])
+  );
+  const [likedVerses, setLikedVerses] = useState<LikedVerse[]>(() =>
+    readStorage<LikedVerse[]>(STORAGE_KEYS.likedVerses, [])
+  );
+  const [recentChapters, setRecentChapters] = useState<string[]>(() =>
+    readStorage<string[]>(STORAGE_KEYS.recent, [])
+  );
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const preloadAudioRef = useRef<HTMLAudioElement | null>(null);
+  const catalogAlbumsRef = useRef<AlbumSummary[]>([]);
+  const useRemoteFallbackRef = useRef(false);
+  const currentSourceIsRemoteRef = useRef(false);
+  const playRequestIdRef = useRef(0);
+  const autoPlayNextLoadRef = useRef(false);
+
+  // Refs synced with latest state for stable audio event callbacks
+  const queueRef = useRef(queue);
+  const currentIndexRef = useRef(currentIndex);
+  const repeatModeRef = useRef(repeatMode);
+  const shuffleRef = useRef(shuffle);
+
+  queueRef.current = queue;
+  currentIndexRef.current = currentIndex;
+  repeatModeRef.current = repeatMode;
+  shuffleRef.current = shuffle;
+
+  const currentTrack = currentIndex >= 0 && currentIndex < queue.length ? queue[currentIndex] : null;
+  const activeAlbumSlug = currentTrack?.albumSlug ?? null;
+
+  // Persist preferences
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.prefs, {
+      volume,
+      playbackRate,
+      repeatMode,
+    } satisfies StoredPrefs);
+  }, [volume, playbackRate, repeatMode]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.favorites, favoriteChapters);
+  }, [favoriteChapters]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.likedVerses, likedVerses);
+  }, [likedVerses]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.recent, recentChapters);
+  }, [recentChapters]);
+
+  const recordRecentChapter = useCallback((slug: string) => {
+    setRecentChapters((prev) => {
+      const next = [slug, ...prev.filter((item) => item !== slug)].slice(0, 12);
+      return next;
+    });
+  }, []);
+
+  const loadAndPlayTrack = useCallback((track: QueueTrack, shouldAutoPlay: boolean) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const reqId = ++playRequestIdRef.current;
+    setAudioError(null);
+    setCurrentTime(0);
+    setDuration(track.durationSeconds || 0);
+
+    const src = resolveAudioUrl(track.path, track.remoteUrl, useRemoteFallbackRef.current);
+    currentSourceIsRemoteRef.current = useRemoteFallbackRef.current;
+
+    audio.src = src;
+    audio.playbackRate = audio.playbackRate || 1;
+    audio.load();
+
+    writeStorage(STORAGE_KEYS.lastPlayed, {
+      albumSlug: track.albumSlug,
+      ayah: track.ayah,
+    } satisfies StoredLastPlayed);
+
+    if (shouldAutoPlay) {
+      setIsBuffering(true);
+      const promise = audio.play();
+      if (promise !== undefined) {
+        promise
+          .then(() => {
+            if (playRequestIdRef.current === reqId) {
+              setIsPlaying(true);
+              setIsBuffering(false);
+            }
+          })
+          .catch((err: unknown) => {
+            if (playRequestIdRef.current !== reqId) return;
+            if (err instanceof DOMException && err.name === 'AbortError') return;
+            setIsPlaying(false);
+            setIsBuffering(false);
+          });
+      }
+    } else {
+      setIsPlaying(false);
+      setIsBuffering(false);
+    }
+  }, []);
+
+  // Preload the next verse in the queue for smooth verse-by-verse playback
+  const preloadNextTrack = useCallback((tracks: QueueTrack[], idx: number) => {
+    if (!preloadAudioRef.current) return;
+    const nextIdx = idx + 1;
+    if (nextIdx >= 0 && nextIdx < tracks.length) {
+      const nextTrack = tracks[nextIdx];
+      const nextSrc = resolveAudioUrl(nextTrack.path, nextTrack.remoteUrl, useRemoteFallbackRef.current);
+      if (preloadAudioRef.current.src !== new URL(nextSrc, window.location.origin).href) {
+        preloadAudioRef.current.src = nextSrc;
+        preloadAudioRef.current.load();
+      }
+    }
+  }, []);
+
+  const playAlbumManifest = useCallback(
+    (manifest: AlbumManifest, startAyah?: number) => {
+      const newQueue = buildAlbumQueue(manifest);
+      if (newQueue.length === 0) return;
+
+      let targetIndex = 0;
+      if (startAyah !== undefined) {
+        const found = newQueue.findIndex((t) => t.ayah === startAyah);
+        targetIndex = found >= 0 ? found : 0;
+      }
+
+      autoPlayNextLoadRef.current = true;
+      setQueue(newQueue);
+      setCurrentIndex(targetIndex);
+      recordRecentChapter(manifest.slug);
+      loadAndPlayTrack(newQueue[targetIndex], true);
+      preloadNextTrack(newQueue, targetIndex);
+    },
+    [loadAndPlayTrack, preloadNextTrack, recordRecentChapter]
+  );
+
+  const playAlbum = useCallback(
+    async (slug: string, startAyah?: number) => {
+      try {
+        setIsBuffering(true);
+        const manifest = await fetchAlbumManifest(slug);
+        playAlbumManifest(manifest, startAyah);
+      } catch (err) {
+        setIsBuffering(false);
+        setAudioError(err instanceof Error ? err.message : 'Unable to load chapter album');
+      }
+    },
+    [playAlbumManifest]
+  );
+
+  const playQueueIndex = useCallback(
+    (index: number) => {
+      const tracks = queueRef.current;
+      if (index < 0 || index >= tracks.length) return;
+      setCurrentIndex(index);
+      loadAndPlayTrack(tracks[index], true);
+      preloadNextTrack(tracks, index);
+    },
+    [loadAndPlayTrack, preloadNextTrack]
+  );
+
+  const playNext = useCallback(() => {
+    const tracks = queueRef.current;
+    const idx = currentIndexRef.current;
+    if (tracks.length === 0) return;
+
+    if (shuffleRef.current && tracks.length > 1) {
+      let randomIdx = idx;
+      while (randomIdx === idx) {
+        randomIdx = Math.floor(Math.random() * tracks.length);
+      }
+      playQueueIndex(randomIdx);
+      return;
+    }
+
+    if (idx + 1 < tracks.length) {
+      playQueueIndex(idx + 1);
+      return;
+    }
+
+    if (repeatModeRef.current === 'chapter') {
+      playQueueIndex(0);
+      return;
+    }
+
+    // Seamlessly advance to next chapter (1 -> 114)
+    const activeTrack = tracks[idx];
+    const allAlbums = catalogAlbumsRef.current;
+    if (activeTrack && allAlbums.length > 0) {
+      const nextChapterNum = activeTrack.albumNumber + 1;
+      const nextAlbum = allAlbums.find((a) => a.number === nextChapterNum);
+      if (nextAlbum) {
+        void playAlbum(nextAlbum.slug);
+        return;
+      }
+    }
+
+    // End of Surah 114
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    setIsPlaying(false);
+  }, [playAlbum, playQueueIndex]);
+
+  const playPrevious = useCallback(() => {
+    const audio = audioRef.current;
+    const tracks = queueRef.current;
+    const idx = currentIndexRef.current;
+    if (tracks.length === 0) return;
+
+    // Standard Spotify/Apple Music behavior: if >3s elapsed, restart current verse
+    if (audio && audio.currentTime > 3) {
+      audio.currentTime = 0;
+      setCurrentTime(0);
+      return;
+    }
+
+    if (idx > 0) {
+      playQueueIndex(idx - 1);
+      return;
+    }
+
+    if (repeatModeRef.current === 'chapter') {
+      playQueueIndex(tracks.length - 1);
+      return;
+    }
+
+    if (audio) {
+      audio.currentTime = 0;
+      setCurrentTime(0);
+    }
+  }, [playQueueIndex]);
+
+  const togglePlay = useCallback(() => {
+    const audio = audioRef.current;
+    const tracks = queueRef.current;
+    const idx = currentIndexRef.current;
+
+    if (!audio) return;
+    if (tracks.length === 0 || idx < 0) {
+      // If nothing loaded yet, start Surah Al-Fatihah
+      const firstAlbum = catalogAlbumsRef.current[0];
+      if (firstAlbum) {
+        void playAlbum(firstAlbum.slug);
+      }
+      return;
+    }
+
+    if (audio.paused) {
+      const track = tracks[idx];
+      if (!audio.src && track) {
+        loadAndPlayTrack(track, true);
+        return;
+      }
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      }
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  }, [loadAndPlayTrack, playAlbum]);
+
+  const seek = useCallback((timeSeconds: number) => {
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(timeSeconds)) return;
+    const clamped = Math.max(0, Math.min(timeSeconds, audio.duration || timeSeconds));
+    audio.currentTime = clamped;
+    setCurrentTime(clamped);
+  }, []);
+
+  const setVolume = useCallback((vol: number) => {
+    const clamped = Math.max(0, Math.min(1, vol));
+    setVolumeState(clamped);
+    if (clamped > 0) setIsMuted(false);
+    if (audioRef.current) {
+      audioRef.current.volume = clamped;
+      audioRef.current.muted = clamped === 0;
+    }
+  }, []);
+
+  const toggleMute = useCallback(() => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (audioRef.current) {
+        audioRef.current.muted = next;
+      }
+      return next;
+    });
+  }, []);
+
+  const setPlaybackRate = useCallback((rate: number) => {
+    setPlaybackRateState(rate);
+    if (audioRef.current) {
+      audioRef.current.playbackRate = rate;
+    }
+  }, []);
+
+  const toggleShuffle = useCallback(() => {
+    setShuffle((prev) => !prev);
+  }, []);
+
+  const cycleRepeatMode = useCallback(() => {
+    setRepeatMode((prev) => (prev === 'off' ? 'chapter' : prev === 'chapter' ? 'verse' : 'off'));
+  }, []);
+
+  const toggleFavoriteChapter = useCallback((slug: string) => {
+    setFavoriteChapters((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [slug, ...prev]
+    );
+  }, []);
+
+  const isFavoriteChapter = useCallback(
+    (slug: string) => favoriteChapters.includes(slug),
+    [favoriteChapters]
+  );
+
+  const toggleLikeVerse = useCallback((track: QueueTrack) => {
+    setLikedVerses((prev) => {
+      const exists = prev.some((v) => v.verseKey === track.verseKey);
+      if (exists) {
+        return prev.filter((v) => v.verseKey !== track.verseKey);
+      }
+      const entry: LikedVerse = {
+        verseKey: track.verseKey,
+        albumSlug: track.albumSlug,
+        albumNumber: track.albumNumber,
+        albumName: track.albumName,
+        albumArabicName: track.albumArabicName,
+        ayah: track.ayah,
+        title: `${track.albumName} — Verse ${track.ayah}`,
+        durationFormatted: track.durationFormatted,
+        likedAt: Date.now(),
+      };
+      return [entry, ...prev];
+    });
+  }, []);
+
+  const isVerseLiked = useCallback(
+    (verseKey: string) => likedVerses.some((v) => v.verseKey === verseKey),
+    [likedVerses]
+  );
+
+  const registerCatalogAlbums = useCallback((albums: AlbumSummary[]) => {
+    catalogAlbumsRef.current = albums;
+  }, []);
+
+  // Initialize persistent HTMLAudioElements once
+  useEffect(() => {
+    const audio = new Audio();
+    audio.preload = 'auto';
+    audio.volume = volume;
+    audio.playbackRate = playbackRate;
+    audioRef.current = audio;
+
+    const preloader = new Audio();
+    preloader.preload = 'auto';
+    preloadAudioRef.current = preloader;
+
+    const onTimeUpdate = () => {
+      setCurrentTime(audio.currentTime);
+    };
+    const onDurationChange = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setDuration(audio.duration);
+      }
+    };
+    const onWaiting = () => setIsBuffering(true);
+    const onCanPlay = () => setIsBuffering(false);
+    const onPlay = () => {
+      setIsPlaying(true);
+      setIsBuffering(false);
+    };
+    const onPause = () => setIsPlaying(false);
+
+    const onEnded = () => {
+      if (repeatModeRef.current === 'verse') {
+        audio.currentTime = 0;
+        void audio.play().catch(() => {});
+        return;
+      }
+      playNext();
+    };
+
+    const onError = () => {
+      const tracks = queueRef.current;
+      const idx = currentIndexRef.current;
+      const active = tracks[idx];
+      // Seamless automatic fallback to EveryAyah CDN if local /audio/ isn't bundled on a static deploy
+      if (active && !currentSourceIsRemoteRef.current && active.remoteUrl) {
+        useRemoteFallbackRef.current = true;
+        currentSourceIsRemoteRef.current = true;
+        audio.src = active.remoteUrl;
+        audio.load();
+        void audio.play().catch(() => {
+          setIsPlaying(false);
+          setIsBuffering(false);
+        });
+        return;
+      }
+      setIsPlaying(false);
+      setIsBuffering(false);
+      setAudioError('Unable to play this audio track.');
+    };
+
+    audio.addEventListener('timeupdate', onTimeUpdate);
+    audio.addEventListener('durationchange', onDurationChange);
+    audio.addEventListener('waiting', onWaiting);
+    audio.addEventListener('canplay', onCanPlay);
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
+
+    return () => {
+      audio.pause();
+      audio.removeEventListener('timeupdate', onTimeUpdate);
+      audio.removeEventListener('durationchange', onDurationChange);
+      audio.removeEventListener('waiting', onWaiting);
+      audio.removeEventListener('canplay', onCanPlay);
+      audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('pause', onPause);
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playNext]);
+
+  // High-frequency ~30fps time sync while playing for crisp millisecond word highlighting
+  useEffect(() => {
+    if (!isPlaying) return;
+    let rafId = 0;
+    let lastEmit = 0;
+
+    const tick = (now: number) => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused && now - lastEmit >= 33) {
+        lastEmit = now;
+        setCurrentTime(audio.currentTime);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isPlaying]);
+
+  // Restore last played verse (paused) on initial mount
+  useEffect(() => {
+    const saved = readStorage<StoredLastPlayed | null>(STORAGE_KEYS.lastPlayed, null);
+    const targetSlug = saved?.albumSlug || '001-al-fatihah';
+    const targetAyah = saved ? saved.ayah : 1;
+
+    fetchAlbumManifest(targetSlug)
+      .then((manifest) => {
+        // Don't overwrite if the user already started playing something
+        if (queueRef.current.length > 0) return;
+        const restoredQueue = buildAlbumQueue(manifest);
+        const foundIdx = restoredQueue.findIndex((t) => t.ayah === targetAyah);
+        const idx = foundIdx >= 0 ? foundIdx : 0;
+        setQueue(restoredQueue);
+        setCurrentIndex(idx);
+        if (restoredQueue[idx]) {
+          setDuration(restoredQueue[idx].durationSeconds);
+        }
+      })
+      .catch(() => {
+        // Silent restore failure
+      });
+  }, []);
+
+  // Native OS / Mobile Lock Screen Media Session API integration
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !currentTrack) return;
+
+    const artworkUrl = getMediaArtworkUrl(
+      currentTrack.albumNumber,
+      currentTrack.albumName,
+      currentTrack.albumArabicName
+    );
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `${currentTrack.albumName} — ${currentTrack.title}`,
+      artist: 'Mishary Rashid Alafasy',
+      album: `${String(currentTrack.albumNumber).padStart(3, '0')} • ${currentTrack.albumName} (${currentTrack.albumEnglishTitle})`,
+      artwork: [
+        { src: artworkUrl, sizes: '512x512', type: 'image/svg+xml' },
+      ],
+    });
+
+    navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+
+    const setHandler = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {
+        // Unsupported action on this browser
+      }
+    };
+
+    setHandler('play', () => togglePlay());
+    setHandler('pause', () => togglePlay());
+    setHandler('previoustrack', () => playPrevious());
+    setHandler('nexttrack', () => playNext());
+    setHandler('seekto', (details) => {
+      if (details.seekTime !== undefined) seek(details.seekTime);
+    });
+    setHandler('seekbackward', (details) => {
+      const offset = details.seekOffset || 5;
+      seek((audioRef.current?.currentTime || 0) - offset);
+    });
+    setHandler('seekforward', (details) => {
+      const offset = details.seekOffset || 5;
+      seek((audioRef.current?.currentTime || 0) + offset);
+    });
+  }, [currentTrack, isPlaying, playNext, playPrevious, seek, togglePlay]);
+
+  // Global keyboard shortcuts for desktop listening
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'ArrowRight' && e.shiftKey) {
+        e.preventDefault();
+        playNext();
+      } else if (e.code === 'ArrowLeft' && e.shiftKey) {
+        e.preventDefault();
+        playPrevious();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        seek((audioRef.current?.currentTime || 0) + 5);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        seek((audioRef.current?.currentTime || 0) - 5);
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        toggleMute();
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        setLyricsOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [playNext, playPrevious, seek, toggleMute, togglePlay]);
+
+  const timeValue = useMemo<PlaybackTimeContextValue>(
+    () => ({ currentTime, duration }),
+    [currentTime, duration]
+  );
+
+  const value = useMemo<PlayerContextValue>(
+    () => ({
+      queue,
+      currentIndex,
+      currentTrack,
+      activeAlbumSlug,
+      isPlaying,
+      isBuffering,
+      volume,
+      isMuted,
+      playbackRate,
+      shuffle,
+      repeatMode,
+      audioError,
+      isNowPlayingOpen,
+      nowPlayingTab,
+      isQueueOpen,
+      isLyricsOpen,
+      favoriteChapters,
+      likedVerses,
+      recentChapters,
+      setNowPlayingOpen,
+      setNowPlayingTab,
+      setQueueOpen,
+      setLyricsOpen,
+      playAlbum,
+      playAlbumManifest,
+      playQueueIndex,
+      togglePlay,
+      playNext,
+      playPrevious,
+      seek,
+      setVolume,
+      toggleMute,
+      setPlaybackRate,
+      toggleShuffle,
+      cycleRepeatMode,
+      toggleFavoriteChapter,
+      isFavoriteChapter,
+      toggleLikeVerse,
+      isVerseLiked,
+      registerCatalogAlbums,
+    }),
+    [
+      queue,
+      currentIndex,
+      currentTrack,
+      activeAlbumSlug,
+      isPlaying,
+      isBuffering,
+      volume,
+      isMuted,
+      playbackRate,
+      shuffle,
+      repeatMode,
+      audioError,
+      isNowPlayingOpen,
+      nowPlayingTab,
+      isQueueOpen,
+      isLyricsOpen,
+      favoriteChapters,
+      likedVerses,
+      recentChapters,
+      setNowPlayingOpen,
+      playAlbum,
+      playAlbumManifest,
+      playQueueIndex,
+      togglePlay,
+      playNext,
+      playPrevious,
+      seek,
+      setVolume,
+      toggleMute,
+      setPlaybackRate,
+      toggleShuffle,
+      cycleRepeatMode,
+      toggleFavoriteChapter,
+      isFavoriteChapter,
+      toggleLikeVerse,
+      isVerseLiked,
+      registerCatalogAlbums,
+    ]
+  );
+
+  return (
+    <PlayerContext.Provider value={value}>
+      <PlaybackTimeContext.Provider value={timeValue}>
+        {children}
+      </PlaybackTimeContext.Provider>
+    </PlayerContext.Provider>
+  );
+}
+
+export function usePlayer(): PlayerContextValue {
+  const ctx = useContext(PlayerContext);
+  if (!ctx) throw new Error('usePlayer must be used inside PlayerProvider');
+  return ctx;
+}
+
+export function usePlaybackTime(): PlaybackTimeContextValue {
+  return useContext(PlaybackTimeContext);
+}

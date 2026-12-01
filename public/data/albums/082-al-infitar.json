@@ -1,0 +1,762 @@
+{
+  "id": "082",
+  "number": 82,
+  "slug": "082-al-infitar",
+  "name": "Al-Infitar",
+  "arabicName": "الإنفطار",
+  "englishTitle": "The Cleaving",
+  "revelationType": "Meccan",
+  "reciter": {
+    "id": "alafasy-128kbps",
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "bitrateKbps": 128,
+    "source": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "verseCount": 20,
+  "totalDurationSeconds": 117.945,
+  "totalDurationFormatted": "1:58",
+  "totalSizeBytes": 1948759,
+  "tracks": [
+    {
+      "trackNumber": 1,
+      "surah": 82,
+      "ayah": 1,
+      "verseKey": "82:1",
+      "title": "Al-Infitar — Verse 1",
+      "arabicText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          602
+        ],
+        [
+          2,
+          602,
+          1463
+        ],
+        [
+          3,
+          1463,
+          2597
+        ],
+        [
+          4,
+          2597,
+          6062
+        ]
+      ],
+      "filename": "082000.mp3",
+      "path": "audio/albums/082-al-infitar/082000.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082000.mp3",
+      "sizeBytes": 152473,
+      "durationSeconds": 6.322,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 2,
+      "surah": 82,
+      "ayah": 2,
+      "verseKey": "82:2",
+      "title": "Al-Infitar — Verse 2",
+      "arabicText": "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          420
+        ],
+        [
+          2,
+          420,
+          3289
+        ],
+        [
+          3,
+          3290,
+          4825
+        ]
+      ],
+      "filename": "082001.mp3",
+      "path": "audio/albums/082-al-infitar/082001.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082001.mp3",
+      "sizeBytes": 78285,
+      "durationSeconds": 4.859,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 3,
+      "surah": 82,
+      "ayah": 3,
+      "verseKey": "82:3",
+      "title": "Al-Infitar — Verse 3",
+      "arabicText": "وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          675
+        ],
+        [
+          2,
+          675,
+          1945
+        ],
+        [
+          3,
+          1945,
+          4550
+        ]
+      ],
+      "filename": "082002.mp3",
+      "path": "audio/albums/082-al-infitar/082002.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082002.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 4,
+      "surah": 82,
+      "ayah": 4,
+      "verseKey": "82:4",
+      "title": "Al-Infitar — Verse 4",
+      "arabicText": "وَإِذَا ٱلْبِحَارُ فُجِّرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          525
+        ],
+        [
+          2,
+          525,
+          1615
+        ],
+        [
+          3,
+          1615,
+          2580
+        ]
+      ],
+      "filename": "082003.mp3",
+      "path": "audio/albums/082-al-infitar/082003.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082003.mp3",
+      "sizeBytes": 43594,
+      "durationSeconds": 2.691,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 5,
+      "surah": 82,
+      "ayah": 5,
+      "verseKey": "82:5",
+      "title": "Al-Infitar — Verse 5",
+      "arabicText": "وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          645
+        ],
+        [
+          2,
+          645,
+          1775
+        ],
+        [
+          3,
+          1775,
+          3260
+        ]
+      ],
+      "filename": "082004.mp3",
+      "path": "audio/albums/082-al-infitar/082004.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082004.mp3",
+      "sizeBytes": 54043,
+      "durationSeconds": 3.344,
+      "durationFormatted": "0:03"
+    },
+    {
+      "trackNumber": 6,
+      "surah": 82,
+      "ayah": 6,
+      "verseKey": "82:6",
+      "title": "Al-Infitar — Verse 6",
+      "arabicText": "عَلِمَتْ نَفْسٌۭ مَّا قَدَّمَتْ وَأَخَّرَتْ",
+      "segments": [
+        [
+          1,
+          0,
+          875
+        ],
+        [
+          2,
+          875,
+          1485
+        ],
+        [
+          3,
+          1485,
+          2685
+        ],
+        [
+          4,
+          2685,
+          3785
+        ],
+        [
+          5,
+          3785,
+          5610
+        ]
+      ],
+      "filename": "082005.mp3",
+      "path": "audio/albums/082-al-infitar/082005.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082005.mp3",
+      "sizeBytes": 91242,
+      "durationSeconds": 5.669,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 7,
+      "surah": 82,
+      "ayah": 7,
+      "verseKey": "82:7",
+      "title": "Al-Infitar — Verse 7",
+      "arabicText": "يَٰٓأَيُّهَا ٱلْإِنسَٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ",
+      "segments": [
+        [
+          1,
+          0,
+          2635
+        ],
+        [
+          2,
+          2635,
+          4515
+        ],
+        [
+          3,
+          4515,
+          4695
+        ],
+        [
+          4,
+          4695,
+          5825
+        ],
+        [
+          5,
+          5825,
+          6835
+        ],
+        [
+          6,
+          6835,
+          9400
+        ]
+      ],
+      "filename": "082006.mp3",
+      "path": "audio/albums/082-al-infitar/082006.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082006.mp3",
+      "sizeBytes": 152682,
+      "durationSeconds": 9.509,
+      "durationFormatted": "0:10"
+    },
+    {
+      "trackNumber": 8,
+      "surah": 82,
+      "ayah": 8,
+      "verseKey": "82:8",
+      "title": "Al-Infitar — Verse 8",
+      "arabicText": "ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ",
+      "segments": [
+        [
+          1,
+          0,
+          855
+        ],
+        [
+          2,
+          855,
+          1765
+        ],
+        [
+          3,
+          1765,
+          3085
+        ],
+        [
+          4,
+          3085,
+          4440
+        ]
+      ],
+      "filename": "082007.mp3",
+      "path": "audio/albums/082-al-infitar/082007.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082007.mp3",
+      "sizeBytes": 74941,
+      "durationSeconds": 4.65,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 9,
+      "surah": 82,
+      "ayah": 9,
+      "verseKey": "82:9",
+      "title": "Al-Infitar — Verse 9",
+      "arabicText": "فِىٓ أَىِّ صُورَةٍۢ مَّا شَآءَ رَكَّبَكَ",
+      "segments": [
+        [
+          1,
+          0,
+          1455
+        ],
+        [
+          2,
+          1455,
+          2055
+        ],
+        [
+          3,
+          2055,
+          3005
+        ],
+        [
+          4,
+          3005,
+          3975
+        ],
+        [
+          5,
+          3975,
+          5455
+        ],
+        [
+          6,
+          5455,
+          6990
+        ]
+      ],
+      "filename": "082008.mp3",
+      "path": "audio/albums/082-al-infitar/082008.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082008.mp3",
+      "sizeBytes": 120081,
+      "durationSeconds": 7.471,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 10,
+      "surah": 82,
+      "ayah": 10,
+      "verseKey": "82:10",
+      "title": "Al-Infitar — Verse 10",
+      "arabicText": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          495
+        ],
+        [
+          2,
+          495,
+          885
+        ],
+        [
+          3,
+          885,
+          2355
+        ],
+        [
+          4,
+          2355,
+          5200
+        ]
+      ],
+      "filename": "082009.mp3",
+      "path": "audio/albums/082-al-infitar/082009.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082009.mp3",
+      "sizeBytes": 90406,
+      "durationSeconds": 5.616,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 11,
+      "surah": 82,
+      "ayah": 11,
+      "verseKey": "82:11",
+      "title": "Al-Infitar — Verse 11",
+      "arabicText": "وَإِنَّ عَلَيْكُمْ لَحَٰفِظِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1255
+        ],
+        [
+          2,
+          1255,
+          2265
+        ],
+        [
+          3,
+          2265,
+          5330
+        ]
+      ],
+      "filename": "082010.mp3",
+      "path": "audio/albums/082-al-infitar/082010.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082010.mp3",
+      "sizeBytes": 88316,
+      "durationSeconds": 5.486,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 12,
+      "surah": 82,
+      "ayah": 12,
+      "verseKey": "82:12",
+      "title": "Al-Infitar — Verse 12",
+      "arabicText": "كِرَامًۭا كَٰتِبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          1435
+        ],
+        [
+          2,
+          1435,
+          4160
+        ]
+      ],
+      "filename": "082011.mp3",
+      "path": "audio/albums/082-al-infitar/082011.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082011.mp3",
+      "sizeBytes": 69508,
+      "durationSeconds": 4.31,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 13,
+      "surah": 82,
+      "ayah": 13,
+      "verseKey": "82:13",
+      "title": "Al-Infitar — Verse 13",
+      "arabicText": "يَعْلَمُونَ مَا تَفْعَلُونَ",
+      "segments": [
+        [
+          1,
+          0,
+          1075
+        ],
+        [
+          2,
+          1075,
+          1565
+        ],
+        [
+          3,
+          1565,
+          4150
+        ]
+      ],
+      "filename": "082012.mp3",
+      "path": "audio/albums/082-al-infitar/082012.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082012.mp3",
+      "sizeBytes": 69090,
+      "durationSeconds": 4.284,
+      "durationFormatted": "0:04"
+    },
+    {
+      "trackNumber": 14,
+      "surah": 82,
+      "ayah": 14,
+      "verseKey": "82:14",
+      "title": "Al-Infitar — Verse 14",
+      "arabicText": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          985
+        ],
+        [
+          2,
+          985,
+          2355
+        ],
+        [
+          3,
+          2355,
+          3005
+        ],
+        [
+          4,
+          3005,
+          5140
+        ]
+      ],
+      "filename": "082013.mp3",
+      "path": "audio/albums/082-al-infitar/082013.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082013.mp3",
+      "sizeBytes": 85390,
+      "durationSeconds": 5.303,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 15,
+      "surah": 82,
+      "ayah": 15,
+      "verseKey": "82:15",
+      "title": "Al-Infitar — Verse 15",
+      "arabicText": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍۢ",
+      "segments": [
+        [
+          1,
+          0,
+          1095
+        ],
+        [
+          2,
+          1095,
+          2485
+        ],
+        [
+          3,
+          2485,
+          3075
+        ],
+        [
+          4,
+          3075,
+          5470
+        ]
+      ],
+      "filename": "082014.mp3",
+      "path": "audio/albums/082-al-infitar/082014.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082014.mp3",
+      "sizeBytes": 90406,
+      "durationSeconds": 5.616,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 16,
+      "surah": 82,
+      "ayah": 16,
+      "verseKey": "82:16",
+      "title": "Al-Infitar — Verse 16",
+      "arabicText": "يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1415
+        ],
+        [
+          2,
+          1415,
+          2005
+        ],
+        [
+          3,
+          2005,
+          4440
+        ]
+      ],
+      "filename": "082015.mp3",
+      "path": "audio/albums/082-al-infitar/082015.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082015.mp3",
+      "sizeBytes": 74105,
+      "durationSeconds": 4.598,
+      "durationFormatted": "0:05"
+    },
+    {
+      "trackNumber": 17,
+      "surah": 82,
+      "ayah": 17,
+      "verseKey": "82:17",
+      "title": "Al-Infitar — Verse 17",
+      "arabicText": "وَمَا هُمْ عَنْهَا بِغَآئِبِينَ",
+      "segments": [
+        [
+          1,
+          0,
+          565
+        ],
+        [
+          2,
+          565,
+          965
+        ],
+        [
+          3,
+          965,
+          1785
+        ],
+        [
+          4,
+          1785,
+          6550
+        ]
+      ],
+      "filename": "082016.mp3",
+      "path": "audio/albums/082-al-infitar/082016.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082016.mp3",
+      "sizeBytes": 107542,
+      "durationSeconds": 6.687,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 18,
+      "surah": 82,
+      "ayah": 18,
+      "verseKey": "82:18",
+      "title": "Al-Infitar — Verse 18",
+      "arabicText": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          1185
+        ],
+        [
+          2,
+          1185,
+          2625
+        ],
+        [
+          3,
+          2625,
+          3085
+        ],
+        [
+          4,
+          3085,
+          3695
+        ],
+        [
+          5,
+          3695,
+          6220
+        ]
+      ],
+      "filename": "082017.mp3",
+      "path": "audio/albums/082-al-infitar/082017.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082017.mp3",
+      "sizeBytes": 102527,
+      "durationSeconds": 6.374,
+      "durationFormatted": "0:06"
+    },
+    {
+      "trackNumber": 19,
+      "surah": 82,
+      "ayah": 19,
+      "verseKey": "82:19",
+      "title": "Al-Infitar — Verse 19",
+      "arabicText": "ثُمَّ مَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+      "segments": [
+        [
+          1,
+          0,
+          765
+        ],
+        [
+          2,
+          765,
+          2175
+        ],
+        [
+          3,
+          2175,
+          3315
+        ],
+        [
+          4,
+          3315,
+          3775
+        ],
+        [
+          5,
+          3775,
+          4405
+        ],
+        [
+          6,
+          4405,
+          7070
+        ]
+      ],
+      "filename": "082018.mp3",
+      "path": "audio/albums/082-al-infitar/082018.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082018.mp3",
+      "sizeBytes": 116319,
+      "durationSeconds": 7.236,
+      "durationFormatted": "0:07"
+    },
+    {
+      "trackNumber": 20,
+      "surah": 82,
+      "ayah": 20,
+      "verseKey": "82:20",
+      "title": "Al-Infitar — Verse 20",
+      "arabicText": "يَوْمَ لَا تَمْلِكُ نَفْسٌۭ لِّنَفْسٍۢ شَيْـًۭٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍۢ لِّلَّهِ",
+      "segments": [
+        [
+          1,
+          0,
+          515
+        ],
+        [
+          2,
+          515,
+          1015
+        ],
+        [
+          3,
+          1015,
+          1925
+        ],
+        [
+          4,
+          1925,
+          2595
+        ],
+        [
+          5,
+          2595,
+          4125
+        ],
+        [
+          6,
+          4125,
+          5835
+        ],
+        [
+          7,
+          5835,
+          7445
+        ],
+        [
+          8,
+          7445,
+          8715
+        ],
+        [
+          9,
+          8715,
+          12340
+        ]
+      ],
+      "filename": "082019.mp3",
+      "path": "audio/albums/082-al-infitar/082019.mp3",
+      "remoteUrl": "https://everyayah.com/data/Alafasy_128kbps/082019.mp3",
+      "sizeBytes": 212868,
+      "durationSeconds": 13.27,
+      "durationFormatted": "0:13"
+    }
+  ]
+}
