@@ -37,9 +37,22 @@ function sendFile(req, res, filePath, isImmutable = false) {
   const range = req.headers.range;
   if (range && ext === '.mp3') {
     const match = /bytes=(\d*)-(\d*)/.exec(range);
-    if (match) {
-      const start = match[1] ? parseInt(match[1], 10) : 0;
-      const end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+    if (match && (match[1] || match[2])) {
+      let start;
+      let end;
+      if (!match[1] && match[2]) {
+        const suffix = parseInt(match[2], 10);
+        if (suffix <= 0 || stat.size === 0) {
+          res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+          res.end();
+          return;
+        }
+        start = Math.max(0, stat.size - suffix);
+        end = stat.size - 1;
+      } else {
+        start = parseInt(match[1], 10);
+        end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+      }
       if (start >= stat.size || start > end) {
         res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
         res.end();
@@ -49,6 +62,10 @@ function sendFile(req, res, filePath, isImmutable = false) {
         'Content-Range': `bytes ${start}-${end}/${stat.size}`,
         'Content-Length': String(end - start + 1),
       });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
       fs.createReadStream(filePath, { start, end }).pipe(res);
       return;
     }
@@ -66,7 +83,14 @@ const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (urlPath.startsWith('/audio/')) {
-    const rel = decodeURIComponent(urlPath.slice('/audio/'.length));
+    let rel;
+    try {
+      rel = decodeURIComponent(urlPath.slice('/audio/'.length));
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
     const full = path.resolve(AUDIO_DIR, rel);
     if (full.startsWith(AUDIO_DIR + path.sep) && fs.existsSync(full) && fs.statSync(full).isFile()) {
       return sendFile(req, res, full, true);
@@ -76,7 +100,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const cleanRel = decodeURIComponent(urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, ''));
+  let cleanRel;
+  try {
+    cleanRel = decodeURIComponent(urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, ''));
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
   const distFile = path.resolve(DIST_DIR, cleanRel);
   if (distFile.startsWith(DIST_DIR + path.sep) && fs.existsSync(distFile) && fs.statSync(distFile).isFile()) {
     const isHashed = cleanRel.startsWith('assets/');

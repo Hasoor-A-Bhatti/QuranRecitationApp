@@ -23,8 +23,12 @@ interface RouteState {
 function parseHashRoute(): RouteState {
   const hash = window.location.hash.replace(/^#\/?/, '');
   if (hash.startsWith('album/')) {
-    const slug = decodeURIComponent(hash.slice('album/'.length));
-    if (slug) return { tab: 'album', albumSlug: slug };
+    try {
+      const slug = decodeURIComponent(hash.slice('album/'.length));
+      if (slug) return { tab: 'album', albumSlug: slug };
+    } catch {
+      return { tab: 'home', albumSlug: null };
+    }
   }
   if (hash === 'browse') return { tab: 'browse', albumSlug: null };
   if (hash === 'search') return { tab: 'search', albumSlug: null };
@@ -40,7 +44,8 @@ function AppShell() {
   const previousTabRef = useRef<Exclude<NavTab, 'album'>>('home');
   const mainScrollRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
+  const loadCatalog = useCallback(() => {
+    setLoadError(null);
     fetchCatalog()
       .then((data) => {
         setCatalog(data);
@@ -50,6 +55,10 @@ function AppShell() {
         setLoadError(err instanceof Error ? err.message : 'Unable to load Quran catalog');
       });
   }, [registerCatalogAlbums]);
+
+  useEffect(() => {
+    loadCatalog();
+  }, [loadCatalog]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -92,10 +101,17 @@ function AppShell() {
 
   if (loadError) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#090a0d] p-6 text-center">
-        <div className="max-w-md rounded-2xl bg-[#111318] p-6 ring-1 ring-white/10">
-          <h1 className="text-lg font-bold text-white">Could not load Quran catalog</h1>
-          <p className="mt-2 text-sm text-zinc-400">{loadError}</p>
+      <div className="flex h-full items-center justify-center bg-[#f4f6f9] p-6 text-center">
+        <div className="glass-panel max-w-md rounded-3xl p-7 ring-1 ring-slate-900/[0.08]">
+          <h1 className="text-lg font-bold text-slate-900">Could not load Quran catalog</h1>
+          <p className="mt-2 text-sm text-slate-500">{loadError}</p>
+          <button
+            type="button"
+            onClick={loadCatalog}
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/15 hover:bg-slate-800 active:scale-95 transition"
+          >
+            Retry
+          </button>
         </div>
       </div>
     );
@@ -103,22 +119,36 @@ function AppShell() {
 
   if (!catalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#090a0d] text-zinc-400">
-        <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f4f6f9] text-slate-500">
+        <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
         <p className="text-sm font-medium">Loading 114 chapter albums...</p>
       </div>
     );
   }
 
-  // Reserve bottom space on mobile for nav bar + floating mini-player
+  // Reserve generous bottom space on mobile for the 2x-height glass playbar + bottom nav
   const mobileBottomPadding = currentTrack
-    ? 'pb-[calc(9.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
-    : 'pb-[calc(5rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
+    ? 'pb-[calc(15.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
+    : 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
+
+  const activePalette = currentTrack ? getAlbumPalette(currentTrack.albumNumber) : null;
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#090a0d]">
+    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#f4f6f9] text-slate-900">
+      {/* Soft pastel ambient orbs so frosted white glass surfaces stay luminous and vibrant */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-32 -left-24 h-[480px] w-[480px] rounded-full blur-[120px] opacity-[0.22] transition-colors duration-700"
+          style={{ backgroundColor: activePalette?.via || '#10b981' }}
+        />
+        <div
+          className="absolute -bottom-32 -right-20 h-[500px] w-[500px] rounded-full blur-[130px] opacity-[0.18] transition-colors duration-700"
+          style={{ backgroundColor: activePalette?.from || '#3b82f6' }}
+        />
+      </div>
+
       {/* Middle Workspace: Sidebar + Main Viewport + Optional Queue Drawer */}
-      <div className="flex min-h-0 flex-1 overflow-hidden">
+      <div className="relative z-10 flex min-h-0 flex-1 overflow-hidden">
         <Sidebar
           activeTab={route.tab}
           selectedAlbumSlug={route.albumSlug}
@@ -129,19 +159,19 @@ function AppShell() {
 
         <main
           ref={mainScrollRef}
-          className={`relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-2.5 lg:rounded-2xl lg:bg-[#111318] lg:ring-1 lg:ring-white/[0.06] ${mobileBottomPadding}`}
+          className={`relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-3xl lg:glass-panel lg:ring-1 lg:ring-slate-900/[0.08] ${mobileBottomPadding}`}
         >
           {audioError && (
-            <div className="sticky top-2 z-20 mx-4 mt-2 rounded-xl bg-red-950/90 px-4 py-2 text-xs font-medium text-red-200 ring-1 ring-red-500/30 backdrop-blur">
+            <div className="sticky top-2 z-20 mx-4 mt-2 rounded-xl bg-red-50/95 px-4 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200 shadow-sm backdrop-blur">
               {audioError}
             </div>
           )}
 
           {isLyricsOpen && currentTrack ? (
             <div
-              className="relative flex h-full flex-col overflow-hidden"
+              className="relative flex h-full flex-col overflow-hidden bg-[#f8fafc] text-slate-900"
               style={{
-                backgroundImage: `linear-gradient(180deg, ${getAlbumPalette(currentTrack.albumNumber).from} 0%, ${getAlbumPalette(currentTrack.albumNumber).to} 55%, #0c0e13 100%)`,
+                backgroundImage: `linear-gradient(180deg, ${getAlbumPalette(currentTrack.albumNumber).ambient} 0%, rgba(248, 250, 252, 0.92) 48%, #f8fafc 100%)`,
               }}
             >
               <SyncedLyrics onOpenAlbum={openAlbum} onClose={() => setLyricsOpen(false)} />
@@ -149,7 +179,7 @@ function AppShell() {
           ) : (
             <>
               {(route.tab === 'home' || route.tab === 'browse') && (
-                <HomeView catalog={catalog} mode={route.tab} onOpenAlbum={openAlbum} />
+                <HomeView key={route.tab} catalog={catalog} mode={route.tab} onOpenAlbum={openAlbum} />
               )}
 
               {route.tab === 'search' && (
@@ -176,7 +206,10 @@ function AppShell() {
       </div>
 
       {/* Persistent Desktop Player Bar & Mobile Floating Mini-Player */}
-      <PlayerBar onOpenAlbum={openAlbum} />
+      <PlayerBar
+        onOpenAlbum={openAlbum}
+        viewingAlbumSlug={route.tab === 'album' ? route.albumSlug : null}
+      />
 
       {/* Mobile Bottom Navigation */}
       <MobileNav activeTab={route.tab} onSelectTab={navigateTab} />

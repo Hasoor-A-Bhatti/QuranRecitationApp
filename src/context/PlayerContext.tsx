@@ -160,18 +160,22 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const useRemoteFallbackRef = useRef(false);
   const currentSourceIsRemoteRef = useRef(false);
   const playRequestIdRef = useRef(0);
-  const autoPlayNextLoadRef = useRef(false);
+  const albumRequestIdRef = useRef(0);
+  const pendingSeekRef = useRef<number | null>(null);
+  const initialVolumeRef = useRef(initialPrefs.volume);
 
   // Refs synced with latest state for stable audio event callbacks
   const queueRef = useRef(queue);
   const currentIndexRef = useRef(currentIndex);
   const repeatModeRef = useRef(repeatMode);
   const shuffleRef = useRef(shuffle);
+  const playbackRateRef = useRef(playbackRate);
 
   queueRef.current = queue;
   currentIndexRef.current = currentIndex;
   repeatModeRef.current = repeatMode;
   shuffleRef.current = shuffle;
+  playbackRateRef.current = playbackRate;
 
   const currentTrack = currentIndex >= 0 && currentIndex < queue.length ? queue[currentIndex] : null;
   const activeAlbumSlug = currentTrack?.albumSlug ?? null;
@@ -204,21 +208,77 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const updateMediaPositionState = useCallback(() => {
+    if (
+      typeof navigator === 'undefined' ||
+      !('mediaSession' in navigator) ||
+      typeof navigator.mediaSession.setPositionState !== 'function'
+    ) {
+      return;
+    }
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const activeTrack = queueRef.current[currentIndexRef.current];
+    const rawDuration =
+      Number.isFinite(audio.duration) && audio.duration > 0
+        ? audio.duration
+        : activeTrack?.durationSeconds ?? 0;
+    if (!Number.isFinite(rawDuration) || rawDuration <= 0) return;
+
+    const rawPos =
+      pendingSeekRef.current !== null
+        ? pendingSeekRef.current
+        : Number.isFinite(audio.currentTime)
+          ? audio.currentTime
+          : 0;
+    const position = Math.max(0, Math.min(rawPos, rawDuration));
+    const rate = playbackRateRef.current > 0 ? playbackRateRef.current : 1;
+
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: rawDuration,
+        playbackRate: rate,
+        position,
+      });
+    } catch {
+      // Unsupported or invalid MediaSession position state
+    }
+  }, []);
+
   const loadAndPlayTrack = useCallback((track: QueueTrack, shouldAutoPlay: boolean) => {
     const audio = audioRef.current;
     if (!audio) return;
 
     const reqId = ++playRequestIdRef.current;
     setAudioError(null);
-    setCurrentTime(0);
+    const pendingSeek = pendingSeekRef.current;
+    setCurrentTime(pendingSeek !== null ? pendingSeek : 0);
     setDuration(track.durationSeconds || 0);
 
     const src = resolveAudioUrl(track.path, track.remoteUrl, useRemoteFallbackRef.current);
     currentSourceIsRemoteRef.current = useRemoteFallbackRef.current;
 
     audio.src = src;
-    audio.playbackRate = audio.playbackRate || 1;
     audio.load();
+    audio.defaultPlaybackRate = playbackRateRef.current;
+    audio.playbackRate = playbackRateRef.current;
+
+    if (pendingSeekRef.current !== null && audio.readyState >= 1) {
+      const maxDur =
+        Number.isFinite(audio.duration) && audio.duration > 0
+          ? audio.duration
+          : track.durationSeconds || pendingSeekRef.current;
+      const target = Math.max(0, Math.min(pendingSeekRef.current, maxDur));
+      pendingSeekRef.current = null;
+      try {
+        audio.currentTime = target;
+        setCurrentTime(target);
+      } catch {
+        // Defer to loadedmetadata if seek is not ready
+        pendingSeekRef.current = target;
+      }
+    }
 
     writeStorage(STORAGE_KEYS.lastPlayed, {
       albumSlug: track.albumSlug,
@@ -232,6 +292,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         promise
           .then(() => {
             if (playRequestIdRef.current === reqId) {
+              audio.defaultPlaybackRate = playbackRateRef.current;
+              audio.playbackRate = playbackRateRef.current;
               setIsPlaying(true);
               setIsBuffering(false);
             }
@@ -265,6 +327,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const playAlbumManifest = useCallback(
     (manifest: AlbumManifest, startAyah?: number) => {
+      albumRequestIdRef.current += 1;
       const newQueue = buildAlbumQueue(manifest);
       if (newQueue.length === 0) return;
 
@@ -274,7 +337,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         targetIndex = found >= 0 ? found : 0;
       }
 
-      autoPlayNextLoadRef.current = true;
+      pendingSeekRef.current = null;
       setQueue(newQueue);
       setCurrentIndex(targetIndex);
       recordRecentChapter(manifest.slug);
@@ -286,11 +349,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const playAlbum = useCallback(
     async (slug: string, startAyah?: number) => {
+      const reqId = ++albumRequestIdRef.current;
       try {
         setIsBuffering(true);
         const manifest = await fetchAlbumManifest(slug);
+        if (albumRequestIdRef.current !== reqId) return;
         playAlbumManifest(manifest, startAyah);
       } catch (err) {
+        if (albumRequestIdRef.current !== reqId) return;
         setIsBuffering(false);
         setAudioError(err instanceof Error ? err.message : 'Unable to load chapter album');
       }
@@ -302,6 +368,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     (index: number) => {
       const tracks = queueRef.current;
       if (index < 0 || index >= tracks.length) return;
+      albumRequestIdRef.current += 1;
+      pendingSeekRef.current = null;
       setCurrentIndex(index);
       loadAndPlayTrack(tracks[index], true);
       preloadNextTrack(tracks, index);
@@ -362,8 +430,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
     // Standard Spotify/Apple Music behavior: if >3s elapsed, restart current verse
     if (audio && audio.currentTime > 3) {
+      pendingSeekRef.current = null;
       audio.currentTime = 0;
       setCurrentTime(0);
+      updateMediaPositionState();
       return;
     }
 
@@ -378,10 +448,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (audio) {
+      pendingSeekRef.current = null;
       audio.currentTime = 0;
       setCurrentTime(0);
+      updateMediaPositionState();
     }
-  }, [playQueueIndex]);
+  }, [playQueueIndex, updateMediaPositionState]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
@@ -404,6 +476,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         loadAndPlayTrack(track, true);
         return;
       }
+      audio.defaultPlaybackRate = playbackRateRef.current;
+      audio.playbackRate = playbackRateRef.current;
       const p = audio.play();
       if (p !== undefined) {
         p.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
@@ -414,13 +488,34 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     }
   }, [loadAndPlayTrack, playAlbum]);
 
-  const seek = useCallback((timeSeconds: number) => {
-    const audio = audioRef.current;
-    if (!audio || !Number.isFinite(timeSeconds)) return;
-    const clamped = Math.max(0, Math.min(timeSeconds, audio.duration || timeSeconds));
-    audio.currentTime = clamped;
-    setCurrentTime(clamped);
-  }, []);
+  const seek = useCallback(
+    (timeSeconds: number) => {
+      const audio = audioRef.current;
+      if (!audio || !Number.isFinite(timeSeconds)) return;
+
+      const hasLoadedDuration = Number.isFinite(audio.duration) && audio.duration > 0;
+      const activeTrack = queueRef.current[currentIndexRef.current];
+      const maxDuration = hasLoadedDuration
+        ? audio.duration
+        : activeTrack?.durationSeconds && activeTrack.durationSeconds > 0
+          ? activeTrack.durationSeconds
+          : timeSeconds;
+      const clamped = Math.max(0, Math.min(timeSeconds, maxDuration));
+
+      if (!audio.src || audio.readyState === 0) {
+        pendingSeekRef.current = clamped;
+        setCurrentTime(clamped);
+        updateMediaPositionState();
+        return;
+      }
+
+      pendingSeekRef.current = null;
+      audio.currentTime = clamped;
+      setCurrentTime(clamped);
+      updateMediaPositionState();
+    },
+    [updateMediaPositionState]
+  );
 
   const setVolume = useCallback((vol: number) => {
     const clamped = Math.max(0, Math.min(1, vol));
@@ -442,12 +537,18 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const setPlaybackRate = useCallback((rate: number) => {
-    setPlaybackRateState(rate);
-    if (audioRef.current) {
-      audioRef.current.playbackRate = rate;
-    }
-  }, []);
+  const setPlaybackRate = useCallback(
+    (rate: number) => {
+      playbackRateRef.current = rate;
+      setPlaybackRateState(rate);
+      if (audioRef.current) {
+        audioRef.current.defaultPlaybackRate = rate;
+        audioRef.current.playbackRate = rate;
+      }
+      updateMediaPositionState();
+    },
+    [updateMediaPositionState]
+  );
 
   const toggleShuffle = useCallback(() => {
     setShuffle((prev) => !prev);
@@ -498,17 +599,41 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     catalogAlbumsRef.current = albums;
   }, []);
 
+  const playNextRef = useRef(playNext);
+  playNextRef.current = playNext;
+  const preloadNextTrackRef = useRef(preloadNextTrack);
+  preloadNextTrackRef.current = preloadNextTrack;
+  const updateMediaPositionStateRef = useRef(updateMediaPositionState);
+  updateMediaPositionStateRef.current = updateMediaPositionState;
+
   // Initialize persistent HTMLAudioElements once
   useEffect(() => {
     const audio = new Audio();
     audio.preload = 'auto';
-    audio.volume = volume;
-    audio.playbackRate = playbackRate;
+    audio.volume = initialVolumeRef.current;
+    audio.defaultPlaybackRate = playbackRateRef.current;
+    audio.playbackRate = playbackRateRef.current;
     audioRef.current = audio;
 
     const preloader = new Audio();
     preloader.preload = 'auto';
     preloadAudioRef.current = preloader;
+
+    const applyPendingSeek = () => {
+      const pending = pendingSeekRef.current;
+      if (pending === null) return;
+      const maxDur =
+        Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : pending;
+      const target = Math.max(0, Math.min(pending, maxDur));
+      pendingSeekRef.current = null;
+      try {
+        audio.currentTime = target;
+        setCurrentTime(target);
+      } catch {
+        // Ignore if media element cannot seek yet
+      }
+      updateMediaPositionStateRef.current();
+    };
 
     const onTimeUpdate = () => {
       setCurrentTime(audio.currentTime);
@@ -516,23 +641,45 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     const onDurationChange = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         setDuration(audio.duration);
+        updateMediaPositionStateRef.current();
       }
     };
+    const onLoadedMetadata = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setDuration(audio.duration);
+      }
+      applyPendingSeek();
+      updateMediaPositionStateRef.current();
+    };
     const onWaiting = () => setIsBuffering(true);
-    const onCanPlay = () => setIsBuffering(false);
-    const onPlay = () => {
-      setIsPlaying(true);
+    const onCanPlay = () => {
+      audio.defaultPlaybackRate = playbackRateRef.current;
+      audio.playbackRate = playbackRateRef.current;
+      applyPendingSeek();
       setIsBuffering(false);
     };
-    const onPause = () => setIsPlaying(false);
+    const onPlay = () => {
+      audio.defaultPlaybackRate = playbackRateRef.current;
+      audio.playbackRate = playbackRateRef.current;
+      setIsPlaying(true);
+      setIsBuffering(false);
+      updateMediaPositionStateRef.current();
+    };
+    const onPause = () => {
+      setIsPlaying(false);
+      updateMediaPositionStateRef.current();
+    };
 
     const onEnded = () => {
       if (repeatModeRef.current === 'verse') {
+        pendingSeekRef.current = null;
         audio.currentTime = 0;
+        audio.defaultPlaybackRate = playbackRateRef.current;
+        audio.playbackRate = playbackRateRef.current;
         void audio.play().catch(() => {});
         return;
       }
-      playNext();
+      playNextRef.current();
     };
 
     const onError = () => {
@@ -545,6 +692,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         currentSourceIsRemoteRef.current = true;
         audio.src = active.remoteUrl;
         audio.load();
+        audio.defaultPlaybackRate = playbackRateRef.current;
+        audio.playbackRate = playbackRateRef.current;
+        preloadNextTrackRef.current(tracks, idx);
         void audio.play().catch(() => {
           setIsPlaying(false);
           setIsBuffering(false);
@@ -558,6 +708,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
     audio.addEventListener('timeupdate', onTimeUpdate);
     audio.addEventListener('durationchange', onDurationChange);
+    audio.addEventListener('loadedmetadata', onLoadedMetadata);
     audio.addEventListener('waiting', onWaiting);
     audio.addEventListener('canplay', onCanPlay);
     audio.addEventListener('play', onPlay);
@@ -569,15 +720,20 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       audio.pause();
       audio.removeEventListener('timeupdate', onTimeUpdate);
       audio.removeEventListener('durationchange', onDurationChange);
+      audio.removeEventListener('loadedmetadata', onLoadedMetadata);
       audio.removeEventListener('waiting', onWaiting);
       audio.removeEventListener('canplay', onCanPlay);
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
       audio.removeEventListener('ended', onEnded);
       audio.removeEventListener('error', onError);
+      audio.src = '';
+      if (preloadAudioRef.current) {
+        preloadAudioRef.current.pause();
+        preloadAudioRef.current.src = '';
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playNext]);
+  }, []);
 
   // High-frequency ~30fps time sync while playing for crisp millisecond word highlighting
   useEffect(() => {
@@ -586,6 +742,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     let lastEmit = 0;
 
     const tick = (now: number) => {
+      if (document.visibilityState === 'hidden') {
+        rafId = 0;
+        return;
+      }
       const audio = audioRef.current;
       if (audio && !audio.paused && now - lastEmit >= 33) {
         lastEmit = now;
@@ -594,8 +754,38 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (rafId === 0 && document.visibilityState !== 'hidden') {
+        lastEmit = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        stopLoop();
+      } else {
+        const audio = audioRef.current;
+        if (audio) {
+          setCurrentTime(audio.currentTime);
+        }
+        startLoop();
+      }
+    };
+
+    startLoop();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      stopLoop();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, [isPlaying]);
 
   // Restore last played verse (paused) on initial mount
@@ -607,7 +797,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     fetchAlbumManifest(targetSlug)
       .then((manifest) => {
         // Don't overwrite if the user already started playing something
-        if (queueRef.current.length > 0) return;
+        if (queueRef.current.length > 0 || albumRequestIdRef.current > 0) return;
         const restoredQueue = buildAlbumQueue(manifest);
         const foundIdx = restoredQueue.findIndex((t) => t.ayah === targetAyah);
         const idx = foundIdx >= 0 ? foundIdx : 0;
@@ -660,13 +850,20 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     });
     setHandler('seekbackward', (details) => {
       const offset = details.seekOffset || 5;
-      seek((audioRef.current?.currentTime || 0) - offset);
+      const baseTime = pendingSeekRef.current ?? audioRef.current?.currentTime ?? 0;
+      seek(baseTime - offset);
     });
     setHandler('seekforward', (details) => {
       const offset = details.seekOffset || 5;
-      seek((audioRef.current?.currentTime || 0) + offset);
+      const baseTime = pendingSeekRef.current ?? audioRef.current?.currentTime ?? 0;
+      seek(baseTime + offset);
     });
   }, [currentTrack, isPlaying, playNext, playPrevious, seek, togglePlay]);
+
+  useEffect(() => {
+    if (!currentTrack) return;
+    updateMediaPositionState();
+  }, [currentTrack, duration, playbackRate, isPlaying, updateMediaPositionState]);
 
   // Global keyboard shortcuts for desktop listening
   useEffect(() => {
@@ -683,6 +880,15 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (e.code === 'Space') {
+        if (
+          target &&
+          (target.tagName === 'BUTTON' ||
+            target.tagName === 'A' ||
+            target.getAttribute('role') === 'button' ||
+            Boolean(target.closest('button, a, [role="button"]')))
+        ) {
+          return;
+        }
         e.preventDefault();
         togglePlay();
       } else if (e.code === 'ArrowRight' && e.shiftKey) {
@@ -693,10 +899,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         playPrevious();
       } else if (e.code === 'ArrowRight') {
         e.preventDefault();
-        seek((audioRef.current?.currentTime || 0) + 5);
+        const baseTime = pendingSeekRef.current ?? audioRef.current?.currentTime ?? 0;
+        seek(baseTime + 5);
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
-        seek((audioRef.current?.currentTime || 0) - 5);
+        const baseTime = pendingSeekRef.current ?? audioRef.current?.currentTime ?? 0;
+        seek(baseTime - 5);
       } else if (e.key === 'm' || e.key === 'M') {
         e.preventDefault();
         toggleMute();

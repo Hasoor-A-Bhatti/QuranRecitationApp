@@ -97,6 +97,58 @@ export function resolveActiveWordFromSegments(
 }
 
 /**
+ * Shared pure renderer for tokenized Arabic verse text in Light Mode calligraphy.
+ * Used by both LiveActiveArabicVerse and ActiveLyricsVerseCard so ActiveLyricsVerseCard
+ * computes resolveActiveWordFromSegments only ONCE per 30fps tick.
+ */
+function TokenizedArabicVerse({
+  tokens,
+  activeWordIdx,
+  isRepeatingPhrase,
+  isPlaying,
+  className = '',
+}: {
+  tokens: ParsedToken[];
+  activeWordIdx: number;
+  isRepeatingPhrase: boolean;
+  isPlaying: boolean;
+  className?: string;
+}) {
+  return (
+    <span dir="rtl" className={`font-arabic ${className}`}>
+      {tokens.map((tok, i) => {
+        const isPause = tok.wordIdx === null;
+        const isCurrent = tok.wordIdx !== null && tok.wordIdx === activeWordIdx;
+        const isPast =
+          tok.wordIdx === null
+            ? tok.anchorWordIdx > 0 && tok.anchorWordIdx < activeWordIdx
+            : tok.wordIdx < activeWordIdx;
+
+        let wordStyle = 'text-slate-900/35';
+        if (isCurrent) {
+          wordStyle = isRepeatingPhrase
+            ? 'text-amber-600 drop-shadow-[0_0_12px_rgba(217,119,6,0.28)]'
+            : isPlaying
+            ? 'text-emerald-600 drop-shadow-[0_0_12px_rgba(5,150,105,0.28)]'
+            : 'text-emerald-700';
+        } else if (isPause) {
+          wordStyle = 'text-slate-500';
+        } else if (isPast) {
+          wordStyle = 'text-slate-900';
+        }
+
+        return (
+          <span key={i} className={`transition-colors duration-100 ${wordStyle}`}>
+            {tok.text}
+            {i < tokens.length - 1 ? ' ' : ''}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/**
  * Self-contained live active Arabic verse text subscribing to PlaybackTimeContext
  * so only the single active verse re-renders at 30fps while scrolling stays 60/120fps.
  */
@@ -131,40 +183,17 @@ export function LiveActiveArabicVerse({
   );
 
   return (
-    <span dir="rtl" className={`font-arabic ${className}`}>
-      {tokens.map((tok, i) => {
-        const isPause = tok.wordIdx === null;
-        const isCurrent = tok.wordIdx !== null && tok.wordIdx === activeWordIdx;
-        const isPast =
-          tok.wordIdx === null
-            ? tok.anchorWordIdx > 0 && tok.anchorWordIdx < activeWordIdx
-            : tok.wordIdx < activeWordIdx;
-
-        let wordStyle = 'text-white/45';
-        if (isCurrent) {
-          wordStyle = isRepeatingPhrase
-            ? 'text-amber-300 drop-shadow-[0_0_16px_rgba(251,191,36,0.7)]'
-            : isPlaying
-            ? 'text-emerald-300 drop-shadow-[0_0_16px_rgba(52,211,153,0.7)]'
-            : 'text-emerald-200';
-        } else if (isPast) {
-          wordStyle = isPause ? 'text-white/75' : 'text-white';
-        } else if (isPause) {
-          wordStyle = 'text-white/35';
-        }
-
-        return (
-          <span key={i} className={`transition-colors duration-100 ${wordStyle}`}>
-            {tok.text}
-            {i < tokens.length - 1 ? ' ' : ''}
-          </span>
-        );
-      })}
-    </span>
+    <TokenizedArabicVerse
+      tokens={tokens}
+      activeWordIdx={activeWordIdx}
+      isRepeatingPhrase={isRepeatingPhrase}
+      isPlaying={isPlaying}
+      className={className}
+    />
   );
 }
 
-/** Active verse card in SyncedLyrics: isolated subscriber for live progress & repetition pill */
+/** Active verse card in SyncedLyrics: single subscriber for live word sync, progress & repetition pill */
 function ActiveLyricsVerseCard({
   track,
   isPlaying,
@@ -181,20 +210,17 @@ function ActiveLyricsVerseCard({
   buttonRef: (node: HTMLButtonElement | null) => void;
 }) {
   const { currentTime, duration } = usePlaybackTime();
+  const tokens = useMemo(() => parseArabicTokens(track.arabicText), [track.arabicText]);
+  const spokenCount = useMemo(
+    () => tokens.reduce((acc, t) => (t.wordIdx !== null ? acc + 1 : acc), 0),
+    [tokens]
+  );
+
   const currentTimeMs = currentTime * 1000;
   const durationMs = (duration || track.durationSeconds || 0) * 1000;
   const verseProgress = durationMs > 0 ? Math.min(1, currentTimeMs / durationMs) : 0;
 
-  const spokenCount = useMemo(
-    () =>
-      track.arabicText
-        .trim()
-        .split(/\s+/)
-        .filter((w) => w && !PAUSE_SIGN_RE.test(w)).length,
-    [track.arabicText]
-  );
-
-  const { isRepeatingPhrase } = resolveActiveWordFromSegments(
+  const { activeWordIdx, isRepeatingPhrase } = resolveActiveWordFromSegments(
     track.segments,
     currentTimeMs,
     durationMs,
@@ -206,46 +232,46 @@ function ActiveLyricsVerseCard({
       ref={buttonRef}
       type="button"
       onClick={onClick}
-      className={`group relative block w-full rounded-2xl bg-white/[0.11] text-right ring-1 ring-emerald-400/35 shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-all duration-300 ${
+      className={`group relative block w-full rounded-2xl bg-white/85 text-right ring-1 ring-emerald-500/40 shadow-lg shadow-slate-900/[0.06] transition-all duration-300 ${
         compact ? 'px-4 py-3.5' : 'px-5 sm:px-7 py-5 sm:py-6'
       }`}
     >
       <div className="mb-2 flex items-center justify-between gap-2 text-left">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-emerald-500/25 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-300 ring-1 ring-emerald-400/30">
+          <span className="rounded-full bg-emerald-600/12 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-700 ring-1 ring-emerald-600/25">
             {track.verseKey}
           </span>
           <EqualizerBars playing={isPlaying} className="h-3 w-3" />
           {isRepeatingPhrase && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold text-amber-300 ring-1 ring-amber-400/30">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-500/30">
               <Repeat className="h-2.5 w-2.5" />
               Repeating
             </span>
           )}
         </div>
-        <span className="text-[11px] font-medium tabular-nums text-zinc-300">
+        <span className="text-[11px] font-medium tabular-nums text-slate-500">
           {track.durationFormatted}
         </span>
       </div>
 
       <div dir="rtl" className={`w-full text-right ${activeFontClass}`}>
-        <LiveActiveArabicVerse
-          text={track.arabicText}
-          segments={track.segments}
-          fallbackDurationSec={track.durationSeconds}
+        <TokenizedArabicVerse
+          tokens={tokens}
+          activeWordIdx={activeWordIdx}
+          isRepeatingPhrase={isRepeatingPhrase}
           isPlaying={isPlaying}
         />
         <span
-          className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-emerald-300/90"
+          className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-emerald-600/90"
           aria-hidden="true"
         >
           ﴿{toArabicIndic(track.ayah)}﴾
         </span>
       </div>
 
-      <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-white/15">
+      <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-slate-900/10">
         <div
-          className="ml-auto h-full rounded-full bg-gradient-to-l from-emerald-300 to-teal-400"
+          className="ml-auto h-full rounded-full bg-gradient-to-l from-emerald-500 to-teal-500"
           style={{ width: `${verseProgress * 100}%` }}
         />
       </div>
@@ -275,23 +301,23 @@ const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
         compact ? 'px-4 py-3' : 'px-5 sm:px-7 py-4 sm:py-5'
       } ${
         isPast
-          ? 'opacity-45 hover:opacity-85 active:opacity-90 hover:bg-white/[0.04]'
-          : 'opacity-65 hover:opacity-95 active:opacity-100 hover:bg-white/[0.05]'
+          ? 'opacity-45 hover:opacity-90 active:opacity-95 hover:bg-white/60'
+          : 'opacity-65 hover:opacity-100 active:opacity-100 hover:bg-white/60'
       }`}
     >
       <div className="mb-1.5 flex items-center justify-between gap-2 text-left">
-        <span className="rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-zinc-400">
+        <span className="rounded-full bg-slate-900/[0.06] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-slate-600">
           {track.verseKey}
         </span>
-        <span className="text-[11px] font-medium tabular-nums text-zinc-400">
+        <span className="text-[11px] font-medium tabular-nums text-slate-500">
           {track.durationFormatted}
         </span>
       </div>
 
       <div dir="rtl" className={`w-full text-right ${activeFontClass}`}>
-        <span className="font-arabic text-white/95">{track.arabicText}</span>
+        <span className="font-arabic text-slate-900">{track.arabicText}</span>
         <span
-          className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-white/40"
+          className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-slate-400"
           aria-hidden="true"
         >
           ﴿{toArabicIndic(track.ayah)}﴾
@@ -331,6 +357,14 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
   const activeVerseElRef = useRef<HTMLButtonElement | null>(null);
   const isProgrammaticScrollRef = useRef(false);
   const programmaticTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (programmaticTimerRef.current) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
+    };
+  }, []);
 
   const changeFontScale = (delta: number) => {
     setFontScaleIdx((prev) => {
@@ -373,7 +407,6 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
   const handleResync = () => {
     setAutoScrollLocked(true);
-    scrollToActiveVerse('smooth');
   };
 
   const handleVerseClick = useCallback(
@@ -390,9 +423,9 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
   if (!currentTrack || queue.length === 0) {
     return (
-      <div className="flex h-full flex-col items-center justify-center p-8 text-center text-zinc-400">
-        <p className="text-base font-semibold text-zinc-200">No recitation playing</p>
-        <p className="mt-1 text-sm text-zinc-500">
+      <div className="flex h-full flex-col items-center justify-center p-8 text-center text-slate-500">
+        <p className="text-base font-semibold text-slate-900">No recitation playing</p>
+        <p className="mt-1 text-sm text-slate-500">
           Start any chapter to follow along with synced Arabic verses.
         </p>
       </div>
@@ -405,7 +438,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     <div className="relative flex h-full min-h-0 flex-col">
       {/* Top Bar */}
       <div
-        className={`flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] ${
+        className={`flex shrink-0 items-center justify-between gap-3 border-b border-slate-900/[0.08] ${
           compact ? 'px-4 py-2.5' : 'px-5 sm:px-8 py-4'
         }`}
       >
@@ -416,42 +449,42 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
               onClick={() => onOpenAlbum(currentTrack.albumSlug)}
               className="group flex items-center gap-2.5 text-left"
             >
-              <span className="truncate text-sm sm:text-base font-bold text-white group-hover:underline">
+              <span className="truncate text-sm sm:text-base font-bold text-slate-900 group-hover:underline">
                 {currentTrack.albumNumber}. {currentTrack.albumName}
               </span>
-              <span dir="rtl" className="font-arabic text-base sm:text-lg text-emerald-300/90">
+              <span dir="rtl" className="font-arabic text-base sm:text-lg text-emerald-700">
                 {currentTrack.albumArabicName}
               </span>
             </button>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="truncate text-xs font-bold uppercase tracking-wider text-white/80">
+              <span className="truncate text-xs font-bold uppercase tracking-wider text-slate-700">
                 Synced Arabic
               </span>
-              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 tabular-nums">
+              <span className="rounded-full bg-emerald-600/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 tabular-nums">
                 {currentTrack.verseKey}
               </span>
             </div>
           )}
           {!compact && (
-            <div className="mt-0.5 text-xs text-zinc-300/75">
+            <div className="mt-0.5 text-xs text-slate-500">
               Word-synced to Mishary Rashid Alafasy • Tap any verse to jump
             </div>
           )}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full bg-black/30 p-1 ring-1 ring-white/10 backdrop-blur-md">
+          <div className="flex items-center gap-1 rounded-full bg-white/75 p-1 ring-1 ring-slate-900/[0.1] backdrop-blur-md">
             <button
               type="button"
               onClick={() => changeFontScale(-1)}
               disabled={fontScaleIdx === 0}
               aria-label="Decrease Arabic font size"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-200 hover:bg-white/10 active:bg-white/20 disabled:opacity-35 transition"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.07] active:bg-slate-900/[0.12] disabled:opacity-35 transition"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
-            <span className="w-6 text-center text-[11px] font-bold text-zinc-200 select-none">
+            <span className="w-6 text-center text-[11px] font-bold text-slate-800 select-none">
               {FONT_SCALES[fontScaleIdx].label}
             </span>
             <button
@@ -459,7 +492,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
               onClick={() => changeFontScale(1)}
               disabled={fontScaleIdx === FONT_SCALES.length - 1}
               aria-label="Increase Arabic font size"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-200 hover:bg-white/10 active:bg-white/20 disabled:opacity-35 transition"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.07] active:bg-slate-900/[0.12] disabled:opacity-35 transition"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
@@ -470,7 +503,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
               onClick={onClose}
               aria-label="Close live lyrics view"
               title="Close lyrics (L)"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-zinc-200 ring-1 ring-white/10 hover:bg-black/50 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.1] hover:bg-white hover:text-slate-900 transition"
             >
               <X className="h-4 w-4" />
             </button>
@@ -519,7 +552,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
           <button
             type="button"
             onClick={handleResync}
-            className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-xl shadow-black/50 hover:bg-emerald-400 active:scale-95 transition"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-700 active:scale-95 transition"
           >
             <LocateFixed className="h-3.5 w-3.5" />
             <span>Sync to Verse {currentTrack.verseKey}</span>

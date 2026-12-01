@@ -23,18 +23,18 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
   const upcoming = queue.slice(currentIndex + 1, currentIndex + 60);
 
   return (
-    <aside className="hidden lg:flex w-80 xl:w-88 shrink-0 flex-col bg-[#090a0d] p-2.5 pl-0">
-      <div className="flex min-h-0 flex-1 flex-col rounded-2xl bg-[#111318] ring-1 ring-white/[0.06]">
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3.5">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <ListMusic className="h-4 w-4 text-emerald-400" />
+    <aside className="hidden lg:flex w-80 xl:w-88 shrink-0 flex-col p-3 pl-0 pb-2">
+      <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-3xl ring-1 ring-slate-900/[0.08]">
+        <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-4 py-3.5">
+          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <ListMusic className="h-4 w-4 text-emerald-600" />
             <span>Up Next</span>
           </div>
           <button
             type="button"
             onClick={() => setQueueOpen(false)}
             aria-label="Close queue"
-            className="rounded-full p-1 text-zinc-400 hover:bg-white/10 hover:text-white transition"
+            className="rounded-full p-1 text-slate-500 hover:bg-slate-900/[0.07] hover:text-slate-900 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -44,13 +44,13 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
           {currentTrack ? (
             <>
               <div>
-                <div className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                <div className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   Now Playing
                 </div>
                 <button
                   type="button"
                   onClick={() => onOpenAlbum(currentTrack.albumSlug)}
-                  className="flex w-full items-center gap-3 rounded-xl bg-emerald-500/[0.12] p-2.5 text-left ring-1 ring-emerald-500/25 hover:bg-emerald-500/[0.18] transition"
+                  className="flex w-full items-center gap-3 rounded-xl bg-emerald-600/[0.1] p-2.5 text-left ring-1 ring-emerald-600/25 hover:bg-emerald-600/[0.15] transition"
                 >
                   <AlbumArtwork
                     number={currentTrack.albumNumber}
@@ -59,10 +59,10 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
                     size="xs"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-bold text-emerald-300">
+                    <div className="truncate text-xs font-bold text-emerald-700">
                       {currentTrack.albumName} — {currentTrack.title}
                     </div>
-                    <div className="truncate text-[11px] text-zinc-400">
+                    <div className="truncate text-[11px] text-slate-600">
                       {currentTrack.subtitle}
                     </div>
                   </div>
@@ -72,10 +72,10 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
 
               <div>
                 <div className="mb-2 flex items-center justify-between px-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     Next in {currentTrack.albumName}
                   </span>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-[11px] text-slate-500">
                     {Math.max(0, queue.length - currentIndex - 1)} left
                   </span>
                 </div>
@@ -89,17 +89,17 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
                           key={track.id}
                           type="button"
                           onClick={() => playQueueIndex(targetIdx)}
-                          className="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-white/[0.06] transition"
+                          className="flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/75 transition"
                         >
                           <div className="min-w-0">
-                            <div className="truncate text-xs font-semibold text-zinc-200">
+                            <div className="truncate text-xs font-semibold text-slate-900">
                               {track.albumName} — {track.title}
                             </div>
-                            <div className="truncate text-[11px] text-zinc-500">
+                            <div className="truncate text-[11px] text-slate-500">
                               Ayah {track.verseKey}
                             </div>
                           </div>
-                          <span className="shrink-0 text-[11px] tabular-nums text-zinc-500">
+                          <span className="shrink-0 text-[11px] tabular-nums text-slate-500">
                             {track.durationFormatted}
                           </span>
                         </button>
@@ -107,14 +107,14 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
                     })}
                   </div>
                 ) : (
-                  <p className="px-1 text-xs text-zinc-500">
+                  <p className="px-1 text-xs text-slate-500">
                     End of chapter — next chapter will play automatically.
                   </p>
                 )}
               </div>
             </>
           ) : (
-            <p className="py-12 text-center text-xs text-zinc-500">
+            <p className="py-12 text-center text-xs text-slate-500">
               Select any chapter or verse to start listening.
             </p>
           )}

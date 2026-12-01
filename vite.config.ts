@@ -14,7 +14,15 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
     return next();
   }
 
-  const relativePath = decodeURIComponent(urlPath.slice('/audio/'.length));
+  let relativePath: string;
+  try {
+    relativePath = decodeURIComponent(urlPath.slice('/audio/'.length));
+  } catch {
+    res.statusCode = 400;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end('Bad Request');
+    return;
+  }
   const fullPath = path.resolve(AUDIO_ROOT, relativePath);
 
   // Prevent directory traversal outside /audio
@@ -40,9 +48,23 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
   const range = req.headers.range;
   if (range && ext === '.mp3') {
     const match = /bytes=(\d*)-(\d*)/.exec(range);
-    if (match) {
-      const start = match[1] ? parseInt(match[1], 10) : 0;
-      const end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+    if (match && (match[1] || match[2])) {
+      let start: number;
+      let end: number;
+      if (!match[1] && match[2]) {
+        const suffix = parseInt(match[2], 10);
+        if (suffix <= 0 || stat.size === 0) {
+          res.statusCode = 416;
+          res.setHeader('Content-Range', `bytes */${stat.size}`);
+          res.end();
+          return;
+        }
+        start = Math.max(0, stat.size - suffix);
+        end = stat.size - 1;
+      } else {
+        start = parseInt(match[1], 10);
+        end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+      }
       if (start >= stat.size || start > end) {
         res.statusCode = 416;
         res.setHeader('Content-Range', `bytes */${stat.size}`);
@@ -52,6 +74,10 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
       res.statusCode = 206;
       res.setHeader('Content-Range', `bytes ${start}-${end}/${stat.size}`);
       res.setHeader('Content-Length', String(end - start + 1));
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
       fs.createReadStream(fullPath, { start, end }).pipe(res);
       return;
     }
@@ -59,6 +85,10 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
 
   res.statusCode = 200;
   res.setHeader('Content-Length', String(stat.size));
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
   fs.createReadStream(fullPath).pipe(res);
 }
 

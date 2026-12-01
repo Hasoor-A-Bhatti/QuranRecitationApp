@@ -45,22 +45,22 @@ export function Sidebar({
   ];
 
   return (
-    <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-2 bg-[#090a0d] p-2.5 pr-0 select-none">
+    <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-3 p-3 pr-0 pb-2 select-none">
       {/* Brand + Main Nav */}
-      <div className="rounded-2xl bg-[#111318] p-4 ring-1 ring-white/[0.06]">
+      <div className="glass-panel rounded-3xl p-4 ring-1 ring-slate-900/[0.08]">
         <button
           type="button"
           onClick={() => onSelectTab('home')}
           className="mb-4 flex w-full items-center gap-3 text-left group"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-700 text-zinc-950 shadow-lg shadow-emerald-950/50">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-base font-extrabold tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+            <div className="text-base font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
               Qira&apos;ah
             </div>
-            <div className="text-[11px] font-medium text-zinc-400">
+            <div className="text-[11px] font-medium text-slate-500">
               Noble Quran Audio
             </div>
           </div>
@@ -74,13 +74,13 @@ export function Sidebar({
                 key={id}
                 type="button"
                 onClick={() => onSelectTab(id)}
-                className={`flex w-full items-center gap-3.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
+                className={`flex w-full items-center gap-3.5 rounded-2xl px-3.5 py-3 text-sm font-semibold transition-all ${
                   active
-                    ? 'bg-white/[0.09] text-white'
-                    : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100'
+                    ? 'bg-white/90 text-slate-900 shadow-sm ring-1 ring-slate-900/[0.08]'
+                    : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${active ? 'text-emerald-400' : ''}`} />
+                <Icon className={`h-5 w-5 ${active ? 'text-emerald-600' : ''}`} />
                 <span>{label}</span>
               </button>
             );
@@ -88,26 +88,26 @@ export function Sidebar({
         </nav>
       </div>
 
-      {/* Scrollable 114 Chapters Shelf (like Spotify's playlist rail) */}
-      <div className="flex min-h-0 flex-1 flex-col rounded-2xl bg-[#111318] ring-1 ring-white/[0.06]">
+      {/* Scrollable 114 Chapters Shelf */}
+      <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-3xl ring-1 ring-slate-900/[0.08]">
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Chapters (1 → 114)
           </span>
-          <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-zinc-400">
+          <span className="rounded-full bg-slate-900/[0.06] px-2 py-0.5 text-[11px] font-semibold text-slate-600">
             {filteredAlbums.length}
           </span>
         </div>
 
         <div className="px-3 pb-2.5">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Quick filter chapter..."
-              className="w-full rounded-lg bg-white/[0.05] py-1.5 pl-8 pr-3 text-xs text-zinc-200 placeholder-zinc-500 outline-none ring-1 ring-white/[0.05] focus:ring-emerald-500/50 transition"
+              className="w-full rounded-xl bg-white/75 py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.09] focus:bg-white focus:ring-emerald-600/45 transition"
             />
           </div>
         </div>
@@ -123,8 +123,8 @@ export function Sidebar({
                 onClick={() => onSelectAlbum(album.slug)}
                 className={`group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors ${
                   isSelected
-                    ? 'bg-white/[0.11]'
-                    : 'hover:bg-white/[0.05]'
+                    ? 'bg-white/90 shadow-xs ring-1 ring-slate-900/[0.08]'
+                    : 'hover:bg-white/60'
                 }`}
               >
                 <AlbumArtwork
@@ -136,19 +136,19 @@ export function Sidebar({
                 <div className="min-w-0 flex-1">
                   <div
                     className={`truncate text-[13px] font-semibold ${
-                      isActiveAudio ? 'text-emerald-400' : 'text-zinc-100'
+                      isActiveAudio ? 'text-emerald-600' : 'text-slate-900'
                     }`}
                   >
                     {album.number}. {album.name}
                   </div>
-                  <div className="truncate text-[11px] text-zinc-400">
+                  <div className="truncate text-[11px] text-slate-500">
                     {album.verseCount} verses • {album.totalDurationFormatted}
                   </div>
                 </div>
                 {isActiveAudio ? (
                   <EqualizerBars playing={isPlaying} className="h-3.5 w-3.5 shrink-0 mr-1" />
                 ) : (
-                  <span dir="rtl" className="font-arabic text-sm text-zinc-500 group-hover:text-zinc-300 shrink-0 pr-1">
+                  <span dir="rtl" className="font-arabic text-sm text-slate-400 group-hover:text-slate-700 shrink-0 pr-1">
                     {album.arabicName}
                   </span>
                 )}

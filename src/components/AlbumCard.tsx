@@ -33,7 +33,11 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
           onOpen(album.slug);
         }
       }}
-      className="group relative flex flex-col rounded-2xl bg-white/[0.03] p-3 sm:p-3.5 transition-all duration-200 hover:bg-white/[0.08] active:scale-[0.985] cursor-pointer ring-1 ring-white/[0.04] hover:ring-white/[0.1]"
+      className={`group relative flex flex-col rounded-3xl backdrop-blur-xl p-3 sm:p-3.5 transition-all duration-200 active:scale-[0.985] cursor-pointer ring-1 shadow-[0_8px_24px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_14px_32px_rgba(15,23,42,0.1)] ${
+        isCurrentAlbum
+          ? 'bg-emerald-50/85 ring-emerald-600/25 hover:bg-emerald-50'
+          : 'bg-white/75 ring-slate-900/[0.08] hover:bg-white/95 hover:ring-slate-900/[0.14]'
+      }`}
     >
       <div className="relative mb-3">
         <AlbumArtwork
@@ -43,15 +47,16 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
           size="md"
         />
 
-        {/* Floating Spotify/Apple Music style play button */}
+        {/* Floating Apple Music–inspired play button */}
         <button
           type="button"
           onClick={handlePlayClick}
+          onKeyDown={(e) => e.stopPropagation()}
           aria-label={isAlbumPlaying ? `Pause ${album.name}` : `Play ${album.name}`}
-          className={`absolute right-2.5 bottom-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 shadow-xl shadow-black/50 transition-all duration-200 hover:scale-105 hover:bg-emerald-400 active:scale-95 ${
+          className={`absolute right-2.5 bottom-2.5 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 ${
             isAlbumPlaying
-              ? 'opacity-100 translate-y-0'
-              : 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0'
+              ? 'bg-emerald-600 text-white shadow-emerald-900/25 opacity-100 translate-y-0'
+              : 'bg-slate-900 text-white shadow-slate-900/25 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0'
           }`}
         >
           {isAlbumPlaying ? (
@@ -66,14 +71,14 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
         <div className="flex items-center justify-between gap-2">
           <h3
             className={`truncate text-sm font-bold ${
-              isCurrentAlbum ? 'text-emerald-400' : 'text-zinc-100'
+              isCurrentAlbum ? 'text-emerald-700' : 'text-slate-900'
             }`}
           >
             {album.number}. {album.name}
           </h3>
         </div>
-        <p className="mt-0.5 truncate text-xs text-zinc-400">{album.englishTitle}</p>
-        <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
+        <p className="mt-0.5 truncate text-xs text-slate-600">{album.englishTitle}</p>
+        <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
           <span>{album.verseCount} verses</span>
           <span>•</span>
           <span>{album.totalDurationFormatted}</span>

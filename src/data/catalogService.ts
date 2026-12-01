@@ -5,12 +5,17 @@ const albumCache = new Map<string, Promise<AlbumManifest>>();
 
 export async function fetchCatalog(): Promise<Catalog> {
   if (!catalogPromise) {
-    catalogPromise = fetch('/data/albums.json').then(async (res) => {
-      if (!res.ok) {
-        throw new Error(`Failed to load Quran catalog (${res.status})`);
-      }
-      return (await res.json()) as Catalog;
-    });
+    catalogPromise = fetch('/data/albums.json')
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to load Quran catalog (${res.status})`);
+        }
+        return (await res.json()) as Catalog;
+      })
+      .catch((err) => {
+        catalogPromise = null;
+        throw err;
+      });
   }
   return catalogPromise;
 }
@@ -18,18 +23,22 @@ export async function fetchCatalog(): Promise<Catalog> {
 export async function fetchAlbumManifest(slug: string): Promise<AlbumManifest> {
   let cached = albumCache.get(slug);
   if (!cached) {
-    cached = fetch(`/data/albums/${slug}.json`).then(async (res) => {
-      if (!res.ok) {
-        // Fallback to local audio folder path if needed
-        const alt = await fetch(`/audio/albums/${slug}/album.json`);
-        if (!alt.ok) {
-          albumCache.delete(slug);
-          throw new Error(`Failed to load chapter album "${slug}" (${res.status})`);
+    cached = fetch(`/data/albums/${slug}.json`)
+      .then(async (res) => {
+        if (!res.ok) {
+          // Fallback to local audio folder path if needed
+          const alt = await fetch(`/audio/albums/${slug}/album.json`);
+          if (!alt.ok) {
+            throw new Error(`Failed to load chapter album "${slug}" (${res.status})`);
+          }
+          return (await alt.json()) as AlbumManifest;
         }
-        return (await alt.json()) as AlbumManifest;
-      }
-      return (await res.json()) as AlbumManifest;
-    });
+        return (await res.json()) as AlbumManifest;
+      })
+      .catch((err) => {
+        albumCache.delete(slug);
+        throw err;
+      });
     albumCache.set(slug, cached);
   }
   return cached;

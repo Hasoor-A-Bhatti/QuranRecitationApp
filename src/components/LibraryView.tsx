@@ -56,10 +56,10 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-12 space-y-6">
       <header className="pt-safe">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
           Your Library
         </h1>
-        <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+        <p className="mt-1 text-xs sm:text-sm text-slate-600">
           Your saved chapters, bookmarked verses, and listening history
         </p>
 
@@ -69,16 +69,18 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold transition active:scale-95 ${
                 tab === t.id
-                  ? 'bg-emerald-500 text-zinc-950'
-                  : 'bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12]'
+                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-900/20'
+                  : 'glass-pill bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.08] hover:bg-white hover:text-slate-900'
               }`}
             >
               <span>{t.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[10px] ${
-                  tab === t.id ? 'bg-black/20 text-zinc-950' : 'bg-white/10 text-zinc-400'
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                  tab === t.id
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-900/[0.07] text-slate-600'
                 }`}
               >
                 {t.count}
@@ -105,7 +107,7 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
 
       {tab === 'verses' &&
         (likedVerses.length > 0 ? (
-          <div className="space-y-1">
+          <div className="glass-panel divide-y divide-slate-900/[0.07] rounded-3xl ring-1 ring-slate-900/[0.08] overflow-hidden">
             {likedVerses.map((v) => {
               const isCurrent =
                 currentTrack?.albumSlug === v.albumSlug &&
@@ -127,10 +129,10 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
                       else void playAlbum(v.albumSlug, v.ayah);
                     }
                   }}
-                  className={`group flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition cursor-pointer ${
+                  className={`group flex min-h-16 items-center gap-3.5 px-3.5 sm:px-4 py-3 transition cursor-pointer ${
                     isCurrent
-                      ? 'bg-emerald-500/[0.12] ring-1 ring-emerald-500/20'
-                      : 'hover:bg-white/[0.06]'
+                      ? 'bg-emerald-600/[0.10]'
+                      : 'hover:bg-slate-900/[0.03] active:bg-slate-900/[0.06]'
                   }`}
                 >
                   <AlbumArtwork
@@ -142,12 +144,12 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
                   <div className="min-w-0 flex-1">
                     <div
                       className={`truncate text-sm font-semibold ${
-                        isCurrent ? 'text-emerald-400' : 'text-zinc-100'
+                        isCurrent ? 'text-emerald-700' : 'text-slate-900'
                       }`}
                     >
                       {v.title}
                     </div>
-                    <div className="truncate text-xs text-zinc-400">
+                    <div className="truncate text-xs text-slate-600">
                       Surah {v.albumNumber} • Ayah {v.verseKey} • Mishary Rashid Alafasy
                     </div>
                   </div>
@@ -155,9 +157,9 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
                     {isVersePlaying ? (
                       <EqualizerBars playing />
                     ) : (
-                      <Play className="h-4 w-4 text-zinc-400 group-hover:text-white fill-current" />
+                      <Play className="h-4 w-4 text-slate-500 group-hover:text-slate-900 fill-current" />
                     )}
-                    <span className="w-10 text-right text-xs tabular-nums text-zinc-400">
+                    <span className="w-10 text-right text-xs font-medium tabular-nums text-slate-500">
                       {v.durationFormatted}
                     </span>
                   </div>
@@ -201,12 +203,12 @@ function EmptyState({
   description: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-16 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06] text-zinc-400">
+    <div className="glass-panel flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-900/[0.14] px-6 py-16 text-center">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-600">
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="text-base font-bold text-zinc-200">{title}</h3>
-      <p className="mt-1 max-w-sm text-xs sm:text-sm text-zinc-500">{description}</p>
+      <h3 className="text-base font-bold text-slate-900">{title}</h3>
+      <p className="mt-1 max-w-sm text-xs sm:text-sm text-slate-600">{description}</p>
     </div>
   );
 }

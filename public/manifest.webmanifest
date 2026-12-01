@@ -4,7 +4,7 @@
   "description": "Modern verse-by-verse Quran audio player with 114 chapter albums recited by Mishary Rashid Alafasy.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090a0d",
-  "theme_color": "#090a0d",
+  "background_color": "#f4f6f9",
+  "theme_color": "#f4f6f9",
   "orientation": "portrait-primary"
 }

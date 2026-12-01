@@ -1,5 +1,5 @@
 import { ArrowDownUp, LayoutGrid, List, Pause, Play, Sparkles } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
 import { formatLongDuration, getGreeting } from '../utils/format';
@@ -23,12 +23,13 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
   const { activeAlbumSlug, isPlaying, playAlbum, togglePlay, recentChapters } = usePlayer();
   const [filter, setFilter] = useState<FilterType>('all');
   const [sort, setSort] = useState<SortType>('order-asc');
-  const [layout, setLayout] = useState<LayoutMode>(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 640 && mode === 'browse') {
-      return 'list';
-    }
-    return mode === 'browse' ? 'list' : 'grid';
-  });
+  const [layout, setLayout] = useState<LayoutMode>(() =>
+    mode === 'browse' ? 'list' : 'grid'
+  );
+
+  useEffect(() => {
+    setLayout(mode === 'browse' ? 'list' : 'grid');
+  }, [mode]);
 
   const quickPicks = useMemo(() => {
     const byNum = new Map(catalog.albums.map((a) => [a.number, a]));
@@ -84,12 +85,12 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
 
   return (
     <div className="relative min-h-full">
-      {/* Subtle top ambient gradient */}
+      {/* Subtle luminous light-mode top ambient gradient */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-72 opacity-60"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72"
         style={{
           background:
-            'radial-gradient(ellipse 85% 60% at 20% 0%, rgba(16, 185, 129, 0.22) 0%, rgba(9, 10, 13, 0) 70%)',
+            'radial-gradient(ellipse 85% 60% at 20% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(244, 246, 249, 0) 70%)',
         }}
       />
 
@@ -100,27 +101,27 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
             <header className="flex items-end justify-between gap-4 pt-safe">
               <div>
                 <div className="mb-1.5 flex items-center gap-2 lg:hidden">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-teal-700 text-zinc-950">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-sm shadow-emerald-700/25">
                     <Sparkles className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+                  <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                     Qira&apos;ah
                   </span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                   {getGreeting()}
                 </h1>
-                <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-                  <span className="text-zinc-200 font-medium">{catalog.reciter.name}</span> •{' '}
+                <p className="mt-1 text-xs sm:text-sm text-slate-600">
+                  <span className="text-slate-900 font-semibold">{catalog.reciter.name}</span> •{' '}
                   {catalog.albumCount} chapters • {catalog.totalVerses.toLocaleString()} verses •{' '}
                   {formatLongDuration(catalog.totalDurationSeconds)}
                 </p>
               </div>
             </header>
 
-            {/* Spotify-style Quick Picks 2x3 Compact Grid */}
+            {/* Apple Music–inspired Quick Picks 2x3 Compact Grid */}
             <section aria-label="Quick picks">
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
                 {quickPicks.map((album) => {
                   const isCurrent = activeAlbumSlug === album.slug;
                   const playingHere = isCurrent && isPlaying;
@@ -136,24 +137,28 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                           onOpenAlbum(album.slug);
                         }
                       }}
-                      className="group flex items-center gap-2.5 sm:gap-3 overflow-hidden rounded-xl bg-white/[0.06] pr-2 transition-all hover:bg-white/[0.12] active:scale-[0.98] cursor-pointer ring-1 ring-white/[0.05]"
+                      className={`group flex items-center gap-2.5 sm:gap-3 overflow-hidden rounded-2xl backdrop-blur-xl pr-2.5 transition-all active:scale-[0.98] cursor-pointer ring-1 shadow-[0_6px_20px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_26px_rgba(15,23,42,0.09)] ${
+                        isCurrent
+                          ? 'bg-emerald-50/90 ring-emerald-600/25 hover:bg-emerald-50'
+                          : 'bg-white/75 ring-slate-900/[0.08] hover:bg-white/95 hover:ring-slate-900/[0.14]'
+                      }`}
                     >
                       <AlbumArtwork
                         number={album.number}
                         name={album.name}
                         arabicName={album.arabicName}
                         size="sm"
-                        className="h-13 w-13 sm:h-16 sm:w-16 rounded-none rounded-l-xl"
+                        className="h-15 w-15 sm:h-16 sm:w-16 rounded-none rounded-l-2xl"
                       />
                       <div className="min-w-0 flex-1 py-1.5">
                         <div
                           className={`truncate text-xs sm:text-sm font-bold ${
-                            isCurrent ? 'text-emerald-400' : 'text-white'
+                            isCurrent ? 'text-emerald-700' : 'text-slate-900'
                           }`}
                         >
                           {album.name}
                         </div>
-                        <div className="truncate text-[11px] text-zinc-400">
+                        <div className="truncate text-[11px] font-medium text-slate-500">
                           Ch. {album.number} • {album.verseCount}v
                         </div>
                       </div>
@@ -164,17 +169,18 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                           if (isCurrent) togglePlay();
                           else void playAlbum(album.slug);
                         }}
+                        onKeyDown={(e) => e.stopPropagation()}
                         aria-label={playingHere ? `Pause ${album.name}` : `Play ${album.name}`}
-                        className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 shadow-lg transition-all hover:scale-105 hover:bg-emerald-400 ${
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-md transition-all hover:scale-105 active:scale-90 ${
                           playingHere
-                            ? 'opacity-100'
-                            : 'opacity-0 sm:group-hover:opacity-100 focus:opacity-100'
+                            ? 'bg-emerald-600 text-white shadow-emerald-900/20 opacity-100'
+                            : 'bg-slate-900 text-white shadow-slate-900/20 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100'
                         }`}
                       >
                         {playingHere ? (
-                          <Pause className="h-3.5 w-3.5 fill-current" />
+                          <Pause className="h-4.5 w-4.5 fill-current" />
                         ) : (
-                          <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
+                          <Play className="h-4.5 w-4.5 fill-current ml-0.5" />
                         )}
                       </button>
                     </div>
@@ -187,7 +193,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
             {recentAlbums.length > 0 && (
               <section aria-label="Recently played">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">
+                  <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
                     Jump back in
                   </h2>
                 </div>
@@ -207,52 +213,56 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
         <section aria-label="All 114 Chapters" className={mode === 'browse' ? 'pt-safe' : ''}>
           <div className="mb-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
                 {mode === 'browse' ? 'All 114 Chapters' : 'Browse Chapters'}
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-400">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Verse-by-verse chapter albums (1 → 114)
               </p>
             </div>
 
             {/* Sort + Layout Switcher */}
-            <div className="flex items-center justify-between sm:justify-end gap-2">
+            <div className="flex items-center justify-between sm:justify-end gap-2.5">
               <div className="flex items-center gap-1.5">
-                <ArrowDownUp className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+                <ArrowDownUp className="h-4 w-4 text-slate-500 shrink-0" />
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortType)}
                   aria-label="Sort chapters"
-                  className="rounded-full bg-white/[0.07] px-3 py-1.5 text-xs font-semibold text-zinc-200 outline-none ring-1 ring-white/[0.08] focus:ring-emerald-500/60"
+                  className="glass-pill h-11 rounded-full bg-white/80 px-4 text-xs font-semibold text-slate-800 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:ring-emerald-600/60"
                 >
-                  <option value="order-asc" className="bg-zinc-900">1 → 114</option>
-                  <option value="order-desc" className="bg-zinc-900">114 → 1</option>
-                  <option value="shortest" className="bg-zinc-900">Shortest</option>
-                  <option value="longest" className="bg-zinc-900">Longest</option>
-                  <option value="alpha" className="bg-zinc-900">A – Z</option>
+                  <option value="order-asc" className="bg-white text-slate-900">1 → 114</option>
+                  <option value="order-desc" className="bg-white text-slate-900">114 → 1</option>
+                  <option value="shortest" className="bg-white text-slate-900">Shortest</option>
+                  <option value="longest" className="bg-white text-slate-900">Longest</option>
+                  <option value="alpha" className="bg-white text-slate-900">A – Z</option>
                 </select>
               </div>
 
-              <div className="flex items-center rounded-full bg-white/[0.06] p-0.5 ring-1 ring-white/[0.08]">
+              <div className="glass-pill flex items-center rounded-full bg-white/80 p-0.5 ring-1 ring-slate-900/[0.08] shadow-sm">
                 <button
                   type="button"
                   onClick={() => setLayout('list')}
                   aria-label="List view"
-                  className={`flex h-7 w-8 items-center justify-center rounded-full transition ${
-                    layout === 'list' ? 'bg-white text-zinc-950' : 'text-zinc-400 hover:text-white'
+                  className={`flex h-10 w-11 items-center justify-center rounded-full transition ${
+                    layout === 'list'
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  <List className="h-3.5 w-3.5" />
+                  <List className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setLayout('grid')}
                   aria-label="Grid view"
-                  className={`flex h-7 w-8 items-center justify-center rounded-full transition ${
-                    layout === 'grid' ? 'bg-white text-zinc-950' : 'text-zinc-400 hover:text-white'
+                  className={`flex h-10 w-11 items-center justify-center rounded-full transition ${
+                    layout === 'grid'
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  <LayoutGrid className="h-3.5 w-3.5" />
+                  <LayoutGrid className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -267,10 +277,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                   key={chip.id}
                   type="button"
                   onClick={() => setFilter(chip.id)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  className={`inline-flex h-11 shrink-0 items-center justify-center rounded-full px-4 text-xs font-semibold transition-all active:scale-95 ${
                     active
-                      ? 'bg-emerald-500 text-zinc-950 shadow-sm shadow-emerald-950/40'
-                      : 'bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12]'
+                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-900/20'
+                      : 'glass-pill bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.08] hover:bg-white hover:text-slate-900'
                   }`}
                 >
                   {chip.label}
@@ -286,7 +296,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
               ))}
             </div>
           ) : (
-            <div className="divide-y divide-white/[0.05] rounded-2xl bg-white/[0.025] ring-1 ring-white/[0.06] overflow-hidden">
+            <div className="glass-panel divide-y divide-slate-900/[0.07] rounded-3xl ring-1 ring-slate-900/[0.08] overflow-hidden">
               {filteredAlbums.map((album) => {
                 const isCurrent = activeAlbumSlug === album.slug;
                 const playingHere = isCurrent && isPlaying;
@@ -302,8 +312,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                         onOpenAlbum(album.slug);
                       }
                     }}
-                    className={`verse-row-cv flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors cursor-pointer ${
-                      isCurrent ? 'bg-emerald-500/[0.1]' : 'hover:bg-white/[0.05] active:bg-white/[0.08]'
+                    className={`verse-row-cv flex items-center gap-3 px-3.5 sm:px-4 py-3 transition-colors cursor-pointer ${
+                      isCurrent
+                        ? 'bg-emerald-600/[0.10]'
+                        : 'hover:bg-slate-900/[0.03] active:bg-slate-900/[0.06]'
                     }`}
                   >
                     <AlbumArtwork
@@ -311,28 +323,28 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                       name={album.name}
                       arabicName={album.arabicName}
                       size="sm"
-                      className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl"
+                      className="h-12 w-12 rounded-2xl"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span
                           className={`truncate text-sm font-bold ${
-                            isCurrent ? 'text-emerald-400' : 'text-zinc-100'
+                            isCurrent ? 'text-emerald-700' : 'text-slate-900'
                           }`}
                         >
                           {album.number}. {album.name}
                         </span>
                         {isCurrent && <EqualizerBars playing={isPlaying} className="h-3 w-3 shrink-0" />}
                       </div>
-                      <div className="truncate text-xs text-zinc-400">
+                      <div className="truncate text-xs text-slate-600">
                         {album.englishTitle} • {album.verseCount} verses • {album.totalDurationFormatted}
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0">
+                    <div className="flex items-center gap-3 shrink-0">
                       <span
                         dir="rtl"
-                        className="font-arabic text-base sm:text-lg text-zinc-300/90 hidden xs:inline sm:inline"
+                        className="font-arabic text-base sm:text-lg text-slate-700 hidden sm:inline"
                       >
                         {album.arabicName}
                       </span>
@@ -343,17 +355,18 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                           if (isCurrent) togglePlay();
                           else void playAlbum(album.slug);
                         }}
+                        onKeyDown={(e) => e.stopPropagation()}
                         aria-label={playingHere ? `Pause ${album.name}` : `Play ${album.name}`}
-                        className={`flex h-9 w-9 items-center justify-center rounded-full transition active:scale-90 ${
+                        className={`flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm transition active:scale-90 ${
                           playingHere
-                            ? 'bg-emerald-500 text-zinc-950'
-                            : 'bg-white/[0.08] text-zinc-200 hover:bg-emerald-500 hover:text-zinc-950'
+                            ? 'bg-emerald-600 text-white shadow-emerald-900/20'
+                            : 'bg-slate-900 text-white hover:bg-emerald-600 shadow-slate-900/15'
                         }`}
                       >
                         {playingHere ? (
-                          <Pause className="h-4 w-4 fill-current" />
+                          <Pause className="h-5 w-5 fill-current" />
                         ) : (
-                          <Play className="h-4 w-4 fill-current ml-0.5" />
+                          <Play className="h-5 w-5 fill-current ml-0.5" />
                         )}
                       </button>
                     </div>
