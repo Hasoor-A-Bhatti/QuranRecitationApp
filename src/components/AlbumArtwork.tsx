@@ -50,10 +50,10 @@ const SIZE_STYLES: Record<
     radius: 'rounded-2xl',
   },
   xl: {
-    container: 'aspect-square w-full max-w-[320px] sm:max-w-[340px]',
-    arabic: 'text-6xl sm:text-7xl',
-    badge: 'text-xs px-3 py-1 top-4 left-4',
-    subtitle: 'text-sm bottom-5 inset-x-5',
+    container: 'aspect-square',
+    arabic: 'text-[clamp(1.75rem,6.5dvh,3.5rem)]',
+    badge: 'text-[10px] sm:text-xs px-2.5 py-0.5 sm:py-1 top-3 left-3',
+    subtitle: 'text-[11px] sm:text-sm bottom-3 sm:bottom-4 inset-x-3',
     radius: 'rounded-3xl',
   },
 };

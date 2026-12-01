@@ -237,20 +237,20 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         </div>
       </div>
 
-      {/* Main Content Area (generous bottom lift on phones so driving controls sit well above the bottom edge) */}
+      {/* Main Content Area: guaranteed flex gap between upper card (lyrics/queue/artwork) and bottom controls */}
       <div
-        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col justify-between px-4 sm:px-6 pb-[calc(3.25rem+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
+        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col gap-3.5 sm:gap-4 px-4 sm:px-6 pt-1 pb-[calc(clamp(2rem,5dvh,3.25rem)+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
           nowPlayingTab === 'lyrics' ? 'max-w-2xl' : 'max-w-lg'
         }`}
       >
         {nowPlayingTab === 'lyrics' && (
-          <div className="my-1.5 flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
             <SyncedLyrics compact />
           </div>
         )}
 
         {nowPlayingTab === 'queue' && (
-          <div className="my-1.5 flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
             <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-4 py-3.5">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 {currentTrack.albumName} — {queue.length} Verses
@@ -306,36 +306,39 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         )}
 
         {nowPlayingTab === 'artwork' && (
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-evenly gap-3 py-1">
-            {/* Swipeable Album Cover */}
-            <div
-              onTouchStart={handleArtTouchStart}
-              onTouchMove={handleArtTouchMove}
-              onTouchEnd={handleArtTouchEnd}
-              onTouchCancel={handleArtTouchEnd}
-              className="flex justify-center"
-              style={{
-                width: 'min(50vw, 240px, 24dvh)',
-                transform: `translate3d(${artOffsetX}px, 0, 0) scale(${isPlaying ? 1 : 0.94})`,
-                transition:
-                  artOffsetX === 0 ? 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-              }}
-            >
-              <AlbumArtwork
-                number={currentTrack.albumNumber}
-                name={currentTrack.albumName}
-                arabicName={currentTrack.albumArabicName}
-                size="xl"
-                className="w-full shadow-[0_24px_56px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/10"
-              />
+          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
+            {/* Dynamically sized Artwork Slot: automatically shrinks on shorter phones so it never pushes the lyric card */}
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-1">
+              <div
+                onTouchStart={handleArtTouchStart}
+                onTouchMove={handleArtTouchMove}
+                onTouchEnd={handleArtTouchEnd}
+                onTouchCancel={handleArtTouchEnd}
+                className="aspect-square h-full"
+                style={{
+                  maxHeight: 'min(240px, 58vw)',
+                  maxWidth: 'min(240px, 58vw)',
+                  transform: `translate3d(${artOffsetX}px, 0, 0) scale(${isPlaying ? 1 : 0.94})`,
+                  transition:
+                    artOffsetX === 0 ? 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+                }}
+              >
+                <AlbumArtwork
+                  number={currentTrack.albumNumber}
+                  name={currentTrack.albumName}
+                  arabicName={currentTrack.albumArabicName}
+                  size="xl"
+                  className="h-full w-full shadow-[0_20px_48px_rgba(15,23,42,0.2)] ring-1 ring-slate-900/10"
+                />
+              </div>
             </div>
 
-            {/* Live Synced Arabic Preview Card */}
+            {/* Live Synced Arabic Preview Card (shrink-0 with guaranteed separation from bottom console) */}
             {currentTrack.arabicText && (
               <button
                 type="button"
                 onClick={() => setNowPlayingTab('lyrics')}
-                className="glass-panel w-full rounded-3xl px-4 py-3 text-right ring-1 ring-slate-900/[0.09] transition hover:bg-white/85 active:scale-[0.99]"
+                className="glass-panel shrink-0 w-full rounded-3xl px-4 py-2.5 sm:py-3 text-right ring-1 ring-slate-900/[0.09] transition hover:bg-white/85 active:scale-[0.99]"
               >
                 <div className="mb-1 flex items-center justify-between text-left">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-700">
@@ -344,7 +347,10 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">Tap to expand</span>
                 </div>
-                <div dir="rtl" className="line-clamp-2 text-lg sm:text-xl leading-relaxed">
+                <div
+                  dir="rtl"
+                  className="line-clamp-2 text-[clamp(1rem,4.2vw,1.25rem)] leading-relaxed"
+                >
                   <LiveActiveArabicVerse
                     text={currentTrack.arabicText}
                     segments={currentTrack.segments}
@@ -358,7 +364,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         )}
 
         {/* Bottom Glass Controls Console (Driving-First Ergonomics) */}
-        <div className="glass-panel shrink-0 rounded-3xl p-4 sm:p-5 ring-1 ring-slate-900/[0.09] space-y-3.5 mt-2">
+        <div className="glass-panel shrink-0 rounded-3xl p-3.5 sm:p-5 ring-1 ring-slate-900/[0.09] space-y-2.5 sm:space-y-3.5">
           {/* Title + Arabic + Large Like Button */}
           {nowPlayingTab !== 'lyrics' && (
             <div className="flex items-center justify-between gap-3">
