@@ -118,7 +118,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     <>
       {/* MOBILE 2X-HEIGHT FLOATING GLASS DRIVING PLAYBAR */}
       {currentTrack && (
-        <div className="lg:hidden fixed inset-x-2.5 bottom-[calc(4.65rem+env(safe-area-inset-bottom,0px))] z-30">
+        <div className="lg:hidden fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] z-30">
           <div
             role="button"
             tabIndex={0}

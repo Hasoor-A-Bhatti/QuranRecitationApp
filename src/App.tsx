@@ -126,9 +126,9 @@ function AppShell() {
     );
   }
 
-  // Reserve generous bottom space on mobile for the 2x-height glass playbar + bottom nav
+  // Reserve generous bottom space on mobile for the elevated 2x-height glass playbar + bottom nav
   const mobileBottomPadding = currentTrack
-    ? 'pb-[calc(15.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
+    ? 'pb-[calc(16.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
     : 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
 
   const activePalette = currentTrack ? getAlbumPalette(currentTrack.albumNumber) : null;

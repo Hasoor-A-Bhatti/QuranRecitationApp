@@ -237,9 +237,9 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         </div>
       </div>
 
-      {/* Main Content Area */}
+      {/* Main Content Area (generous bottom lift on phones so driving controls sit well above the bottom edge) */}
       <div
-        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col justify-between px-4 sm:px-6 pb-5 pb-safe ${
+        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col justify-between px-4 sm:px-6 pb-[calc(3.25rem+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
           nowPlayingTab === 'lyrics' ? 'max-w-2xl' : 'max-w-lg'
         }`}
       >
@@ -315,7 +315,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               onTouchCancel={handleArtTouchEnd}
               className="flex justify-center"
               style={{
-                width: 'min(54vw, 250px, 27dvh)',
+                width: 'min(50vw, 240px, 24dvh)',
                 transform: `translate3d(${artOffsetX}px, 0, 0) scale(${isPlaying ? 1 : 0.94})`,
                 transition:
                   artOffsetX === 0 ? 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
