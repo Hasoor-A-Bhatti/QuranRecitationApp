@@ -17,15 +17,20 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
+import { PLAYBACK_SPEED_STEPS } from '../types/quran';
 import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
-import { DualSpeedPopover } from './PlayerBar';
 import { Scrubber } from './Scrubber';
 import { LiveActiveArabicVerse, SyncedLyrics } from './SyncedLyrics';
 
 interface NowPlayingModalProps {
   onOpenAlbum: (slug: string) => void;
+}
+
+function nextSpeed(current: number): number {
+  const idx = PLAYBACK_SPEED_STEPS.findIndex((s) => s === current);
+  return PLAYBACK_SPEED_STEPS[(idx + 1) % PLAYBACK_SPEED_STEPS.length];
 }
 
 export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
@@ -51,6 +56,8 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     togglePlay,
     playNext,
     playPrevious,
+    setArabicPlaybackRate,
+    setUrduPlaybackRate,
     toggleShuffle,
     cycleRepeatMode,
     setTranslationMode,
@@ -58,8 +65,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     isVerseLiked,
     toggleLikeVerse,
   } = usePlayer();
-
-  const [isSpeedOpen, setIsSpeedOpen] = useState(false);
 
   // Swipe-down to dismiss gesture from top handle/header
   const dragStartYRef = useRef<number | null>(null);
@@ -83,43 +88,25 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     }
   }, [isNowPlayingOpen, nowPlayingTab, currentIndex]);
 
-  // Close speed sheet whenever Now Playing modal closes
-  useEffect(() => {
-    if (!isNowPlayingOpen) {
-      setIsSpeedOpen(false);
-    }
-  }, [isNowPlayingOpen]);
-
-  // Close modal on Escape key (unless speed controls sheet is open)
+  // Close modal on Escape key
   useEffect(() => {
     if (!isNowPlayingOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (isSpeedOpen) {
-          setIsSpeedOpen(false);
-        } else {
-          setNowPlayingOpen(false);
-        }
+        setNowPlayingOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isNowPlayingOpen, isSpeedOpen, setNowPlayingOpen]);
+  }, [isNowPlayingOpen, setNowPlayingOpen]);
 
   if (!isNowPlayingOpen || !currentTrack) return null;
 
   const palette = getAlbumPalette(currentTrack.albumNumber);
   const liked = isVerseLiked(currentTrack.verseKey);
-  const hasCustomSpeed = arabicPlaybackRate !== 1 || urduPlaybackRate !== 1;
-  const speedsDiffer = arabicPlaybackRate !== urduPlaybackRate;
-  const speedActiveClasses = hasCustomSpeed
-    ? playbackStage === 'urdu' && urduPlaybackRate !== 1
-      ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
-      : 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-    : isSpeedOpen
-      ? 'bg-slate-900/[0.14] text-slate-900 ring-slate-900/25'
-      : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]';
+  const cycleArabicSpeed = () => setArabicPlaybackRate(nextSpeed(arabicPlaybackRate));
+  const cycleUrduSpeed = () => setUrduPlaybackRate(nextSpeed(urduPlaybackRate));
 
   const handleHeaderTouchStart = (e: React.TouchEvent) => {
     dragStartYRef.current = e.touches[0].clientY;
@@ -525,46 +512,51 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           {/* 1. Scrubber Line */}
           <Scrubber variant="modal" fallbackDuration={currentTrack.durationSeconds} />
 
-          {/* 2. Three Pills Directly Underneath Scrubber and Above Play Button (Speed, Ayah, Reference) */}
-          <div className="grid grid-cols-3 gap-2">
+          {/* 2. Action Bar Directly Underneath Scrubber and Above Play Button (AR Speed, UR Speed, Ayah, Reference) */}
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             <button
               type="button"
-              onClick={() => setIsSpeedOpen((prev) => !prev)}
-              aria-label="Open Arabic and Urdu playback speed controls"
-              aria-haspopup="dialog"
-              aria-expanded={isSpeedOpen}
-              className={`flex h-11 items-center justify-center rounded-2xl px-1.5 sm:px-2 font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
-                speedsDiffer ? 'text-[11px] sm:text-xs' : 'text-xs sm:text-sm'
-              } ${speedActiveClasses}`}
+              onClick={cycleArabicSpeed}
+              aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
+              className={`flex h-11 items-center justify-center gap-1 rounded-2xl px-1.5 text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+                arabicPlaybackRate !== 1
+                  ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
+                  : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
+              }`}
             >
-              {speedsDiffer ? (
-                <>
-                  <span className="sm:hidden">
-                    {arabicPlaybackRate}x / {urduPlaybackRate}x
-                  </span>
-                  <span className="hidden sm:inline">
-                    AR {arabicPlaybackRate}x · UR {urduPlaybackRate}x
-                  </span>
-                </>
-              ) : (
-                `Speed ${arabicPlaybackRate}x`
-              )}
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-700">AR</span>
+              <span>{arabicPlaybackRate}x</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={cycleUrduSpeed}
+              aria-label={`Urdu playback speed ${urduPlaybackRate}x. Tap to change`}
+              className={`flex h-11 items-center justify-center gap-1 rounded-2xl px-1.5 text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+                urduPlaybackRate !== 1
+                  ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                  : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
+              } ${translationMode === 'off' ? 'opacity-55' : ''}`}
+            >
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-indigo-700">UR</span>
+              <span>{urduPlaybackRate}x</span>
             </button>
 
             <button
               type="button"
               onClick={() => setNowPlayingTab('lyrics')}
-              className="flex h-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] px-2 text-xs sm:text-sm font-bold text-slate-800 tabular-nums ring-1 ring-slate-900/[0.09] hover:bg-slate-900/[0.1] active:scale-95 transition"
+              className="flex h-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] px-1.5 text-xs sm:text-sm font-bold text-slate-800 tabular-nums whitespace-nowrap ring-1 ring-slate-900/[0.09] hover:bg-slate-900/[0.1] active:scale-95 transition"
             >
-              Ayah {currentTrack.verseKey}
+              <span className="hidden sm:inline mr-1">Ayah</span>
+              {currentTrack.verseKey}
             </button>
 
             <button
               type="button"
               onClick={() => setNowPlayingTab('queue')}
-              className="flex h-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] px-2 text-xs sm:text-sm font-bold text-slate-700 tabular-nums ring-1 ring-slate-900/[0.09] hover:bg-slate-900/[0.1] active:scale-95 transition"
+              className="flex h-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] px-1.5 text-xs sm:text-sm font-bold text-slate-700 tabular-nums whitespace-nowrap ring-1 ring-slate-900/[0.09] hover:bg-slate-900/[0.1] active:scale-95 transition"
             >
-              {currentIndex + 1} / {queue.length}
+              {currentIndex + 1}/{queue.length}
             </button>
           </div>
 
@@ -635,12 +627,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           </div>
         </div>
       </div>
-
-      <DualSpeedPopover
-        isOpen={isSpeedOpen}
-        onClose={() => setIsSpeedOpen(false)}
-        placement="modal"
-      />
     </div>
   );
 }

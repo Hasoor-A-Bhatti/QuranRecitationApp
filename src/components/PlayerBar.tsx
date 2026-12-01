@@ -1,28 +1,21 @@
 import {
   BookOpenText,
-  ChevronUp,
-  Gauge,
   Heart,
   Languages,
   ListMusic,
   Loader2,
   Maximize2,
-  Minus,
   Pause,
   Play,
-  Plus,
   Repeat,
   Repeat1,
-  RotateCcw,
   Shuffle,
   SkipBack,
   SkipForward,
   Volume2,
   VolumeX,
-  X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useRef, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import { PLAYBACK_SPEED_STEPS } from '../types/quran';
 import { getAlbumPalette } from '../utils/artwork';
@@ -34,262 +27,9 @@ interface PlayerBarProps {
   viewingAlbumSlug?: string | null;
 }
 
-export interface DualSpeedPopoverProps {
-  isOpen: boolean;
-  onClose: () => void;
-  placement?: 'dock' | 'modal';
-}
-
-function stepSpeed(current: number, delta: -1 | 1): number {
+function nextSpeed(current: number): number {
   const idx = PLAYBACK_SPEED_STEPS.findIndex((s) => s === current);
-  if (idx === -1) {
-    const min = PLAYBACK_SPEED_STEPS[0];
-    const max = PLAYBACK_SPEED_STEPS[PLAYBACK_SPEED_STEPS.length - 1];
-    return Math.max(min, Math.min(max, Math.round((current + delta * 0.25) * 4) / 4));
-  }
-  const nextIdx = Math.max(0, Math.min(PLAYBACK_SPEED_STEPS.length - 1, idx + delta));
-  return PLAYBACK_SPEED_STEPS[nextIdx];
-}
-
-export function DualSpeedPopover({
-  isOpen,
-  onClose,
-  placement = 'dock',
-}: DualSpeedPopoverProps) {
-  const {
-    arabicPlaybackRate,
-    urduPlaybackRate,
-    playbackStage,
-    translationMode,
-    setArabicPlaybackRate,
-    setUrduPlaybackRate,
-  } = usePlayer();
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [isOpen, onClose]);
-
-  if (!isOpen || typeof document === 'undefined') return null;
-
-  const minSpeed = PLAYBACK_SPEED_STEPS[0];
-  const maxSpeed = PLAYBACK_SPEED_STEPS[PLAYBACK_SPEED_STEPS.length - 1];
-  const isArabicActive = playbackStage === 'arabic';
-  const isUrduActive = playbackStage === 'urdu';
-  const hasCustomSpeed = arabicPlaybackRate !== 1 || urduPlaybackRate !== 1;
-
-  return createPortal(
-    <div
-      onClick={onClose}
-      className={`fixed inset-0 z-[70] flex justify-center bg-slate-900/20 backdrop-blur-[4px] px-3 pt-3 ${
-        placement === 'dock'
-          ? 'items-end pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] lg:items-end lg:pb-[196px]'
-          : 'items-end pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:items-center sm:pb-6'
-      }`}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Playback speed controls"
-        onClick={(e) => e.stopPropagation()}
-        className={`glass-dock w-full max-w-[440px] max-h-[min(86dvh,calc(100dvh-1.5rem))] overflow-y-auto overscroll-contain rounded-[28px] p-4 sm:p-5 ring-1 ring-slate-900/[0.12] shadow-[0_24px_64px_rgba(15,23,42,0.18)] space-y-3.5 text-slate-900 ${
-          placement === 'dock' ? 'lg:max-h-[calc(100dvh-216px)]' : ''
-        }`}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900/[0.06] text-slate-800 ring-1 ring-slate-900/[0.08]">
-              <Gauge className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="truncate text-base font-extrabold tracking-tight text-slate-900">
-                Playback Speed
-              </h3>
-              <p className="truncate text-xs font-medium text-slate-500">
-                Arabic &amp; Urdu speeds independently
-              </p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1.5">
-            {hasCustomSpeed && (
-              <button
-                type="button"
-                onClick={() => {
-                  setArabicPlaybackRate(1);
-                  setUrduPlaybackRate(1);
-                }}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-slate-900/[0.06] px-3 text-xs font-extrabold text-slate-800 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] active:scale-95 transition"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Reset 1x</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close speed controls"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/[0.06] text-slate-700 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900 active:scale-95 transition"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Section 1: Arabic Recitation Speed (Emerald) */}
-        <section
-          aria-label="Arabic recitation speed"
-          className={`rounded-2xl p-3.5 space-y-3 transition ${
-            isArabicActive
-              ? 'bg-emerald-50/80 ring-1 ring-emerald-600/30'
-              : 'bg-white/65 ring-1 ring-slate-900/[0.08]'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <BookOpenText className="h-4 w-4 shrink-0 text-emerald-700" />
-              <span className="truncate text-sm font-extrabold text-slate-900">
-                Arabic Recitation
-              </span>
-            </div>
-            {isArabicActive && (
-              <span className="shrink-0 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-600/30">
-                Active
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/85 p-1 ring-1 ring-slate-900/[0.08]">
-            <button
-              type="button"
-              onClick={() => setArabicPlaybackRate(stepSpeed(arabicPlaybackRate, -1))}
-              disabled={arabicPlaybackRate <= minSpeed}
-              aria-label="Decrease Arabic speed"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600/10 text-emerald-800 ring-1 ring-emerald-600/20 hover:bg-emerald-600/15 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed"
-            >
-              <Minus className="h-5 w-5" />
-            </button>
-            <span className="min-w-[4.5rem] text-center text-lg font-extrabold tabular-nums text-emerald-800">
-              {arabicPlaybackRate}x
-            </span>
-            <button
-              type="button"
-              onClick={() => setArabicPlaybackRate(stepSpeed(arabicPlaybackRate, 1))}
-              disabled={arabicPlaybackRate >= maxSpeed}
-              aria-label="Increase Arabic speed"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600/10 text-emerald-800 ring-1 ring-emerald-600/20 hover:bg-emerald-600/15 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed"
-            >
-              <Plus className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-            {PLAYBACK_SPEED_STEPS.map((speed) => {
-              const selected = arabicPlaybackRate === speed;
-              return (
-                <button
-                  key={`ar-${speed}`}
-                  type="button"
-                  onClick={() => setArabicPlaybackRate(speed)}
-                  aria-pressed={selected}
-                  className={`flex h-11 items-center justify-center rounded-xl text-xs sm:text-sm font-extrabold tabular-nums transition active:scale-95 ${
-                    selected
-                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 ring-1 ring-emerald-700/30'
-                      : 'bg-white/85 text-slate-800 ring-1 ring-slate-900/[0.09] hover:bg-white'
-                  }`}
-                >
-                  {speed}x
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Section 2: Urdu Translation Speed (Indigo) */}
-        <section
-          aria-label="Urdu translation speed"
-          className={`rounded-2xl p-3.5 space-y-3 transition ${
-            isUrduActive
-              ? 'bg-indigo-50/80 ring-1 ring-indigo-600/30'
-              : 'bg-white/65 ring-1 ring-slate-900/[0.08]'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <Languages className="h-4 w-4 shrink-0 text-indigo-700" />
-              <span className="truncate text-sm font-extrabold text-slate-900">
-                Urdu Translation
-              </span>
-            </div>
-            {isUrduActive ? (
-              <span className="shrink-0 rounded-full bg-indigo-600/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 ring-1 ring-indigo-600/30">
-                Active
-              </span>
-            ) : translationMode === 'off' ? (
-              <span className="shrink-0 rounded-full bg-slate-900/[0.06] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 ring-1 ring-slate-900/[0.08]">
-                Off
-              </span>
-            ) : null}
-          </div>
-
-          <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/85 p-1 ring-1 ring-slate-900/[0.08]">
-            <button
-              type="button"
-              onClick={() => setUrduPlaybackRate(stepSpeed(urduPlaybackRate, -1))}
-              disabled={urduPlaybackRate <= minSpeed}
-              aria-label="Decrease Urdu speed"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600/10 text-indigo-800 ring-1 ring-indigo-600/20 hover:bg-indigo-600/15 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed"
-            >
-              <Minus className="h-5 w-5" />
-            </button>
-            <span className="min-w-[4.5rem] text-center text-lg font-extrabold tabular-nums text-indigo-800">
-              {urduPlaybackRate}x
-            </span>
-            <button
-              type="button"
-              onClick={() => setUrduPlaybackRate(stepSpeed(urduPlaybackRate, 1))}
-              disabled={urduPlaybackRate >= maxSpeed}
-              aria-label="Increase Urdu speed"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600/10 text-indigo-800 ring-1 ring-indigo-600/20 hover:bg-indigo-600/15 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed"
-            >
-              <Plus className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-            {PLAYBACK_SPEED_STEPS.map((speed) => {
-              const selected = urduPlaybackRate === speed;
-              return (
-                <button
-                  key={`ur-${speed}`}
-                  type="button"
-                  onClick={() => setUrduPlaybackRate(speed)}
-                  aria-pressed={selected}
-                  className={`flex h-11 items-center justify-center rounded-xl text-xs sm:text-sm font-extrabold tabular-nums transition active:scale-95 ${
-                    selected
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25 ring-1 ring-indigo-700/30'
-                      : 'bg-white/85 text-slate-800 ring-1 ring-slate-900/[0.09] hover:bg-white'
-                  }`}
-                >
-                  {speed}x
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-    </div>,
-    document.body
-  );
+  return PLAYBACK_SPEED_STEPS[(idx + 1) % PLAYBACK_SPEED_STEPS.length];
 }
 
 export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
@@ -308,7 +48,6 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     repeatMode,
     translationMode,
     playbackStage,
-    isNowPlayingOpen,
     isQueueOpen,
     isLyricsOpen,
     setNowPlayingOpen,
@@ -320,21 +59,14 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     playPrevious,
     setVolume,
     toggleMute,
+    setArabicPlaybackRate,
+    setUrduPlaybackRate,
     toggleShuffle,
     cycleRepeatMode,
     toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
   } = usePlayer();
-
-  const [isSpeedOpen, setIsSpeedOpen] = useState(false);
-
-  // Close dock speed sheet if full-screen Now Playing modal opens
-  useEffect(() => {
-    if (isNowPlayingOpen) {
-      setIsSpeedOpen(false);
-    }
-  }, [isNowPlayingOpen]);
 
   // Horizontal swipe gesture state for Mobile Playbar (swipe left = next, right = prev)
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -348,15 +80,8 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
   );
   const showPauseIcon = isPlaying && !isViewingDifferentChapter;
 
-  const hasCustomSpeed = arabicPlaybackRate !== 1 || urduPlaybackRate !== 1;
-  const speedsDiffer = arabicPlaybackRate !== urduPlaybackRate;
-  const speedActiveClasses = hasCustomSpeed
-    ? playbackStage === 'urdu' && urduPlaybackRate !== 1
-      ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
-      : 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-    : isSpeedOpen
-      ? 'bg-slate-900/[0.12] text-slate-900 ring-slate-900/25'
-      : 'bg-slate-900/[0.06] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.1]';
+  const cycleArabicSpeed = () => setArabicPlaybackRate(nextSpeed(arabicPlaybackRate));
+  const cycleUrduSpeed = () => setUrduPlaybackRate(nextSpeed(urduPlaybackRate));
 
   const handlePrimaryPlayClick = () => {
     if (isViewingDifferentChapter && viewingAlbumSlug) {
@@ -513,24 +238,23 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
             {/* Live Progress Line */}
             <MiniProgressBar fallbackDuration={currentTrack.durationSeconds} />
 
-            {/* Bottom Row: Large Driving-Safe Controls (Speed, Prev, Big Play/Pause, Next, Expand) */}
+            {/* Bottom Row: Symmetrical Driving Controls (AR Speed, Prev, Big Play/Pause, Next, UR Speed) */}
             <div className="flex items-center justify-between gap-1.5 min-[390px]:gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setIsSpeedOpen((prev) => !prev);
+                  cycleArabicSpeed();
                 }}
-                aria-label="Open Arabic and Urdu playback speed controls"
-                aria-haspopup="dialog"
-                aria-expanded={isSpeedOpen}
-                className={`flex h-11 min-[390px]:h-12 min-w-[3.1rem] min-[390px]:min-w-[3.5rem] shrink-0 items-center justify-center rounded-2xl px-1.5 min-[390px]:px-2.5 font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
-                  speedsDiffer ? 'text-[10px] min-[390px]:text-xs' : 'text-xs min-[390px]:text-sm'
-                } ${speedActiveClasses}`}
+                aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
+                className={`flex h-11 min-[390px]:h-12 min-w-[3.4rem] min-[390px]:min-w-[3.85rem] shrink-0 items-center justify-center gap-1 rounded-2xl px-2 text-xs font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+                  arabicPlaybackRate !== 1
+                    ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
+                    : 'bg-slate-900/[0.06] text-slate-900 ring-slate-900/[0.1]'
+                }`}
               >
-                {speedsDiffer
-                  ? `${arabicPlaybackRate}x/${urduPlaybackRate}x`
-                  : `${arabicPlaybackRate}x`}
+                <span className="text-[10px] font-extrabold text-emerald-700">AR</span>
+                <span>{arabicPlaybackRate}x</span>
               </button>
 
               <div className="flex items-center gap-1.5 min-[390px]:gap-2.5 sm:gap-3">
@@ -587,12 +311,17 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setNowPlayingOpen(true, 'artwork');
+                  cycleUrduSpeed();
                 }}
-                aria-label="Expand full screen player"
-                className="flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900/[0.06] text-slate-900 ring-1 ring-slate-900/[0.1] active:scale-90 transition"
+                aria-label={`Urdu playback speed ${urduPlaybackRate}x. Tap to change`}
+                className={`flex h-11 min-[390px]:h-12 min-w-[3.4rem] min-[390px]:min-w-[3.85rem] shrink-0 items-center justify-center gap-1 rounded-2xl px-2 text-xs font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+                  urduPlaybackRate !== 1
+                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                    : 'bg-slate-900/[0.06] text-slate-900 ring-slate-900/[0.1]'
+                } ${translationMode === 'off' ? 'opacity-55' : ''}`}
               >
-                <ChevronUp className="h-6 w-6" />
+                <span className="text-[10px] font-extrabold text-indigo-700">UR</span>
+                <span>{urduPlaybackRate}x</span>
               </button>
             </div>
           </div>
@@ -676,27 +405,43 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
           {/* 1. Scrubber Line */}
           <Scrubber variant="desktop" fallbackDuration={currentTrack?.durationSeconds} />
 
-          {/* 2. Three Pills Directly Underneath Scrubber and Above Play Button */}
-          <div className="flex w-full items-center justify-center gap-2 xl:gap-3">
+          {/* 2. Speed (AR & UR) + Ayah + Reference Pills Directly Underneath Scrubber and Above Play Button */}
+          <div className="flex w-full items-center justify-center gap-1.5 xl:gap-2.5">
             <button
               type="button"
-              onClick={() => setIsSpeedOpen((prev) => !prev)}
-              title="Arabic & Urdu playback speed (0.75x – 2.5x)"
-              aria-label="Open Arabic and Urdu playback speed controls"
-              aria-haspopup="dialog"
-              aria-expanded={isSpeedOpen}
-              className={`flex h-9 shrink-0 items-center justify-center rounded-full px-2.5 xl:px-4 text-xs font-extrabold tabular-nums whitespace-nowrap ring-1 transition active:scale-95 ${speedActiveClasses}`}
+              onClick={cycleArabicSpeed}
+              title="Arabic recitation speed (0.75x – 2.5x)"
+              aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Click to cycle`}
+              className={`flex h-9 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 xl:px-3.5 text-xs font-extrabold tabular-nums whitespace-nowrap ring-1 transition active:scale-95 ${
+                arabicPlaybackRate !== 1
+                  ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
+                  : 'bg-slate-900/[0.06] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.1]'
+              }`}
             >
-              {speedsDiffer
-                ? `AR ${arabicPlaybackRate}x · UR ${urduPlaybackRate}x`
-                : `Speed ${arabicPlaybackRate}x`}
+              <span className="text-[10px] font-extrabold text-emerald-700">AR</span>
+              <span>{arabicPlaybackRate}x</span>
             </button>
 
-            <span className="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-900/[0.05] px-2.5 xl:px-4 text-xs font-bold tabular-nums whitespace-nowrap text-slate-800 ring-1 ring-slate-900/[0.1]">
+            <button
+              type="button"
+              onClick={cycleUrduSpeed}
+              title="Urdu translation speed (0.75x – 2.5x)"
+              aria-label={`Urdu playback speed ${urduPlaybackRate}x. Click to cycle`}
+              className={`flex h-9 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 xl:px-3.5 text-xs font-extrabold tabular-nums whitespace-nowrap ring-1 transition active:scale-95 ${
+                urduPlaybackRate !== 1
+                  ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                  : 'bg-slate-900/[0.06] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.1]'
+              } ${translationMode === 'off' ? 'opacity-55' : ''}`}
+            >
+              <span className="text-[10px] font-extrabold text-indigo-700">UR</span>
+              <span>{urduPlaybackRate}x</span>
+            </button>
+
+            <span className="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-900/[0.05] px-2.5 xl:px-3.5 text-xs font-bold tabular-nums whitespace-nowrap text-slate-800 ring-1 ring-slate-900/[0.1]">
               Ayah {currentTrack ? currentTrack.verseKey : '—'}
             </span>
 
-            <span className="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-900/[0.05] px-2.5 xl:px-4 text-xs font-bold tabular-nums whitespace-nowrap text-slate-600 ring-1 ring-slate-900/[0.1]">
+            <span className="flex h-9 shrink-0 items-center justify-center rounded-full bg-slate-900/[0.05] px-2.5 xl:px-3.5 text-xs font-bold tabular-nums whitespace-nowrap text-slate-600 ring-1 ring-slate-900/[0.1]">
               {currentTrack ? `${currentIndex + 1} / ${queue.length}` : '0 / 0'}
             </span>
           </div>
@@ -880,12 +625,6 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
           </div>
         </div>
       </footer>
-
-      <DualSpeedPopover
-        isOpen={isSpeedOpen}
-        onClose={() => setIsSpeedOpen(false)}
-        placement="dock"
-      />
     </>
   );
 }
