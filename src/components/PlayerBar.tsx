@@ -311,7 +311,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
 
       {/* DESKTOP 2X-HEIGHT GLASSMORPHIC DRIVING CONSOLE (176px) */}
       <footer
-        className="hidden lg:grid lg:grid-cols-[1fr_minmax(480px,640px)_1fr] h-[176px] shrink-0 items-center gap-6 mx-3 mb-3 mt-1 rounded-3xl glass-dock px-6 ring-1 ring-slate-900/[0.1] select-none relative z-20"
+        className="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(440px,540px)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1fr)_minmax(500px,600px)_minmax(0,1fr)] h-[176px] shrink-0 items-center gap-4 xl:gap-6 mx-3 mb-3 mt-1 rounded-3xl glass-dock px-4 xl:px-6 ring-1 ring-slate-900/[0.1] select-none relative z-20 overflow-hidden"
         style={
           palette
             ? {
@@ -321,7 +321,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
         }
       >
         {/* Left: Large Active Verse Info + Big Like Target */}
-        <div className="flex min-w-0 items-center gap-4">
+        <div className="flex min-w-0 items-center gap-3 xl:gap-4">
           {currentTrack ? (
             <>
               <button
@@ -335,7 +335,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                   name={currentTrack.albumName}
                   arabicName={currentTrack.albumArabicName}
                   size="sm"
-                  className="h-20 w-20 rounded-2xl shadow-lg shadow-slate-900/15"
+                  className="h-14 w-14 xl:h-18 xl:w-18 rounded-2xl shadow-lg shadow-slate-900/15"
                 />
               </button>
 
@@ -343,21 +343,21 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                 <button
                   type="button"
                   onClick={() => onOpenAlbum(currentTrack.albumSlug)}
-                  className="block max-w-full truncate text-left text-base font-extrabold text-slate-900 hover:underline"
+                  className="block max-w-full truncate text-left text-sm xl:text-base font-extrabold text-slate-900 hover:underline"
                 >
                   {currentTrack.albumName} — {currentTrack.title}
                 </button>
-                <div className="mt-1 flex items-center gap-2 truncate text-sm text-slate-500">
+                <div className="mt-1 flex items-center gap-1.5 xl:gap-2 truncate text-xs xl:text-sm text-slate-500">
                   {playbackStage === 'urdu' ? (
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-700">
-                      <Languages className="h-3.5 w-3.5" />
-                      Urdu Translation • Tafseer-e-Sagheer
+                    <span className="inline-flex min-w-0 items-center gap-1 truncate font-semibold text-indigo-700">
+                      <Languages className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">Urdu • Tafseer-e-Sagheer</span>
                     </span>
                   ) : (
-                    <span>Mishary Rashid Alafasy</span>
+                    <span className="truncate">Mishary Rashid Alafasy</span>
                   )}
-                  <span>•</span>
-                  <span dir="rtl" className="font-arabic text-base text-slate-700">
+                  <span className="hidden xl:inline shrink-0">•</span>
+                  <span dir="rtl" className="hidden xl:inline shrink-0 font-arabic text-base text-slate-700">
                     {currentTrack.albumArabicName}
                   </span>
                 </div>
@@ -367,7 +367,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                 type="button"
                 onClick={() => toggleLikeVerse(currentTrack)}
                 aria-label={liked ? 'Unlike verse' : 'Like verse'}
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 transition active:scale-95 ${
+                className={`flex h-10 w-10 xl:h-11 xl:w-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition active:scale-95 ${
                   liked
                     ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
                     : 'bg-slate-900/[0.06] text-slate-600 ring-slate-900/[0.1] hover:bg-slate-900/[0.1] hover:text-slate-900'
@@ -381,18 +381,18 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
           )}
         </div>
 
-        {/* Center: Scrubber -> 3 Info/Speed Pills -> Large Driving Transport Controls */}
-        <div className="flex flex-col items-center justify-center gap-2.5">
+        {/* Center: Mathematically Centered Scrubber -> 3 Info/Speed Pills -> Large Driving Transport Controls */}
+        <div className="flex min-w-0 w-full flex-col items-center justify-center gap-2.5">
           {/* 1. Scrubber Line */}
           <Scrubber variant="desktop" fallbackDuration={currentTrack?.durationSeconds} />
 
           {/* 2. Three Pills Directly Underneath Scrubber and Above Play Button */}
-          <div className="flex w-full items-center justify-center gap-3">
+          <div className="flex w-full items-center justify-center gap-2 xl:gap-3">
             <button
               type="button"
               onClick={cycleSpeed}
               title="Playback speed (0.75x – 2.5x)"
-              className={`flex h-9 items-center justify-center rounded-full px-4 text-xs font-extrabold tabular-nums ring-1 transition active:scale-95 ${
+              className={`flex h-9 items-center justify-center rounded-full px-3 xl:px-4 text-xs font-extrabold tabular-nums ring-1 transition active:scale-95 ${
                 playbackRate !== 1
                   ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
                   : 'bg-slate-900/[0.06] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.1]'
@@ -401,17 +401,17 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               Speed {playbackRate}x
             </button>
 
-            <span className="flex h-9 items-center justify-center rounded-full bg-slate-900/[0.05] px-4 text-xs font-bold tabular-nums text-slate-800 ring-1 ring-slate-900/[0.1]">
+            <span className="flex h-9 items-center justify-center rounded-full bg-slate-900/[0.05] px-3 xl:px-4 text-xs font-bold tabular-nums text-slate-800 ring-1 ring-slate-900/[0.1]">
               Ayah {currentTrack ? currentTrack.verseKey : '—'}
             </span>
 
-            <span className="flex h-9 items-center justify-center rounded-full bg-slate-900/[0.05] px-4 text-xs font-bold tabular-nums text-slate-600 ring-1 ring-slate-900/[0.1]">
+            <span className="flex h-9 items-center justify-center rounded-full bg-slate-900/[0.05] px-3 xl:px-4 text-xs font-bold tabular-nums text-slate-600 ring-1 ring-slate-900/[0.1]">
               {currentTrack ? `${currentIndex + 1} / ${queue.length}` : '0 / 0'}
             </span>
           </div>
 
           {/* 3. Large Driving-Friendly Transport Controls */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center gap-3 xl:gap-4">
             <button
               type="button"
               onClick={toggleShuffle}
@@ -491,9 +491,9 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
           </div>
         </div>
 
-        {/* Right: Large Lyrics, Queue, Volume, Fullscreen Buttons */}
-        <div className="flex flex-col items-end justify-center gap-3">
-          <div className="flex items-center gap-2.5">
+        {/* Right: Urdu, Lyrics, Queue, Fullscreen & Volume */}
+        <div className="flex min-w-0 flex-col items-end justify-center gap-3">
+          <div className="flex items-center justify-end gap-1.5 xl:gap-2">
             <button
               type="button"
               onClick={toggleTranslationMode}
@@ -504,13 +504,13 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               }
               aria-pressed={translationMode === 'urdu'}
               title="Play Urdu translation (Tafseer-e-Sagheer) after each Arabic verse"
-              className={`flex h-12 items-center gap-2 rounded-2xl px-4 text-xs font-bold ring-1 transition active:scale-95 ${
+              className={`flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-2.5 xl:px-3.5 text-xs font-bold ring-1 transition active:scale-95 ${
                 translationMode === 'urdu'
                   ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
                   : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
               }`}
             >
-              <Languages className="h-4.5 w-4.5" />
+              <Languages className="h-4 w-4 shrink-0" />
               <span>Urdu</span>
             </button>
 
@@ -519,13 +519,13 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               onClick={() => setLyricsOpen(!isLyricsOpen)}
               aria-label="Toggle synced Arabic lyrics"
               title="Synced Arabic Lyrics (L)"
-              className={`flex h-12 items-center gap-2 rounded-2xl px-4 text-xs font-bold ring-1 transition active:scale-95 ${
+              className={`flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-2.5 xl:px-3.5 text-xs font-bold ring-1 transition active:scale-95 ${
                 isLyricsOpen
                   ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
                   : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
               }`}
             >
-              <BookOpenText className="h-4.5 w-4.5" />
+              <BookOpenText className="h-4 w-4 shrink-0" />
               <span>Arabic</span>
             </button>
 
@@ -534,7 +534,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               onClick={() => setQueueOpen(!isQueueOpen)}
               aria-label="Toggle queue"
               title="Up Next Queue"
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 transition active:scale-95 ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition active:scale-95 ${
                 isQueueOpen
                   ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
                   : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
@@ -548,19 +548,19 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               onClick={() => setNowPlayingOpen(true, 'artwork')}
               aria-label="Open full-screen Now Playing"
               title="Full screen player"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900/[0.06] text-slate-700 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900 active:scale-95 transition"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-900/[0.06] text-slate-700 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900 active:scale-95 transition"
             >
               <Maximize2 className="h-5 w-5" />
             </button>
           </div>
 
           {/* Volume Bar */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? 'Unmute' : 'Mute'}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/[0.06] text-slate-600 hover:bg-slate-900/[0.12] hover:text-slate-900 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900/[0.06] text-slate-600 hover:bg-slate-900/[0.12] hover:text-slate-900 transition"
             >
               {isMuted || volume === 0 ? (
                 <VolumeX className="h-5 w-5" />
