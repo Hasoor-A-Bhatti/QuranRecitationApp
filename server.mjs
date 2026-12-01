@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleR2AudioHttp } from './lib/r2Presign.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -81,6 +82,11 @@ function sendFile(req, res, filePath, isImmutable = false) {
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+
+  if (urlPath === '/api/r2-audio') {
+    handleR2AudioHttp(req, res, __dirname);
+    return;
+  }
 
   if (urlPath.startsWith('/audio/')) {
     let rel;

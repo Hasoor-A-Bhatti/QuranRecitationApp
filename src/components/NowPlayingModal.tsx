@@ -3,6 +3,7 @@ import {
   ChevronDown,
   Disc3,
   Heart,
+  Languages,
   ListMusic,
   Loader2,
   Pause,
@@ -12,6 +13,7 @@ import {
   Shuffle,
   SkipBack,
   SkipForward,
+  X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
@@ -37,6 +39,10 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     playbackRate,
     shuffle,
     repeatMode,
+    translationMode,
+    playbackStage,
+    audioError,
+    clearAudioError,
     isNowPlayingOpen,
     nowPlayingTab,
     setNowPlayingOpen,
@@ -48,6 +54,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     setPlaybackRate,
     toggleShuffle,
     cycleRepeatMode,
+    toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
   } = usePlayer();
@@ -341,9 +348,22 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                 className="glass-panel shrink-0 w-full rounded-3xl px-4 py-2.5 sm:py-3 text-right ring-1 ring-slate-900/[0.09] transition hover:bg-white/85 active:scale-[0.99]"
               >
                 <div className="mb-1 flex items-center justify-between text-left">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-700">
-                    <BookOpenText className="h-3.5 w-3.5" />
-                    Live Arabic • {currentTrack.verseKey}
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${
+                      playbackStage === 'urdu' ? 'text-indigo-700' : 'text-emerald-700'
+                    }`}
+                  >
+                    {playbackStage === 'urdu' ? (
+                      <>
+                        <Languages className="h-3.5 w-3.5" />
+                        Urdu Translation • {currentTrack.verseKey}
+                      </>
+                    ) : (
+                      <>
+                        <BookOpenText className="h-3.5 w-3.5" />
+                        Live Arabic • {currentTrack.verseKey}
+                      </>
+                    )}
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">Tap to expand</span>
                 </div>
@@ -356,6 +376,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                     segments={currentTrack.segments}
                     fallbackDurationSec={currentTrack.durationSeconds}
                     isPlaying={isPlaying}
+                    playbackStage={playbackStage}
                   />
                 </div>
               </button>
@@ -365,21 +386,62 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
 
         {/* Bottom Glass Controls Console (Driving-First Ergonomics) */}
         <div className="glass-panel shrink-0 rounded-3xl p-3.5 sm:p-5 ring-1 ring-slate-900/[0.09] space-y-2.5 sm:space-y-3.5">
-          {/* Title + Arabic + Large Like Button */}
+          {audioError && (
+            <div className="flex items-center justify-between gap-2 rounded-2xl bg-red-50/95 px-3 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+              <span className="min-w-0 truncate">{audioError}</span>
+              <button
+                type="button"
+                onClick={clearAudioError}
+                aria-label="Dismiss audio error"
+                className="shrink-0 rounded-lg p-1 text-red-600 hover:bg-red-100"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
+          {/* Title + Arabic + Urdu Toggle + Large Like Button */}
           {nowPlayingTab !== 'lyrics' && (
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="min-w-0 flex-1">
                 <h2 className="truncate text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
                   {currentTrack.albumName} — {currentTrack.title}
                 </h2>
                 <div className="mt-0.5 flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-                  <span className="truncate">Mishary Rashid Alafasy</span>
+                  {playbackStage === 'urdu' ? (
+                    <span className="inline-flex items-center gap-1 truncate font-semibold text-indigo-700">
+                      <Languages className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">Urdu • Tafseer-e-Sagheer</span>
+                    </span>
+                  ) : (
+                    <span className="truncate">Mishary Rashid Alafasy</span>
+                  )}
                   <span>•</span>
-                  <span dir="rtl" className="font-arabic text-base text-slate-700">
+                  <span dir="rtl" className="shrink-0 font-arabic text-base text-slate-700">
                     {currentTrack.albumArabicName}
                   </span>
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={toggleTranslationMode}
+                aria-label={
+                  translationMode === 'urdu'
+                    ? 'Disable Urdu translation after Arabic'
+                    : 'Enable Urdu translation after Arabic'
+                }
+                aria-pressed={translationMode === 'urdu'}
+                title="Play Urdu translation after each Arabic verse"
+                className={`flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl px-3 text-xs font-extrabold ring-1 active:scale-90 transition ${
+                  translationMode === 'urdu'
+                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                    : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
+                }`}
+              >
+                <Languages className="h-4 w-4" />
+                <span>Urdu</span>
+              </button>
 
               <button
                 type="button"

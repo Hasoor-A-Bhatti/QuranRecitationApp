@@ -39,6 +39,14 @@ export function resolveAudioUrl(localPath: string, remoteUrl: string, forceRemot
   return `/${localPath.replace(/^\/+/, '')}`;
 }
 
+export function resolveTranslationAudioUrl(
+  edition: 'urdu',
+  surah: number,
+  ayah: number
+): string {
+  return `/api/r2-audio?edition=${encodeURIComponent(edition)}&surah=${surah}&ayah=${ayah}`;
+}
+
 export function getGreeting(): string {
   const hour = new Date().getHours();
   if (hour < 12) return 'Good morning';

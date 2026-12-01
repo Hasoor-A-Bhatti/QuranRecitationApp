@@ -1,7 +1,7 @@
-import { LocateFixed, Minus, Plus, Repeat, X } from 'lucide-react';
+import { Languages, LocateFixed, Minus, Plus, Repeat, X } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePlaybackTime, usePlayer } from '../context/PlayerContext';
-import type { QueueTrack, WordSegment } from '../types/quran';
+import type { PlaybackStage, QueueTrack, WordSegment } from '../types/quran';
 import { EqualizerBars } from './EqualizerBars';
 
 const FONT_SIZE_KEY = 'qiraah:lyricsFontSize:v1';
@@ -157,12 +157,14 @@ export function LiveActiveArabicVerse({
   segments,
   fallbackDurationSec,
   isPlaying,
+  playbackStage = 'arabic',
   className = '',
 }: {
   text: string;
   segments?: WordSegment[];
   fallbackDurationSec: number;
   isPlaying: boolean;
+  playbackStage?: PlaybackStage;
   className?: string;
 }) {
   const { currentTime, duration } = usePlaybackTime();
@@ -171,6 +173,15 @@ export function LiveActiveArabicVerse({
     () => tokens.reduce((acc, t) => (t.wordIdx !== null ? acc + 1 : acc), 0),
     [tokens]
   );
+
+  // While Urdu translation is speaking, keep the full Arabic verse cleanly illuminated
+  if (playbackStage === 'urdu') {
+    return (
+      <span dir="rtl" className={`font-arabic text-slate-900 ${className}`}>
+        {text}
+      </span>
+    );
+  }
 
   const currentTimeMs = currentTime * 1000;
   const durationMs = (duration || fallbackDurationSec || 0) * 1000;
@@ -197,6 +208,7 @@ export function LiveActiveArabicVerse({
 function ActiveLyricsVerseCard({
   track,
   isPlaying,
+  playbackStage,
   compact,
   activeFontClass,
   onClick,
@@ -204,6 +216,7 @@ function ActiveLyricsVerseCard({
 }: {
   track: QueueTrack;
   isPlaying: boolean;
+  playbackStage: PlaybackStage;
   compact: boolean;
   activeFontClass: string;
   onClick: () => void;
@@ -216,33 +229,44 @@ function ActiveLyricsVerseCard({
     [tokens]
   );
 
+  const isUrduStage = playbackStage === 'urdu';
   const currentTimeMs = currentTime * 1000;
-  const durationMs = (duration || track.durationSeconds || 0) * 1000;
+  const durationMs =
+    (duration > 0 ? duration : isUrduStage ? 0 : track.durationSeconds || 0) * 1000;
   const verseProgress = durationMs > 0 ? Math.min(1, currentTimeMs / durationMs) : 0;
 
-  const { activeWordIdx, isRepeatingPhrase } = resolveActiveWordFromSegments(
-    track.segments,
-    currentTimeMs,
-    durationMs,
-    spokenCount
-  );
+  const { activeWordIdx, isRepeatingPhrase } = isUrduStage
+    ? { activeWordIdx: spokenCount + 1, isRepeatingPhrase: false }
+    : resolveActiveWordFromSegments(track.segments, currentTimeMs, durationMs, spokenCount);
 
   return (
     <button
       ref={buttonRef}
       type="button"
       onClick={onClick}
-      className={`group relative block w-full rounded-2xl bg-white/85 text-right ring-1 ring-emerald-500/40 shadow-lg shadow-slate-900/[0.06] transition-all duration-300 ${
-        compact ? 'px-4 py-3.5' : 'px-5 sm:px-7 py-5 sm:py-6'
-      }`}
+      className={`group relative block w-full rounded-2xl bg-white/85 text-right ring-1 shadow-lg shadow-slate-900/[0.06] transition-all duration-300 ${
+        isUrduStage ? 'ring-indigo-500/40' : 'ring-emerald-500/40'
+      } ${compact ? 'px-4 py-3.5' : 'px-5 sm:px-7 py-5 sm:py-6'}`}
     >
       <div className="mb-2 flex items-center justify-between gap-2 text-left">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-emerald-600/12 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-700 ring-1 ring-emerald-600/25">
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ring-1 ${
+              isUrduStage
+                ? 'bg-indigo-600/12 text-indigo-700 ring-indigo-600/25'
+                : 'bg-emerald-600/12 text-emerald-700 ring-emerald-600/25'
+            }`}
+          >
             {track.verseKey}
           </span>
           <EqualizerBars playing={isPlaying} className="h-3 w-3" />
-          {isRepeatingPhrase && (
+          {isUrduStage && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600/12 px-2.5 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
+              <Languages className="h-2.5 w-2.5" />
+              Urdu Translation
+            </span>
+          )}
+          {!isUrduStage && isRepeatingPhrase && (
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-500/30">
               <Repeat className="h-2.5 w-2.5" />
               Repeating
@@ -262,7 +286,9 @@ function ActiveLyricsVerseCard({
           isPlaying={isPlaying}
         />
         <span
-          className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-emerald-600/90"
+          className={`mr-2.5 inline-block font-arabic text-[0.72em] align-middle ${
+            isUrduStage ? 'text-indigo-600/90' : 'text-emerald-600/90'
+          }`}
           aria-hidden="true"
         >
           ﴿{toArabicIndic(track.ayah)}﴾
@@ -271,7 +297,11 @@ function ActiveLyricsVerseCard({
 
       <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-slate-900/10">
         <div
-          className="ml-auto h-full rounded-full bg-gradient-to-l from-emerald-500 to-teal-500"
+          className={`ml-auto h-full rounded-full ${
+            isUrduStage
+              ? 'bg-gradient-to-l from-indigo-500 to-teal-500'
+              : 'bg-gradient-to-l from-emerald-500 to-teal-500'
+          }`}
           style={{ width: `${verseProgress * 100}%` }}
         />
       </div>
@@ -339,6 +369,9 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     currentIndex,
     currentTrack,
     isPlaying,
+    playbackStage,
+    translationMode,
+    toggleTranslationMode,
     playQueueIndex,
     togglePlay,
   } = usePlayer();
@@ -474,6 +507,26 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTranslationMode}
+            aria-label={
+              translationMode === 'urdu'
+                ? 'Disable Urdu translation after Arabic'
+                : 'Enable Urdu translation after Arabic'
+            }
+            aria-pressed={translationMode === 'urdu'}
+            title="Play Urdu translation after each Arabic verse"
+            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-xs font-bold ring-1 active:scale-95 transition ${
+              translationMode === 'urdu'
+                ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                : 'bg-white/75 text-slate-600 ring-slate-900/[0.1] hover:bg-white hover:text-slate-900'
+            }`}
+          >
+            <Languages className="h-3.5 w-3.5" />
+            <span>Urdu</span>
+          </button>
+
           <div className="flex items-center gap-1 rounded-full bg-white/75 p-1 ring-1 ring-slate-900/[0.1] backdrop-blur-md">
             <button
               type="button"
@@ -525,6 +578,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
                 key={track.id}
                 track={track}
                 isPlaying={isPlaying}
+                playbackStage={playbackStage}
                 compact={compact}
                 activeFontClass={activeFontClass}
                 onClick={() => handleVerseClick(idx)}

@@ -86,6 +86,10 @@ export interface Catalog {
 
 export type RepeatMode = 'off' | 'chapter' | 'verse';
 
+export type TranslationMode = 'off' | 'urdu';
+
+export type PlaybackStage = 'arabic' | 'urdu';
+
 export interface LikedVerse {
   verseKey: string;
   albumSlug: string;

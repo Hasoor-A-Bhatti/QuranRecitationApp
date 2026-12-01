@@ -12,7 +12,7 @@ interface ScrubberProps {
  * never trigger re-renders in surrounding player chrome or track lists.
  */
 export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: ScrubberProps) {
-  const { seek, currentTrack } = usePlayer();
+  const { seek, currentTrack, playbackStage } = usePlayer();
   const { currentTime, duration } = usePlaybackTime();
   const [dragTime, setDragTime] = useState<number | null>(null);
   const dragTimeRef = useRef<number | null>(null);
@@ -20,11 +20,13 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
   useEffect(() => {
     dragTimeRef.current = null;
     setDragTime(null);
-  }, [currentTrack?.id]);
+  }, [currentTrack?.id, playbackStage]);
 
-  const effectiveDuration = duration > 0 ? duration : fallbackDuration;
+  const effectiveDuration =
+    duration > 0 ? duration : playbackStage === 'arabic' ? fallbackDuration : 0;
   const displayTime = dragTime !== null ? dragTime : currentTime;
   const pct = effectiveDuration > 0 ? Math.min(100, (displayTime / effectiveDuration) * 100) : 0;
+  const isUrdu = playbackStage === 'urdu';
 
   const handleDragChange = (value: number) => {
     dragTimeRef.current = value;
@@ -55,7 +57,9 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
             }`}
           >
             <div
-              className="h-full rounded-full bg-slate-900"
+              className={`h-full rounded-full ${
+                isUrdu ? 'bg-gradient-to-r from-teal-600 to-indigo-600' : 'bg-slate-900'
+              }`}
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -90,7 +94,11 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
       <div className="relative flex flex-1 items-center h-7">
         <div className="pointer-events-none absolute inset-x-0 h-2 rounded-full bg-slate-900/15 overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500"
+            className={`h-full rounded-full ${
+              isUrdu
+                ? 'bg-gradient-to-r from-teal-600 to-indigo-600'
+                : 'bg-gradient-to-r from-emerald-600 to-teal-500'
+            }`}
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -118,14 +126,21 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
 
 /** Crisp live progress track for the 2x-height mobile glass playbar. */
 export function MiniProgressBar({ fallbackDuration = 0 }: { fallbackDuration?: number }) {
+  const { playbackStage } = usePlayer();
   const { currentTime, duration } = usePlaybackTime();
-  const effectiveDuration = duration > 0 ? duration : fallbackDuration;
+  const effectiveDuration =
+    duration > 0 ? duration : playbackStage === 'arabic' ? fallbackDuration : 0;
   const pct = effectiveDuration > 0 ? Math.min(100, (currentTime / effectiveDuration) * 100) : 0;
+  const isUrdu = playbackStage === 'urdu';
 
   return (
     <div className="h-1.5 w-full rounded-full bg-slate-900/12 overflow-hidden">
       <div
-        className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500"
+        className={`h-full rounded-full ${
+          isUrdu
+            ? 'bg-gradient-to-r from-teal-600 to-indigo-600'
+            : 'bg-gradient-to-r from-emerald-600 to-teal-500'
+        }`}
         style={{ width: `${pct}%` }}
       />
     </div>

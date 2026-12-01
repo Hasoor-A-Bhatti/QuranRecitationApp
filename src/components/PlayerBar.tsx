@@ -2,6 +2,7 @@ import {
   BookOpenText,
   ChevronUp,
   Heart,
+  Languages,
   ListMusic,
   Loader2,
   Maximize2,
@@ -41,6 +42,8 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     playbackRate,
     shuffle,
     repeatMode,
+    translationMode,
+    playbackStage,
     isQueueOpen,
     isLyricsOpen,
     setNowPlayingOpen,
@@ -55,6 +58,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     setPlaybackRate,
     toggleShuffle,
     cycleRepeatMode,
+    toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
   } = usePlayer();
@@ -159,10 +163,15 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               />
 
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <span className="truncate text-[15px] font-extrabold text-slate-900 leading-tight">
                     {currentTrack.albumName} • {currentTrack.title}
                   </span>
+                  {playbackStage === 'urdu' && (
+                    <span className="shrink-0 rounded-full bg-indigo-600/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-indigo-700 ring-1 ring-indigo-600/30">
+                      Urdu
+                    </span>
+                  )}
                 </div>
                 {currentTrack.arabicText ? (
                   <div
@@ -177,6 +186,28 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                   </div>
                 )}
               </div>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleTranslationMode();
+                }}
+                aria-label={
+                  translationMode === 'urdu'
+                    ? 'Disable Urdu translation after Arabic'
+                    : 'Enable Urdu translation after Arabic'
+                }
+                aria-pressed={translationMode === 'urdu'}
+                className={`flex h-12 shrink-0 items-center justify-center gap-1 rounded-2xl px-2.5 text-xs font-extrabold ring-1 active:scale-90 transition ${
+                  translationMode === 'urdu'
+                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                    : 'glass-pill text-slate-600 ring-slate-900/[0.1] hover:bg-white'
+                }`}
+              >
+                <Languages className="h-4 w-4" />
+                <span>Urdu</span>
+              </button>
 
               <button
                 type="button"
@@ -317,7 +348,14 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                   {currentTrack.albumName} — {currentTrack.title}
                 </button>
                 <div className="mt-1 flex items-center gap-2 truncate text-sm text-slate-500">
-                  <span>Mishary Rashid Alafasy</span>
+                  {playbackStage === 'urdu' ? (
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-700">
+                      <Languages className="h-3.5 w-3.5" />
+                      Urdu Translation • Tafseer-e-Sagheer
+                    </span>
+                  ) : (
+                    <span>Mishary Rashid Alafasy</span>
+                  )}
                   <span>•</span>
                   <span dir="rtl" className="font-arabic text-base text-slate-700">
                     {currentTrack.albumArabicName}
@@ -456,6 +494,26 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
         {/* Right: Large Lyrics, Queue, Volume, Fullscreen Buttons */}
         <div className="flex flex-col items-end justify-center gap-3">
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTranslationMode}
+              aria-label={
+                translationMode === 'urdu'
+                  ? 'Disable Urdu translation after Arabic'
+                  : 'Enable Urdu translation after Arabic'
+              }
+              aria-pressed={translationMode === 'urdu'}
+              title="Play Urdu translation (Tafseer-e-Sagheer) after each Arabic verse"
+              className={`flex h-12 items-center gap-2 rounded-2xl px-4 text-xs font-bold ring-1 transition active:scale-95 ${
+                translationMode === 'urdu'
+                  ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                  : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
+              }`}
+            >
+              <Languages className="h-4.5 w-4.5" />
+              <span>Urdu</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setLyricsOpen(!isLyricsOpen)}

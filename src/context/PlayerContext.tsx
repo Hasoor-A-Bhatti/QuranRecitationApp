@@ -12,11 +12,13 @@ import type {
   AlbumManifest,
   AlbumSummary,
   LikedVerse,
+  PlaybackStage,
   QueueTrack,
   RepeatMode,
+  TranslationMode,
 } from '../types/quran';
 import { getMediaArtworkUrl } from '../utils/artwork';
-import { resolveAudioUrl } from '../utils/format';
+import { resolveAudioUrl, resolveTranslationAudioUrl } from '../utils/format';
 
 const STORAGE_KEYS = {
   favorites: 'qiraah:favoriteChapters:v1',
@@ -30,6 +32,7 @@ interface StoredPrefs {
   volume: number;
   playbackRate: number;
   repeatMode: RepeatMode;
+  translationMode?: TranslationMode;
 }
 
 interface StoredLastPlayed {
@@ -74,7 +77,10 @@ interface PlayerContextValue {
   playbackRate: number;
   shuffle: boolean;
   repeatMode: RepeatMode;
+  translationMode: TranslationMode;
+  playbackStage: PlaybackStage;
   audioError: string | null;
+  clearAudioError: () => void;
   isNowPlayingOpen: boolean;
   nowPlayingTab: NowPlayingTab;
   isQueueOpen: boolean;
@@ -98,6 +104,8 @@ interface PlayerContextValue {
   setPlaybackRate: (rate: number) => void;
   toggleShuffle: () => void;
   cycleRepeatMode: () => void;
+  setTranslationMode: (mode: TranslationMode) => void;
+  toggleTranslationMode: () => void;
   toggleFavoriteChapter: (slug: string) => void;
   isFavoriteChapter: (slug: string) => boolean;
   toggleLikeVerse: (track: QueueTrack) => void;
@@ -118,6 +126,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         volume: 0.9,
         playbackRate: 1,
         repeatMode: 'off',
+        translationMode: 'urdu',
       }),
     []
   );
@@ -133,7 +142,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [playbackRate, setPlaybackRateState] = useState(initialPrefs.playbackRate);
   const [shuffle, setShuffle] = useState(false);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>(initialPrefs.repeatMode);
+  const [translationMode, setTranslationModeState] = useState<TranslationMode>(
+    initialPrefs.translationMode === 'off' ? 'off' : 'urdu'
+  );
+  const [playbackStage, setPlaybackStage] = useState<PlaybackStage>('arabic');
   const [audioError, setAudioError] = useState<string | null>(null);
+  const clearAudioError = useCallback(() => setAudioError(null), []);
   const [isNowPlayingOpen, setNowPlayingOpenState] = useState(false);
   const [nowPlayingTab, setNowPlayingTab] = useState<NowPlayingTab>('artwork');
   const [isQueueOpen, setQueueOpen] = useState(false);
@@ -170,12 +184,16 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const repeatModeRef = useRef(repeatMode);
   const shuffleRef = useRef(shuffle);
   const playbackRateRef = useRef(playbackRate);
+  const translationModeRef = useRef(translationMode);
+  const playbackStageRef = useRef(playbackStage);
 
   queueRef.current = queue;
   currentIndexRef.current = currentIndex;
   repeatModeRef.current = repeatMode;
   shuffleRef.current = shuffle;
   playbackRateRef.current = playbackRate;
+  translationModeRef.current = translationMode;
+  playbackStageRef.current = playbackStage;
 
   const currentTrack = currentIndex >= 0 && currentIndex < queue.length ? queue[currentIndex] : null;
   const activeAlbumSlug = currentTrack?.albumSlug ?? null;
@@ -186,8 +204,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       volume,
       playbackRate,
       repeatMode,
+      translationMode,
     } satisfies StoredPrefs);
-  }, [volume, playbackRate, repeatMode]);
+  }, [volume, playbackRate, repeatMode, translationMode]);
 
   useEffect(() => {
     writeStorage(STORAGE_KEYS.favorites, favoriteChapters);
@@ -220,10 +239,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (!audio) return;
 
     const activeTrack = queueRef.current[currentIndexRef.current];
+    const fallbackDur = playbackStageRef.current === 'arabic' ? activeTrack?.durationSeconds ?? 0 : 0;
     const rawDuration =
-      Number.isFinite(audio.duration) && audio.duration > 0
-        ? audio.duration
-        : activeTrack?.durationSeconds ?? 0;
+      Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallbackDur;
     if (!Number.isFinite(rawDuration) || rawDuration <= 0) return;
 
     const rawPos =
@@ -246,84 +264,111 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const loadAndPlayTrack = useCallback((track: QueueTrack, shouldAutoPlay: boolean) => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const loadAndPlayTrack = useCallback(
+    (track: QueueTrack, shouldAutoPlay: boolean, stage: PlaybackStage = 'arabic') => {
+      const audio = audioRef.current;
+      if (!audio) return;
 
-    const reqId = ++playRequestIdRef.current;
-    setAudioError(null);
-    const pendingSeek = pendingSeekRef.current;
-    setCurrentTime(pendingSeek !== null ? pendingSeek : 0);
-    setDuration(track.durationSeconds || 0);
+      const reqId = ++playRequestIdRef.current;
+      playbackStageRef.current = stage;
+      setPlaybackStage(stage);
+      setAudioError(null);
+      const pendingSeek = pendingSeekRef.current;
+      setCurrentTime(pendingSeek !== null ? pendingSeek : 0);
+      setDuration(stage === 'arabic' ? track.durationSeconds || 0 : 0);
 
-    const src = resolveAudioUrl(track.path, track.remoteUrl, useRemoteFallbackRef.current);
-    currentSourceIsRemoteRef.current = useRemoteFallbackRef.current;
+      const src =
+        stage === 'urdu'
+          ? resolveTranslationAudioUrl('urdu', track.surah, track.ayah)
+          : resolveAudioUrl(track.path, track.remoteUrl, useRemoteFallbackRef.current);
+      currentSourceIsRemoteRef.current = stage === 'urdu' ? true : useRemoteFallbackRef.current;
 
-    audio.src = src;
-    audio.load();
-    audio.defaultPlaybackRate = playbackRateRef.current;
-    audio.playbackRate = playbackRateRef.current;
+      audio.src = src;
+      audio.load();
+      audio.defaultPlaybackRate = playbackRateRef.current;
+      audio.playbackRate = playbackRateRef.current;
 
-    if (pendingSeekRef.current !== null && audio.readyState >= 1) {
-      const maxDur =
-        Number.isFinite(audio.duration) && audio.duration > 0
-          ? audio.duration
-          : track.durationSeconds || pendingSeekRef.current;
-      const target = Math.max(0, Math.min(pendingSeekRef.current, maxDur));
-      pendingSeekRef.current = null;
-      try {
-        audio.currentTime = target;
-        setCurrentTime(target);
-      } catch {
-        // Defer to loadedmetadata if seek is not ready
-        pendingSeekRef.current = target;
+      if (pendingSeekRef.current !== null && audio.readyState >= 1) {
+        const maxDur =
+          Number.isFinite(audio.duration) && audio.duration > 0
+            ? audio.duration
+            : stage === 'arabic'
+              ? track.durationSeconds || pendingSeekRef.current
+              : pendingSeekRef.current;
+        const target = Math.max(0, Math.min(pendingSeekRef.current, maxDur));
+        pendingSeekRef.current = null;
+        try {
+          audio.currentTime = target;
+          setCurrentTime(target);
+        } catch {
+          // Defer to loadedmetadata if seek is not ready
+          pendingSeekRef.current = target;
+        }
       }
-    }
 
-    writeStorage(STORAGE_KEYS.lastPlayed, {
-      albumSlug: track.albumSlug,
-      ayah: track.ayah,
-    } satisfies StoredLastPlayed);
+      writeStorage(STORAGE_KEYS.lastPlayed, {
+        albumSlug: track.albumSlug,
+        ayah: track.ayah,
+      } satisfies StoredLastPlayed);
 
-    if (shouldAutoPlay) {
-      setIsBuffering(true);
-      const promise = audio.play();
-      if (promise !== undefined) {
-        promise
-          .then(() => {
-            if (playRequestIdRef.current === reqId) {
-              audio.defaultPlaybackRate = playbackRateRef.current;
-              audio.playbackRate = playbackRateRef.current;
-              setIsPlaying(true);
+      if (shouldAutoPlay) {
+        setIsBuffering(true);
+        const promise = audio.play();
+        if (promise !== undefined) {
+          promise
+            .then(() => {
+              if (playRequestIdRef.current === reqId) {
+                audio.defaultPlaybackRate = playbackRateRef.current;
+                audio.playbackRate = playbackRateRef.current;
+                setIsPlaying(true);
+                setIsBuffering(false);
+              }
+            })
+            .catch((err: unknown) => {
+              if (playRequestIdRef.current !== reqId) return;
+              if (err instanceof DOMException && err.name === 'AbortError') return;
+              setIsPlaying(false);
               setIsBuffering(false);
-            }
-          })
-          .catch((err: unknown) => {
-            if (playRequestIdRef.current !== reqId) return;
-            if (err instanceof DOMException && err.name === 'AbortError') return;
-            setIsPlaying(false);
-            setIsBuffering(false);
-          });
+            });
+        }
+      } else {
+        setIsPlaying(false);
+        setIsBuffering(false);
       }
-    } else {
-      setIsPlaying(false);
-      setIsBuffering(false);
-    }
-  }, []);
+    },
+    []
+  );
 
-  // Preload the next verse in the queue for smooth verse-by-verse playback
-  const preloadNextTrack = useCallback((tracks: QueueTrack[], idx: number) => {
-    if (!preloadAudioRef.current) return;
-    const nextIdx = idx + 1;
-    if (nextIdx >= 0 && nextIdx < tracks.length) {
-      const nextTrack = tracks[nextIdx];
-      const nextSrc = resolveAudioUrl(nextTrack.path, nextTrack.remoteUrl, useRemoteFallbackRef.current);
-      if (preloadAudioRef.current.src !== new URL(nextSrc, window.location.origin).href) {
+  // Preload the next sequential clip (Urdu for the active verse, or Arabic for the next verse)
+  const preloadNextTrack = useCallback(
+    (tracks: QueueTrack[], idx: number, stage: PlaybackStage = 'arabic') => {
+      if (!preloadAudioRef.current) return;
+      const current = tracks[idx];
+      let nextSrc: string | null = null;
+
+      if (stage === 'arabic' && translationModeRef.current === 'urdu' && current) {
+        nextSrc = resolveTranslationAudioUrl('urdu', current.surah, current.ayah);
+      } else {
+        const nextIdx = idx + 1;
+        if (nextIdx >= 0 && nextIdx < tracks.length) {
+          const nextTrack = tracks[nextIdx];
+          nextSrc = resolveAudioUrl(
+            nextTrack.path,
+            nextTrack.remoteUrl,
+            useRemoteFallbackRef.current
+          );
+        }
+      }
+
+      if (!nextSrc) return;
+      const resolvedHref = new URL(nextSrc, window.location.origin).href;
+      if (preloadAudioRef.current.src !== resolvedHref) {
         preloadAudioRef.current.src = nextSrc;
         preloadAudioRef.current.load();
       }
-    }
-  }, []);
+    },
+    []
+  );
 
   const playAlbumManifest = useCallback(
     (manifest: AlbumManifest, startAyah?: number) => {
@@ -341,8 +386,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setQueue(newQueue);
       setCurrentIndex(targetIndex);
       recordRecentChapter(manifest.slug);
-      loadAndPlayTrack(newQueue[targetIndex], true);
-      preloadNextTrack(newQueue, targetIndex);
+      loadAndPlayTrack(newQueue[targetIndex], true, 'arabic');
+      preloadNextTrack(newQueue, targetIndex, 'arabic');
     },
     [loadAndPlayTrack, preloadNextTrack, recordRecentChapter]
   );
@@ -371,8 +416,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       albumRequestIdRef.current += 1;
       pendingSeekRef.current = null;
       setCurrentIndex(index);
-      loadAndPlayTrack(tracks[index], true);
-      preloadNextTrack(tracks, index);
+      loadAndPlayTrack(tracks[index], true, 'arabic');
+      preloadNextTrack(tracks, index, 'arabic');
     },
     [loadAndPlayTrack, preloadNextTrack]
   );
@@ -428,6 +473,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     const idx = currentIndexRef.current;
     if (tracks.length === 0) return;
 
+    // If currently listening to the Urdu translation of this verse, jump back to its Arabic recitation
+    if (playbackStageRef.current === 'urdu' && tracks[idx]) {
+      pendingSeekRef.current = null;
+      loadAndPlayTrack(tracks[idx], true, 'arabic');
+      preloadNextTrack(tracks, idx, 'arabic');
+      return;
+    }
+
     // Standard Spotify/Apple Music behavior: if >3s elapsed, restart current verse
     if (audio && audio.currentTime > 3) {
       pendingSeekRef.current = null;
@@ -453,7 +506,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setCurrentTime(0);
       updateMediaPositionState();
     }
-  }, [playQueueIndex, updateMediaPositionState]);
+  }, [loadAndPlayTrack, playQueueIndex, preloadNextTrack, updateMediaPositionState]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
@@ -473,7 +526,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (audio.paused) {
       const track = tracks[idx];
       if (!audio.src && track) {
-        loadAndPlayTrack(track, true);
+        loadAndPlayTrack(track, true, 'arabic');
+        preloadNextTrack(tracks, idx, 'arabic');
         return;
       }
       audio.defaultPlaybackRate = playbackRateRef.current;
@@ -486,7 +540,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       audio.pause();
       setIsPlaying(false);
     }
-  }, [loadAndPlayTrack, playAlbum]);
+  }, [loadAndPlayTrack, playAlbum, preloadNextTrack]);
 
   const seek = useCallback(
     (timeSeconds: number) => {
@@ -495,10 +549,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
       const hasLoadedDuration = Number.isFinite(audio.duration) && audio.duration > 0;
       const activeTrack = queueRef.current[currentIndexRef.current];
+      const fallbackDur =
+        playbackStageRef.current === 'arabic' ? activeTrack?.durationSeconds ?? 0 : 0;
       const maxDuration = hasLoadedDuration
         ? audio.duration
-        : activeTrack?.durationSeconds && activeTrack.durationSeconds > 0
-          ? activeTrack.durationSeconds
+        : fallbackDur > 0
+          ? fallbackDur
           : timeSeconds;
       const clamped = Math.max(0, Math.min(timeSeconds, maxDuration));
 
@@ -558,6 +614,33 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     setRepeatMode((prev) => (prev === 'off' ? 'chapter' : prev === 'chapter' ? 'verse' : 'off'));
   }, []);
 
+  const setTranslationMode = useCallback(
+    (mode: TranslationMode) => {
+      translationModeRef.current = mode;
+      setTranslationModeState(mode);
+      setAudioError(null);
+
+      const tracks = queueRef.current;
+      const idx = currentIndexRef.current;
+      const active = tracks[idx];
+      if (!active) return;
+
+      if (mode === 'off' && playbackStageRef.current === 'urdu') {
+        const wasPlaying = Boolean(audioRef.current && !audioRef.current.paused);
+        pendingSeekRef.current = null;
+        loadAndPlayTrack(active, wasPlaying, 'arabic');
+        preloadNextTrack(tracks, idx, 'arabic');
+      } else {
+        preloadNextTrack(tracks, idx, playbackStageRef.current);
+      }
+    },
+    [loadAndPlayTrack, preloadNextTrack]
+  );
+
+  const toggleTranslationMode = useCallback(() => {
+    setTranslationMode(translationModeRef.current === 'urdu' ? 'off' : 'urdu');
+  }, [setTranslationMode]);
+
   const toggleFavoriteChapter = useCallback((slug: string) => {
     setFavoriteChapters((prev) =>
       prev.includes(slug) ? prev.filter((s) => s !== slug) : [slug, ...prev]
@@ -601,6 +684,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const playNextRef = useRef(playNext);
   playNextRef.current = playNext;
+  const loadAndPlayTrackRef = useRef(loadAndPlayTrack);
+  loadAndPlayTrackRef.current = loadAndPlayTrack;
   const preloadNextTrackRef = useRef(preloadNextTrack);
   preloadNextTrackRef.current = preloadNextTrack;
   const updateMediaPositionStateRef = useRef(updateMediaPositionState);
@@ -671,14 +756,36 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     };
 
     const onEnded = () => {
+      const tracks = queueRef.current;
+      const idx = currentIndexRef.current;
+      const active = tracks[idx];
+
+      // Immediately play Urdu translation right after Arabic recitation of the same verse
+      if (
+        playbackStageRef.current === 'arabic' &&
+        translationModeRef.current === 'urdu' &&
+        active
+      ) {
+        pendingSeekRef.current = null;
+        loadAndPlayTrackRef.current(active, true, 'urdu');
+        preloadNextTrackRef.current(tracks, idx, 'urdu');
+        return;
+      }
+
       if (repeatModeRef.current === 'verse') {
         pendingSeekRef.current = null;
+        if (playbackStageRef.current === 'urdu' && active) {
+          loadAndPlayTrackRef.current(active, true, 'arabic');
+          preloadNextTrackRef.current(tracks, idx, 'arabic');
+          return;
+        }
         audio.currentTime = 0;
         audio.defaultPlaybackRate = playbackRateRef.current;
         audio.playbackRate = playbackRateRef.current;
         void audio.play().catch(() => {});
         return;
       }
+
       playNextRef.current();
     };
 
@@ -686,6 +793,17 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const tracks = queueRef.current;
       const idx = currentIndexRef.current;
       const active = tracks[idx];
+
+      // If Urdu translation audio failed to load, do NOT fall back to EveryAyah Arabic CDN
+      if (playbackStageRef.current === 'urdu') {
+        setIsPlaying(false);
+        setIsBuffering(false);
+        setAudioError(
+          'Unable to load Urdu translation audio. Check your connection or server R2 configuration.'
+        );
+        return;
+      }
+
       // Seamless automatic fallback to EveryAyah CDN if local /audio/ isn't bundled on a static deploy
       if (active && !currentSourceIsRemoteRef.current && active.remoteUrl) {
         useRemoteFallbackRef.current = true;
@@ -694,7 +812,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         audio.load();
         audio.defaultPlaybackRate = playbackRateRef.current;
         audio.playbackRate = playbackRateRef.current;
-        preloadNextTrackRef.current(tracks, idx);
+        preloadNextTrackRef.current(tracks, idx, 'arabic');
         void audio.play().catch(() => {
           setIsPlaying(false);
           setIsBuffering(false);
@@ -823,8 +941,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     );
 
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: `${currentTrack.albumName} — ${currentTrack.title}`,
-      artist: 'Mishary Rashid Alafasy',
+      title:
+        playbackStage === 'urdu'
+          ? `${currentTrack.albumName} — ${currentTrack.title} (Urdu)`
+          : `${currentTrack.albumName} — ${currentTrack.title}`,
+      artist:
+        playbackStage === 'urdu'
+          ? 'Urdu Translation • Tafseer-e-Sagheer'
+          : 'Mishary Rashid Alafasy',
       album: `${String(currentTrack.albumNumber).padStart(3, '0')} • ${currentTrack.albumName} (${currentTrack.albumEnglishTitle})`,
       artwork: [
         { src: artworkUrl, sizes: '512x512', type: 'image/svg+xml' },
@@ -858,7 +982,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const baseTime = pendingSeekRef.current ?? audioRef.current?.currentTime ?? 0;
       seek(baseTime + offset);
     });
-  }, [currentTrack, isPlaying, playNext, playPrevious, seek, togglePlay]);
+  }, [currentTrack, isPlaying, playbackStage, playNext, playPrevious, seek, togglePlay]);
 
   useEffect(() => {
     if (!currentTrack) return;
@@ -936,7 +1060,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       playbackRate,
       shuffle,
       repeatMode,
+      translationMode,
+      playbackStage,
       audioError,
+      clearAudioError,
       isNowPlayingOpen,
       nowPlayingTab,
       isQueueOpen,
@@ -960,6 +1087,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setPlaybackRate,
       toggleShuffle,
       cycleRepeatMode,
+      setTranslationMode,
+      toggleTranslationMode,
       toggleFavoriteChapter,
       isFavoriteChapter,
       toggleLikeVerse,
@@ -978,7 +1107,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       playbackRate,
       shuffle,
       repeatMode,
+      translationMode,
+      playbackStage,
       audioError,
+      clearAudioError,
       isNowPlayingOpen,
       nowPlayingTab,
       isQueueOpen,
@@ -999,6 +1131,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setPlaybackRate,
       toggleShuffle,
       cycleRepeatMode,
+      setTranslationMode,
+      toggleTranslationMode,
       toggleFavoriteChapter,
       isFavoriteChapter,
       toggleLikeVerse,
