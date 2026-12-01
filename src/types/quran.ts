@@ -90,6 +90,13 @@ export type TranslationMode = 'off' | 'urdu';
 
 export type PlaybackStage = 'arabic' | 'urdu';
 
+export const PLAYBACK_SPEED_STEPS = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5] as const;
+
+export type PlaybackSpeed = (typeof PLAYBACK_SPEED_STEPS)[number];
+
+export const MIN_PLAYBACK_RATE = PLAYBACK_SPEED_STEPS[0];
+export const MAX_PLAYBACK_RATE = PLAYBACK_SPEED_STEPS[PLAYBACK_SPEED_STEPS.length - 1];
+
 export interface LikedVerse {
   verseKey: string;
   albumSlug: string;

@@ -20,14 +20,13 @@ import { usePlayer } from '../context/PlayerContext';
 import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
+import { DualSpeedPopover } from './PlayerBar';
 import { Scrubber } from './Scrubber';
 import { LiveActiveArabicVerse, SyncedLyrics } from './SyncedLyrics';
 
 interface NowPlayingModalProps {
   onOpenAlbum: (slug: string) => void;
 }
-
-const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5];
 
 export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
   const {
@@ -36,7 +35,8 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     currentTrack,
     isPlaying,
     isBuffering,
-    playbackRate,
+    arabicPlaybackRate,
+    urduPlaybackRate,
     shuffle,
     repeatMode,
     translationMode,
@@ -51,61 +51,102 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     togglePlay,
     playNext,
     playPrevious,
-    setPlaybackRate,
     toggleShuffle,
     cycleRepeatMode,
+    setTranslationMode,
     toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
   } = usePlayer();
 
+  const [isSpeedOpen, setIsSpeedOpen] = useState(false);
+
   // Swipe-down to dismiss gesture from top handle/header
   const dragStartYRef = useRef<number | null>(null);
+  const dragOffsetYRef = useRef(0);
   const [dragOffsetY, setDragOffsetY] = useState(0);
 
   // Swipe left/right on artwork to change verses
   const artSwipeRef = useRef<{ x: number; y: number } | null>(null);
+  const artOffsetXRef = useRef(0);
   const [artOffsetX, setArtOffsetX] = useState(0);
 
-  // Close modal on Escape key
+  const activeQueueItemRef = useRef<HTMLButtonElement | null>(null);
+
+  // Auto-scroll active verse into view when opening Playlist tab
+  useEffect(() => {
+    if (isNowPlayingOpen && nowPlayingTab === 'queue') {
+      const timer = window.setTimeout(() => {
+        activeQueueItemRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isNowPlayingOpen, nowPlayingTab, currentIndex]);
+
+  // Close speed sheet whenever Now Playing modal closes
+  useEffect(() => {
+    if (!isNowPlayingOpen) {
+      setIsSpeedOpen(false);
+    }
+  }, [isNowPlayingOpen]);
+
+  // Close modal on Escape key (unless speed controls sheet is open)
   useEffect(() => {
     if (!isNowPlayingOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setNowPlayingOpen(false);
+        if (isSpeedOpen) {
+          setIsSpeedOpen(false);
+        } else {
+          setNowPlayingOpen(false);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isNowPlayingOpen, setNowPlayingOpen]);
+  }, [isNowPlayingOpen, isSpeedOpen, setNowPlayingOpen]);
 
   if (!isNowPlayingOpen || !currentTrack) return null;
 
   const palette = getAlbumPalette(currentTrack.albumNumber);
   const liked = isVerseLiked(currentTrack.verseKey);
-
-  const cycleSpeed = () => {
-    const idx = SPEEDS.indexOf(playbackRate);
-    setPlaybackRate(SPEEDS[(idx + 1) % SPEEDS.length]);
-  };
+  const hasCustomSpeed = arabicPlaybackRate !== 1 || urduPlaybackRate !== 1;
+  const speedsDiffer = arabicPlaybackRate !== urduPlaybackRate;
+  const speedActiveClasses = hasCustomSpeed
+    ? playbackStage === 'urdu' && urduPlaybackRate !== 1
+      ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+      : 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
+    : isSpeedOpen
+      ? 'bg-slate-900/[0.14] text-slate-900 ring-slate-900/25'
+      : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]';
 
   const handleHeaderTouchStart = (e: React.TouchEvent) => {
     dragStartYRef.current = e.touches[0].clientY;
+    dragOffsetYRef.current = 0;
   };
 
   const handleHeaderTouchMove = (e: React.TouchEvent) => {
     if (dragStartYRef.current === null) return;
     const dy = e.touches[0].clientY - dragStartYRef.current;
     if (dy > 0) {
-      setDragOffsetY(Math.min(260, dy * 0.85));
+      const clamped = Math.min(260, dy * 0.85);
+      dragOffsetYRef.current = clamped;
+      setDragOffsetY(clamped);
     }
   };
 
   const handleHeaderTouchEnd = () => {
-    if (dragOffsetY > 90) {
+    if (dragOffsetYRef.current > 90) {
       setNowPlayingOpen(false);
     }
+    dragOffsetYRef.current = 0;
+    setDragOffsetY(0);
+    dragStartYRef.current = null;
+  };
+
+  const handleHeaderTouchCancel = () => {
+    dragOffsetYRef.current = 0;
     setDragOffsetY(0);
     dragStartYRef.current = null;
   };
@@ -113,6 +154,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
   const handleArtTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
     artSwipeRef.current = { x: t.clientX, y: t.clientY };
+    artOffsetXRef.current = 0;
   };
 
   const handleArtTouchMove = (e: React.TouchEvent) => {
@@ -121,16 +163,26 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     const dx = t.clientX - artSwipeRef.current.x;
     const dy = t.clientY - artSwipeRef.current.y;
     if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      setArtOffsetX(Math.max(-90, Math.min(90, dx * 0.6)));
+      const clamped = Math.max(-90, Math.min(90, dx * 0.6));
+      artOffsetXRef.current = clamped;
+      setArtOffsetX(clamped);
     }
   };
 
   const handleArtTouchEnd = () => {
-    if (artOffsetX <= -48) {
+    const offset = artOffsetXRef.current;
+    if (offset <= -48) {
       playNext();
-    } else if (artOffsetX >= 48) {
+    } else if (offset >= 48) {
       playPrevious();
     }
+    artOffsetXRef.current = 0;
+    setArtOffsetX(0);
+    artSwipeRef.current = null;
+  };
+
+  const handleArtTouchCancel = () => {
+    artOffsetXRef.current = 0;
     setArtOffsetX(0);
     artSwipeRef.current = null;
   };
@@ -164,7 +216,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         onTouchStart={handleHeaderTouchStart}
         onTouchMove={handleHeaderTouchMove}
         onTouchEnd={handleHeaderTouchEnd}
-        onTouchCancel={handleHeaderTouchEnd}
+        onTouchCancel={handleHeaderTouchCancel}
         className="relative z-10 shrink-0 pt-safe select-none"
       >
         <div className="flex justify-center pt-2.5 pb-1">
@@ -229,7 +281,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                   key={id}
                   type="button"
                   onClick={() => setNowPlayingTab(id)}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-bold transition ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-xl px-3 sm:px-4 text-xs sm:text-sm font-bold transition ${
                     active
                       ? 'bg-slate-900 text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
@@ -246,7 +298,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
 
       {/* Main Content Area: guaranteed flex gap between upper card (lyrics/queue/artwork) and bottom controls */}
       <div
-        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col gap-3.5 sm:gap-4 px-4 sm:px-6 pt-1 pb-[calc(clamp(2rem,5dvh,3.25rem)+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
+        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 sm:gap-4 [@media(max-height:700px)]:gap-2.5 px-4 sm:px-6 pt-1 pb-[calc(clamp(1.75rem,4.5dvh,3.25rem)+env(safe-area-inset-bottom,0px))] [@media(max-height:700px)]:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
           nowPlayingTab === 'lyrics' ? 'max-w-2xl' : 'max-w-lg'
         }`}
       >
@@ -258,14 +310,14 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
 
         {nowPlayingTab === 'queue' && (
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
-            <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-4 py-3.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+            <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-4 py-3">
+              <span className="truncate text-xs font-bold uppercase tracking-wider text-slate-600">
                 {currentTrack.albumName} — {queue.length} Verses
               </span>
               <button
                 type="button"
                 onClick={() => setNowPlayingTab('artwork')}
-                className="rounded-full bg-slate-900/[0.07] px-3 py-1 text-xs font-bold text-slate-800 hover:bg-slate-900/[0.12] transition"
+                className="flex h-9 shrink-0 items-center rounded-full bg-slate-900/[0.07] px-3.5 text-xs font-bold text-slate-800 hover:bg-slate-900/[0.12] active:scale-95 transition"
               >
                 Player
               </button>
@@ -276,6 +328,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                 return (
                   <button
                     key={item.id}
+                    ref={active ? activeQueueItemRef : undefined}
                     type="button"
                     onClick={() => playQueueIndex(idx)}
                     className={`verse-row-cv flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-3 text-left transition ${
@@ -320,8 +373,8 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                 onTouchStart={handleArtTouchStart}
                 onTouchMove={handleArtTouchMove}
                 onTouchEnd={handleArtTouchEnd}
-                onTouchCancel={handleArtTouchEnd}
-                className="aspect-square h-full"
+                onTouchCancel={handleArtTouchCancel}
+                className="aspect-square h-full touch-pan-y"
                 style={{
                   maxHeight: 'min(240px, 58vw)',
                   maxWidth: 'min(240px, 58vw)',
@@ -385,26 +438,37 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         )}
 
         {/* Bottom Glass Controls Console (Driving-First Ergonomics) */}
-        <div className="glass-panel shrink-0 rounded-3xl p-3.5 sm:p-5 ring-1 ring-slate-900/[0.09] space-y-2.5 sm:space-y-3.5">
+        <div className="glass-panel shrink-0 rounded-3xl p-3.5 sm:p-5 [@media(max-height:700px)]:p-3 ring-1 ring-slate-900/[0.09] space-y-2.5 sm:space-y-3.5 [@media(max-height:700px)]:space-y-2">
           {audioError && (
             <div className="flex items-center justify-between gap-2 rounded-2xl bg-red-50/95 px-3 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200">
-              <span className="min-w-0 truncate">{audioError}</span>
-              <button
-                type="button"
-                onClick={clearAudioError}
-                aria-label="Dismiss audio error"
-                className="shrink-0 rounded-lg p-1 text-red-600 hover:bg-red-100"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
+              <span className="min-w-0 flex-1 leading-snug">{audioError}</span>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {translationMode === 'urdu' && (
+                  <button
+                    type="button"
+                    onClick={() => setTranslationMode('off')}
+                    className="h-9 rounded-xl bg-red-600 px-2.5 text-[11px] font-bold text-white hover:bg-red-700 active:scale-95 transition"
+                  >
+                    Arabic Only
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={clearAudioError}
+                  aria-label="Dismiss audio error"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-red-600 hover:bg-red-100 active:scale-95 transition"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           )}
 
           {/* Title + Arabic + Urdu Toggle + Large Like Button */}
           {nowPlayingTab !== 'lyrics' && (
-            <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+                <h2 className="truncate text-base min-[390px]:text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
                   {currentTrack.albumName} — {currentTrack.title}
                 </h2>
                 <div className="mt-0.5 flex items-center gap-2 text-xs sm:text-sm text-slate-500">
@@ -465,15 +529,26 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={cycleSpeed}
-              aria-label="Change playback speed"
-              className={`flex h-11 items-center justify-center rounded-2xl px-2 text-xs sm:text-sm font-extrabold tabular-nums ring-1 active:scale-95 transition ${
-                playbackRate !== 1
-                  ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-                  : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
-              }`}
+              onClick={() => setIsSpeedOpen((prev) => !prev)}
+              aria-label="Open Arabic and Urdu playback speed controls"
+              aria-haspopup="dialog"
+              aria-expanded={isSpeedOpen}
+              className={`flex h-11 items-center justify-center rounded-2xl px-1.5 sm:px-2 font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+                speedsDiffer ? 'text-[11px] sm:text-xs' : 'text-xs sm:text-sm'
+              } ${speedActiveClasses}`}
             >
-              Speed {playbackRate}x
+              {speedsDiffer ? (
+                <>
+                  <span className="sm:hidden">
+                    {arabicPlaybackRate}x / {urduPlaybackRate}x
+                  </span>
+                  <span className="hidden sm:inline">
+                    AR {arabicPlaybackRate}x · UR {urduPlaybackRate}x
+                  </span>
+                </>
+              ) : (
+                `Speed ${arabicPlaybackRate}x`
+              )}
             </button>
 
             <button
@@ -494,12 +569,12 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           </div>
 
           {/* 3. Extra-Large Driving-Safe Transport Controls */}
-          <div className="flex items-center justify-between gap-2 pt-1">
+          <div className="flex items-center justify-between gap-1 sm:gap-2 pt-1">
             <button
               type="button"
               onClick={toggleShuffle}
               aria-label="Toggle shuffle"
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
+              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
                 shuffle
                   ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
                   : 'bg-slate-900/[0.06] text-slate-600 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
@@ -512,23 +587,23 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               type="button"
               onClick={playPrevious}
               aria-label="Previous verse"
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900/[0.07] text-slate-900 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.13] active:scale-90 transition"
+              className="flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl bg-slate-900/[0.07] text-slate-900 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.13] active:scale-90 transition"
             >
-              <SkipBack className="h-7 w-7 fill-current" />
+              <SkipBack className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 fill-current" />
             </button>
 
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? 'Pause' : 'Play'}
-              className="flex h-19 w-19 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-slate-900 text-white shadow-[0_12px_30px_rgba(15,23,42,0.3)] hover:bg-slate-800 active:scale-95 transition"
+              className="flex h-16 w-16 min-[390px]:h-19 min-[390px]:w-19 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-slate-900 text-white shadow-[0_12px_30px_rgba(15,23,42,0.3)] hover:bg-slate-800 active:scale-95 transition"
             >
               {isBuffering ? (
-                <Loader2 className="h-8 w-8 animate-spin" />
+                <Loader2 className="h-7 w-7 min-[390px]:h-8 min-[390px]:w-8 animate-spin" />
               ) : isPlaying ? (
-                <Pause className="h-9 w-9 fill-current" />
+                <Pause className="h-8 w-8 min-[390px]:h-9 min-[390px]:w-9 fill-current" />
               ) : (
-                <Play className="h-9 w-9 fill-current ml-1" />
+                <Play className="h-8 w-8 min-[390px]:h-9 min-[390px]:w-9 fill-current ml-1" />
               )}
             </button>
 
@@ -536,16 +611,16 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               type="button"
               onClick={playNext}
               aria-label="Next verse"
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900/[0.07] text-slate-900 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.13] active:scale-90 transition"
+              className="flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl bg-slate-900/[0.07] text-slate-900 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.13] active:scale-90 transition"
             >
-              <SkipForward className="h-7 w-7 fill-current" />
+              <SkipForward className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 fill-current" />
             </button>
 
             <button
               type="button"
               onClick={cycleRepeatMode}
               aria-label={`Repeat mode: ${repeatMode}`}
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
+              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
                 repeatMode !== 'off'
                   ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
                   : 'bg-slate-900/[0.06] text-slate-600 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
@@ -560,6 +635,12 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           </div>
         </div>
       </div>
+
+      <DualSpeedPopover
+        isOpen={isSpeedOpen}
+        onClose={() => setIsSpeedOpen(false)}
+        placement="modal"
+      />
     </div>
   );
 }

@@ -249,9 +249,9 @@ function ActiveLyricsVerseCard({
       } ${compact ? 'px-4 py-3.5' : 'px-5 sm:px-7 py-5 sm:py-6'}`}
     >
       <div className="mb-2 flex items-center justify-between gap-2 text-left">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ring-1 ${
+            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ring-1 ${
               isUrduStage
                 ? 'bg-indigo-600/12 text-indigo-700 ring-indigo-600/25'
                 : 'bg-emerald-600/12 text-emerald-700 ring-emerald-600/25'
@@ -259,21 +259,21 @@ function ActiveLyricsVerseCard({
           >
             {track.verseKey}
           </span>
-          <EqualizerBars playing={isPlaying} className="h-3 w-3" />
+          <EqualizerBars playing={isPlaying} className="h-3 w-3 shrink-0" />
           {isUrduStage && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600/12 px-2.5 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600/12 px-2 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
               <Languages className="h-2.5 w-2.5" />
-              Urdu Translation
+              <span>Urdu<span className="hidden min-[390px]:inline"> Translation</span></span>
             </span>
           )}
           {!isUrduStage && isRepeatingPhrase && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-500/30">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-500/30">
               <Repeat className="h-2.5 w-2.5" />
               Repeating
             </span>
           )}
         </div>
-        <span className="text-[11px] font-medium tabular-nums text-slate-500">
+        <span className="shrink-0 text-[11px] font-medium tabular-nums text-slate-500">
           {track.durationFormatted}
         </span>
       </div>
@@ -312,21 +312,23 @@ function ActiveLyricsVerseCard({
 /** Memoized inactive verse card — performs ZERO re-renders during playback! */
 const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
   track,
+  index,
   isPast,
   compact,
   activeFontClass,
-  onClick,
+  onSelect,
 }: {
   track: QueueTrack;
+  index: number;
   isPast: boolean;
   compact: boolean;
   activeFontClass: string;
-  onClick: () => void;
+  onSelect: (idx: number) => void;
 }) {
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => onSelect(index)}
       className={`verse-row-cv group relative block w-full rounded-2xl text-right transition-opacity duration-200 ${
         compact ? 'px-4 py-3' : 'px-5 sm:px-7 py-4 sm:py-5'
       } ${
@@ -378,8 +380,11 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
   const [fontScaleIdx, setFontScaleIdx] = useState<number>(() => {
     try {
-      const saved = Number(localStorage.getItem(FONT_SIZE_KEY));
-      if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) return saved;
+      const raw = localStorage.getItem(FONT_SIZE_KEY);
+      if (raw !== null) {
+        const saved = Number(raw);
+        if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) return saved;
+      }
     } catch {
       // ignore
     }
@@ -388,16 +393,6 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
   const [autoScrollLocked, setAutoScrollLocked] = useState(true);
   const activeVerseElRef = useRef<HTMLButtonElement | null>(null);
-  const isProgrammaticScrollRef = useRef(false);
-  const programmaticTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (programmaticTimerRef.current) {
-        window.clearTimeout(programmaticTimerRef.current);
-      }
-    };
-  }, []);
 
   const changeFontScale = (delta: number) => {
     setFontScaleIdx((prev) => {
@@ -414,14 +409,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
   const scrollToActiveVerse = useCallback((behavior: ScrollBehavior = 'smooth') => {
     const el = activeVerseElRef.current;
     if (!el) return;
-    isProgrammaticScrollRef.current = true;
-    if (programmaticTimerRef.current) {
-      window.clearTimeout(programmaticTimerRef.current);
-    }
     el.scrollIntoView({ behavior, block: 'center' });
-    programmaticTimerRef.current = window.setTimeout(() => {
-      isProgrammaticScrollRef.current = false;
-    }, 650);
   }, []);
 
   useEffect(() => {
@@ -431,12 +419,9 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     }
   }, [autoScrollLocked, currentIndex, scrollToActiveVerse]);
 
-  const handleUserScroll = () => {
-    if (isProgrammaticScrollRef.current) return;
-    if (autoScrollLocked) {
-      setAutoScrollLocked(false);
-    }
-  };
+  const handleUserScrollIntent = useCallback(() => {
+    setAutoScrollLocked((prev) => (prev ? false : prev));
+  }, []);
 
   const handleResync = () => {
     setAutoScrollLocked(true);
@@ -471,8 +456,10 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     <div className="relative flex h-full min-h-0 flex-col">
       {/* Top Bar */}
       <div
-        className={`flex shrink-0 items-center justify-between gap-3 border-b border-slate-900/[0.08] ${
-          compact ? 'px-4 py-2.5' : 'px-5 sm:px-8 py-4'
+        className={`flex shrink-0 items-center justify-between gap-2 sm:gap-3 border-b border-slate-900/[0.08] ${
+          compact
+            ? 'px-3 sm:px-4 py-2.5'
+            : 'px-4 sm:px-8 pt-[calc(1rem+env(safe-area-inset-top,0px))] lg:pt-4 pb-4'
         }`}
       >
         <div className="min-w-0">
@@ -480,33 +467,33 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
             <button
               type="button"
               onClick={() => onOpenAlbum(currentTrack.albumSlug)}
-              className="group flex items-center gap-2.5 text-left"
+              className="group flex min-w-0 items-center gap-2 text-left"
             >
               <span className="truncate text-sm sm:text-base font-bold text-slate-900 group-hover:underline">
                 {currentTrack.albumNumber}. {currentTrack.albumName}
               </span>
-              <span dir="rtl" className="font-arabic text-base sm:text-lg text-emerald-700">
+              <span dir="rtl" className="hidden sm:inline shrink-0 font-arabic text-base sm:text-lg text-emerald-700">
                 {currentTrack.albumArabicName}
               </span>
             </button>
           ) : (
-            <div className="flex items-center gap-2">
-              <span className="truncate text-xs font-bold uppercase tracking-wider text-slate-700">
-                Synced Arabic
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="truncate text-xs font-bold uppercase tracking-wide text-slate-700">
+                <span className="hidden min-[400px]:inline">Synced </span>Arabic
               </span>
-              <span className="rounded-full bg-emerald-600/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 tabular-nums">
+              <span className="shrink-0 rounded-full bg-emerald-600/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 tabular-nums">
                 {currentTrack.verseKey}
               </span>
             </div>
           )}
           {!compact && (
-            <div className="mt-0.5 text-xs text-slate-500">
+            <div className="mt-0.5 truncate text-xs text-slate-500">
               Word-synced to Mishary Rashid Alafasy • Tap any verse to jump
             </div>
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={toggleTranslationMode}
@@ -517,27 +504,27 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
             }
             aria-pressed={translationMode === 'urdu'}
             title="Play Urdu translation after each Arabic verse"
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-xs font-bold ring-1 active:scale-95 transition ${
+            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 sm:px-3 text-xs font-bold ring-1 active:scale-95 transition ${
               translationMode === 'urdu'
                 ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
                 : 'bg-white/75 text-slate-600 ring-slate-900/[0.1] hover:bg-white hover:text-slate-900'
             }`}
           >
-            <Languages className="h-3.5 w-3.5" />
+            <Languages className="h-3.5 w-3.5 shrink-0" />
             <span>Urdu</span>
           </button>
 
-          <div className="flex items-center gap-1 rounded-full bg-white/75 p-1 ring-1 ring-slate-900/[0.1] backdrop-blur-md">
+          <div className="flex items-center gap-0.5 rounded-full bg-white/75 p-0.5 ring-1 ring-slate-900/[0.1] backdrop-blur-md">
             <button
               type="button"
               onClick={() => changeFontScale(-1)}
               disabled={fontScaleIdx === 0}
               aria-label="Decrease Arabic font size"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.07] active:bg-slate-900/[0.12] disabled:opacity-35 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.07] active:bg-slate-900/[0.12] disabled:opacity-35 transition"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
-            <span className="w-6 text-center text-[11px] font-bold text-slate-800 select-none">
+            <span className="w-5 text-center text-[11px] font-bold text-slate-800 select-none">
               {FONT_SCALES[fontScaleIdx].label}
             </span>
             <button
@@ -545,7 +532,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
               onClick={() => changeFontScale(1)}
               disabled={fontScaleIdx === FONT_SCALES.length - 1}
               aria-label="Increase Arabic font size"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.07] active:bg-slate-900/[0.12] disabled:opacity-35 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.07] active:bg-slate-900/[0.12] disabled:opacity-35 transition"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
@@ -556,7 +543,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
               onClick={onClose}
               aria-label="Close live lyrics view"
               title="Close lyrics (L)"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.1] hover:bg-white hover:text-slate-900 transition"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.1] hover:bg-white hover:text-slate-900 active:scale-95 transition"
             >
               <X className="h-4 w-4" />
             </button>
@@ -566,7 +553,8 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
       {/* Scrollable Synced Verses Stream */}
       <div
-        onScroll={handleUserScroll}
+        onWheel={handleUserScrollIntent}
+        onTouchMove={handleUserScrollIntent}
         className={`flex-1 overflow-y-auto overscroll-contain ${
           compact ? 'px-3 py-5' : 'px-4 sm:px-10 lg:px-16 py-10'
         }`}
@@ -590,10 +578,11 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
               <InactiveLyricsVerseCard
                 key={track.id}
                 track={track}
+                index={idx}
                 isPast={idx < currentIndex}
                 compact={compact}
                 activeFontClass={activeFontClass}
-                onClick={() => handleVerseClick(idx)}
+                onSelect={handleVerseClick}
               />
             )
           )}
@@ -606,7 +595,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
           <button
             type="button"
             onClick={handleResync}
-            className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-700 active:scale-95 transition"
+            className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-700 active:scale-95 transition"
           >
             <LocateFixed className="h-3.5 w-3.5" />
             <span>Sync to Verse {currentTrack.verseKey}</span>

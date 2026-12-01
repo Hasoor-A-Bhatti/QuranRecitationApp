@@ -1,4 +1,4 @@
-import { ArrowDownUp, LayoutGrid, List, Pause, Play, Sparkles } from 'lucide-react';
+import { ArrowDownUp, Languages, LayoutGrid, List, Pause, Play, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
@@ -20,7 +20,15 @@ type LayoutMode = 'grid' | 'list';
 const QUICK_PICK_NUMBERS = [1, 2, 18, 36, 55, 67];
 
 export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
-  const { activeAlbumSlug, isPlaying, playAlbum, togglePlay, recentChapters } = usePlayer();
+  const {
+    activeAlbumSlug,
+    isPlaying,
+    playAlbum,
+    togglePlay,
+    recentChapters,
+    translationMode,
+    toggleTranslationMode,
+  } = usePlayer();
   const [filter, setFilter] = useState<FilterType>('all');
   const [sort, setSort] = useState<SortType>('order-asc');
   const [layout, setLayout] = useState<LayoutMode>(() =>
@@ -98,8 +106,8 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
         {mode === 'home' && (
           <>
             {/* Mobile Brand Header + Greeting */}
-            <header className="flex items-end justify-between gap-4 pt-safe">
-              <div>
+            <header className="flex items-start justify-between gap-3 pt-safe">
+              <div className="min-w-0 flex-1">
                 <div className="mb-1.5 flex items-center gap-2 lg:hidden">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-sm shadow-emerald-700/25">
                     <Sparkles className="h-3.5 w-3.5" />
@@ -117,6 +125,25 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                   {formatLongDuration(catalog.totalDurationSeconds)}
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={toggleTranslationMode}
+                aria-label={
+                  translationMode === 'urdu'
+                    ? 'Disable Urdu translation after Arabic'
+                    : 'Enable Urdu translation after Arabic'
+                }
+                aria-pressed={translationMode === 'urdu'}
+                title="Play Urdu translation after each Arabic verse"
+                className={`mt-1 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold ring-1 shadow-sm transition active:scale-95 ${
+                  translationMode === 'urdu'
+                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                    : 'glass-pill bg-white/75 text-slate-700 ring-slate-900/[0.08] hover:bg-white hover:text-slate-900'
+                }`}
+              >
+                <Languages className="h-4 w-4" />
+                <span>{translationMode === 'urdu' ? 'Urdu On' : 'Urdu'}</span>
+              </button>
             </header>
 
             {/* Apple Music–inspired Quick Picks 2x3 Compact Grid */}
@@ -137,7 +164,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                           onOpenAlbum(album.slug);
                         }
                       }}
-                      className={`group flex items-center gap-2.5 sm:gap-3 overflow-hidden rounded-2xl backdrop-blur-xl pr-2.5 transition-all active:scale-[0.98] cursor-pointer ring-1 shadow-[0_6px_20px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_26px_rgba(15,23,42,0.09)] ${
+                      className={`group flex items-center gap-2 sm:gap-3 overflow-hidden rounded-2xl backdrop-blur-xl pr-2.5 transition-all active:scale-[0.98] cursor-pointer ring-1 shadow-[0_6px_20px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_26px_rgba(15,23,42,0.09)] ${
                         isCurrent
                           ? 'bg-emerald-50/90 ring-emerald-600/25 hover:bg-emerald-50'
                           : 'bg-white/75 ring-slate-900/[0.08] hover:bg-white/95 hover:ring-slate-900/[0.14]'
@@ -148,15 +175,20 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                         name={album.name}
                         arabicName={album.arabicName}
                         size="sm"
-                        className="h-15 w-15 sm:h-16 sm:w-16 rounded-none rounded-l-2xl"
+                        className="h-14 w-14 sm:h-16 sm:w-16 rounded-none rounded-l-2xl"
                       />
                       <div className="min-w-0 flex-1 py-1.5">
-                        <div
-                          className={`truncate text-xs sm:text-sm font-bold ${
-                            isCurrent ? 'text-emerald-700' : 'text-slate-900'
-                          }`}
-                        >
-                          {album.name}
+                        <div className="flex items-center gap-1.5">
+                          <div
+                            className={`truncate text-[13px] sm:text-sm font-bold ${
+                              isCurrent ? 'text-emerald-700' : 'text-slate-900'
+                            }`}
+                          >
+                            {album.name}
+                          </div>
+                          {isCurrent && (
+                            <EqualizerBars playing={isPlaying} className="h-3 w-3 shrink-0 sm:hidden" />
+                          )}
                         </div>
                         <div className="truncate text-[11px] font-medium text-slate-500">
                           Ch. {album.number} • {album.verseCount}v
@@ -171,10 +203,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                         }}
                         onKeyDown={(e) => e.stopPropagation()}
                         aria-label={playingHere ? `Pause ${album.name}` : `Play ${album.name}`}
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-md transition-all hover:scale-105 active:scale-90 ${
+                        className={`hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-md transition-all hover:scale-105 active:scale-90 ${
                           playingHere
                             ? 'bg-emerald-600 text-white shadow-emerald-900/20 opacity-100'
-                            : 'bg-slate-900 text-white shadow-slate-900/20 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100'
+                            : 'bg-slate-900 text-white shadow-slate-900/20 opacity-0 group-hover:opacity-100 focus:opacity-100'
                         }`}
                       >
                         {playingHere ? (
@@ -197,7 +229,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                     Jump back in
                   </h2>
                 </div>
-                <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex gap-3 sm:gap-4 overflow-x-auto pb-2 no-scrollbar snap-x">
+                <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex gap-3 sm:gap-4 overflow-x-auto pt-0.5 pb-2 no-scrollbar snap-x">
                   {recentAlbums.map((album) => (
                     <div key={album.slug} className="w-36 sm:w-44 shrink-0 snap-start">
                       <AlbumCard album={album} onOpen={onOpenAlbum} />
@@ -229,7 +261,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortType)}
                   aria-label="Sort chapters"
-                  className="glass-pill h-11 rounded-full bg-white/80 px-4 text-xs font-semibold text-slate-800 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:ring-emerald-600/60"
+                  className="glass-pill h-11 rounded-full bg-white/80 px-4 text-base sm:text-xs font-semibold text-slate-800 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:ring-emerald-600/60"
                 >
                   <option value="order-asc" className="bg-white text-slate-900">1 → 114</option>
                   <option value="order-desc" className="bg-white text-slate-900">114 → 1</option>
@@ -269,7 +301,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
           </div>
 
           {/* Filter pills */}
-          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 mb-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 mb-4 flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
             {filterChips.map((chip) => {
               const active = filter === chip.id;
               return (

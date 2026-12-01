@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Clock3,
   Heart,
+  Languages,
   Pause,
   Play,
   Search,
@@ -34,6 +35,7 @@ interface VerseRowProps {
   reciterName: string;
   isTrackActive: boolean;
   isTrackPlaying: boolean;
+  isUrduStage: boolean;
   liked: boolean;
   onPlay: (ayah: number, isActive: boolean) => void;
   onToggleLike: (track: VerseTrack) => void;
@@ -45,6 +47,7 @@ const VerseRow = React.memo(function VerseRow({
   reciterName,
   isTrackActive,
   isTrackPlaying,
+  isUrduStage,
   liked,
   onPlay,
   onToggleLike,
@@ -62,7 +65,9 @@ const VerseRow = React.memo(function VerseRow({
       }}
       className={`verse-row-cv group rounded-3xl sm:rounded-2xl px-4 py-3.5 transition-colors cursor-pointer ${
         isTrackActive
-          ? 'bg-emerald-600/[0.10] ring-1 ring-emerald-600/30 backdrop-blur-xl shadow-sm'
+          ? isUrduStage
+            ? 'bg-indigo-600/[0.08] ring-1 ring-indigo-600/30 backdrop-blur-xl shadow-sm'
+            : 'bg-emerald-600/[0.10] ring-1 ring-emerald-600/30 backdrop-blur-xl shadow-sm'
           : 'bg-white/75 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none hover:bg-white/95 sm:hover:bg-white/70 active:bg-white ring-1 ring-slate-900/[0.08] sm:ring-0 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:shadow-none'
       }`}
     >
@@ -71,9 +76,11 @@ const VerseRow = React.memo(function VerseRow({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`inline-flex h-6 min-w-[2.5rem] items-center justify-center rounded-full px-2 text-[11px] font-bold tabular-nums ${
+              className={`inline-flex h-6 min-w-[2.5rem] shrink-0 items-center justify-center rounded-full px-2 text-[11px] font-bold tabular-nums ${
                 isTrackActive
-                  ? 'bg-emerald-600/15 text-emerald-700'
+                  ? isUrduStage
+                    ? 'bg-indigo-600/15 text-indigo-700'
+                    : 'bg-emerald-600/15 text-emerald-700'
                   : 'bg-slate-900/[0.06] text-slate-700'
               }`}
             >
@@ -81,12 +88,22 @@ const VerseRow = React.memo(function VerseRow({
             </span>
             <span
               className={`truncate text-xs font-semibold ${
-                isTrackActive ? 'text-emerald-700' : 'text-slate-600'
+                isTrackActive
+                  ? isUrduStage
+                    ? 'text-indigo-700'
+                    : 'text-emerald-700'
+                  : 'text-slate-600'
               }`}
             >
               Verse {track.ayah}
             </span>
             {isTrackPlaying && <EqualizerBars playing className="h-3 w-3 shrink-0" />}
+            {isUrduStage && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600/12 px-2 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
+                <Languages className="h-2.5 w-2.5" />
+                Urdu
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
@@ -125,6 +142,7 @@ const VerseRow = React.memo(function VerseRow({
                 segments={track.segments}
                 fallbackDurationSec={track.durationSeconds}
                 isPlaying={isTrackPlaying}
+                playbackStage={isUrduStage ? 'urdu' : 'arabic'}
               />
             ) : (
               track.arabicText
@@ -139,7 +157,7 @@ const VerseRow = React.memo(function VerseRow({
           {isTrackPlaying ? (
             <EqualizerBars playing />
           ) : isTrackActive ? (
-            <Play className="h-4 w-4 fill-current text-emerald-600" />
+            <Play className={`h-4 w-4 fill-current ${isUrduStage ? 'text-indigo-600' : 'text-emerald-600'}`} />
           ) : (
             <>
               <span className="group-hover:hidden">{track.ayah}</span>
@@ -149,12 +167,24 @@ const VerseRow = React.memo(function VerseRow({
         </div>
 
         <div className="min-w-0 space-y-1">
-          <div
-            className={`truncate text-sm font-semibold ${
-              isTrackActive ? 'text-emerald-700' : 'text-slate-900'
-            }`}
-          >
-            {albumName} — Verse {track.ayah}
+          <div className="flex items-center gap-2">
+            <span
+              className={`truncate text-sm font-semibold ${
+                isTrackActive
+                  ? isUrduStage
+                    ? 'text-indigo-700'
+                    : 'text-emerald-700'
+                  : 'text-slate-900'
+              }`}
+            >
+              {albumName} — Verse {track.ayah}
+            </span>
+            {isUrduStage && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600/12 px-2 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
+                <Languages className="h-2.5 w-2.5" />
+                Urdu Translation
+              </span>
+            )}
           </div>
           {track.arabicText ? (
             <div
@@ -171,6 +201,7 @@ const VerseRow = React.memo(function VerseRow({
                   segments={track.segments}
                   fallbackDurationSec={track.durationSeconds}
                   isPlaying={isTrackPlaying}
+                  playbackStage={isUrduStage ? 'urdu' : 'arabic'}
                 />
               ) : (
                 track.arabicText
@@ -219,9 +250,12 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
     activeAlbumSlug,
     isPlaying,
     shuffle,
+    translationMode,
+    playbackStage,
     playAlbumManifest,
     togglePlay,
     toggleShuffle,
+    toggleTranslationMode,
     setLyricsOpen,
     setNowPlayingOpen,
     isFavoriteChapter,
@@ -269,7 +303,8 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
     if (!sentinel) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShowStickyBar(!entry.isIntersecting);
+        const rootTop = entry.rootBounds?.top ?? 0;
+        setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < rootTop);
       },
       { threshold: 0 }
     );
@@ -344,7 +379,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 animate-pulse space-y-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 pt-safe animate-pulse space-y-6">
         <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-end">
           <div className="h-44 w-44 rounded-2xl bg-slate-900/[0.08]" />
           <div className="space-y-3 w-full max-w-md">
@@ -413,7 +448,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
               : 'opacity-0 -translate-y-2 pointer-events-none'
           }`}
         >
-          <div className="glass-dock flex items-center justify-between gap-3 border-b border-slate-900/[0.08] px-3.5 sm:px-6 py-2.5 pt-safe">
+          <div className="glass-dock flex items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-900/[0.08] px-3.5 sm:px-6 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] pb-2.5">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
@@ -564,12 +599,12 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
 
         {/* Action Toolbar (Large Driving-Friendly Glass Controls) */}
         <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 border-b border-slate-900/[0.08] pb-5">
-          <div className="flex items-center justify-between sm:justify-start gap-3">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={handlePlayAlbumButton}
-                className={`flex h-14 w-14 sm:h-15 sm:w-15 items-center justify-center rounded-full shadow-xl transition hover:scale-105 active:scale-95 ${
+                className={`flex h-13 w-13 sm:h-15 sm:w-15 shrink-0 items-center justify-center rounded-full shadow-xl transition hover:scale-105 active:scale-95 ${
                   isThisAlbumPlaying
                     ? 'bg-emerald-600 text-white shadow-emerald-900/25'
                     : 'bg-slate-900 text-white shadow-slate-900/25'
@@ -587,37 +622,60 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 type="button"
                 onClick={toggleShuffle}
                 aria-label="Toggle shuffle"
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 shadow-sm transition active:scale-95 ${
+                className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl ring-1 shadow-sm transition active:scale-95 ${
                   shuffle
                     ? 'bg-emerald-600 text-white ring-emerald-600 shadow-emerald-900/20'
                     : 'glass-pill bg-white/80 text-slate-800 ring-slate-900/[0.1] hover:bg-white'
                 }`}
               >
-                <Shuffle className="h-5 w-5" />
+                <Shuffle className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
               </button>
 
               <button
                 type="button"
                 onClick={() => toggleFavoriteChapter(manifest.slug)}
                 aria-label={isFavorited ? 'Remove chapter from favorites' : 'Save chapter to favorites'}
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 shadow-sm transition active:scale-95 ${
+                className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl ring-1 shadow-sm transition active:scale-95 ${
                   isFavorited
                     ? 'bg-emerald-600 text-white ring-emerald-600 shadow-emerald-900/20'
                     : 'glass-pill bg-white/80 text-slate-800 ring-slate-900/[0.1] hover:bg-white'
                 }`}
               >
-                <Heart className={`h-5 w-5 ${isFavorited ? 'fill-current' : ''}`} />
+                <Heart className={`h-4.5 w-4.5 sm:h-5 sm:w-5 ${isFavorited ? 'fill-current' : ''}`} />
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={handleOpenLiveArabic}
-              className="glass-pill inline-flex h-12 items-center gap-2 rounded-2xl bg-white/80 px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-900 ring-1 ring-slate-900/[0.1] shadow-sm transition hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-600/30 active:scale-95"
-            >
-              <BookOpenText className="h-4.5 w-4.5 text-emerald-600" />
-              <span>Live Arabic</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTranslationMode}
+                aria-label={
+                  translationMode === 'urdu'
+                    ? 'Disable Urdu translation after Arabic'
+                    : 'Enable Urdu translation after Arabic'
+                }
+                aria-pressed={translationMode === 'urdu'}
+                title="Play Urdu translation after each Arabic verse"
+                className={`inline-flex h-11 sm:h-12 shrink-0 items-center gap-1.5 rounded-2xl px-2.5 sm:px-4 text-xs sm:text-sm font-bold ring-1 shadow-sm transition active:scale-95 ${
+                  translationMode === 'urdu'
+                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
+                    : 'glass-pill bg-white/80 text-slate-800 ring-slate-900/[0.1] hover:bg-white'
+                }`}
+              >
+                <Languages className="h-4 w-4 shrink-0" />
+                <span>Urdu</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOpenLiveArabic}
+                className="glass-pill inline-flex h-11 sm:h-12 shrink-0 items-center gap-1.5 sm:gap-2 rounded-2xl bg-white/80 px-2.5 sm:px-5 text-xs sm:text-sm font-bold text-slate-900 ring-1 ring-slate-900/[0.1] shadow-sm transition hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-600/30 active:scale-95"
+              >
+                <BookOpenText className="h-4 w-4 sm:h-4.5 sm:w-4.5 shrink-0 text-emerald-600" />
+                <span className="sm:hidden">Arabic</span>
+                <span className="hidden sm:inline">Live Arabic</span>
+              </button>
+            </div>
           </div>
 
           {/* Inline Jump-to-Verse Search */}
@@ -625,19 +683,20 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
+              inputMode="search"
               value={verseFilter}
               onChange={(e) => setVerseFilter(e.target.value)}
               placeholder={`Jump to verse (1–${manifest.verseCount})...`}
-              className="h-11 w-full rounded-full bg-white/80 pl-10 pr-10 text-xs sm:text-sm font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:bg-white focus:ring-emerald-600/50 transition"
+              className="h-11 w-full rounded-full bg-white/80 pl-10 pr-11 text-base sm:text-sm font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:bg-white focus:ring-emerald-600/50 transition"
             />
             {verseFilter && (
               <button
                 type="button"
                 onClick={() => setVerseFilter('')}
                 aria-label="Clear verse filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.06] hover:text-slate-900"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.06] hover:text-slate-900 active:scale-95 transition"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             )}
           </div>
@@ -670,6 +729,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 reciterName={manifest.reciter.name}
                 isTrackActive={isTrackActive}
                 isTrackPlaying={isTrackPlaying}
+                isUrduStage={isTrackActive && playbackStage === 'urdu'}
                 liked={liked}
                 onPlay={handlePlayVerse}
                 onToggleLike={handleToggleLikeTrack}
@@ -709,7 +769,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
               </div>
             </button>
           ) : (
-            <div />
+            <div className="hidden sm:block" />
           )}
 
           {nextAlbum && (

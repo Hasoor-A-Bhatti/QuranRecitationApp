@@ -1,4 +1,4 @@
-import { Clock, Heart, Play, Sparkles } from 'lucide-react';
+import { Clock, Heart, Languages, Play, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
@@ -20,6 +20,7 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
     recentChapters,
     currentTrack,
     isPlaying,
+    playbackStage,
     playAlbum,
     togglePlay,
   } = usePlayer();
@@ -63,7 +64,7 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
           Your saved chapters, bookmarked verses, and listening history
         </p>
 
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 mt-4 flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -142,18 +143,30 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
                     size="xs"
                   />
                   <div className="min-w-0 flex-1">
-                    <div
-                      className={`truncate text-sm font-semibold ${
-                        isCurrent ? 'text-emerald-700' : 'text-slate-900'
-                      }`}
-                    >
-                      {v.title}
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`truncate text-sm font-semibold ${
+                          isCurrent
+                            ? playbackStage === 'urdu'
+                              ? 'text-indigo-700'
+                              : 'text-emerald-700'
+                            : 'text-slate-900'
+                        }`}
+                      >
+                        {v.title}
+                      </span>
+                      {isCurrent && playbackStage === 'urdu' && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600/12 px-2 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
+                          <Languages className="h-2.5 w-2.5" />
+                          Urdu
+                        </span>
+                      )}
                     </div>
                     <div className="truncate text-xs text-slate-600">
                       Surah {v.albumNumber} • Ayah {v.verseKey} • Mishary Rashid Alafasy
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex shrink-0 items-center gap-3">
                     {isVersePlaying ? (
                       <EqualizerBars playing />
                     ) : (

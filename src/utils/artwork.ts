@@ -108,11 +108,21 @@ const PALETTES: Omit<AlbumPalette, 'motif'>[] = [
 ];
 
 export function getAlbumPalette(surahNumber: number): AlbumPalette {
-  const index = (surahNumber - 1) % PALETTES.length;
+  const safeNum = Number.isFinite(surahNumber) && surahNumber >= 1 ? Math.floor(surahNumber) : 1;
+  const index = (safeNum - 1) % PALETTES.length;
   return {
     ...PALETTES[index],
-    motif: (surahNumber - 1) % 4,
+    motif: (safeNum - 1) % 4,
   };
+}
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /** Generate a crisp SVG data URL for OS lock-screen / Media Session artwork. */
@@ -122,8 +132,8 @@ export function getMediaArtworkUrl(
   arabicName: string
 ): string {
   const palette = getAlbumPalette(surahNumber);
-  const safeName = name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const safeArabic = arabicName.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const safeName = escapeXml(name);
+  const safeArabic = escapeXml(arabicName);
   const numStr = String(surahNumber).padStart(3, '0');
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">

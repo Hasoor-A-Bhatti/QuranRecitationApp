@@ -17,22 +17,29 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed inset-x-0 bottom-0 z-30 glass-dock border-t border-slate-900/[0.08] pb-safe"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-30 glass-dock border-t border-slate-900/[0.08] pb-safe select-none"
     >
-      <div className="grid grid-cols-4 h-[68px]">
+      <div className="grid grid-cols-4 h-[68px] px-1.5">
         {items.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
             <button
               key={id}
               type="button"
+              aria-current={active ? 'page' : undefined}
               onClick={() => onSelectTab(id)}
-              className={`flex flex-col items-center justify-center gap-1 transition-colors active:scale-95 ${
-                active ? 'text-emerald-600' : 'text-slate-500 active:text-slate-900'
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors active:scale-95 ${
+                active ? 'text-emerald-700' : 'text-slate-500 active:text-slate-900'
               }`}
             >
-              <Icon className="h-6 w-6" />
-              <span className="text-[11px] font-bold tracking-wide">{label}</span>
+              <span
+                className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${
+                  active ? 'bg-emerald-600/12 text-emerald-700' : ''
+                }`}
+              >
+                <Icon className="h-5.5 w-5.5" />
+              </span>
+              <span className="text-[11px] font-bold tracking-wide leading-none">{label}</span>
             </button>
           );
         })}

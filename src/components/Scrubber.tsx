@@ -68,14 +68,17 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
             min={0}
             max={effectiveDuration || 1}
             step={0.05}
+            disabled={!currentTrack || effectiveDuration <= 0}
             value={Math.min(displayTime, effectiveDuration || 1)}
             onChange={(e) => handleDragChange(parseFloat(e.target.value))}
             onPointerUp={commitDrag}
+            onTouchEnd={commitDrag}
+            onMouseUp={commitDrag}
             onPointerCancel={cancelDrag}
             onBlur={commitDrag}
             onKeyUp={commitDrag}
             aria-label="Seek verse position"
-            className="audio-slider relative z-10 w-full h-11"
+            className="audio-slider touch-pan-x relative z-10 w-full h-11 disabled:opacity-50"
           />
         </div>
         <div className="flex items-center justify-between text-xs sm:text-sm font-semibold tabular-nums text-slate-600">
@@ -107,14 +110,17 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
           min={0}
           max={effectiveDuration || 1}
           step={0.05}
+          disabled={!currentTrack || effectiveDuration <= 0}
           value={Math.min(displayTime, effectiveDuration || 1)}
           onChange={(e) => handleDragChange(parseFloat(e.target.value))}
           onPointerUp={commitDrag}
+          onTouchEnd={commitDrag}
+          onMouseUp={commitDrag}
           onPointerCancel={cancelDrag}
           onBlur={commitDrag}
           onKeyUp={commitDrag}
           aria-label="Seek audio position"
-          className="audio-slider relative z-10 w-full h-7"
+          className="audio-slider relative z-10 w-full h-7 disabled:opacity-50"
         />
       </div>
       <span className="w-11 text-xs font-semibold tabular-nums text-slate-600">

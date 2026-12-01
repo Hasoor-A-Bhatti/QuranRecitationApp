@@ -2,6 +2,29 @@ import type { AlbumManifest, Catalog, QueueTrack } from '../types/quran';
 
 let catalogPromise: Promise<Catalog> | null = null;
 const albumCache = new Map<string, Promise<AlbumManifest>>();
+const VALID_SLUG_RE = /^[a-z0-9-]+$/i;
+
+function isValidCatalog(data: unknown): data is Catalog {
+  return Boolean(data && typeof data === 'object' && Array.isArray((data as Catalog).albums));
+}
+
+function isValidAlbumManifest(data: unknown): data is AlbumManifest {
+  return Boolean(
+    data &&
+      typeof data === 'object' &&
+      typeof (data as AlbumManifest).slug === 'string' &&
+      Array.isArray((data as AlbumManifest).tracks)
+  );
+}
+
+async function tryReadJson(res: Response): Promise<unknown | null> {
+  if (!res.ok) return null;
+  try {
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
 
 export async function fetchCatalog(): Promise<Catalog> {
   if (!catalogPromise) {
@@ -10,7 +33,11 @@ export async function fetchCatalog(): Promise<Catalog> {
         if (!res.ok) {
           throw new Error(`Failed to load Quran catalog (${res.status})`);
         }
-        return (await res.json()) as Catalog;
+        const data: unknown = await res.json();
+        if (!isValidCatalog(data)) {
+          throw new Error('Invalid Quran catalog format');
+        }
+        return data;
       })
       .catch((err) => {
         catalogPromise = null;
@@ -21,19 +48,26 @@ export async function fetchCatalog(): Promise<Catalog> {
 }
 
 export async function fetchAlbumManifest(slug: string): Promise<AlbumManifest> {
+  if (!VALID_SLUG_RE.test(slug)) {
+    throw new Error(`Invalid chapter identifier "${slug}"`);
+  }
+
   let cached = albumCache.get(slug);
   if (!cached) {
-    cached = fetch(`/data/albums/${slug}.json`)
+    const safeSlug = encodeURIComponent(slug);
+    cached = fetch(`/data/albums/${safeSlug}.json`)
       .then(async (res) => {
-        if (!res.ok) {
-          // Fallback to local audio folder path if needed
-          const alt = await fetch(`/audio/albums/${slug}/album.json`);
-          if (!alt.ok) {
-            throw new Error(`Failed to load chapter album "${slug}" (${res.status})`);
-          }
-          return (await alt.json()) as AlbumManifest;
+        const primary = await tryReadJson(res);
+        if (isValidAlbumManifest(primary)) {
+          return primary;
         }
-        return (await res.json()) as AlbumManifest;
+        // Fallback to local audio folder path if needed
+        const alt = await fetch(`/audio/albums/${safeSlug}/album.json`);
+        const fallback = await tryReadJson(alt);
+        if (isValidAlbumManifest(fallback)) {
+          return fallback;
+        }
+        throw new Error(`Failed to load chapter album "${slug}" (${res.status})`);
       })
       .catch((err) => {
         albumCache.delete(slug);

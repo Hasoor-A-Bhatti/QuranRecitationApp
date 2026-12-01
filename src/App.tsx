@@ -21,7 +21,7 @@ interface RouteState {
 }
 
 function parseHashRoute(): RouteState {
-  const hash = window.location.hash.replace(/^#\/?/, '');
+  const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/+$/, '');
   if (hash.startsWith('album/')) {
     try {
       const slug = decodeURIComponent(hash.slice('album/'.length));
@@ -72,7 +72,7 @@ function AppShell() {
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHashRoute());
-      mainScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -87,7 +87,7 @@ function AppShell() {
     } else {
       setRoute({ tab, albumSlug: null });
     }
-    mainScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [setLyricsOpen]);
 
   const openAlbum = useCallback((slug: string) => {
@@ -101,7 +101,7 @@ function AppShell() {
     } else {
       setRoute({ tab: 'album', albumSlug: slug });
     }
-    mainScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [route.tab, setLyricsOpen]);
 
   const handleBackFromAlbum = useCallback(() => {
@@ -110,14 +110,14 @@ function AppShell() {
 
   if (loadError) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#f4f6f9] p-6 text-center">
+      <div className="flex h-full items-center justify-center bg-[#f4f6f9] p-6 pt-safe pb-safe text-center">
         <div className="glass-panel max-w-md rounded-3xl p-7 ring-1 ring-slate-900/[0.08]">
           <h1 className="text-lg font-bold text-slate-900">Could not load Quran catalog</h1>
           <p className="mt-2 text-sm text-slate-500">{loadError}</p>
           <button
             type="button"
             onClick={loadCatalog}
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/15 hover:bg-slate-800 active:scale-95 transition"
+            className="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-slate-900 px-6 text-sm font-bold text-white shadow-md shadow-slate-900/15 hover:bg-slate-800 active:scale-95 transition"
           >
             Retry
           </button>
@@ -128,7 +128,7 @@ function AppShell() {
 
   if (!catalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f4f6f9] text-slate-500">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f4f6f9] pt-safe pb-safe text-slate-500">
         <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
         <p className="text-sm font-medium">Loading 114 chapter albums...</p>
       </div>
@@ -137,7 +137,7 @@ function AppShell() {
 
   // Reserve generous bottom space on mobile for the elevated 2x-height glass playbar + bottom nav
   const mobileBottomPadding = currentTrack
-    ? 'pb-[calc(16.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
+    ? 'pb-[calc(16.75rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
     : 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
 
   const activePalette = currentTrack ? getAlbumPalette(currentTrack.albumNumber) : null;
@@ -171,14 +171,14 @@ function AppShell() {
           className={`relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-3xl lg:glass-panel lg:ring-1 lg:ring-slate-900/[0.08] ${mobileBottomPadding}`}
         >
           {audioError && (
-            <div className="sticky top-2 z-20 mx-4 mt-2 flex items-center justify-between gap-3 rounded-xl bg-red-50/95 px-4 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200 shadow-sm backdrop-blur">
+            <div className="sticky top-[calc(0.5rem+env(safe-area-inset-top,0px))] z-30 mx-3.5 sm:mx-4 mt-2 flex items-center justify-between gap-2.5 rounded-2xl bg-red-50/95 px-3.5 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200 shadow-sm backdrop-blur">
               <span className="min-w-0 flex-1">{audioError}</span>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5">
                 {translationMode === 'urdu' && (
                   <button
                     type="button"
                     onClick={() => setTranslationMode('off')}
-                    className="rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-red-700 transition"
+                    className="inline-flex h-9 items-center justify-center rounded-xl bg-red-600 px-3 text-xs font-bold text-white hover:bg-red-700 active:scale-95 transition"
                   >
                     Arabic Only
                   </button>
@@ -187,9 +187,9 @@ function AppShell() {
                   type="button"
                   onClick={clearAudioError}
                   aria-label="Dismiss error"
-                  className="rounded-lg p-1 text-red-600 hover:bg-red-100 transition"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-red-600 hover:bg-red-100 active:scale-95 transition"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </div>

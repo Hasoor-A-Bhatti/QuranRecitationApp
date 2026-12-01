@@ -17,16 +17,53 @@ function serveR2AudioApi(req: IncomingMessage, res: ServerResponse, next: () => 
   handleR2AudioHttp(req, res, ROOT_DIR);
 }
 
+function pipeFileStream(
+  res: ServerResponse,
+  filePath: string,
+  options?: { start: number; end: number }
+) {
+  const stream = options ? fs.createReadStream(filePath, options) : fs.createReadStream(filePath);
+  stream.on('error', () => {
+    if (!res.headersSent) {
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.end('Internal Server Error');
+    } else if (!res.writableEnded) {
+      res.destroy();
+    }
+  });
+  res.on('close', () => {
+    if (!res.writableEnded) {
+      stream.destroy();
+    }
+  });
+  stream.pipe(res);
+}
+
 function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const urlPath = (req.url || '').split('?')[0];
   if (!urlPath.startsWith('/audio/')) {
     return next();
   }
 
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.statusCode = 405;
+    res.setHeader('Allow', 'GET, HEAD');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end('Method Not Allowed');
+    return;
+  }
+
   let relativePath: string;
   try {
     relativePath = decodeURIComponent(urlPath.slice('/audio/'.length));
   } catch {
+    res.statusCode = 400;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end('Bad Request');
+    return;
+  }
+  if (relativePath.includes('\0')) {
     res.statusCode = 400;
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.end('Bad Request');
@@ -41,11 +78,16 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
     return;
   }
 
-  if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
+  let stat: fs.Stats;
+  try {
+    stat = fs.statSync(fullPath);
+    if (!stat.isFile()) {
+      return next();
+    }
+  } catch {
     return next();
   }
 
-  const stat = fs.statSync(fullPath);
   const ext = path.extname(fullPath).toLowerCase();
   const contentType =
     ext === '.mp3' ? 'audio/mpeg' : ext === '.json' ? 'application/json; charset=utf-8' : 'application/octet-stream';
@@ -56,7 +98,7 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
 
   const range = req.headers.range;
   if (range && ext === '.mp3') {
-    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
     if (match && (match[1] || match[2])) {
       let start: number;
       let end: number;
@@ -87,7 +129,7 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
         res.end();
         return;
       }
-      fs.createReadStream(fullPath, { start, end }).pipe(res);
+      pipeFileStream(res, fullPath, { start, end });
       return;
     }
   }
@@ -98,7 +140,7 @@ function serveAudioFile(req: IncomingMessage, res: ServerResponse, next: () => v
     res.end();
     return;
   }
-  fs.createReadStream(fullPath).pipe(res);
+  pipeFileStream(res, fullPath);
 }
 
 function localAudioPlugin(): Plugin {

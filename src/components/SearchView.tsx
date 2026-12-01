@@ -66,19 +66,21 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
           <input
             ref={searchInputRef}
             type="text"
+            inputMode="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chapters, Arabic names, meanings, or verse (e.g. 2:255)..."
-            className="h-13 sm:h-14 w-full rounded-2xl bg-white/85 backdrop-blur-xl pl-12 pr-12 text-sm sm:text-base font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] shadow-[0_6px_24px_rgba(15,23,42,0.06)] focus:bg-white focus:ring-2 focus:ring-emerald-600/50 transition"
+            className="h-13 sm:h-14 w-full rounded-2xl bg-white/85 backdrop-blur-xl pl-12 pr-13 text-base font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] shadow-[0_6px_24px_rgba(15,23,42,0.06)] focus:bg-white focus:ring-2 focus:ring-emerald-600/50 transition"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.06] hover:text-slate-900 transition"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.06] hover:text-slate-900 active:scale-95 transition"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4.5 w-4.5" />
             </button>
           )}
         </div>
@@ -106,7 +108,7 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
             <Sparkles className="h-4 w-4" />
             Direct Verse Match
           </h2>
-          <div className="flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-emerald-50/95 via-white/85 to-white/75 backdrop-blur-xl p-4 ring-1 ring-emerald-600/25 shadow-[0_8px_24px_rgba(16,185,129,0.08)]">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 rounded-3xl bg-gradient-to-r from-emerald-50/95 via-white/85 to-white/75 backdrop-blur-xl p-3.5 sm:p-4 ring-1 ring-emerald-600/25 shadow-[0_8px_24px_rgba(16,185,129,0.08)]">
             <div
               role="button"
               tabIndex={0}

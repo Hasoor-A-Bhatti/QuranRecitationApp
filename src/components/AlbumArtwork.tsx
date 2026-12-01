@@ -37,9 +37,9 @@ const SIZE_STYLES: Record<
   },
   md: {
     container: 'aspect-square w-full',
-    arabic: 'text-3xl sm:text-4xl',
-    badge: 'text-[10px] px-2 py-0.5 top-2.5 left-2.5',
-    subtitle: 'text-[11px] bottom-2.5 inset-x-3',
+    arabic: 'text-[clamp(1.35rem,20cqw,2.25rem)]',
+    badge: 'text-[10px] px-2 py-0.5 top-2 left-2 sm:top-2.5 sm:left-2.5',
+    subtitle: 'text-[11px] bottom-2 sm:bottom-2.5 inset-x-2.5 sm:inset-x-3',
     radius: 'rounded-xl',
   },
   lg: {
@@ -51,9 +51,9 @@ const SIZE_STYLES: Record<
   },
   xl: {
     container: 'aspect-square',
-    arabic: 'text-[clamp(1.75rem,6.5dvh,3.5rem)]',
-    badge: 'text-[10px] sm:text-xs px-2.5 py-0.5 sm:py-1 top-3 left-3',
-    subtitle: 'text-[11px] sm:text-sm bottom-3 sm:bottom-4 inset-x-3',
+    arabic: 'text-[clamp(1.25rem,22cqw,3.5rem)]',
+    badge: 'text-[clamp(9px,5.5cqw,12px)] px-2 py-0.5 top-[6%] left-[6%]',
+    subtitle: 'text-[clamp(10px,6.2cqw,14px)] bottom-[6%] inset-x-3',
     radius: 'rounded-3xl',
   },
 };
@@ -72,8 +72,9 @@ export function AlbumArtwork({
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden select-none shadow-lg ring-1 ring-white/10 ${styles.container} ${styles.radius} ${className}`}
+      className={`@container relative shrink-0 overflow-hidden select-none shadow-lg ring-1 ring-white/10 ${styles.container} ${styles.radius} ${className}`}
       style={{
+        containerType: 'inline-size',
         background: `radial-gradient(circle at 22% 18%, ${palette.via} 0%, ${palette.from} 48%, ${palette.to} 100%)`,
       }}
     >

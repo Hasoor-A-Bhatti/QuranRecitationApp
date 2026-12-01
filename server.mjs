@@ -23,8 +23,34 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
 };
 
-function sendFile(req, res, filePath, isImmutable = false) {
-  const stat = fs.statSync(filePath);
+function safeStatFile(filePath) {
+  try {
+    const stat = fs.statSync(filePath);
+    return stat.isFile() ? stat : null;
+  } catch {
+    return null;
+  }
+}
+
+function pipeFileStream(res, filePath, options) {
+  const stream = options ? fs.createReadStream(filePath, options) : fs.createReadStream(filePath);
+  stream.on('error', () => {
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Internal Server Error');
+    } else if (!res.writableEnded) {
+      res.destroy();
+    }
+  });
+  res.on('close', () => {
+    if (!res.writableEnded) {
+      stream.destroy();
+    }
+  });
+  stream.pipe(res);
+}
+
+function sendFile(req, res, filePath, stat, isImmutable = false) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
@@ -37,7 +63,7 @@ function sendFile(req, res, filePath, isImmutable = false) {
 
   const range = req.headers.range;
   if (range && ext === '.mp3') {
-    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
     if (match && (match[1] || match[2])) {
       let start;
       let end;
@@ -67,7 +93,7 @@ function sendFile(req, res, filePath, isImmutable = false) {
         res.end();
         return;
       }
-      fs.createReadStream(filePath, { start, end }).pipe(res);
+      pipeFileStream(res, filePath, { start, end });
       return;
     }
   }
@@ -77,7 +103,7 @@ function sendFile(req, res, filePath, isImmutable = false) {
     res.end();
     return;
   }
-  fs.createReadStream(filePath).pipe(res);
+  pipeFileStream(res, filePath);
 }
 
 const server = http.createServer((req, res) => {
@@ -85,6 +111,15 @@ const server = http.createServer((req, res) => {
 
   if (urlPath === '/api/r2-audio') {
     handleR2AudioHttp(req, res, __dirname);
+    return;
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, {
+      Allow: 'GET, HEAD',
+      'Content-Type': 'text/plain; charset=utf-8',
+    });
+    res.end('Method Not Allowed');
     return;
   }
 
@@ -97,12 +132,18 @@ const server = http.createServer((req, res) => {
       res.end('Bad Request');
       return;
     }
+    if (rel.includes('\0')) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
     const full = path.resolve(AUDIO_DIR, rel);
-    if (full.startsWith(AUDIO_DIR + path.sep) && fs.existsSync(full) && fs.statSync(full).isFile()) {
-      return sendFile(req, res, full, true);
+    const stat = full.startsWith(AUDIO_DIR + path.sep) ? safeStatFile(full) : null;
+    if (stat) {
+      return sendFile(req, res, full, stat, true);
     }
     res.writeHead(404);
-    res.end('Audio file not found');
+    res.end(req.method === 'HEAD' ? undefined : 'Audio file not found');
     return;
   }
 
@@ -114,19 +155,38 @@ const server = http.createServer((req, res) => {
     res.end('Bad Request');
     return;
   }
+  if (cleanRel.includes('\0')) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
   const distFile = path.resolve(DIST_DIR, cleanRel);
-  if (distFile.startsWith(DIST_DIR + path.sep) && fs.existsSync(distFile) && fs.statSync(distFile).isFile()) {
+  const distStat = distFile.startsWith(DIST_DIR + path.sep) ? safeStatFile(distFile) : null;
+  if (distStat) {
     const isHashed = cleanRel.startsWith('assets/');
-    return sendFile(req, res, distFile, isHashed);
+    return sendFile(req, res, distFile, distStat, isHashed);
+  }
+
+  // Never serve SPA index.html for missing API, data, asset, or icon endpoints
+  if (
+    urlPath.startsWith('/api/') ||
+    urlPath.startsWith('/data/') ||
+    urlPath.startsWith('/assets/') ||
+    urlPath === '/favicon.ico'
+  ) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(req.method === 'HEAD' ? undefined : 'Not found');
+    return;
   }
 
   const indexHtml = path.join(DIST_DIR, 'index.html');
-  if (fs.existsSync(indexHtml)) {
-    return sendFile(req, res, indexHtml, false);
+  const indexStat = safeStatFile(indexHtml);
+  if (indexStat) {
+    return sendFile(req, res, indexHtml, indexStat, false);
   }
 
   res.writeHead(404);
-  res.end('Not found. Run "npm run build" first.');
+  res.end(req.method === 'HEAD' ? undefined : 'Not found. Run "npm run build" first.');
 });
 
 server.listen(PORT, HOST, () => {

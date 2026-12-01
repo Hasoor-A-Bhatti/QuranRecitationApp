@@ -14,13 +14,16 @@
     font-family: var(--font-sans);
     background-color: #f4f6f9;
     color: #0f172a;
+    overflow-x: clip;
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
   }
 
   button,
   [role='button'],
-  a {
+  a,
+  input,
+  select {
     touch-action: manipulation;
   }
 }
@@ -66,12 +69,14 @@
   contain-intrinsic-size: auto 96px;
 }
 
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
 
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 }
 
 .font-arabic {
@@ -134,6 +139,15 @@
 
 .eq-bar-3 {
   animation: eq-bounce-3 0.94s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none;
+    height: 60%;
+  }
 }
 
 /* Driving-friendly Apple Music style range input */

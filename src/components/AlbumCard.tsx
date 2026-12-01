@@ -55,8 +55,8 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
           aria-label={isAlbumPlaying ? `Pause ${album.name}` : `Play ${album.name}`}
           className={`absolute right-2.5 bottom-2.5 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 ${
             isAlbumPlaying
-              ? 'bg-emerald-600 text-white shadow-emerald-900/25 opacity-100 translate-y-0'
-              : 'bg-slate-900 text-white shadow-slate-900/25 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0'
+              ? 'bg-emerald-600 text-white shadow-emerald-900/25 opacity-100 translate-y-0 pointer-events-auto'
+              : 'bg-slate-900 text-white shadow-slate-900/25 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto focus:opacity-100 focus:translate-y-0 focus:pointer-events-auto'
           }`}
         >
           {isAlbumPlaying ? (
@@ -78,10 +78,8 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
           </h3>
         </div>
         <p className="mt-0.5 truncate text-xs text-slate-600">{album.englishTitle}</p>
-        <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-          <span>{album.verseCount} verses</span>
-          <span>•</span>
-          <span>{album.totalDurationFormatted}</span>
+        <div className="mt-1.5 truncate text-[11px] font-medium tabular-nums text-slate-500">
+          {album.verseCount} verses • {album.totalDurationFormatted}
         </div>
       </div>
     </div>

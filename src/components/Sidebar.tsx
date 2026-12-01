@@ -1,4 +1,4 @@
-import { BookOpen, Home, Library, Search, Sparkles } from 'lucide-react';
+import { BookOpen, Home, Library, Search, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
@@ -73,6 +73,7 @@ export function Sidebar({
               <button
                 key={id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => onSelectTab(id)}
                 className={`flex w-full items-center gap-3.5 rounded-2xl px-3.5 py-3 text-sm font-semibold transition-all ${
                   active
@@ -107,12 +108,22 @@ export function Sidebar({
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Quick filter chapter..."
-              className="w-full rounded-xl bg-white/75 py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.09] focus:bg-white focus:ring-emerald-600/45 transition"
+              className="w-full rounded-xl bg-white/75 py-1.5 pl-8 pr-8 text-xs text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.09] focus:bg-white focus:ring-emerald-600/45 transition"
             />
+            {filter && (
+              <button
+                type="button"
+                onClick={() => setFilter('')}
+                aria-label="Clear chapter filter"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.07] hover:text-slate-900 transition"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-2 pb-3 space-y-0.5">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-2 pb-3 space-y-0.5">
           {filteredAlbums.map((album) => {
             const isSelected = activeTab === 'album' && selectedAlbumSlug === album.slug;
             const isActiveAudio = activeAlbumSlug === album.slug;
