@@ -4,17 +4,35 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import {
+  handleAuthMeHttp,
+  handleGoogleSignInHttp,
+  handleLogoutHttp,
+} from './lib/googleAuth.mjs';
 import { handleR2AudioHttp } from './lib/r2Presign.mjs';
 
 const ROOT_DIR = __dirname;
 const AUDIO_ROOT = path.resolve(ROOT_DIR, 'audio');
 
-function serveR2AudioApi(req: IncomingMessage, res: ServerResponse, next: () => void) {
+function serveApiRoutes(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const urlPath = (req.url || '').split('?')[0];
-  if (urlPath !== '/api/r2-audio') {
-    return next();
+  if (urlPath === '/api/r2-audio') {
+    handleR2AudioHttp(req, res, ROOT_DIR);
+    return;
   }
-  handleR2AudioHttp(req, res, ROOT_DIR);
+  if (urlPath === '/api/auth/me') {
+    handleAuthMeHttp(req, res, ROOT_DIR);
+    return;
+  }
+  if (urlPath === '/api/auth/google') {
+    void handleGoogleSignInHttp(req, res, ROOT_DIR);
+    return;
+  }
+  if (urlPath === '/api/auth/logout') {
+    handleLogoutHttp(req, res);
+    return;
+  }
+  return next();
 }
 
 function pipeFileStream(
@@ -147,11 +165,11 @@ function localAudioPlugin(): Plugin {
   return {
     name: 'local-quran-audio-middleware',
     configureServer(server) {
-      server.middlewares.use(serveR2AudioApi);
+      server.middlewares.use(serveApiRoutes);
       server.middlewares.use(serveAudioFile);
     },
     configurePreviewServer(server) {
-      server.middlewares.use(serveR2AudioApi);
+      server.middlewares.use(serveApiRoutes);
       server.middlewares.use(serveAudioFile);
     },
   };
