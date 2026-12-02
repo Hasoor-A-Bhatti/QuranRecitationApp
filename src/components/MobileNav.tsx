@@ -17,7 +17,7 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed inset-x-0 bottom-0 z-30 glass-dock border-t border-slate-900/[0.08] pb-safe select-none"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-30 glass-dock rounded-t-3xl border-b-0 border-x-0 pb-safe select-none"
     >
       <div className="grid grid-cols-4 h-[68px] px-1.5">
         {items.map(({ id, label, icon: Icon }) => {

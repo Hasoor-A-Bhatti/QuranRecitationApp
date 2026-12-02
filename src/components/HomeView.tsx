@@ -135,10 +135,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                 }
                 aria-pressed={translationMode === 'urdu'}
                 title="Play Urdu translation after each Arabic verse"
-                className={`mt-1 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold ring-1 shadow-sm transition active:scale-95 ${
+                className={`mt-1 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold transition active:scale-95 ${
                   translationMode === 'urdu'
-                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
-                    : 'glass-pill bg-white/75 text-slate-700 ring-slate-900/[0.08] hover:bg-white hover:text-slate-900'
+                    ? 'bg-indigo-500/18 text-indigo-700 border border-indigo-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl'
+                    : 'glass-pill text-slate-700 hover:text-slate-900'
                 }`}
               >
                 <Languages className="h-4 w-4" />
@@ -164,10 +164,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                           onOpenAlbum(album.slug);
                         }
                       }}
-                      className={`group flex items-center gap-2 sm:gap-3 overflow-hidden rounded-2xl backdrop-blur-xl pr-2.5 transition-all active:scale-[0.98] cursor-pointer ring-1 shadow-[0_6px_20px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_10px_26px_rgba(15,23,42,0.09)] ${
+                      className={`group flex items-center gap-2 sm:gap-3 overflow-hidden rounded-2xl pr-2.5 transition-all hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
                         isCurrent
-                          ? 'bg-emerald-50/90 ring-emerald-600/25 hover:bg-emerald-50'
-                          : 'bg-white/75 ring-slate-900/[0.08] hover:bg-white/95 hover:ring-slate-900/[0.14]'
+                          ? 'glass-card ring-1 ring-emerald-500/40 bg-emerald-50/75'
+                          : 'glass-card'
                       }`}
                     >
                       <AlbumArtwork
@@ -261,7 +261,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortType)}
                   aria-label="Sort chapters"
-                  className="glass-pill h-11 rounded-full bg-white/80 px-4 text-base sm:text-xs font-semibold text-slate-800 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:ring-emerald-600/60"
+                  className="glass-pill h-11 rounded-full px-4 text-base sm:text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-600/50"
                 >
                   <option value="order-asc" className="bg-white text-slate-900">1 → 114</option>
                   <option value="order-desc" className="bg-white text-slate-900">114 → 1</option>
@@ -271,7 +271,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                 </select>
               </div>
 
-              <div className="glass-pill flex items-center rounded-full bg-white/80 p-0.5 ring-1 ring-slate-900/[0.08] shadow-sm">
+              <div className="glass-pill flex items-center rounded-full p-0.5">
                 <button
                   type="button"
                   onClick={() => setLayout('list')}
@@ -311,8 +311,8 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                   onClick={() => setFilter(chip.id)}
                   className={`inline-flex h-11 shrink-0 items-center justify-center rounded-full px-4 text-xs font-semibold transition-all active:scale-95 ${
                     active
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-900/20'
-                      : 'glass-pill bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.08] hover:bg-white hover:text-slate-900'
+                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/20'
+                      : 'glass-pill text-slate-700 hover:bg-white/90 hover:text-slate-900'
                   }`}
                 >
                   {chip.label}

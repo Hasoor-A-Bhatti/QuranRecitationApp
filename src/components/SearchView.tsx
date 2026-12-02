@@ -71,7 +71,7 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chapters, Arabic names, meanings, or verse (e.g. 2:255)..."
-            className="h-13 sm:h-14 w-full rounded-2xl bg-white/85 backdrop-blur-xl pl-12 pr-13 text-base font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] shadow-[0_6px_24px_rgba(15,23,42,0.06)] focus:bg-white focus:ring-2 focus:ring-emerald-600/50 transition"
+            className="glass-pill h-13 sm:h-14 w-full rounded-2xl pl-12 pr-13 text-base font-medium text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-emerald-600/50 transition"
           />
           {query && (
             <button
@@ -93,7 +93,7 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
               key={term}
               type="button"
               onClick={() => setQuery(term)}
-              className="glass-pill inline-flex h-11 items-center rounded-full bg-white/75 px-4 text-xs font-semibold text-slate-700 ring-1 ring-slate-900/[0.08] shadow-sm transition hover:bg-white hover:text-slate-900 active:scale-95"
+              className="glass-pill inline-flex h-11 items-center rounded-full px-4 text-xs font-semibold text-slate-700 transition hover:bg-white/90 hover:text-slate-900 active:scale-95"
             >
               {term}
             </button>

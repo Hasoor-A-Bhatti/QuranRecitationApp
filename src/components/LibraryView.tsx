@@ -72,8 +72,8 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
               onClick={() => setTab(t.id)}
               className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold transition active:scale-95 ${
                 tab === t.id
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-900/20'
-                  : 'glass-pill bg-white/75 text-slate-700 ring-1 ring-slate-900/[0.08] hover:bg-white hover:text-slate-900'
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/20'
+                  : 'glass-pill text-slate-700 hover:bg-white/90 hover:text-slate-900'
               }`}
             >
               <span>{t.label}</span>

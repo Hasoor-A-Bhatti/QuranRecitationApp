@@ -63,12 +63,12 @@ const VerseRow = React.memo(function VerseRow({
           onPlay(track.ayah, isTrackActive);
         }
       }}
-      className={`verse-row-cv group rounded-3xl sm:rounded-2xl px-4 py-3.5 transition-colors cursor-pointer ${
+      className={`verse-row-cv group rounded-3xl sm:rounded-2xl px-4 py-3.5 transition-all cursor-pointer ${
         isTrackActive
           ? isUrduStage
-            ? 'bg-indigo-600/[0.08] ring-1 ring-indigo-600/30 backdrop-blur-xl shadow-sm'
-            : 'bg-emerald-600/[0.10] ring-1 ring-emerald-600/30 backdrop-blur-xl shadow-sm'
-          : 'bg-white/75 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none hover:bg-white/95 sm:hover:bg-white/70 active:bg-white ring-1 ring-slate-900/[0.08] sm:ring-0 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:shadow-none'
+            ? 'bg-indigo-500/12 ring-1 ring-indigo-500/35 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_28px_-8px_rgba(79,70,229,0.16)]'
+            : 'bg-emerald-500/12 ring-1 ring-emerald-500/35 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_28px_-8px_rgba(5,150,105,0.16)]'
+          : 'glass-card sm:bg-none sm:bg-transparent sm:backdrop-blur-none sm:border-transparent sm:shadow-none sm:hover:bg-white/55 sm:hover:backdrop-blur-md active:bg-white/80'
       }`}
     >
       {/* MOBILE-OPTIMIZED CARD LAYOUT (< sm): Full-width uncluttered Arabic text */}
@@ -516,7 +516,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
           <button
             type="button"
             onClick={onBack}
-            className="glass-pill inline-flex h-11 items-center gap-2 rounded-2xl bg-white/75 px-4 text-sm font-bold text-slate-900 ring-1 ring-slate-900/[0.1] shadow-sm transition hover:bg-white active:scale-95"
+            className="glass-pill inline-flex h-11 items-center gap-2 rounded-2xl px-4 text-sm font-bold text-slate-900 transition hover:bg-white/85 active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back</span>
@@ -529,7 +529,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 onClick={() => onOpenAlbum(prevAlbum.slug)}
                 title={`Previous: ${prevAlbum.number}. ${prevAlbum.name}`}
                 aria-label={`Previous chapter: ${prevAlbum.name}`}
-                className="glass-pill flex h-11 w-11 items-center justify-center rounded-2xl bg-white/75 text-slate-900 ring-1 ring-slate-900/[0.1] shadow-sm transition hover:bg-white active:scale-95"
+                className="glass-pill flex h-11 w-11 items-center justify-center rounded-2xl text-slate-900 transition hover:bg-white/85 active:scale-95"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -540,7 +540,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 onClick={() => onOpenAlbum(nextAlbum.slug)}
                 title={`Next: ${nextAlbum.number}. ${nextAlbum.name}`}
                 aria-label={`Next chapter: ${nextAlbum.name}`}
-                className="glass-pill flex h-11 w-11 items-center justify-center rounded-2xl bg-white/75 text-slate-900 ring-1 ring-slate-900/[0.1] shadow-sm transition hover:bg-white active:scale-95"
+                className="glass-pill flex h-11 w-11 items-center justify-center rounded-2xl text-slate-900 transition hover:bg-white/85 active:scale-95"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -549,7 +549,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
         </div>
 
         {/* Hero Banner */}
-        <div className="flex flex-col items-center gap-5 sm:gap-6 text-center sm:flex-row sm:items-end sm:text-left">
+        <div className="glass-panel rounded-3xl p-4 sm:p-6 flex flex-col items-center gap-5 sm:gap-6 text-center sm:flex-row sm:items-end sm:text-left">
           <AlbumArtwork
             number={manifest.number}
             name={manifest.name}
@@ -560,10 +560,10 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
 
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-700">
-              <span className="rounded-full bg-white/75 px-3 py-1 backdrop-blur-md ring-1 ring-slate-900/[0.08] shadow-sm">
+              <span className="glass-pill rounded-full px-3 py-1">
                 Chapter {String(manifest.number).padStart(3, '0')}
               </span>
-              <span className="rounded-full bg-white/75 px-3 py-1 backdrop-blur-md ring-1 ring-slate-900/[0.08] shadow-sm">
+              <span className="glass-pill rounded-full px-3 py-1">
                 {manifest.revelationType}
               </span>
             </div>
@@ -622,10 +622,10 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 type="button"
                 onClick={toggleShuffle}
                 aria-label="Toggle shuffle"
-                className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl ring-1 shadow-sm transition active:scale-95 ${
+                className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl transition active:scale-95 ${
                   shuffle
-                    ? 'bg-emerald-600 text-white ring-emerald-600 shadow-emerald-900/20'
-                    : 'glass-pill bg-white/80 text-slate-800 ring-slate-900/[0.1] hover:bg-white'
+                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/20'
+                    : 'glass-pill text-slate-800 hover:bg-white/85'
                 }`}
               >
                 <Shuffle className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
@@ -635,10 +635,10 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 type="button"
                 onClick={() => toggleFavoriteChapter(manifest.slug)}
                 aria-label={isFavorited ? 'Remove chapter from favorites' : 'Save chapter to favorites'}
-                className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl ring-1 shadow-sm transition active:scale-95 ${
+                className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl transition active:scale-95 ${
                   isFavorited
-                    ? 'bg-emerald-600 text-white ring-emerald-600 shadow-emerald-900/20'
-                    : 'glass-pill bg-white/80 text-slate-800 ring-slate-900/[0.1] hover:bg-white'
+                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/20'
+                    : 'glass-pill text-slate-800 hover:bg-white/85'
                 }`}
               >
                 <Heart className={`h-4.5 w-4.5 sm:h-5 sm:w-5 ${isFavorited ? 'fill-current' : ''}`} />
@@ -656,10 +656,10 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 }
                 aria-pressed={translationMode === 'urdu'}
                 title="Play Urdu translation after each Arabic verse"
-                className={`inline-flex h-11 sm:h-12 shrink-0 items-center gap-1.5 rounded-2xl px-2.5 sm:px-4 text-xs sm:text-sm font-bold ring-1 shadow-sm transition active:scale-95 ${
+                className={`inline-flex h-11 sm:h-12 shrink-0 items-center gap-1.5 rounded-2xl px-2.5 sm:px-4 text-xs sm:text-sm font-bold transition active:scale-95 ${
                   translationMode === 'urdu'
-                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
-                    : 'glass-pill bg-white/80 text-slate-800 ring-slate-900/[0.1] hover:bg-white'
+                    ? 'bg-indigo-500/18 text-indigo-700 border border-indigo-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl'
+                    : 'glass-pill text-slate-800 hover:bg-white/85'
                 }`}
               >
                 <Languages className="h-4 w-4 shrink-0" />
@@ -669,7 +669,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
               <button
                 type="button"
                 onClick={handleOpenLiveArabic}
-                className="glass-pill inline-flex h-11 sm:h-12 shrink-0 items-center gap-1.5 sm:gap-2 rounded-2xl bg-white/80 px-2.5 sm:px-5 text-xs sm:text-sm font-bold text-slate-900 ring-1 ring-slate-900/[0.1] shadow-sm transition hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-600/30 active:scale-95"
+                className="glass-pill inline-flex h-11 sm:h-12 shrink-0 items-center gap-1.5 sm:gap-2 rounded-2xl px-2.5 sm:px-5 text-xs sm:text-sm font-bold text-slate-900 transition hover:bg-white/90 hover:text-emerald-800 active:scale-95"
               >
                 <BookOpenText className="h-4 w-4 sm:h-4.5 sm:w-4.5 shrink-0 text-emerald-600" />
                 <span className="sm:hidden">Arabic</span>
@@ -687,7 +687,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
               value={verseFilter}
               onChange={(e) => setVerseFilter(e.target.value)}
               placeholder={`Jump to verse (1–${manifest.verseCount})...`}
-              className="h-11 w-full rounded-full bg-white/80 pl-10 pr-11 text-base sm:text-sm font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] shadow-sm focus:bg-white focus:ring-emerald-600/50 transition"
+              className="glass-pill h-11 w-full rounded-full pl-10 pr-11 text-base sm:text-sm font-medium text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-emerald-600/50 transition"
             />
             {verseFilter && (
               <button

@@ -143,16 +143,20 @@ function AppShell() {
   const activePalette = currentTrack ? getAlbumPalette(currentTrack.albumNumber) : null;
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#f4f6f9] text-slate-900">
-      {/* Soft pastel ambient orbs so frosted white glass surfaces stay luminous and vibrant */}
+    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#eef2f7] text-slate-900">
+      {/* Rich luminous aurora mesh behind frosted Liquid Glass surfaces */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-32 -left-24 h-[480px] w-[480px] rounded-full blur-[120px] opacity-[0.22] transition-colors duration-700"
+          className="absolute -top-36 -left-28 h-[560px] w-[560px] rounded-full blur-[125px] opacity-[0.34] transition-colors duration-700"
           style={{ backgroundColor: activePalette?.via || '#10b981' }}
         />
         <div
-          className="absolute -bottom-32 -right-20 h-[500px] w-[500px] rounded-full blur-[130px] opacity-[0.18] transition-colors duration-700"
+          className="absolute top-1/3 -right-28 h-[520px] w-[520px] rounded-full blur-[135px] opacity-[0.26] transition-colors duration-700"
           style={{ backgroundColor: activePalette?.from || '#3b82f6' }}
+        />
+        <div
+          className="absolute -bottom-36 left-1/4 h-[500px] w-[500px] rounded-full blur-[140px] opacity-[0.24] transition-colors duration-700"
+          style={{ backgroundColor: activePalette?.accent || '#6366f1' }}
         />
       </div>
 

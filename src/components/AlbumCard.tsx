@@ -33,10 +33,10 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
           onOpen(album.slug);
         }
       }}
-      className={`group relative flex flex-col rounded-3xl backdrop-blur-xl p-3 sm:p-3.5 transition-all duration-200 active:scale-[0.985] cursor-pointer ring-1 shadow-[0_8px_24px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_14px_32px_rgba(15,23,42,0.1)] ${
+      className={`group relative flex flex-col rounded-3xl p-3 sm:p-3.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.985] cursor-pointer ${
         isCurrentAlbum
-          ? 'bg-emerald-50/85 ring-emerald-600/25 hover:bg-emerald-50'
-          : 'bg-white/75 ring-slate-900/[0.08] hover:bg-white/95 hover:ring-slate-900/[0.14]'
+          ? 'glass-card ring-1 ring-emerald-500/40 bg-emerald-50/75'
+          : 'glass-card'
       }`}
     >
       <div className="relative mb-3">

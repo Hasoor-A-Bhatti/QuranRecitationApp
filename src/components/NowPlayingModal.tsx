@@ -179,22 +179,26 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Now Playing"
-      className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-hidden bg-[#f4f6f9] text-slate-900"
+      className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-hidden bg-[#eef2f7] text-slate-900"
       style={{
         transform: `translate3d(0, ${dragOffsetY}px, 0)`,
         transition: dragOffsetY === 0 ? 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-        backgroundImage: `linear-gradient(165deg, ${palette.ambient} 0%, rgba(244, 246, 249, 0.92) 48%, #f4f6f9 100%)`,
+        backgroundImage: `linear-gradient(165deg, ${palette.ambient} 0%, rgba(238, 242, 247, 0.78) 52%, #eef2f7 100%)`,
       }}
     >
-      {/* Luminous ambient mesh behind frosted light glass surfaces */}
+      {/* Rich luminous aurora mesh behind frosted Liquid Glass surfaces */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-24 left-1/2 -translate-x-1/2 h-80 w-80 rounded-full blur-[110px] opacity-25"
+          className="absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full blur-[110px] opacity-40"
           style={{ backgroundColor: palette.via }}
         />
         <div
-          className="absolute bottom-12 -right-24 h-72 w-72 rounded-full blur-[120px] opacity-20"
+          className="absolute bottom-16 -right-24 h-80 w-80 rounded-full blur-[120px] opacity-30"
           style={{ backgroundColor: palette.accent }}
+        />
+        <div
+          className="absolute top-1/2 -left-24 h-72 w-72 rounded-full blur-[125px] opacity-25"
+          style={{ backgroundColor: palette.from }}
         />
       </div>
 
@@ -512,51 +516,62 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           {/* 1. Scrubber Line */}
           <Scrubber variant="modal" fallbackDuration={currentTrack.durationSeconds} />
 
-          {/* 2. Action Bar Directly Underneath Scrubber and Above Play Button (AR Speed, UR Speed, Ayah, Reference) */}
+          {/* 2. Action Bar Directly Underneath Scrubber and Above Play Button (Arabic Speed, Urdu Speed, Ayah, Verse) */}
           <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={cycleArabicSpeed}
               aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
-              className={`flex h-11 items-center justify-center gap-1 rounded-2xl px-1.5 text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+              className={`flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 tabular-nums whitespace-nowrap active:scale-95 transition ${
                 arabicPlaybackRate !== 1
-                  ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-                  : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
+                  ? 'bg-emerald-500/18 text-emerald-800 border border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'glass-control text-slate-900'
               }`}
             >
-              <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-700">AR</span>
-              <span>{arabicPlaybackRate}x</span>
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                Arabic
+              </span>
+              <span className="text-xs sm:text-sm font-extrabold">{arabicPlaybackRate}x</span>
             </button>
 
             <button
               type="button"
               onClick={cycleUrduSpeed}
               aria-label={`Urdu playback speed ${urduPlaybackRate}x. Tap to change`}
-              className={`flex h-11 items-center justify-center gap-1 rounded-2xl px-1.5 text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap ring-1 active:scale-95 transition ${
+              className={`flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 tabular-nums whitespace-nowrap active:scale-95 transition ${
                 urduPlaybackRate !== 1
-                  ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
-                  : 'bg-slate-900/[0.07] text-slate-900 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
+                  ? 'bg-indigo-500/18 text-indigo-800 border border-indigo-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'glass-control text-slate-900'
               } ${translationMode === 'off' ? 'opacity-55' : ''}`}
             >
-              <span className="text-[10px] sm:text-[11px] font-extrabold text-indigo-700">UR</span>
-              <span>{urduPlaybackRate}x</span>
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+                Urdu
+              </span>
+              <span className="text-xs sm:text-sm font-extrabold">{urduPlaybackRate}x</span>
             </button>
 
             <button
               type="button"
               onClick={() => setNowPlayingTab('lyrics')}
-              className="flex h-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] px-1.5 text-xs sm:text-sm font-bold text-slate-800 tabular-nums whitespace-nowrap ring-1 ring-slate-900/[0.09] hover:bg-slate-900/[0.1] active:scale-95 transition"
+              className="glass-control flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 text-slate-800 tabular-nums whitespace-nowrap active:scale-95 transition"
             >
-              <span className="hidden sm:inline mr-1">Ayah</span>
-              {currentTrack.verseKey}
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                Ayah
+              </span>
+              <span className="text-xs sm:text-sm font-extrabold">{currentTrack.verseKey}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setNowPlayingTab('queue')}
-              className="flex h-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] px-1.5 text-xs sm:text-sm font-bold text-slate-700 tabular-nums whitespace-nowrap ring-1 ring-slate-900/[0.09] hover:bg-slate-900/[0.1] active:scale-95 transition"
+              className="glass-control flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 text-slate-800 tabular-nums whitespace-nowrap active:scale-95 transition"
             >
-              {currentIndex + 1}/{queue.length}
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                Verse
+              </span>
+              <span className="text-xs sm:text-sm font-extrabold">
+                {currentIndex + 1}/{queue.length}
+              </span>
             </button>
           </div>
 
@@ -566,10 +581,10 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               type="button"
               onClick={toggleShuffle}
               aria-label="Toggle shuffle"
-              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
+              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl active:scale-90 transition ${
                 shuffle
-                  ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-                  : 'bg-slate-900/[0.06] text-slate-600 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
+                  ? 'bg-emerald-500/18 text-emerald-700 border border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'glass-control text-slate-600 hover:text-slate-900'
               }`}
             >
               <Shuffle className="h-5 w-5" />
@@ -579,7 +594,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               type="button"
               onClick={playPrevious}
               aria-label="Previous verse"
-              className="flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl bg-slate-900/[0.07] text-slate-900 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.13] active:scale-90 transition"
+              className="glass-control flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl text-slate-900 active:scale-90 transition"
             >
               <SkipBack className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 fill-current" />
             </button>
@@ -603,7 +618,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               type="button"
               onClick={playNext}
               aria-label="Next verse"
-              className="flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl bg-slate-900/[0.07] text-slate-900 ring-1 ring-slate-900/[0.1] hover:bg-slate-900/[0.13] active:scale-90 transition"
+              className="glass-control flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl text-slate-900 active:scale-90 transition"
             >
               <SkipForward className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 fill-current" />
             </button>
@@ -612,10 +627,10 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               type="button"
               onClick={cycleRepeatMode}
               aria-label={`Repeat mode: ${repeatMode}`}
-              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
+              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl active:scale-90 transition ${
                 repeatMode !== 'off'
-                  ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-                  : 'bg-slate-900/[0.06] text-slate-600 ring-slate-900/[0.1] hover:bg-slate-900/[0.12] hover:text-slate-900'
+                  ? 'bg-emerald-500/18 text-emerald-700 border border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'glass-control text-slate-600 hover:text-slate-900'
               }`}
             >
               {repeatMode === 'verse' ? (
