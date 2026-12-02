@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlbumView } from './components/AlbumView';
 import { HomeView } from './components/HomeView';
 import { LibraryView } from './components/LibraryView';
-import { LoginPage } from './components/LoginPage';
 import { MobileNav } from './components/MobileNav';
 import { NowPlayingModal } from './components/NowPlayingModal';
 import { PlayerBar } from './components/PlayerBar';
@@ -11,7 +10,6 @@ import { QueueDrawer } from './components/QueueDrawer';
 import { SearchView } from './components/SearchView';
 import { Sidebar, type NavTab } from './components/Sidebar';
 import { SyncedLyrics } from './components/SyncedLyrics';
-import { AuthProvider, useAuth } from './context/AuthContext';
 import { PlayerProvider, usePlayer } from './context/PlayerContext';
 import { fetchCatalog } from './data/catalogService';
 import type { Catalog } from './types/quran';
@@ -254,39 +252,10 @@ function AppShell() {
   );
 }
 
-function AuthGate() {
-  const { status } = useAuth();
-
-  if (status === 'loading') {
-    return (
-      <div className="relative flex h-[100dvh] flex-col items-center justify-center gap-3 overflow-hidden bg-[#eef2f7] text-slate-600 pt-safe pb-safe">
-        <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -top-32 -left-24 h-[480px] w-[480px] rounded-full bg-emerald-400 blur-[130px] opacity-[0.3]" />
-          <div className="absolute -bottom-32 -right-24 h-[480px] w-[480px] rounded-full bg-indigo-400 blur-[135px] opacity-[0.22]" />
-        </div>
-        <div className="glass-dock relative z-10 flex items-center gap-3 rounded-3xl px-6 py-4">
-          <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
-          <span className="text-sm font-bold text-slate-800">Loading Qira&apos;ah...</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (status !== 'authenticated') {
-    return <LoginPage />;
-  }
-
+export default function App() {
   return (
     <PlayerProvider>
       <AppShell />
     </PlayerProvider>
-  );
-}
-
-export default function App() {
-  return (
-    <AuthProvider>
-      <AuthGate />
-    </AuthProvider>
   );
 }

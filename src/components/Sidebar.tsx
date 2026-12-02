@@ -1,6 +1,5 @@
-import { BookOpen, Home, Library, LogOut, Search, Sparkles, X } from 'lucide-react';
+import { BookOpen, Home, Library, Search, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
@@ -23,7 +22,6 @@ export function Sidebar({
   onSelectTab,
   onSelectAlbum,
 }: SidebarProps) {
-  const { user, signOut } = useAuth();
   const { activeAlbumSlug, isPlaying } = usePlayer();
   const [filter, setFilter] = useState('');
 
@@ -170,40 +168,6 @@ export function Sidebar({
           })}
         </div>
       </div>
-
-      {/* Signed-in Google Account Card */}
-      {user && (
-        <div className="glass-panel flex items-center justify-between gap-2.5 rounded-3xl px-3.5 py-2.5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            {user.picture ? (
-              <img
-                src={user.picture}
-                alt={user.name}
-                referrerPolicy="no-referrer"
-                className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-white/80 shadow-sm"
-              />
-            ) : (
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-extrabold text-white shadow-sm">
-                {(user.name || user.email).charAt(0).toUpperCase()}
-              </div>
-            )}
-            <div className="min-w-0">
-              <div className="truncate text-xs font-bold text-slate-900">{user.name}</div>
-              <div className="truncate text-[11px] text-slate-500">{user.email}</div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => void signOut()}
-            aria-label="Sign out"
-            title="Sign out"
-            className="glass-control flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-600 hover:text-red-600 active:scale-95 transition"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      )}
     </aside>
   );
 }

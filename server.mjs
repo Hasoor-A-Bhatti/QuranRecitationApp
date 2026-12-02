@@ -2,11 +2,6 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  handleAuthMeHttp,
-  handleGoogleSignInHttp,
-  handleLogoutHttp,
-} from './lib/googleAuth.mjs';
 import { handleR2AudioHttp } from './lib/r2Presign.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -116,18 +111,6 @@ const server = http.createServer((req, res) => {
 
   if (urlPath === '/api/r2-audio') {
     handleR2AudioHttp(req, res, __dirname);
-    return;
-  }
-  if (urlPath === '/api/auth/me') {
-    handleAuthMeHttp(req, res, __dirname);
-    return;
-  }
-  if (urlPath === '/api/auth/google') {
-    void handleGoogleSignInHttp(req, res, __dirname);
-    return;
-  }
-  if (urlPath === '/api/auth/logout') {
-    handleLogoutHttp(req, res);
     return;
   }
 

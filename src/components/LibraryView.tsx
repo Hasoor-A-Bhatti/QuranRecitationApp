@@ -1,6 +1,5 @@
-import { Clock, Heart, Languages, LogOut, Play, Sparkles } from 'lucide-react';
+import { Clock, Heart, Languages, Play, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
@@ -15,7 +14,6 @@ interface LibraryViewProps {
 type LibraryTab = 'chapters' | 'verses' | 'recent';
 
 export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
-  const { user, signOut } = useAuth();
   const {
     favoriteChapters,
     likedVerses,
@@ -59,27 +57,12 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-12 space-y-6">
       <header className="pt-safe">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-              Your Library
-            </h1>
-            <p className="mt-1 text-xs sm:text-sm text-slate-600">
-              Your saved chapters, bookmarked verses, and listening history
-            </p>
-          </div>
-          {user && (
-            <button
-              type="button"
-              onClick={() => void signOut()}
-              aria-label="Sign out"
-              className="lg:hidden glass-pill inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-3 text-xs font-bold text-slate-700 hover:text-red-600 active:scale-95 transition"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>Sign out</span>
-            </button>
-          )}
-        </div>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Your Library
+        </h1>
+        <p className="mt-1 text-xs sm:text-sm text-slate-600">
+          Your saved chapters, bookmarked verses, and listening history
+        </p>
 
         <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 mt-4 flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
           {tabs.map((t) => (

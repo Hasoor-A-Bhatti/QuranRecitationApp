@@ -1,6 +1,5 @@
-import { ArrowDownUp, Languages, LayoutGrid, List, LogOut, Pause, Play, Sparkles } from 'lucide-react';
+import { ArrowDownUp, Languages, LayoutGrid, List, Pause, Play, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
 import { formatLongDuration, getGreeting } from '../utils/format';
@@ -21,7 +20,6 @@ type LayoutMode = 'grid' | 'list';
 const QUICK_PICK_NUMBERS = [1, 2, 18, 36, 55, 67];
 
 export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
-  const { user, signOut } = useAuth();
   const {
     activeAlbumSlug,
     isPlaying,
@@ -127,39 +125,25 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
                   {formatLongDuration(catalog.totalDurationSeconds)}
                 </p>
               </div>
-              <div className="mt-1 flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleTranslationMode}
-                  aria-label={
-                    translationMode === 'urdu'
-                      ? 'Disable Urdu translation after Arabic'
-                      : 'Enable Urdu translation after Arabic'
-                  }
-                  aria-pressed={translationMode === 'urdu'}
-                  title="Play Urdu translation after each Arabic verse"
-                  className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold transition active:scale-95 ${
-                    translationMode === 'urdu'
-                      ? 'bg-indigo-500/18 text-indigo-700 border border-indigo-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl'
-                      : 'glass-pill text-slate-700 hover:text-slate-900'
-                  }`}
-                >
-                  <Languages className="h-4 w-4" />
-                  <span>{translationMode === 'urdu' ? 'Urdu On' : 'Urdu'}</span>
-                </button>
-
-                {user && (
-                  <button
-                    type="button"
-                    onClick={() => void signOut()}
-                    aria-label={`Sign out ${user.name}`}
-                    title={`Signed in as ${user.email} — tap to sign out`}
-                    className="lg:hidden glass-pill flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-slate-700 hover:text-red-600 active:scale-95 transition"
-                  >
-                    <LogOut className="h-4.5 w-4.5" />
-                  </button>
-                )}
-              </div>
+              <button
+                type="button"
+                onClick={toggleTranslationMode}
+                aria-label={
+                  translationMode === 'urdu'
+                    ? 'Disable Urdu translation after Arabic'
+                    : 'Enable Urdu translation after Arabic'
+                }
+                aria-pressed={translationMode === 'urdu'}
+                title="Play Urdu translation after each Arabic verse"
+                className={`mt-1 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-xs font-bold transition active:scale-95 ${
+                  translationMode === 'urdu'
+                    ? 'bg-indigo-500/18 text-indigo-700 border border-indigo-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl'
+                    : 'glass-pill text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                <Languages className="h-4 w-4" />
+                <span>{translationMode === 'urdu' ? 'Urdu On' : 'Urdu'}</span>
+              </button>
             </header>
 
             {/* Apple Music–inspired Quick Picks 2x3 Compact Grid */}
