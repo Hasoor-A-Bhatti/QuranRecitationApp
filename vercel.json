@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/((?!api/|assets/|data/|audio/|manifest\\.webmanifest).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|data/|audio/|privacy(?:/|$)|manifest\\.webmanifest|apple-touch-icon\\.png|icon-512\\.png).*)", "destination": "/index.html" }
   ]
 }

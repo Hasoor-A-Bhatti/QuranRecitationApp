@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+
 export function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
   const total = Math.floor(seconds);
@@ -30,12 +32,19 @@ export function formatBytes(bytes: number): string {
 }
 
 const CUSTOM_AUDIO_BASE = (import.meta.env.VITE_AUDIO_BASE_URL as string | undefined)?.replace(/\/+$/, '');
+const DEFAULT_NATIVE_API_BASE = 'https://quran-translation-114.vercel.app';
+const API_BASE =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ||
+  (Capacitor.isNativePlatform() ? DEFAULT_NATIVE_API_BASE : '');
 
 export function resolveAudioUrl(localPath: string, remoteUrl: string, forceRemote = false): string {
   if (forceRemote) return remoteUrl;
   if (CUSTOM_AUDIO_BASE) {
     const clean = localPath.replace(/^audio\//, '');
     return `${CUSTOM_AUDIO_BASE}/${clean}`;
+  }
+  if (Capacitor.isNativePlatform()) {
+    return remoteUrl;
   }
   return `/${localPath.replace(/^\/+/, '')}`;
 }
@@ -45,7 +54,8 @@ export function resolveTranslationAudioUrl(
   surah: number,
   ayah: number
 ): string {
-  return `/api/r2-audio?edition=${encodeURIComponent(edition)}&surah=${surah}&ayah=${ayah}`;
+  const path = `/api/r2-audio?edition=${encodeURIComponent(edition)}&surah=${surah}&ayah=${ayah}`;
+  return API_BASE ? `${API_BASE}${path}` : path;
 }
 
 export function getGreeting(): string {
