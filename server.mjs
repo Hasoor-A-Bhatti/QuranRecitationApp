@@ -110,7 +110,7 @@ const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (urlPath === '/api/r2-audio') {
-    handleR2AudioHttp(req, res, __dirname);
+    void handleR2AudioHttp(req, res, __dirname);
     return;
   }
 

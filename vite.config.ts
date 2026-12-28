@@ -14,7 +14,7 @@ function serveR2AudioApi(req: IncomingMessage, res: ServerResponse, next: () => 
   if (urlPath !== '/api/r2-audio') {
     return next();
   }
-  handleR2AudioHttp(req, res, ROOT_DIR);
+  void handleR2AudioHttp(req, res, ROOT_DIR);
 }
 
 function pipeFileStream(
