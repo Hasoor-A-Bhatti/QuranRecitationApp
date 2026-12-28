@@ -23,6 +23,7 @@
   1. Plug the iPhone into your Mac.
   2. Tap Trust on the iPhone if prompted.
   3. Enable Developer Mode on the iPhone.
+- Just prompt AI CLI to package and launch the app on you iphone. if any issues, manual process is below.
 - Configure signing in Xcode:
   1. Open target `App`.
   2. Go to `Signing & Capabilities`.
@@ -33,6 +34,7 @@
   1. Pick your connected iPhone as the run target.
   2. Press `Cmd+R`.
   3. If iPhone trust/certificate prompts appear, approve them on device.
+
 
 ## 2. Submit to the Apple App Store
 
