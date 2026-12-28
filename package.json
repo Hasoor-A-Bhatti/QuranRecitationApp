@@ -19,7 +19,10 @@
     "@capacitor/ios": "^8.6.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
+    "@ui-sdk/core": "^0.1.0-beta.13",
+    "@ui-sdk/react": "^0.1.0-beta.13",
     "lucide-react": "^0.511.0",
+    "motion": "^15.0.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

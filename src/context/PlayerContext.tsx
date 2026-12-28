@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { buildAlbumQueue, fetchAlbumManifest } from '../data/catalogService';
 import {
   MAX_PLAYBACK_RATE,
@@ -20,7 +21,120 @@ import {
   type TranslationMode,
 } from '../types/quran';
 import { getMediaArtworkUrl } from '../utils/artwork';
-import { resolveAudioUrl, resolveTranslationAudioUrl } from '../utils/format';
+import {
+  canPrefetchAudioSourceViaFetch,
+  clearAudioPrefetchCache,
+  clearCachedAudioSource,
+  getBestAvailableAudioSourceUrl,
+  pinAudioObjectUrl,
+  prefetchAudioSource,
+  unpinAudioObjectUrl,
+} from '../utils/audioPrefetch';
+import {
+  getTranslationApiBase,
+  resolveAudioUrl,
+  resolveTranslationAudioUrl,
+} from '../utils/format';
+
+interface NativePlaybackStatePayload {
+  hasQueue: boolean;
+  albumSlug: string;
+  albumNumber: number;
+  currentIndex: number;
+  stage: PlaybackStage;
+  isPlaying: boolean;
+  isBuffering: boolean;
+  currentTime: number;
+  duration: number;
+  audioError?: string;
+}
+
+interface NativeTimeUpdatePayload {
+  currentTime: number;
+  duration: number;
+}
+
+interface AudioSourceDescriptor {
+  sourceUrl: string;
+  prefetchKey: string;
+  stage: PlaybackStage;
+  allowBlobPrefetch: boolean;
+}
+
+interface ActiveAudioSource {
+  prefetchKey: string;
+  sourceUrl: string;
+  resolvedUrl: string;
+  stage: PlaybackStage;
+}
+
+interface PlaybackBridgePlugin {
+  preparePhonePlayback(): Promise<void>;
+  loadQueue(options: {
+    albumSlug: string;
+    albumNumber: number;
+    albumName: string;
+    albumEnglishTitle: string;
+    reciterName: string;
+    tracks: Array<{
+      surah: number;
+      ayah: number;
+      verseKey: string;
+      title: string;
+      remoteUrl: string;
+      durationSeconds: number;
+    }>;
+    startIndex: number;
+    stage: PlaybackStage;
+    autoPlay: boolean;
+    seekTime?: number;
+    translationMode: TranslationMode;
+    repeatMode: RepeatMode;
+    shuffle: boolean;
+    arabicRate: number;
+    urduRate: number;
+    volume: number;
+    muted: boolean;
+    translationApiBase: string;
+  }): Promise<void>;
+  play(): Promise<void>;
+  pause(): Promise<void>;
+  seek(options: { time: number }): Promise<void>;
+  next(): Promise<void>;
+  previous(): Promise<void>;
+  updateSettings(options: {
+    translationMode?: TranslationMode;
+    repeatMode?: RepeatMode;
+    shuffle?: boolean;
+    arabicRate?: number;
+    urduRate?: number;
+    volume?: number;
+    muted?: boolean;
+    translationApiBase?: string;
+  }): Promise<void>;
+  getState(): Promise<NativePlaybackStatePayload>;
+  addListener(
+    eventName: 'playbackState',
+    listenerFunc: (state: NativePlaybackStatePayload) => void
+  ): Promise<PluginListenerHandle>;
+  addListener(
+    eventName: 'timeUpdate',
+    listenerFunc: (payload: NativeTimeUpdatePayload) => void
+  ): Promise<PluginListenerHandle>;
+}
+
+export const playbackBridge = registerPlugin<PlaybackBridgePlugin>('PlaybackBridge');
+
+function isNativeIosAudioEnabled(): boolean {
+  return Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('PlaybackBridge');
+}
+
+async function playPhoneAudio(audio: HTMLAudioElement): Promise<void> {
+  if (isNativeIosAudioEnabled()) {
+    await playbackBridge.preparePhonePlayback();
+  }
+  return audio.play();
+}
 
 const STORAGE_KEYS = {
   favorites: 'qiraah:favoriteChapters:v1',
@@ -216,8 +330,19 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     readStringArray(STORAGE_KEYS.recent)
   );
 
+  const useNativeIosAudio = useMemo(() => isNativeIosAudioEnabled(), []);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const preloadAudioRef = useRef<HTMLAudioElement | null>(null);
+  const standbyAudioRef = useRef<HTMLAudioElement | null>(null);
+  const standbyDescriptorRef = useRef<AudioSourceDescriptor | null>(null);
+  const activeSourceRef = useRef<ActiveAudioSource | null>(null);
+  const activeBlobUrlRef = useRef<string | null>(null);
+  const blobRetrySourceRef = useRef<string | null>(null);
+  const preloadAbortRef = useRef<AbortController | null>(null);
+  const resetAudioElementRef = useRef<((audio: HTMLAudioElement) => void) | null>(null);
+  const primeStandbyAudioRef = useRef<((descriptor: AudioSourceDescriptor) => void) | null>(null);
+  const activateStandbyAudioRef = useRef<((prefetchKey: string) => HTMLAudioElement | null) | null>(
+    null
+  );
   const preloadTimerRef = useRef<number | null>(null);
   const catalogAlbumsRef = useRef<AlbumSummary[]>([]);
   const useRemoteFallbackRef = useRef(false);
@@ -228,10 +353,15 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const pendingSeekRef = useRef<number | null>(null);
   const initialVolumeRef = useRef(initialPrefs.volume);
   const lastNonZeroVolumeRef = useRef(initialPrefs.volume > 0 ? initialPrefs.volume : 0.8);
+  const nativeLoadedSlugRef = useRef<string | null>(null);
+  const nativeAlbumSyncSlugRef = useRef<string | null>(null);
 
   // Refs synced with latest state for stable audio event callbacks
   const queueRef = useRef(queue);
   const currentIndexRef = useRef(currentIndex);
+  const isPlayingRef = useRef(isPlaying);
+  const volumeRef = useRef(volume);
+  const isMutedRef = useRef(isMuted);
   const repeatModeRef = useRef(repeatMode);
   const shuffleRef = useRef(shuffle);
   const arabicPlaybackRateRef = useRef(arabicPlaybackRate);
@@ -241,6 +371,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   queueRef.current = queue;
   currentIndexRef.current = currentIndex;
+  isPlayingRef.current = isPlaying;
+  volumeRef.current = volume;
+  isMutedRef.current = isMuted;
   repeatModeRef.current = repeatMode;
   shuffleRef.current = shuffle;
   arabicPlaybackRateRef.current = arabicPlaybackRate;
@@ -257,6 +390,58 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     },
     []
   );
+
+  const getTrackSourceDescriptor = useCallback(
+    (track: QueueTrack, stage: PlaybackStage): AudioSourceDescriptor => {
+      const sourceUrl =
+        stage === 'urdu'
+          ? resolveTranslationAudioUrl('urdu', track.surah, track.ayah)
+          : resolveAudioUrl(track.path, track.remoteUrl, useRemoteFallbackRef.current);
+      return {
+        sourceUrl,
+        prefetchKey: `${stage}:${sourceUrl}`,
+        stage,
+        allowBlobPrefetch: canPrefetchAudioSourceViaFetch(sourceUrl),
+      };
+    },
+    []
+  );
+
+  const abortPreloadCycle = useCallback(() => {
+    preloadAbortRef.current?.abort();
+    preloadAbortRef.current = null;
+  }, []);
+
+  const releaseActiveObjectUrlPin = useCallback(() => {
+    if (!activeBlobUrlRef.current) return;
+    unpinAudioObjectUrl(activeBlobUrlRef.current);
+    activeBlobUrlRef.current = null;
+  }, []);
+
+  const setActiveResolvedSource = useCallback(
+    (descriptor: AudioSourceDescriptor, resolvedUrl: string) => {
+      releaseActiveObjectUrlPin();
+      if (resolvedUrl.startsWith('blob:')) {
+        pinAudioObjectUrl(resolvedUrl);
+        activeBlobUrlRef.current = resolvedUrl;
+      }
+      activeSourceRef.current = {
+        prefetchKey: descriptor.prefetchKey,
+        sourceUrl: descriptor.sourceUrl,
+        resolvedUrl,
+        stage: descriptor.stage,
+      };
+    },
+    [releaseActiveObjectUrlPin]
+  );
+
+  const clearStandbyAudioElement = useCallback(() => {
+    standbyDescriptorRef.current = null;
+    const standby = standbyAudioRef.current;
+    const resetAudioElement = resetAudioElementRef.current;
+    if (!standby || standby === audioRef.current || !resetAudioElement) return;
+    resetAudioElement(standby);
+  }, []);
 
   const currentTrack = currentIndex >= 0 && currentIndex < queue.length ? queue[currentIndex] : null;
   const activeAlbumSlug = currentTrack?.albumSlug ?? null;
@@ -331,8 +516,59 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const loadAndPlayTrack = useCallback(
     (track: QueueTrack, shouldAutoPlay: boolean, stage: PlaybackStage = 'arabic') => {
-      const audio = audioRef.current;
-      if (!audio) return;
+      if (useNativeIosAudio) {
+        const tracks = queueRef.current;
+        const idx = currentIndexRef.current;
+        const pendingSeek = pendingSeekRef.current;
+        pendingSeekRef.current = null;
+        shouldAutoPlayRef.current = shouldAutoPlay;
+        playbackStageRef.current = stage;
+        setPlaybackStage(stage);
+        setAudioError(null);
+        setCurrentTime(pendingSeek !== null ? pendingSeek : 0);
+        setDuration(stage === 'arabic' ? track.durationSeconds || 0 : 0);
+        setIsBuffering(shouldAutoPlay);
+        if (!shouldAutoPlay) {
+          setIsPlaying(false);
+        }
+
+        writeStorage(STORAGE_KEYS.lastPlayed, {
+          albumSlug: track.albumSlug,
+          ayah: track.ayah,
+        } satisfies StoredLastPlayed);
+
+        nativeLoadedSlugRef.current = track.albumSlug;
+        void playbackBridge.loadQueue({
+          albumSlug: track.albumSlug,
+          albumNumber: track.albumNumber,
+          albumName: track.albumName,
+          albumEnglishTitle: track.albumEnglishTitle,
+          reciterName: 'Mishary Rashid Alafasy',
+          tracks: tracks.map((t) => ({
+            surah: t.surah,
+            ayah: t.ayah,
+            verseKey: t.verseKey,
+            title: t.title,
+            remoteUrl: resolveAudioUrl(t.path, t.remoteUrl, useRemoteFallbackRef.current),
+            durationSeconds: t.durationSeconds,
+          })),
+          startIndex: idx >= 0 && idx < tracks.length ? idx : 0,
+          stage,
+          autoPlay: shouldAutoPlay,
+          ...(pendingSeek !== null ? { seekTime: pendingSeek } : {}),
+          translationMode: translationModeRef.current,
+          repeatMode: repeatModeRef.current,
+          shuffle: shuffleRef.current,
+          arabicRate: arabicPlaybackRateRef.current,
+          urduRate: urduPlaybackRateRef.current,
+          volume: volumeRef.current,
+          muted: isMutedRef.current,
+          translationApiBase: getTranslationApiBase(),
+        });
+        return;
+      }
+
+      if (!audioRef.current) return;
 
       const reqId = ++playRequestIdRef.current;
       shouldAutoPlayRef.current = shouldAutoPlay;
@@ -343,119 +579,196 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setCurrentTime(pendingSeek !== null ? pendingSeek : 0);
       setDuration(stage === 'arabic' ? track.durationSeconds || 0 : 0);
 
-      const src =
-        stage === 'urdu'
-          ? resolveTranslationAudioUrl('urdu', track.surah, track.ayah)
-          : resolveAudioUrl(track.path, track.remoteUrl, useRemoteFallbackRef.current);
+      const descriptor = getTrackSourceDescriptor(track, stage);
       currentSourceIsRemoteRef.current = stage === 'urdu' ? true : useRemoteFallbackRef.current;
 
       // Apply defaultPlaybackRate BEFORE setting src so Safari starts at the target speed from frame 1
       const stageRate = getActivePlaybackRate(stage);
-      audio.defaultPlaybackRate = stageRate;
-      audio.src = src;
-      audio.playbackRate = stageRate;
-
-      if (pendingSeekRef.current !== null && audio.readyState >= 1) {
-        const maxDur =
-          Number.isFinite(audio.duration) && audio.duration > 0
-            ? audio.duration
-            : stage === 'arabic'
-              ? track.durationSeconds || pendingSeekRef.current
-              : pendingSeekRef.current;
-        const target = Math.max(0, Math.min(pendingSeekRef.current, maxDur));
-        pendingSeekRef.current = null;
-        try {
-          audio.currentTime = target;
-          setCurrentTime(target);
-        } catch {
-          // Defer to loadedmetadata if seek is not ready
-          pendingSeekRef.current = target;
-        }
-      }
-
-      writeStorage(STORAGE_KEYS.lastPlayed, {
-        albumSlug: track.albumSlug,
-        ayah: track.ayah,
-      } satisfies StoredLastPlayed);
-
       if (shouldAutoPlay) {
         setIsBuffering(true);
-        const promise = audio.play();
-        if (promise !== undefined) {
-          promise
-            .then(() => {
-              if (playRequestIdRef.current === reqId) {
-                const activeRate = getActivePlaybackRate();
-                audio.defaultPlaybackRate = activeRate;
-                audio.playbackRate = activeRate;
-                setIsPlaying(true);
-                setIsBuffering(false);
-                updateMediaPositionState();
-              }
-            })
-            .catch((err: unknown) => {
-              if (playRequestIdRef.current !== reqId) return;
-              if (err instanceof DOMException && err.name === 'AbortError') return;
-              setIsPlaying(false);
-              setIsBuffering(false);
-              if (err instanceof DOMException && err.name === 'NotAllowedError') {
-                setAudioError('Playback paused by browser — tap Play to continue.');
-              }
-            });
-        }
       } else {
-        setIsPlaying(false);
         setIsBuffering(false);
-        updateMediaPositionState();
       }
+
+      const primedAudio = activateStandbyAudioRef.current?.(descriptor.prefetchKey) ?? null;
+      if (!primedAudio) {
+        clearStandbyAudioElement();
+      }
+
+      void (async () => {
+        const targetAudio = primedAudio ?? audioRef.current;
+        if (!targetAudio) return;
+
+        const bestSourceUrl = primedAudio
+          ? descriptor.sourceUrl
+          : await getBestAvailableAudioSourceUrl(
+              descriptor.prefetchKey,
+              descriptor.sourceUrl,
+              shouldAutoPlay ? 180 : 0
+            );
+        if (playRequestIdRef.current !== reqId) return;
+
+        targetAudio.preload = 'auto';
+        targetAudio.volume = volumeRef.current;
+        targetAudio.muted = isMutedRef.current;
+        targetAudio.defaultPlaybackRate = stageRate;
+        if (!primedAudio || targetAudio.getAttribute('src') !== bestSourceUrl) {
+          targetAudio.src = bestSourceUrl;
+        }
+        targetAudio.playbackRate = stageRate;
+        setActiveResolvedSource(descriptor, bestSourceUrl);
+        blobRetrySourceRef.current = null;
+
+        if (primedAudio && Number.isFinite(targetAudio.duration) && targetAudio.duration > 0) {
+          setDuration(targetAudio.duration);
+          if (pendingSeekRef.current === null && targetAudio.currentTime === 0) {
+            setCurrentTime(0);
+          }
+        }
+
+        if (pendingSeekRef.current !== null && targetAudio.readyState >= 1) {
+          const maxDur =
+            Number.isFinite(targetAudio.duration) && targetAudio.duration > 0
+              ? targetAudio.duration
+              : stage === 'arabic'
+                ? track.durationSeconds || pendingSeekRef.current
+                : pendingSeekRef.current;
+          const target = Math.max(0, Math.min(pendingSeekRef.current, maxDur));
+          pendingSeekRef.current = null;
+          try {
+            targetAudio.currentTime = target;
+            setCurrentTime(target);
+          } catch {
+            pendingSeekRef.current = target;
+          }
+        }
+
+        writeStorage(STORAGE_KEYS.lastPlayed, {
+          albumSlug: track.albumSlug,
+          ayah: track.ayah,
+        } satisfies StoredLastPlayed);
+
+        if (shouldAutoPlay) {
+          const promise = playPhoneAudio(targetAudio);
+          if (promise !== undefined) {
+            promise
+              .then(() => {
+                if (playRequestIdRef.current === reqId) {
+                  const activeRate = getActivePlaybackRate();
+                  targetAudio.defaultPlaybackRate = activeRate;
+                  targetAudio.playbackRate = activeRate;
+                  setIsPlaying(true);
+                  setIsBuffering(false);
+                  updateMediaPositionState();
+                }
+              })
+              .catch((err: unknown) => {
+                if (playRequestIdRef.current !== reqId) return;
+                if (err instanceof DOMException && err.name === 'AbortError') return;
+                setIsPlaying(false);
+                setIsBuffering(false);
+                if (err instanceof DOMException && err.name === 'NotAllowedError') {
+                  setAudioError('Playback paused by browser — tap Play to continue.');
+                }
+              });
+          }
+        } else {
+          setIsPlaying(false);
+          setIsBuffering(false);
+          updateMediaPositionState();
+        }
+      })();
     },
-    [getActivePlaybackRate, updateMediaPositionState]
+    [
+      clearStandbyAudioElement,
+      getActivePlaybackRate,
+      getTrackSourceDescriptor,
+      setActiveResolvedSource,
+      updateMediaPositionState,
+      useNativeIosAudio,
+    ]
   );
 
-  // Debounced preload of the next sequential clip (prevents R2/network bursts on rapid skipping)
+  // Debounced preload of the upcoming clip chain so Arabic -> Urdu -> next Arabic handoffs
+  // are already warm before the active verse ends.
   const preloadNextTrack = useCallback(
     (tracks: QueueTrack[], idx: number, stage: PlaybackStage = 'arabic') => {
+      if (useNativeIosAudio) return;
       if (preloadTimerRef.current !== null) {
         window.clearTimeout(preloadTimerRef.current);
         preloadTimerRef.current = null;
       }
-      if (!preloadAudioRef.current) return;
+      abortPreloadCycle();
       const current = tracks[idx];
-      let nextSrc: string | null = null;
+      if (!current) {
+        clearStandbyAudioElement();
+        return;
+      }
 
-      if (stage === 'arabic' && translationModeRef.current === 'urdu' && current) {
-        nextSrc = resolveTranslationAudioUrl('urdu', current.surah, current.ayah);
-      } else if (repeatModeRef.current === 'verse' && current) {
-        nextSrc = resolveAudioUrl(current.path, current.remoteUrl, useRemoteFallbackRef.current);
-      } else if (!shuffleRef.current) {
-        let nextIdx = idx + 1;
+      const nextSequentialIndex = (fromIndex: number): number | null => {
+        let nextIdx = fromIndex + 1;
         if (nextIdx >= tracks.length && repeatModeRef.current === 'chapter' && tracks.length > 0) {
           nextIdx = 0;
         }
-        if (nextIdx >= 0 && nextIdx < tracks.length) {
-          const nextTrack = tracks[nextIdx];
-          nextSrc = resolveAudioUrl(
-            nextTrack.path,
-            nextTrack.remoteUrl,
-            useRemoteFallbackRef.current
-          );
+        return nextIdx >= 0 && nextIdx < tracks.length ? nextIdx : null;
+      };
+
+      const plan: AudioSourceDescriptor[] = [];
+      const seen = new Set<string>();
+      const pushTrack = (track: QueueTrack | undefined, clipStage: PlaybackStage) => {
+        if (!track) return;
+        const descriptor = getTrackSourceDescriptor(track, clipStage);
+        if (seen.has(descriptor.prefetchKey)) return;
+        seen.add(descriptor.prefetchKey);
+        plan.push(descriptor);
+      };
+
+      if (stage === 'arabic' && translationModeRef.current === 'urdu') {
+        pushTrack(current, 'urdu');
+      }
+
+      if (repeatModeRef.current === 'verse') {
+        pushTrack(current, 'arabic');
+        if (translationModeRef.current === 'urdu' && stage === 'urdu') {
+          pushTrack(current, 'urdu');
+        }
+      } else if (!shuffleRef.current) {
+        const nextIdx = nextSequentialIndex(idx);
+        const nextTrack = nextIdx !== null ? tracks[nextIdx] : undefined;
+        pushTrack(nextTrack, 'arabic');
+        if (translationModeRef.current === 'urdu') {
+          pushTrack(nextTrack, 'urdu');
+        }
+        const nextAfterNextIdx = nextIdx !== null ? nextSequentialIndex(nextIdx) : null;
+        if (nextAfterNextIdx !== null) {
+          pushTrack(tracks[nextAfterNextIdx], 'arabic');
         }
       }
 
-      if (!nextSrc) return;
-      const targetSrc = nextSrc;
+      if (plan.length === 0) {
+        clearStandbyAudioElement();
+        return;
+      }
+
       preloadTimerRef.current = window.setTimeout(() => {
         preloadTimerRef.current = null;
-        const preloader = preloadAudioRef.current;
-        if (!preloader) return;
-        const resolvedHref = new URL(targetSrc, window.location.origin).href;
-        if (preloader.src !== resolvedHref) {
-          preloader.src = targetSrc;
-          preloader.load();
+        const controller = new AbortController();
+        preloadAbortRef.current = controller;
+
+        const [immediate, ...lookahead] = plan.slice(0, 3);
+        if (immediate) {
+          primeStandbyAudioRef.current?.(immediate);
+        } else {
+          clearStandbyAudioElement();
         }
-      }, 350);
+
+        for (const item of lookahead) {
+          if (!item.allowBlobPrefetch) continue;
+          void prefetchAudioSource(item.prefetchKey, item.sourceUrl, controller.signal);
+        }
+      }, 120);
     },
-    []
+    [abortPreloadCycle, clearStandbyAudioElement, getTrackSourceDescriptor, useNativeIosAudio]
   );
 
   const playAlbumManifest = useCallback(
@@ -522,6 +835,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     const idx = currentIndexRef.current;
     if (tracks.length === 0) return;
 
+    if (useNativeIosAudio && nativeLoadedSlugRef.current) {
+      void playbackBridge.next();
+      return;
+    }
+
     if (shuffleRef.current && tracks.length > 1) {
       let randomIdx = idx;
       while (randomIdx === idx) {
@@ -560,13 +878,18 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       audio.currentTime = 0;
     }
     setIsPlaying(false);
-  }, [playAlbum, playQueueIndex]);
+  }, [playAlbum, playQueueIndex, useNativeIosAudio]);
 
   const playPrevious = useCallback(() => {
     const audio = audioRef.current;
     const tracks = queueRef.current;
     const idx = currentIndexRef.current;
     if (tracks.length === 0) return;
+
+    if (useNativeIosAudio && nativeLoadedSlugRef.current) {
+      void playbackBridge.previous();
+      return;
+    }
 
     // If currently listening to the Urdu translation of this verse, jump back to its Arabic recitation
     if (playbackStageRef.current === 'urdu' && tracks[idx]) {
@@ -601,12 +924,32 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setCurrentTime(0);
       updateMediaPositionState();
     }
-  }, [loadAndPlayTrack, playQueueIndex, preloadNextTrack, updateMediaPositionState]);
+  }, [loadAndPlayTrack, playQueueIndex, preloadNextTrack, updateMediaPositionState, useNativeIosAudio]);
 
   const resumePlayback = useCallback(() => {
     const audio = audioRef.current;
     const tracks = queueRef.current;
     const idx = currentIndexRef.current;
+
+    if (useNativeIosAudio) {
+      if (tracks.length === 0 || idx < 0) {
+        const firstAlbum = catalogAlbumsRef.current[0];
+        if (firstAlbum) {
+          void playAlbum(firstAlbum.slug);
+        }
+        return;
+      }
+      albumRequestIdRef.current += 1;
+      setAudioError(null);
+      const track = tracks[idx];
+      if (track && nativeLoadedSlugRef.current !== track.albumSlug) {
+        loadAndPlayTrack(track, true, playbackStageRef.current);
+        return;
+      }
+      shouldAutoPlayRef.current = true;
+      void playbackBridge.play();
+      return;
+    }
 
     if (!audio) return;
     if (tracks.length === 0 || idx < 0) {
@@ -633,7 +976,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const activeRate = getActivePlaybackRate();
       audio.defaultPlaybackRate = activeRate;
       audio.playbackRate = activeRate;
-      const p = audio.play();
+      const p = playPhoneAudio(audio);
       if (p !== undefined) {
         p.then(() => {
           if (playRequestIdRef.current !== reqId) return;
@@ -648,27 +991,43 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           // Retry with fresh URL if resuming a stale/expired stream failed
           if (track) {
             loadAndPlayTrack(track, true, playbackStageRef.current);
+            preloadNextTrack(tracks, idx, playbackStageRef.current);
           }
         });
       }
     }
-  }, [getActivePlaybackRate, loadAndPlayTrack, playAlbum, preloadNextTrack]);
+  }, [getActivePlaybackRate, loadAndPlayTrack, playAlbum, preloadNextTrack, useNativeIosAudio]);
 
   const pausePlayback = useCallback(() => {
     albumRequestIdRef.current += 1;
     shouldAutoPlayRef.current = false;
+    if (useNativeIosAudio) {
+      void playbackBridge.pause();
+      setIsPlaying(false);
+      setIsBuffering(false);
+      return;
+    }
     const audio = audioRef.current;
     if (audio && !audio.paused) {
       audio.pause();
     }
     setIsPlaying(false);
     setIsBuffering(false);
-  }, []);
+  }, [useNativeIosAudio]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
     const tracks = queueRef.current;
     const idx = currentIndexRef.current;
+
+    if (useNativeIosAudio) {
+      if (tracks.length === 0 || idx < 0 || !isPlayingRef.current) {
+        resumePlayback();
+      } else {
+        pausePlayback();
+      }
+      return;
+    }
 
     if (!audio) return;
     if (tracks.length === 0 || idx < 0 || audio.paused) {
@@ -676,12 +1035,31 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     } else {
       pausePlayback();
     }
-  }, [pausePlayback, resumePlayback]);
+  }, [pausePlayback, resumePlayback, useNativeIosAudio]);
 
   const seek = useCallback(
     (timeSeconds: number) => {
+      if (!Number.isFinite(timeSeconds)) return;
+
+      if (useNativeIosAudio) {
+        const activeTrack = queueRef.current[currentIndexRef.current];
+        const fallbackDur =
+          playbackStageRef.current === 'arabic' ? activeTrack?.durationSeconds ?? 0 : 0;
+        const maxDuration = fallbackDur > 0 ? Math.max(fallbackDur, timeSeconds) : timeSeconds;
+        const clamped = Math.max(0, Math.min(timeSeconds, maxDuration));
+        if (!nativeLoadedSlugRef.current) {
+          pendingSeekRef.current = clamped;
+          setCurrentTime(clamped);
+          return;
+        }
+        pendingSeekRef.current = null;
+        setCurrentTime(clamped);
+        void playbackBridge.seek({ time: clamped });
+        return;
+      }
+
       const audio = audioRef.current;
-      if (!audio || !Number.isFinite(timeSeconds)) return;
+      if (!audio) return;
 
       const hasLoadedDuration = Number.isFinite(audio.duration) && audio.duration > 0;
       const activeTrack = queueRef.current[currentIndexRef.current];
@@ -697,6 +1075,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       if (!audio.src || audio.readyState === 0) {
         pendingSeekRef.current = clamped;
         setCurrentTime(clamped);
+        clearStandbyAudioElement();
+        preloadNextTrackRef.current(queueRef.current, currentIndexRef.current, playbackStageRef.current);
         updateMediaPositionState();
         return;
       }
@@ -704,23 +1084,32 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       pendingSeekRef.current = null;
       audio.currentTime = clamped;
       setCurrentTime(clamped);
+      clearStandbyAudioElement();
+      preloadNextTrackRef.current(queueRef.current, currentIndexRef.current, playbackStageRef.current);
       updateMediaPositionState();
     },
-    [updateMediaPositionState]
+    [clearStandbyAudioElement, updateMediaPositionState, useNativeIosAudio]
   );
 
-  const setVolume = useCallback((vol: number) => {
-    const clamped = normalizeVolume(vol, 0.9);
-    setVolumeState(clamped);
-    if (clamped > 0) {
-      lastNonZeroVolumeRef.current = clamped;
-    }
-    setIsMuted(clamped === 0);
-    if (audioRef.current) {
-      audioRef.current.volume = clamped;
-      audioRef.current.muted = clamped === 0;
-    }
-  }, []);
+  const setVolume = useCallback(
+    (vol: number) => {
+      const clamped = normalizeVolume(vol, 0.9);
+      setVolumeState(clamped);
+      if (clamped > 0) {
+        lastNonZeroVolumeRef.current = clamped;
+      }
+      setIsMuted(clamped === 0);
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ volume: clamped, muted: clamped === 0 });
+        return;
+      }
+      if (audioRef.current) {
+        audioRef.current.volume = clamped;
+        audioRef.current.muted = clamped === 0;
+      }
+    },
+    [useNativeIosAudio]
+  );
 
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => {
@@ -728,24 +1117,32 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       if (!next && volume === 0) {
         const restored = lastNonZeroVolumeRef.current > 0 ? lastNonZeroVolumeRef.current : 0.8;
         setVolumeState(restored);
-        if (audioRef.current) {
+        if (useNativeIosAudio) {
+          void playbackBridge.updateSettings({ volume: restored, muted: false });
+        } else if (audioRef.current) {
           audioRef.current.volume = restored;
           audioRef.current.muted = false;
         }
         return false;
       }
-      if (audioRef.current) {
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ muted: next });
+      } else if (audioRef.current) {
         audioRef.current.muted = next;
       }
       return next;
     });
-  }, [volume]);
+  }, [useNativeIosAudio, volume]);
 
   const setArabicPlaybackRate = useCallback(
     (rate: number) => {
       const normalized = normalizePlaybackRate(rate, arabicPlaybackRateRef.current);
       arabicPlaybackRateRef.current = normalized;
       setArabicPlaybackRateState(normalized);
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ arabicRate: normalized });
+        return;
+      }
       if (playbackStageRef.current === 'arabic') {
         if (audioRef.current) {
           audioRef.current.defaultPlaybackRate = normalized;
@@ -754,7 +1151,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         updateMediaPositionState();
       }
     },
-    [updateMediaPositionState]
+    [updateMediaPositionState, useNativeIosAudio]
   );
 
   const setUrduPlaybackRate = useCallback(
@@ -762,6 +1159,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const normalized = normalizePlaybackRate(rate, urduPlaybackRateRef.current);
       urduPlaybackRateRef.current = normalized;
       setUrduPlaybackRateState(normalized);
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ urduRate: normalized });
+        return;
+      }
       if (playbackStageRef.current === 'urdu') {
         if (audioRef.current) {
           audioRef.current.defaultPlaybackRate = normalized;
@@ -770,7 +1171,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         updateMediaPositionState();
       }
     },
-    [updateMediaPositionState]
+    [updateMediaPositionState, useNativeIosAudio]
   );
 
   const setPlaybackRate = useCallback(
@@ -785,18 +1186,35 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleShuffle = useCallback(() => {
-    setShuffle((prev) => !prev);
-  }, []);
+    setShuffle((prev) => {
+      const next = !prev;
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ shuffle: next });
+      }
+      return next;
+    });
+  }, [useNativeIosAudio]);
 
   const cycleRepeatMode = useCallback(() => {
-    setRepeatMode((prev) => (prev === 'off' ? 'chapter' : prev === 'chapter' ? 'verse' : 'off'));
-  }, []);
+    setRepeatMode((prev) => {
+      const next: RepeatMode = prev === 'off' ? 'chapter' : prev === 'chapter' ? 'verse' : 'off';
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ repeatMode: next });
+      }
+      return next;
+    });
+  }, [useNativeIosAudio]);
 
   const setTranslationMode = useCallback(
     (mode: TranslationMode) => {
       translationModeRef.current = mode;
       setTranslationModeState(mode);
       setAudioError(null);
+
+      if (useNativeIosAudio) {
+        void playbackBridge.updateSettings({ translationMode: mode });
+        return;
+      }
 
       const tracks = queueRef.current;
       const idx = currentIndexRef.current;
@@ -812,7 +1230,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         preloadNextTrack(tracks, idx, playbackStageRef.current);
       }
     },
-    [loadAndPlayTrack, preloadNextTrack]
+    [loadAndPlayTrack, preloadNextTrack, useNativeIosAudio]
   );
 
   const toggleTranslationMode = useCallback(() => {
@@ -869,89 +1287,246 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const updateMediaPositionStateRef = useRef(updateMediaPositionState);
   updateMediaPositionStateRef.current = updateMediaPositionState;
 
-  // Initialize persistent HTMLAudioElements once
+  // Native iOS AVPlayer state & foreground time sync (survives lock screen, phone calls, Maps/Waze)
   useEffect(() => {
-    const audio = new Audio();
-    audio.preload = 'auto';
-    audio.volume = initialVolumeRef.current;
-    const initialRate = getActivePlaybackRate();
-    audio.defaultPlaybackRate = initialRate;
-    audio.playbackRate = initialRate;
-    audioRef.current = audio;
+    if (!useNativeIosAudio) return;
 
-    const preloader = new Audio();
-    preloader.preload = 'auto';
-    preloadAudioRef.current = preloader;
+    let cancelled = false;
+    const handles: PluginListenerHandle[] = [];
 
-    const applyPendingSeek = () => {
+    const applyNativeState = (state: NativePlaybackStatePayload) => {
+      if (cancelled) return;
+
+      setIsPlaying(Boolean(state.isPlaying));
+      setIsBuffering(Boolean(state.isBuffering));
+      setAudioError(state.audioError ?? null);
+      if (state.stage === 'arabic' || state.stage === 'urdu') {
+        playbackStageRef.current = state.stage;
+        setPlaybackStage(state.stage);
+      }
+      if (Number.isFinite(state.currentTime) && state.currentTime >= 0) {
+        setCurrentTime(state.currentTime);
+      }
+      if (Number.isFinite(state.duration) && state.duration >= 0) {
+        setDuration(state.duration);
+      }
+
+      if (!state.hasQueue || !state.albumSlug) return;
+      nativeLoadedSlugRef.current = state.albumSlug;
+
+      const currentTracks = queueRef.current;
+      const loadedSlug = currentTracks[0]?.albumSlug ?? null;
+
+      if (loadedSlug === state.albumSlug) {
+        if (
+          state.currentIndex >= 0 &&
+          state.currentIndex < currentTracks.length &&
+          state.currentIndex !== currentIndexRef.current
+        ) {
+          currentIndexRef.current = state.currentIndex;
+          setCurrentIndex(state.currentIndex);
+          const track = currentTracks[state.currentIndex];
+          if (track) {
+            writeStorage(STORAGE_KEYS.lastPlayed, {
+              albumSlug: track.albumSlug,
+              ayah: track.ayah,
+            } satisfies StoredLastPlayed);
+          }
+        }
+        return;
+      }
+
+      // Native player advanced to a new Surah while screen was locked / app was backgrounded
+      if (nativeAlbumSyncSlugRef.current === state.albumSlug) return;
+      nativeAlbumSyncSlugRef.current = state.albumSlug;
+      fetchAlbumManifest(state.albumSlug)
+        .then((manifest) => {
+          if (cancelled || nativeLoadedSlugRef.current !== manifest.slug) return;
+          const newQueue = buildAlbumQueue(manifest);
+          if (newQueue.length === 0) return;
+          const safeIndex = Math.max(0, Math.min(state.currentIndex, newQueue.length - 1));
+          queueRef.current = newQueue;
+          currentIndexRef.current = safeIndex;
+          setQueue(newQueue);
+          setCurrentIndex(safeIndex);
+          recordRecentChapter(manifest.slug);
+          const track = newQueue[safeIndex];
+          if (track) {
+            writeStorage(STORAGE_KEYS.lastPlayed, {
+              albumSlug: track.albumSlug,
+              ayah: track.ayah,
+            } satisfies StoredLastPlayed);
+          }
+        })
+        .catch(() => {
+          // Ignore transient sync error; next state event or foreground check will retry
+        })
+        .finally(() => {
+          if (nativeAlbumSyncSlugRef.current === state.albumSlug) {
+            nativeAlbumSyncSlugRef.current = null;
+          }
+        });
+    };
+
+    void Promise.all([
+      playbackBridge.addListener('playbackState', applyNativeState),
+      playbackBridge.addListener('timeUpdate', (payload) => {
+        if (cancelled) return;
+        if (Number.isFinite(payload.currentTime) && payload.currentTime >= 0) {
+          setCurrentTime(payload.currentTime);
+        }
+        if (Number.isFinite(payload.duration) && payload.duration > 0) {
+          setDuration(payload.duration);
+        }
+      }),
+    ]).then((registered) => {
+      if (cancelled) {
+        registered.forEach((h) => void h.remove());
+      } else {
+        handles.push(...registered);
+      }
+    });
+
+    const syncFromNative = () => {
+      void playbackBridge.getState().then(applyNativeState).catch(() => {});
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        syncFromNative();
+      }
+    };
+
+    syncFromNative();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      handles.forEach((h) => void h.remove());
+    };
+  }, [recordRecentChapter, useNativeIosAudio]);
+
+  // Initialize persistent HTMLAudioElements once (web/desktop only; iOS uses NativeAudioPlayer)
+  useEffect(() => {
+    if (useNativeIosAudio) return;
+
+    const primaryAudio = new Audio();
+    const standbyAudio = new Audio();
+    primaryAudio.preload = 'auto';
+    standbyAudio.preload = 'auto';
+    primaryAudio.volume = initialVolumeRef.current;
+    standbyAudio.volume = initialVolumeRef.current;
+
+    const syncAudioState = (
+      target: HTMLAudioElement,
+      stage: PlaybackStage = playbackStageRef.current
+    ) => {
+      const activeRate = getActivePlaybackRate(stage);
+      target.preload = 'auto';
+      target.volume = volumeRef.current;
+      target.muted = isMutedRef.current;
+      target.defaultPlaybackRate = activeRate;
+      target.playbackRate = activeRate;
+    };
+
+    const resetAudioElement = (target: HTMLAudioElement) => {
+      target.pause();
+      target.removeAttribute('src');
+      target.load();
+    };
+
+    const applyPendingSeek = (target: HTMLAudioElement) => {
       const pending = pendingSeekRef.current;
       if (pending === null) return;
-      const maxDur =
-        Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : pending;
-      const target = Math.max(0, Math.min(pending, maxDur));
+      const maxDur = Number.isFinite(target.duration) && target.duration > 0 ? target.duration : pending;
+      const seekTarget = Math.max(0, Math.min(pending, maxDur));
       pendingSeekRef.current = null;
       try {
-        audio.currentTime = target;
-        setCurrentTime(target);
+        target.currentTime = seekTarget;
+        setCurrentTime(seekTarget);
       } catch {
         // Ignore if media element cannot seek yet
       }
       updateMediaPositionStateRef.current();
     };
 
-    const onTimeUpdate = () => {
-      setCurrentTime(audio.currentTime);
+    const onTimeUpdate = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+      setCurrentTime(target.currentTime);
     };
-    const onDurationChange = () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        setDuration(audio.duration);
+    const onDurationChange = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+      if (Number.isFinite(target.duration) && target.duration > 0) {
+        setDuration(target.duration);
         updateMediaPositionStateRef.current();
       }
     };
-    const onLoadedMetadata = () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        setDuration(audio.duration);
+    const onLoadedMetadata = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+      blobRetrySourceRef.current = null;
+      if (Number.isFinite(target.duration) && target.duration > 0) {
+        setDuration(target.duration);
       }
-      applyPendingSeek();
+      applyPendingSeek(target);
       updateMediaPositionStateRef.current();
     };
-    const onWaiting = () => setIsBuffering(true);
-    const onCanPlay = () => {
+    const onWaiting = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+      setIsBuffering(true);
+    };
+    const onCanPlay = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+      blobRetrySourceRef.current = null;
       const activeRate = getActivePlaybackRate();
-      audio.defaultPlaybackRate = activeRate;
-      audio.playbackRate = activeRate;
-      applyPendingSeek();
+      target.defaultPlaybackRate = activeRate;
+      target.playbackRate = activeRate;
+      applyPendingSeek(target);
       setIsBuffering(false);
     };
-    const onPlay = () => {
+    const onPlay = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
       const activeRate = getActivePlaybackRate();
-      audio.defaultPlaybackRate = activeRate;
-      audio.playbackRate = activeRate;
+      target.defaultPlaybackRate = activeRate;
+      target.playbackRate = activeRate;
       setIsPlaying(true);
-      if (audio.readyState >= 3) {
+      if (target.readyState >= 3) {
         setIsBuffering(false);
       }
       updateMediaPositionStateRef.current();
     };
-    const onPlaying = () => {
+    const onPlaying = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+      blobRetrySourceRef.current = null;
       const activeRate = getActivePlaybackRate();
-      audio.defaultPlaybackRate = activeRate;
-      audio.playbackRate = activeRate;
+      target.defaultPlaybackRate = activeRate;
+      target.playbackRate = activeRate;
       setIsPlaying(true);
       setIsBuffering(false);
       updateMediaPositionStateRef.current();
     };
-    const onPause = () => {
+    const onPause = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
       setIsPlaying(false);
       updateMediaPositionStateRef.current();
     };
 
-    const onEnded = () => {
+    const onEnded = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+
       const tracks = queueRef.current;
       const idx = currentIndexRef.current;
       const active = tracks[idx];
 
-      // Immediately play Urdu translation right after Arabic recitation of the same verse
       if (
         playbackStageRef.current === 'arabic' &&
         translationModeRef.current === 'urdu' &&
@@ -971,25 +1546,61 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         const activeRate = getActivePlaybackRate('arabic');
-        audio.currentTime = 0;
-        audio.defaultPlaybackRate = activeRate;
-        audio.playbackRate = activeRate;
-        void audio.play().catch(() => {});
+        target.currentTime = 0;
+        target.defaultPlaybackRate = activeRate;
+        target.playbackRate = activeRate;
+        void playPhoneAudio(target).catch(() => {});
         return;
       }
 
       playNextRef.current();
     };
 
-    const onError = () => {
-      // Ignore synthetic error events emitted when clearing audio.src = ''
-      if (!audio.getAttribute('src')) return;
+    const onError = (event: Event) => {
+      const target = event.currentTarget as HTMLAudioElement;
+      if (target !== audioRef.current) return;
+
+      const failingSrc = target.currentSrc || target.getAttribute('src') || '';
+      if (!failingSrc) return;
 
       const tracks = queueRef.current;
       const idx = currentIndexRef.current;
       const active = tracks[idx];
+      const activeSource = activeSourceRef.current;
+      const blobRetryKey = activeSource ? `${activeSource.prefetchKey}|${failingSrc}` : null;
 
-      // If Urdu translation audio failed to load, do NOT fall back to EveryAyah Arabic CDN
+      if (failingSrc.startsWith('blob:') && activeSource && blobRetrySourceRef.current !== blobRetryKey) {
+        blobRetrySourceRef.current = blobRetryKey;
+        clearCachedAudioSource(activeSource.prefetchKey);
+        setActiveResolvedSource(
+          {
+            prefetchKey: activeSource.prefetchKey,
+            sourceUrl: activeSource.sourceUrl,
+            stage: activeSource.stage,
+            allowBlobPrefetch: false,
+          },
+          activeSource.sourceUrl
+        );
+        const activeRate = getActivePlaybackRate(activeSource.stage);
+        target.defaultPlaybackRate = activeRate;
+        target.src = activeSource.sourceUrl;
+        target.playbackRate = activeRate;
+        preloadNextTrackRef.current(tracks, idx, playbackStageRef.current);
+        if (shouldAutoPlayRef.current) {
+          void playPhoneAudio(target).catch(() => {
+            setIsPlaying(false);
+            setIsBuffering(false);
+          });
+        } else {
+          setIsPlaying(false);
+          setIsBuffering(false);
+          updateMediaPositionStateRef.current();
+        }
+        return;
+      }
+
+      blobRetrySourceRef.current = null;
+
       if (playbackStageRef.current === 'urdu') {
         setIsPlaying(false);
         setIsBuffering(false);
@@ -999,17 +1610,23 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // Seamless automatic fallback to EveryAyah CDN if local /audio/ isn't bundled on a static deploy
       if (active && !currentSourceIsRemoteRef.current && active.remoteUrl) {
         useRemoteFallbackRef.current = true;
         currentSourceIsRemoteRef.current = true;
+        const fallbackDescriptor: AudioSourceDescriptor = {
+          sourceUrl: active.remoteUrl,
+          prefetchKey: `arabic:${active.remoteUrl}`,
+          stage: 'arabic',
+          allowBlobPrefetch: canPrefetchAudioSourceViaFetch(active.remoteUrl),
+        };
+        setActiveResolvedSource(fallbackDescriptor, active.remoteUrl);
         const arabicRate = getActivePlaybackRate('arabic');
-        audio.defaultPlaybackRate = arabicRate;
-        audio.src = active.remoteUrl;
-        audio.playbackRate = arabicRate;
+        target.defaultPlaybackRate = arabicRate;
+        target.src = active.remoteUrl;
+        target.playbackRate = arabicRate;
         preloadNextTrackRef.current(tracks, idx, 'arabic');
         if (shouldAutoPlayRef.current) {
-          void audio.play().catch(() => {
+          void playPhoneAudio(target).catch(() => {
             setIsPlaying(false);
             setIsBuffering(false);
           });
@@ -1024,46 +1641,122 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setAudioError('Unable to play this audio track.');
     };
 
-    audio.addEventListener('timeupdate', onTimeUpdate);
-    audio.addEventListener('durationchange', onDurationChange);
-    audio.addEventListener('loadedmetadata', onLoadedMetadata);
-    audio.addEventListener('waiting', onWaiting);
-    audio.addEventListener('canplay', onCanPlay);
-    audio.addEventListener('play', onPlay);
-    audio.addEventListener('playing', onPlaying);
-    audio.addEventListener('pause', onPause);
-    audio.addEventListener('ended', onEnded);
-    audio.addEventListener('error', onError);
+    const attachAudioListeners = (target: HTMLAudioElement) => {
+      target.addEventListener('timeupdate', onTimeUpdate);
+      target.addEventListener('durationchange', onDurationChange);
+      target.addEventListener('loadedmetadata', onLoadedMetadata);
+      target.addEventListener('waiting', onWaiting);
+      target.addEventListener('canplay', onCanPlay);
+      target.addEventListener('play', onPlay);
+      target.addEventListener('playing', onPlaying);
+      target.addEventListener('pause', onPause);
+      target.addEventListener('ended', onEnded);
+      target.addEventListener('error', onError);
+    };
+
+    const detachAudioListeners = (target: HTMLAudioElement) => {
+      target.removeEventListener('timeupdate', onTimeUpdate);
+      target.removeEventListener('durationchange', onDurationChange);
+      target.removeEventListener('loadedmetadata', onLoadedMetadata);
+      target.removeEventListener('waiting', onWaiting);
+      target.removeEventListener('canplay', onCanPlay);
+      target.removeEventListener('play', onPlay);
+      target.removeEventListener('playing', onPlaying);
+      target.removeEventListener('pause', onPause);
+      target.removeEventListener('ended', onEnded);
+      target.removeEventListener('error', onError);
+    };
+
+    const activateAudioElement = (
+      nextAudio: HTMLAudioElement,
+      stage: PlaybackStage = playbackStageRef.current
+    ): HTMLAudioElement => {
+      const currentActive = audioRef.current;
+      if (currentActive !== nextAudio) {
+        if (currentActive) {
+          detachAudioListeners(currentActive);
+          currentActive.pause();
+        }
+        audioRef.current = nextAudio;
+        attachAudioListeners(nextAudio);
+        if (currentActive && currentActive !== nextAudio) {
+          standbyAudioRef.current = currentActive;
+        }
+      }
+      syncAudioState(nextAudio, stage);
+      return nextAudio;
+    };
+
+    resetAudioElementRef.current = resetAudioElement;
+    primeStandbyAudioRef.current = (descriptor: AudioSourceDescriptor) => {
+      const standby = standbyAudioRef.current;
+      if (!standby || standby === audioRef.current) return;
+      const currentDescriptor = standbyDescriptorRef.current;
+      if (currentDescriptor?.prefetchKey === descriptor.prefetchKey && standby.getAttribute('src')) {
+        syncAudioState(standby, descriptor.stage);
+        return;
+      }
+      resetAudioElement(standby);
+      standbyDescriptorRef.current = descriptor;
+      syncAudioState(standby, descriptor.stage);
+      standby.src = descriptor.sourceUrl;
+      standby.load();
+    };
+    activateStandbyAudioRef.current = (prefetchKey: string) => {
+      const standby = standbyAudioRef.current;
+      const descriptor = standbyDescriptorRef.current;
+      if (!standby || !descriptor || descriptor.prefetchKey !== prefetchKey) {
+        return null;
+      }
+      if (!standby.getAttribute('src')) {
+        return null;
+      }
+      const activeAudio = activateAudioElement(standby, descriptor.stage);
+      const recycledStandby = standbyAudioRef.current;
+      standbyDescriptorRef.current = null;
+      if (recycledStandby && recycledStandby !== activeAudio) {
+        resetAudioElement(recycledStandby);
+      }
+      return activeAudio;
+    };
+
+    audioRef.current = primaryAudio;
+    standbyAudioRef.current = standbyAudio;
+    attachAudioListeners(primaryAudio);
+    syncAudioState(primaryAudio);
+    syncAudioState(standbyAudio);
 
     return () => {
       if (preloadTimerRef.current !== null) {
         window.clearTimeout(preloadTimerRef.current);
         preloadTimerRef.current = null;
       }
-      audio.pause();
-      audio.removeEventListener('timeupdate', onTimeUpdate);
-      audio.removeEventListener('durationchange', onDurationChange);
-      audio.removeEventListener('loadedmetadata', onLoadedMetadata);
-      audio.removeEventListener('waiting', onWaiting);
-      audio.removeEventListener('canplay', onCanPlay);
-      audio.removeEventListener('play', onPlay);
-      audio.removeEventListener('playing', onPlaying);
-      audio.removeEventListener('pause', onPause);
-      audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('error', onError);
-      audio.removeAttribute('src');
-      audio.load();
-      if (preloadAudioRef.current) {
-        preloadAudioRef.current.pause();
-        preloadAudioRef.current.removeAttribute('src');
-        preloadAudioRef.current.load();
-      }
-    };
-  }, [getActivePlaybackRate]);
+      abortPreloadCycle();
+      activateStandbyAudioRef.current = null;
+      primeStandbyAudioRef.current = null;
+      resetAudioElementRef.current = null;
+      blobRetrySourceRef.current = null;
+      standbyDescriptorRef.current = null;
+      activeSourceRef.current = null;
+      releaseActiveObjectUrlPin();
 
-  // High-frequency ~30fps time sync while playing for crisp millisecond word highlighting
+      detachAudioListeners(primaryAudio);
+      detachAudioListeners(standbyAudio);
+      primaryAudio.pause();
+      standbyAudio.pause();
+      primaryAudio.removeAttribute('src');
+      standbyAudio.removeAttribute('src');
+      primaryAudio.load();
+      standbyAudio.load();
+      audioRef.current = null;
+      standbyAudioRef.current = null;
+      clearAudioPrefetchCache();
+    };
+  }, [abortPreloadCycle, getActivePlaybackRate, releaseActiveObjectUrlPin, setActiveResolvedSource, useNativeIosAudio]);
+
+  // High-frequency ~30fps time sync while playing for crisp millisecond word highlighting (web/desktop)
   useEffect(() => {
-    if (!isPlaying) return;
+    if (useNativeIosAudio || !isPlaying) return;
     let rafId = 0;
     let lastEmit = 0;
 
@@ -1112,7 +1805,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       stopLoop();
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [isPlaying]);
+  }, [isPlaying, useNativeIosAudio]);
 
   // Restore last played verse (paused) on initial mount
   useEffect(() => {
@@ -1138,9 +1831,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       });
   }, []);
 
-  // Native OS / Mobile Lock Screen Media Session API integration
+  // Native OS / Mobile Lock Screen Media Session API integration (web/desktop only; iOS uses MPNowPlayingInfoCenter)
   useEffect(() => {
-    if (!('mediaSession' in navigator) || !currentTrack) return;
+    if (useNativeIosAudio || !('mediaSession' in navigator) || !currentTrack) return;
 
     const artworkUrl = getMediaArtworkUrl(
       currentTrack.albumNumber,
@@ -1162,6 +1855,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         { src: artworkUrl, sizes: '512x512', type: 'image/svg+xml' },
       ],
     });
+  }, [currentTrack, playbackStage, useNativeIosAudio]);
+
+  useEffect(() => {
+    if (useNativeIosAudio || !('mediaSession' in navigator)) return;
 
     const setHandler = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
       try {
@@ -1198,17 +1895,17 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setHandler('seekbackward', null);
       setHandler('seekforward', null);
     };
-  }, [currentTrack, pausePlayback, playbackStage, playNext, playPrevious, resumePlayback, seek]);
+  }, [pausePlayback, playNext, playPrevious, resumePlayback, seek, useNativeIosAudio]);
 
   useEffect(() => {
-    if (!('mediaSession' in navigator) || !currentTrack) return;
+    if (useNativeIosAudio || !('mediaSession' in navigator) || !currentTrack) return;
     navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
-  }, [currentTrack, isPlaying]);
+  }, [currentTrack, isPlaying, useNativeIosAudio]);
 
   useEffect(() => {
-    if (!currentTrack) return;
+    if (useNativeIosAudio || !currentTrack) return;
     updateMediaPositionState();
-  }, [currentTrack, duration, playbackRate, playbackStage, isPlaying, updateMediaPositionState]);
+  }, [currentTrack, duration, playbackRate, playbackStage, isPlaying, updateMediaPositionState, useNativeIosAudio]);
 
   // Global keyboard shortcuts for desktop listening
   useEffect(() => {

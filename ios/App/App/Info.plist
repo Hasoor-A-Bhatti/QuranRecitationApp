@@ -30,14 +30,27 @@
 	<array>
 		<string>audio</string>
 	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>UIUserInterfaceStyle</key>
-	<string>Light</string>
+	<string>Dark</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
-    <false/>
+    <true/>
     <key>UISceneConfigurations</key>
     <dict>
+      <key>CPTemplateApplicationSceneSessionRoleApplication</key>
+      <array>
+        <dict>
+          <key>UISceneConfigurationName</key>
+          <string>CarPlay Configuration</string>
+          <key>UISceneClassName</key>
+          <string>CPTemplateApplicationScene</string>
+          <key>UISceneDelegateClassName</key>
+          <string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+        </dict>
+      </array>
       <key>UIWindowSceneSessionRoleApplication</key>
       <array>
         <dict>

@@ -1,6 +1,7 @@
 import AVFoundation
 import UIKit
 import Capacitor
+import CarPlay
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -13,13 +14,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     private func configureAudioSession() {
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .spokenAudio)
-            try session.setActive(true)
-        } catch {
-            print("Failed to configure AVAudioSession: \(error.localizedDescription)")
-        }
+        AudioSessionManager.configureCategory()
     }
 
     func applicationWillResignActive(_ application: UIApplication) {
@@ -47,6 +42,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      configurationForConnecting connectingSceneSession: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        if connectingSceneSession.role == .carTemplateApplication {
+            return UISceneConfiguration(name: "CarPlay Configuration", sessionRole: connectingSceneSession.role)
+        }
+
         let config = UISceneConfiguration(name: "Default Configuration",
                                           sessionRole: connectingSceneSession.role)
         config.delegateClass = SceneDelegate.self

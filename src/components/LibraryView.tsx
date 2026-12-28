@@ -1,17 +1,21 @@
-import { Clock, Heart, Languages, Play, Sparkles } from 'lucide-react';
+import { BookMarked, ChevronLeft, ChevronRight, CircleArrowDown, Clock, Heart } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LIKED_PLAYLIST_ID, albumJobId, useDownloads } from '../context/DownloadsContext';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
+import { formatBytes } from '../utils/format';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
+import { DownloadButton } from './DownloadButton';
 import { EqualizerBars } from './EqualizerBars';
+import { ThemeToggle } from './ThemeToggle';
 
 interface LibraryViewProps {
   albums: AlbumSummary[];
   onOpenAlbum: (slug: string) => void;
 }
 
-type LibraryTab = 'chapters' | 'verses' | 'recent';
+type LibraryTab = 'chapters' | 'verses' | 'downloaded' | 'recent';
 
 export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
   const {
@@ -25,7 +29,9 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
     togglePlay,
   } = usePlayer();
 
-  const [tab, setTab] = useState<LibraryTab>('chapters');
+  const downloads = useDownloads();
+  const [tab, setTab] = useState<LibraryTab | null>(null);
+  const [confirmRemoveAll, setConfirmRemoveAll] = useState(false);
 
   const albumBySlug = useMemo(
     () => new Map(albums.map((a) => [a.slug, a])),
@@ -48,160 +54,286 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
     [albumBySlug, recentChapters]
   );
 
-  const tabs: { id: LibraryTab; label: string; count: number }[] = [
-    { id: 'chapters', label: 'Saved Chapters', count: savedAlbums.length },
-    { id: 'verses', label: 'Liked Verses', count: likedVerses.length },
-    { id: 'recent', label: 'Recently Played', count: recentAlbums.length },
+  const starterAlbums = useMemo(
+    () => [1, 36, 67, 18].map((n) => albums.find((a) => a.number === n)).filter((a): a is AlbumSummary => Boolean(a)),
+    [albums]
+  );
+
+  const offlineAlbums = useMemo(
+    () =>
+      downloads.supported
+        ? albums
+            .map((album) => ({ album, status: downloads.getAlbumStatus(album) }))
+            .filter(({ status }) => status.state !== 'none')
+        : [],
+    [albums, downloads]
+  );
+
+  const likedStatus = downloads.getLikedStatus(likedVerses);
+
+  const tabs: { id: LibraryTab; label: string; count: number; icon: typeof Heart }[] = [
+    { id: 'chapters', label: 'Saved Chapters', count: savedAlbums.length, icon: BookMarked },
+    { id: 'verses', label: 'Liked Verses', count: likedVerses.length, icon: Heart },
+    ...(downloads.supported
+      ? [{ id: 'downloaded' as const, label: 'Downloaded', count: offlineAlbums.length, icon: CircleArrowDown }]
+      : []),
+    { id: 'recent', label: 'Recently Played', count: recentAlbums.length, icon: Clock },
   ];
+  const activeTab = tabs.find((t) => t.id === tab) ?? null;
+
+  const rowBase =
+    'group flex min-h-[60px] items-center gap-3 pl-4 transition-colors cursor-pointer active:bg-fill sm:hover:bg-fill/60';
+  const rowInner =
+    'flex min-w-0 flex-1 items-center gap-3 self-stretch border-b-[0.5px] border-separator py-2 pr-4 group-last:border-b-0';
 
   return (
-    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-12 space-y-6">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-12">
       <header className="pt-safe">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          Your Library
-        </h1>
-        <p className="mt-1 text-xs sm:text-sm text-slate-600">
-          Your saved chapters, bookmarked verses, and listening history
-        </p>
-
-        <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 mt-4 flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold transition active:scale-95 ${
-                tab === t.id
-                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/20'
-                  : 'glass-pill text-slate-700 hover:bg-white/90 hover:text-slate-900'
-              }`}
-            >
-              <span>{t.label}</span>
-              <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                  tab === t.id
-                    ? 'bg-white/20 text-white'
-                    : 'bg-slate-900/[0.07] text-slate-600'
-                }`}
-              >
-                {t.count}
-              </span>
-            </button>
-          ))}
+        {activeTab ? (
+          <button
+            type="button"
+            onClick={() => setTab(null)}
+            className="-ml-2 mb-1 inline-flex h-11 items-center gap-0.5 rounded-full pr-3 text-[17px] text-accent active:opacity-60"
+          >
+            <ChevronLeft className="h-7 w-7" strokeWidth={2.2} />
+            Library
+          </button>
+        ) : (
+          <div className="h-3" aria-hidden="true" />
+        )}
+        <div className="flex items-end justify-between gap-3">
+          <h1 className="large-title">{activeTab ? activeTab.label : 'Library'}</h1>
+          <ThemeToggle compact className="mb-1 lg:hidden" />
         </div>
       </header>
 
-      {tab === 'chapters' &&
-        (savedAlbums.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-            {savedAlbums.map((album) => (
-              <AlbumCard key={album.slug} album={album} onOpen={onOpenAlbum} />
+      {/* Library root: Apple Music navigation rows */}
+      {!activeTab && (
+        <>
+          <nav aria-label="Library sections" className="-mx-4 sm:mx-0 mt-3">
+            {tabs.map(({ id, label, count, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTab(id)}
+                className={`${rowBase} w-full text-left`}
+              >
+                <Icon className="h-[24px] w-[24px] shrink-0 text-accent" strokeWidth={2} />
+                <span className={`${rowInner} min-h-[52px]`}>
+                  <span className="flex-1 truncate text-[20px] leading-tight text-label">{label}</span>
+                  <span className="text-[15px] tabular-nums text-label-2">{count}</span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-label-3" />
+                </span>
+              </button>
             ))}
-          </div>
-        ) : (
-          <EmptyState
-            icon={Heart}
-            title="No saved chapters yet"
-            description="Tap the heart icon on any Surah album to pin it here for quick access."
-          />
-        ))}
+          </nav>
 
-      {tab === 'verses' &&
-        (likedVerses.length > 0 ? (
-          <div className="glass-panel divide-y divide-slate-900/[0.07] rounded-3xl ring-1 ring-slate-900/[0.08] overflow-hidden">
-            {likedVerses.map((v) => {
-              const isCurrent =
-                currentTrack?.albumSlug === v.albumSlug &&
-                currentTrack.ayah === v.ayah;
-              const isVersePlaying = isCurrent && isPlaying;
-              return (
-                <div
-                  key={v.verseKey}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => {
-                    if (isCurrent) togglePlay();
-                    else void playAlbum(v.albumSlug, v.ayah);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
+          {/* Apple Music's artwork grid under the library rows */}
+          <section className="mt-8">
+            <h2 className="shelf-title mb-3">{recentAlbums.length > 0 ? 'Recently Played' : 'Start Listening'}</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-5">
+              {(recentAlbums.length > 0 ? recentAlbums.slice(0, 8) : starterAlbums).map((album) => (
+                <AlbumCard key={album.slug} album={album} onOpen={onOpenAlbum} />
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      <div className="mt-4 space-y-4">
+        {tab === 'chapters' &&
+          (savedAlbums.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-5">
+              {savedAlbums.map((album) => (
+                <AlbumCard key={album.slug} album={album} onOpen={onOpenAlbum} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              icon={Heart}
+              title="No saved chapters yet"
+              description="Tap the heart on any Surah to pin it here for quick access."
+            />
+          ))}
+
+        {tab === 'verses' && likedVerses.length > 0 && downloads.supported && (
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[13px] text-label-2">
+              {likedStatus.state === 'downloaded'
+                ? 'Available offline'
+                : likedStatus.state === 'downloading'
+                  ? `Downloading… ${Math.round(likedStatus.progress * 100)}%`
+                  : 'Download this playlist to listen offline'}
+            </p>
+            <DownloadButton
+              label="Liked Verses"
+              status={likedStatus}
+              onDownload={() => void downloads.downloadLiked(likedVerses)}
+              onCancel={() => void downloads.cancel(LIKED_PLAYLIST_ID)}
+              onRemove={() => void downloads.removeLiked(likedVerses)}
+              className="bg-fill"
+            />
+          </div>
+        )}
+
+        {tab === 'verses' &&
+          (likedVerses.length > 0 ? (
+            <div className="-mx-4 sm:mx-0">
+              {likedVerses.map((v) => {
+                const isCurrent =
+                  currentTrack?.albumSlug === v.albumSlug &&
+                  currentTrack.ayah === v.ayah;
+                const isVersePlaying = isCurrent && isPlaying;
+                return (
+                  <div
+                    key={v.verseKey}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
                       if (isCurrent) togglePlay();
                       else void playAlbum(v.albumSlug, v.ayah);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (isCurrent) togglePlay();
+                        else void playAlbum(v.albumSlug, v.ayah);
+                      }
+                    }}
+                    className={rowBase}
+                  >
+                    <AlbumArtwork
+                      number={v.albumNumber}
+                      name={v.albumName}
+                      arabicName={v.albumArabicName}
+                      size="sm"
+                      className="rounded-md"
+                    />
+                    <div className={rowInner}>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <span className={`truncate text-[17px] text-label ${isCurrent ? 'font-semibold' : ''}`}>
+                            {v.albumName} · {v.title}
+                          </span>
+                          {isCurrent && playbackStage === 'urdu' && (
+                            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-label-2">
+                              Urdu
+                            </span>
+                          )}
+                        </div>
+                        <div className="truncate text-[13px] text-label-2">
+                          Ayah {v.verseKey} · Mishary Rashid Alafasy
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-3">
+                        {isVersePlaying && <EqualizerBars playing />}
+                        <span className="text-[13px] tabular-nums text-label-2">{v.durationFormatted}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <EmptyState
+              icon={Heart}
+              title="No liked verses yet"
+              description="Tap the heart on any verse to build your personal verse playlist."
+            />
+          ))}
+
+        {tab === 'downloaded' &&
+          (offlineAlbums.length > 0 ? (
+            <>
+              <div className="flex items-center justify-between gap-3 text-[13px] text-label-2">
+                <span>{formatBytes(downloads.totalBytes)} used on this device</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirmRemoveAll) {
+                      setConfirmRemoveAll(false);
+                      void downloads.removeAll();
+                    } else {
+                      setConfirmRemoveAll(true);
+                      window.setTimeout(() => setConfirmRemoveAll(false), 3000);
                     }
                   }}
-                  className={`group flex min-h-16 items-center gap-3.5 px-3.5 sm:px-4 py-3 transition cursor-pointer ${
-                    isCurrent
-                      ? 'bg-emerald-600/[0.10]'
-                      : 'hover:bg-slate-900/[0.03] active:bg-slate-900/[0.06]'
+                  className={`inline-flex h-11 items-center rounded-full px-3 text-[15px] transition active:scale-95 ${
+                    confirmRemoveAll ? 'bg-[#ff453a]/15 font-semibold text-[#ff453a]' : 'text-[#ff453a]'
                   }`}
                 >
-                  <AlbumArtwork
-                    number={v.albumNumber}
-                    name={v.albumName}
-                    arabicName={v.albumArabicName}
-                    size="xs"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`truncate text-sm font-semibold ${
-                          isCurrent
-                            ? playbackStage === 'urdu'
-                              ? 'text-indigo-700'
-                              : 'text-emerald-700'
-                            : 'text-slate-900'
-                        }`}
+                  {confirmRemoveAll ? 'Tap again to remove all' : 'Remove All Downloads'}
+                </button>
+              </div>
+              <div className="-mx-4 sm:mx-0">
+                {offlineAlbums.map(({ album, status }) => (
+                  <div key={album.slug} className={rowBase}>
+                    <button
+                      type="button"
+                      onClick={() => onOpenAlbum(album.slug)}
+                      className="shrink-0"
+                      aria-label={`Open ${album.name}`}
+                    >
+                      <AlbumArtwork
+                        number={album.number}
+                        name={album.name}
+                        arabicName={album.arabicName}
+                        size="sm"
+                        className="rounded-md"
+                      />
+                    </button>
+                    <div className={`${rowInner} !pr-2`}>
+                      <button
+                        type="button"
+                        onClick={() => onOpenAlbum(album.slug)}
+                        className="min-w-0 flex-1 text-left"
                       >
-                        {v.title}
-                      </span>
-                      {isCurrent && playbackStage === 'urdu' && (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600/12 px-2 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-600/25">
-                          <Languages className="h-2.5 w-2.5" />
-                          Urdu
-                        </span>
-                      )}
-                    </div>
-                    <div className="truncate text-xs text-slate-600">
-                      Surah {v.albumNumber} • Ayah {v.verseKey} • Mishary Rashid Alafasy
+                        <div className="truncate text-[17px] text-label">
+                          {album.number}. {album.name}
+                        </div>
+                        <div className="truncate text-[13px] text-label-2">
+                          {status.state === 'downloaded'
+                            ? `${album.verseCount} verses · Arabic + Urdu`
+                            : status.state === 'downloading'
+                              ? `Downloading… ${Math.round(status.progress * 100)}%`
+                              : `${Math.round(status.progress * album.verseCount)} of ${album.verseCount} verses`}
+                        </div>
+                      </button>
+                      <DownloadButton
+                        label={album.name}
+                        status={status}
+                        onDownload={() => void downloads.downloadAlbum(album)}
+                        onCancel={() => void downloads.cancel(albumJobId(album.slug))}
+                        onRemove={() => void downloads.removeAlbum(album)}
+                      />
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    {isVersePlaying ? (
-                      <EqualizerBars playing />
-                    ) : (
-                      <Play className="h-4 w-4 text-slate-500 group-hover:text-slate-900 fill-current" />
-                    )}
-                    <span className="w-10 text-right text-xs font-medium tabular-nums text-slate-500">
-                      {v.durationFormatted}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <EmptyState
-            icon={Sparkles}
-            title="No liked verses yet"
-            description="Bookmark individual verses while listening to build your personal verse playlist."
-          />
-        ))}
+                ))}
+              </div>
+            </>
+          ) : (
+            <EmptyState
+              icon={CircleArrowDown}
+              title="No downloads yet"
+              description="Tap the download button on any chapter or your Liked Verses to listen offline."
+            />
+          ))}
 
-      {tab === 'recent' &&
-        (recentAlbums.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-            {recentAlbums.map((album) => (
-              <AlbumCard key={album.slug} album={album} onOpen={onOpenAlbum} />
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            icon={Clock}
-            title="No listening history yet"
-            description="Chapters you listen to will appear here so you can jump right back in."
-          />
-        ))}
+        {tab === 'recent' &&
+          (recentAlbums.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-5">
+              {recentAlbums.map((album) => (
+                <AlbumCard key={album.slug} album={album} onOpen={onOpenAlbum} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              icon={Clock}
+              title="No listening history yet"
+              description="Chapters you listen to will appear here so you can jump right back in."
+            />
+          ))}
+      </div>
     </div>
   );
 }
@@ -216,12 +348,10 @@ function EmptyState({
   description: string;
 }) {
   return (
-    <div className="glass-panel flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-900/[0.14] px-6 py-16 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-600">
-        <Icon className="h-5 w-5" />
-      </div>
-      <h3 className="text-base font-bold text-slate-900">{title}</h3>
-      <p className="mt-1 max-w-sm text-xs sm:text-sm text-slate-600">{description}</p>
+    <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+      <Icon className="mb-3 h-12 w-12 text-label-3" strokeWidth={1.5} />
+      <h3 className="text-[22px] font-bold text-label">{title}</h3>
+      <p className="mt-1 max-w-sm text-[15px] text-label-2">{description}</p>
     </div>
   );
 }

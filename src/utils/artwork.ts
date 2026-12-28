@@ -137,14 +137,7 @@ export function getMediaArtworkUrl(
   const numStr = String(surahNumber).padStart(3, '0');
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-    <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${palette.from}"/>
-        <stop offset="55%" stop-color="${palette.via}"/>
-        <stop offset="100%" stop-color="${palette.to}"/>
-      </linearGradient>
-    </defs>
-    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="${palette.from}"/>
     <circle cx="256" cy="256" r="196" fill="none" stroke="${palette.accent}" stroke-opacity="0.22" stroke-width="2"/>
     <rect x="116" y="116" width="280" height="280" rx="20" fill="none" stroke="${palette.accent}" stroke-opacity="0.18" stroke-width="2" transform="rotate(45 256 256)"/>
     <rect x="116" y="116" width="280" height="280" rx="20" fill="none" stroke="${palette.accent}" stroke-opacity="0.18" stroke-width="2"/>

@@ -40,21 +40,21 @@ const SIZE_STYLES: Record<
     arabic: 'text-[clamp(1.35rem,20cqw,2.25rem)]',
     badge: 'text-[10px] px-2 py-0.5 top-2 left-2 sm:top-2.5 sm:left-2.5',
     subtitle: 'text-[11px] bottom-2 sm:bottom-2.5 inset-x-2.5 sm:inset-x-3',
-    radius: 'rounded-xl',
+    radius: 'rounded-lg',
   },
   lg: {
     container: 'h-44 w-44 sm:h-52 sm:w-52 lg:h-56 lg:w-56',
     arabic: 'text-5xl sm:text-6xl',
     badge: 'text-xs px-2.5 py-1 top-3.5 left-3.5',
     subtitle: 'text-xs bottom-3.5 inset-x-4',
-    radius: 'rounded-2xl',
+    radius: 'rounded-xl',
   },
   xl: {
     container: 'aspect-square',
     arabic: 'text-[clamp(1.25rem,22cqw,3.5rem)]',
     badge: 'text-[clamp(9px,5.5cqw,12px)] px-2 py-0.5 top-[6%] left-[6%]',
     subtitle: 'text-[clamp(10px,6.2cqw,14px)] bottom-[6%] inset-x-3',
-    radius: 'rounded-3xl',
+    radius: 'rounded-xl',
   },
 };
 
@@ -69,13 +69,15 @@ export function AlbumArtwork({
   const palette = getAlbumPalette(number);
   const styles = SIZE_STYLES[size];
   const padded = String(number).padStart(3, '0');
+  // Let callers override the corner radius without fighting the size default.
+  const radius = /(^|\s)rounded(-|\s|$)/.test(className) ? '' : styles.radius;
 
   return (
     <div
-      className={`@container relative shrink-0 overflow-hidden select-none shadow-lg ring-1 ring-white/10 ${styles.container} ${styles.radius} ${className}`}
+      className={`@container relative shrink-0 overflow-hidden select-none ring-[0.5px] ring-white/10 ${styles.container} ${radius} ${className}`}
       style={{
         containerType: 'inline-size',
-        background: `radial-gradient(circle at 22% 18%, ${palette.via} 0%, ${palette.from} 48%, ${palette.to} 100%)`,
+        backgroundColor: palette.from,
       }}
     >
       {/* Subtle geometric Islamic octagram watermark */}
@@ -129,20 +131,10 @@ export function AlbumArtwork({
         )}
       </svg>
 
-      {/* Soft top sheen */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(155deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 46%, rgba(0,0,0,0.34) 100%)',
-        }}
-      />
-
       {/* Chapter number pill */}
       {showBadge && styles.badge !== 'hidden' && (
         <span
-          className={`absolute rounded-full bg-black/35 font-semibold tracking-widest backdrop-blur-md ring-1 ring-white/15 ${styles.badge}`}
-          style={{ color: palette.accent }}
+          className={`absolute rounded-full bg-black/20 font-semibold tracking-widest text-white/85 ${styles.badge}`}
         >
           {padded}
         </span>
@@ -152,7 +144,7 @@ export function AlbumArtwork({
       <div className="relative z-10 flex h-full w-full items-center justify-center px-2 text-center">
         <span
           dir="rtl"
-          className={`font-arabic font-bold leading-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.45)] ${styles.arabic}`}
+          className={`font-arabic font-bold leading-tight text-white ${styles.arabic}`}
         >
           {arabicName}
         </span>
@@ -161,7 +153,7 @@ export function AlbumArtwork({
       {/* Bottom English chapter label on larger covers */}
       {styles.subtitle !== 'hidden' && (
         <div
-          className={`absolute truncate text-center font-medium tracking-wide text-white/80 drop-shadow ${styles.subtitle}`}
+          className={`absolute truncate text-center font-medium tracking-wide text-white/75 ${styles.subtitle}`}
         >
           {name}
         </div>

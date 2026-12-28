@@ -37,6 +37,10 @@ const API_BASE =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ||
   (Capacitor.isNativePlatform() ? DEFAULT_NATIVE_API_BASE : '');
 
+export function getTranslationApiBase(): string {
+  return API_BASE || DEFAULT_NATIVE_API_BASE;
+}
+
 export function resolveAudioUrl(localPath: string, remoteUrl: string, forceRemote = false): string {
   if (forceRemote) return remoteUrl;
   if (CUSTOM_AUDIO_BASE) {

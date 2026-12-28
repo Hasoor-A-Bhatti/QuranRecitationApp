@@ -2,15 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Pin cascade-layer order before any injected stylesheet. -->
+    <style>@layer theme, base, components, utilities;</style>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f6f9" />
+    <meta name="theme-color" content="#000000" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Qira'ah" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script>
+      (function () {
+        var t = 'dark';
+        try {
+          var saved = localStorage.getItem('qiraah-theme');
+          if (saved === 'light' || saved === 'dark') t = saved;
+        } catch (e) {}
+        var r = document.documentElement;
+        r.dataset.theme = t;
+        r.classList.add(t);
+        r.style.colorScheme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = t === 'light' ? '#f5f7fb' : '#000000';
+      })();
+    </script>
     <meta
       name="description"
       content="A modern, verse-by-verse Quran audio player featuring all 114 chapter albums recited by Mishary Rashid Alafasy."
@@ -21,12 +38,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <title>Qira'ah — Noble Quran Audio Player</title>
   </head>
-  <body class="bg-[#f4f6f9] text-slate-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-900">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

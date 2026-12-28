@@ -1,9 +1,10 @@
-import { Play, Search as SearchIcon, Sparkles, X } from 'lucide-react';
+import { ChevronRight, Play, Search as SearchIcon, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
+import { ThemeToggle } from './ThemeToggle';
 
 interface SearchViewProps {
   albums: AlbumSummary[];
@@ -55,14 +56,15 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
   }, [albums, query]);
 
   return (
-    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-12 space-y-6">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-12 space-y-6">
       <header className="space-y-3 pt-safe">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          Search
-        </h1>
+        <div className="flex items-end justify-between gap-3">
+          <h1 className="large-title">Search</h1>
+          <ThemeToggle compact className="mb-1 lg:hidden" />
+        </div>
 
         <div className="relative max-w-2xl">
-          <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-label-2" />
           <input
             ref={searchInputRef}
             type="text"
@@ -70,45 +72,53 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
             enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search chapters, Arabic names, meanings, or verse (e.g. 2:255)..."
-            className="glass-pill h-13 sm:h-14 w-full rounded-2xl pl-12 pr-13 text-base font-medium text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-emerald-600/50 transition"
+            placeholder="Chapters, meanings or 2:255"
+            className="h-10 w-full rounded-[10px] bg-fill pl-10 pr-12 text-[17px] text-label placeholder-label-2 caret-accent outline-none transition"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.06] hover:text-slate-900 active:scale-95 transition"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full text-label-3 hover:bg-fill hover:text-label active:scale-95 transition"
             >
               <X className="h-4.5 w-4.5" />
             </button>
           )}
         </div>
 
-        {/* Popular search pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-semibold text-slate-500">Try:</span>
-          {POPULAR_QUERIES.map((term) => (
-            <button
-              key={term}
-              type="button"
-              onClick={() => setQuery(term)}
-              className="glass-pill inline-flex h-11 items-center rounded-full px-4 text-xs font-semibold text-slate-700 transition hover:bg-white/90 hover:text-slate-900 active:scale-95"
-            >
-              {term}
-            </button>
-          ))}
-        </div>
       </header>
+
+      {/* Suggested searches: a plain iOS list, like Apple Music's search suggestions */}
+      {!query.trim() && (
+        <section aria-label="Suggested searches">
+          <h2 className="shelf-title mb-1">Suggestions</h2>
+          <div className="-mx-4 sm:mx-0">
+            {POPULAR_QUERIES.map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => setQuery(term)}
+                className="hover-row group flex w-full items-center gap-3 pl-4 text-left transition-colors active:bg-fill"
+              >
+                <SearchIcon className="h-[18px] w-[18px] shrink-0 text-label-2" strokeWidth={2.2} />
+                <span className="flex min-h-[46px] flex-1 items-center gap-2 border-b-[0.5px] border-separator pr-4 group-last:border-b-0">
+                  <span className="flex-1 truncate text-[17px] text-label">{term}</span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-label-3" strokeWidth={2.4} />
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Direct Surah:Ayah Match */}
       {directVerseMatch && (
         <section>
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-            <Sparkles className="h-4 w-4" />
-            Direct Verse Match
+          <h2 className="shelf-title mb-2">
+            Top Result
           </h2>
-          <div className="flex items-center justify-between gap-3 sm:gap-4 rounded-3xl bg-gradient-to-r from-emerald-50/95 via-white/85 to-white/75 backdrop-blur-xl p-3.5 sm:p-4 ring-1 ring-emerald-600/25 shadow-[0_8px_24px_rgba(16,185,129,0.08)]">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 rounded-[12px] bg-grouped p-3 sm:p-4">
             <div
               role="button"
               tabIndex={0}
@@ -128,10 +138,10 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
                 size="sm"
               />
               <div className="min-w-0">
-                <div className="truncate text-base font-bold text-slate-900">
+                <div className="truncate text-base font-bold text-label">
                   {directVerseMatch.album.name} — Verse {directVerseMatch.ayah}
                 </div>
-                <div className="truncate text-xs text-slate-600">
+                <div className="truncate text-xs text-label-2">
                   Chapter {directVerseMatch.album.number} • {directVerseMatch.album.englishTitle} • Ayah{' '}
                   {directVerseMatch.album.number}:{directVerseMatch.ayah}
                 </div>
@@ -140,7 +150,7 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
             <button
               type="button"
               onClick={() => void playAlbum(directVerseMatch.album.slug, directVerseMatch.ayah)}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-900/20 transition hover:scale-105 hover:bg-emerald-700 active:scale-95"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white transition hover:brightness-110 active:scale-95"
               aria-label={`Play ${directVerseMatch.album.name} Verse ${directVerseMatch.ayah}`}
             >
               <Play className="h-5 w-5 fill-current ml-0.5" />
@@ -153,29 +163,29 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
       {query.trim() ? (
         matchingAlbums.length > 0 ? (
           <section>
-            <h2 className="mb-4 text-lg font-bold text-slate-900">
+            <h2 className="shelf-title mb-3">
               Chapters ({matchingAlbums.length})
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-5">
               {matchingAlbums.map((album) => (
                 <AlbumCard key={album.slug} album={album} onOpen={onOpenAlbum} />
               ))}
             </div>
           </section>
         ) : !directVerseMatch ? (
-          <div className="glass-panel rounded-3xl py-16 px-6 text-center ring-1 ring-slate-900/[0.08]">
-            <p className="text-base font-semibold text-slate-800">
+          <div className="py-16 px-6 text-center">
+            <p className="text-base font-semibold text-label">
               No chapters found for &ldquo;{query}&rdquo;
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-label-2">
               Search by Surah number (1–114), English or Arabic name, or a verse like 2:255.
             </p>
           </div>
         ) : null
       ) : (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900">Frequently Recited Chapters</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+          <h2 className="shelf-title">Frequently Recited</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-5">
             {[1, 2, 18, 19, 36, 55, 56, 67, 78, 112]
               .map((n) => albums.find((a) => a.number === n))
               .filter((a): a is AlbumSummary => Boolean(a))

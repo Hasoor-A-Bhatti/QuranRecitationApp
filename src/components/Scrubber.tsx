@@ -49,16 +49,16 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
 
   if (variant === 'modal') {
     return (
-      <div className="space-y-1.5">
+      <div className="">
         <div className="relative flex h-11 items-center">
           <div
-            className={`pointer-events-none absolute inset-x-0 rounded-full bg-slate-900/15 overflow-hidden transition-[height] duration-150 ${
-              dragTime !== null ? 'h-3' : 'h-2'
+            className={`pointer-events-none absolute inset-x-0 rounded-full bg-fill-2 overflow-hidden transition-[height] duration-150 ${
+              dragTime !== null ? 'h-2' : 'h-1'
             }`}
           >
             <div
-              className={`h-full rounded-full ${
-                isUrdu ? 'bg-gradient-to-r from-teal-600 to-indigo-600' : 'bg-slate-900'
+              className={`h-full rounded-full transition-[background-color] duration-150 ${
+                isUrdu ? 'bg-label-2' : 'bg-accent'
               }`}
               style={{ width: `${pct}%` }}
             />
@@ -81,7 +81,7 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
             className="audio-slider touch-pan-x relative z-10 w-full h-11 disabled:opacity-50"
           />
         </div>
-        <div className="flex items-center justify-between text-xs sm:text-sm font-semibold tabular-nums text-slate-600">
+        <div className="-mt-2 flex items-center justify-between text-[12px] font-medium tabular-nums text-label-2">
           <span>{formatTime(displayTime)}</span>
           <span>-{formatTime(Math.max(0, effectiveDuration - displayTime))}</span>
         </div>
@@ -91,16 +91,14 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
 
   return (
     <div className="flex w-full items-center gap-3">
-      <span className="w-11 text-right text-xs font-semibold tabular-nums text-slate-600">
+      <span className="w-11 text-right text-xs font-semibold tabular-nums text-label-2">
         {formatTime(displayTime)}
       </span>
       <div className="relative flex flex-1 items-center h-7">
-        <div className="pointer-events-none absolute inset-x-0 h-2 rounded-full bg-slate-900/15 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 h-1 rounded-full bg-fill-2 overflow-hidden">
           <div
-            className={`h-full rounded-full ${
-              isUrdu
-                ? 'bg-gradient-to-r from-teal-600 to-indigo-600'
-                : 'bg-gradient-to-r from-emerald-600 to-teal-500'
+            className={`h-full rounded-full transition-[background-color] duration-150 ${
+              isUrdu ? 'bg-label-2' : 'bg-accent'
             }`}
             style={{ width: `${pct}%` }}
           />
@@ -123,7 +121,7 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
           className="audio-slider relative z-10 w-full h-7 disabled:opacity-50"
         />
       </div>
-      <span className="w-11 text-xs font-semibold tabular-nums text-slate-600">
+      <span className="w-11 text-xs font-semibold tabular-nums text-label-2">
         {formatTime(effectiveDuration)}
       </span>
     </div>
@@ -140,12 +138,10 @@ export function MiniProgressBar({ fallbackDuration = 0 }: { fallbackDuration?: n
   const isUrdu = playbackStage === 'urdu';
 
   return (
-    <div className="h-1.5 w-full rounded-full bg-slate-900/12 overflow-hidden">
+    <div className="h-1.5 w-full rounded-full bg-fill-2 overflow-hidden">
       <div
         className={`h-full rounded-full ${
-          isUrdu
-            ? 'bg-gradient-to-r from-teal-600 to-indigo-600'
-            : 'bg-gradient-to-r from-emerald-600 to-teal-500'
+          isUrdu ? 'bg-label-2' : 'bg-accent'
         }`}
         style={{ width: `${pct}%` }}
       />

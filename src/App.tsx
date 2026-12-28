@@ -1,5 +1,6 @@
 import { Loader2, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlbumView } from './components/AlbumView';
 import { HomeView } from './components/HomeView';
 import { LibraryView } from './components/LibraryView';
@@ -10,10 +11,12 @@ import { QueueDrawer } from './components/QueueDrawer';
 import { SearchView } from './components/SearchView';
 import { Sidebar, type NavTab } from './components/Sidebar';
 import { SyncedLyrics } from './components/SyncedLyrics';
+import { getAlbumPalette } from './utils/artwork';
+import { DownloadsProvider } from './context/DownloadsContext';
 import { PlayerProvider, usePlayer } from './context/PlayerContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { fetchCatalog } from './data/catalogService';
 import type { Catalog } from './types/quran';
-import { getAlbumPalette } from './utils/artwork';
 
 interface RouteState {
   tab: NavTab;
@@ -71,7 +74,8 @@ function AppShell() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(parseHashRoute());
+      // Render the new page as a transition so the dock indicator stays smooth while the view swaps.
+      startTransition(() => setRoute(parseHashRoute()));
       if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
     };
     window.addEventListener('hashchange', onHashChange);
@@ -85,7 +89,7 @@ function AppShell() {
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     } else {
-      setRoute({ tab, albumSlug: null });
+      startTransition(() => setRoute({ tab, albumSlug: null }));
     }
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [setLyricsOpen]);
@@ -99,7 +103,7 @@ function AppShell() {
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     } else {
-      setRoute({ tab: 'album', albumSlug: slug });
+      startTransition(() => setRoute({ tab: 'album', albumSlug: slug }));
     }
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [route.tab, setLyricsOpen]);
@@ -108,16 +112,23 @@ function AppShell() {
     navigateTab(previousTabRef.current || 'home');
   }, [navigateTab]);
 
+  // The ambient aura follows the chapter on screen, else the one playing.
+  const ambientColor = useMemo(() => {
+    const viewing = route.tab === 'album' ? catalog?.albums.find((a) => a.slug === route.albumSlug) : null;
+    const n = viewing?.number ?? currentTrack?.albumNumber ?? 1;
+    return getAlbumPalette(n).via;
+  }, [catalog, currentTrack?.albumNumber, route.albumSlug, route.tab]);
+
   if (loadError) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#f4f6f9] p-6 pt-safe pb-safe text-center">
-        <div className="glass-panel max-w-md rounded-3xl p-7 ring-1 ring-slate-900/[0.08]">
-          <h1 className="text-lg font-bold text-slate-900">Could not load Quran catalog</h1>
-          <p className="mt-2 text-sm text-slate-500">{loadError}</p>
+      <div className="flex h-full items-center justify-center bg-app-bg p-6 pt-safe pb-safe text-center">
+        <div className="max-w-md">
+          <h1 className="text-xl font-bold text-label">Could not load Quran catalog</h1>
+          <p className="mt-2 text-[15px] text-label-2">{loadError}</p>
           <button
             type="button"
             onClick={loadCatalog}
-            className="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-slate-900 px-6 text-sm font-bold text-white shadow-md shadow-slate-900/15 hover:bg-slate-800 active:scale-95 transition"
+            className="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-fill px-6 text-[15px] font-semibold text-accent active:scale-95 transition"
           >
             Retry
           </button>
@@ -128,37 +139,24 @@ function AppShell() {
 
   if (!catalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f4f6f9] pt-safe pb-safe text-slate-500">
-        <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-app-bg pt-safe pb-safe text-label-2">
+        <Loader2 className="h-7 w-7 animate-spin text-accent" />
         <p className="text-sm font-medium">Loading 114 chapter albums...</p>
       </div>
     );
   }
 
-  // Reserve generous bottom space on mobile for the elevated 2x-height glass playbar + bottom nav
+  // Reserve bottom space on mobile for the floating glass tab bar (+ mini player capsule)
   const mobileBottomPadding = currentTrack
-    ? 'pb-[calc(16.75rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
-    : 'pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
-
-  const activePalette = currentTrack ? getAlbumPalette(currentTrack.albumNumber) : null;
+    ? 'pb-[calc(10.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
+    : 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#eef2f7] text-slate-900">
-      {/* Rich luminous aurora mesh behind frosted Liquid Glass surfaces */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-36 -left-28 h-[560px] w-[560px] rounded-full blur-[125px] opacity-[0.34] transition-colors duration-700"
-          style={{ backgroundColor: activePalette?.via || '#10b981' }}
-        />
-        <div
-          className="absolute top-1/3 -right-28 h-[520px] w-[520px] rounded-full blur-[135px] opacity-[0.26] transition-colors duration-700"
-          style={{ backgroundColor: activePalette?.from || '#3b82f6' }}
-        />
-        <div
-          className="absolute -bottom-36 left-1/4 h-[500px] w-[500px] rounded-full blur-[140px] opacity-[0.24] transition-colors duration-700"
-          style={{ backgroundColor: activePalette?.accent || '#6366f1' }}
-        />
-      </div>
+    <div
+      className="relative flex h-[100dvh] flex-col overflow-hidden bg-app-bg text-label"
+      style={{ ['--ambient' as string]: ambientColor }}
+    >
+      <div className="ambient-aura" data-on={route.tab === 'album' ? '' : undefined} aria-hidden="true" />
 
       {/* Middle Workspace: Sidebar + Main Viewport + Optional Queue Drawer */}
       <div className="relative z-10 flex min-h-0 flex-1 overflow-hidden">
@@ -172,7 +170,7 @@ function AppShell() {
 
         <main
           ref={mainScrollRef}
-          className={`relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-3xl lg:glass-panel lg:ring-1 lg:ring-slate-900/[0.08] ${mobileBottomPadding}`}
+          className={`relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-xl lg:bg-app-canvas lg:ring-[0.5px] lg:ring-separator ${mobileBottomPadding}`}
         >
           {audioError && (
             <div className="sticky top-[calc(0.5rem+env(safe-area-inset-top,0px))] z-30 mx-3.5 sm:mx-4 mt-2 flex items-center justify-between gap-2.5 rounded-2xl bg-red-50/95 px-3.5 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200 shadow-sm backdrop-blur">
@@ -200,16 +198,17 @@ function AppShell() {
           )}
 
           {isLyricsOpen && currentTrack ? (
-            <div
-              className="relative flex h-full flex-col overflow-hidden bg-[#f8fafc] text-slate-900"
-              style={{
-                backgroundImage: `linear-gradient(180deg, ${getAlbumPalette(currentTrack.albumNumber).ambient} 0%, rgba(248, 250, 252, 0.92) 48%, #f8fafc 100%)`,
-              }}
-            >
+            <div className="relative flex h-full flex-col overflow-hidden bg-app-bg text-label">
               <SyncedLyrics onOpenAlbum={openAlbum} onClose={() => setLyricsOpen(false)} />
             </div>
           ) : (
-            <>
+            <motion.div
+                key={route.tab === 'album' ? `album:${route.albumSlug}` : route.tab}
+                initial={{ opacity: 0.92, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10"
+              >
               {(route.tab === 'home' || route.tab === 'browse') && (
                 <HomeView key={route.tab} catalog={catalog} mode={route.tab} onOpenAlbum={openAlbum} />
               )}
@@ -230,7 +229,7 @@ function AppShell() {
                   onOpenAlbum={openAlbum}
                 />
               )}
-            </>
+              </motion.div>
           )}
         </main>
 
@@ -254,8 +253,14 @@ function AppShell() {
 
 export default function App() {
   return (
-    <PlayerProvider>
-      <AppShell />
-    </PlayerProvider>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <PlayerProvider>
+          <DownloadsProvider>
+            <AppShell />
+          </DownloadsProvider>
+        </PlayerProvider>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

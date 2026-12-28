@@ -1,7 +1,6 @@
 import {
   BookOpenText,
   ChevronDown,
-  Disc3,
   Heart,
   Languages,
   ListMusic,
@@ -13,10 +12,15 @@ import {
   Shuffle,
   SkipBack,
   SkipForward,
+  Volume1,
+  Volume2,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { usePlayer } from '../context/PlayerContext';
+import { useTheme } from '../context/ThemeContext';
+import { SegmentedTabs } from './SegmentedTabs';
 import { PLAYBACK_SPEED_STEPS } from '../types/quran';
 import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
@@ -64,6 +68,10 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
+    volume,
+    isMuted,
+    setVolume,
+    toggleMute,
   } = usePlayer();
 
   // Swipe-down to dismiss gesture from top handle/header
@@ -100,6 +108,10 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isNowPlayingOpen, setNowPlayingOpen]);
+
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const reduceMotion = useReducedMotion();
 
   if (!isNowPlayingOpen || !currentTrack) return null;
 
@@ -174,35 +186,59 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     artSwipeRef.current = null;
   };
 
+  const transportGlyph =
+    'flex items-center justify-center rounded-full text-label transition active:scale-90 active:bg-fill';
+  const toggleGlyph = (on: boolean) =>
+    `flex h-11 w-11 items-center justify-center rounded-[10px] transition-[transform,background-color,color] duration-150 active:scale-90 ${
+      on ? 'bg-accent/18 text-accent' : 'text-label-2 hover:text-label'
+    }`;
+  const urduOn = translationMode === 'urdu';
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Now Playing"
-      className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-hidden bg-[#eef2f7] text-slate-900"
+      className="sheet-surface fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-hidden animate-[sheet-up_420ms_cubic-bezier(0.32,0.72,0,1)]"
       style={{
         transform: `translate3d(0, ${dragOffsetY}px, 0)`,
-        transition: dragOffsetY === 0 ? 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-        backgroundImage: `linear-gradient(165deg, ${palette.ambient} 0%, rgba(238, 242, 247, 0.78) 52%, #eef2f7 100%)`,
+        transition: dragOffsetY === 0 ? 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
       }}
     >
-      {/* Rich luminous aurora mesh behind frosted Liquid Glass surfaces */}
+      {/* Artwork-tinted atmospheric backdrop adapted cleanly for both dark and light modes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {[
+          { c: palette.via, x: ['-20%', '25%', '-10%'], y: ['-25%', '5%', '-15%'], size: '95%', d: 22 },
+          { c: palette.from, x: ['40%', '-5%', '30%'], y: ['30%', '55%', '20%'], size: '85%', d: 27 },
+          { c: palette.accent, x: ['10%', '50%', '0%'], y: ['70%', '40%', '85%'], size: '60%', d: 31 },
+        ].map((b, i) => (
+          <motion.div
+            key={i}
+            className="absolute left-0 top-0 aspect-square rounded-full will-change-transform"
+            style={{
+              width: b.size,
+              background: `radial-gradient(closest-side, ${b.c}, transparent)`,
+              opacity: isLight ? (i === 2 ? 0.16 : 0.24) : i === 2 ? 0.35 : 0.65,
+            }}
+            animate={reduceMotion ? undefined : { x: b.x, y: b.y, scale: [1, 1.14, 0.96] }}
+            transition={
+              reduceMotion
+                ? undefined
+                : { duration: isPlaying ? b.d : b.d * 2.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+            }
+          />
+        ))}
         <div
-          className="absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full blur-[110px] opacity-40"
-          style={{ backgroundColor: palette.via }}
-        />
-        <div
-          className="absolute bottom-16 -right-24 h-80 w-80 rounded-full blur-[120px] opacity-30"
-          style={{ backgroundColor: palette.accent }}
-        />
-        <div
-          className="absolute top-1/2 -left-24 h-72 w-72 rounded-full blur-[125px] opacity-25"
-          style={{ backgroundColor: palette.from }}
+          className="absolute inset-0"
+          style={{
+            background: isLight
+              ? 'radial-gradient(120% 80% at 50% 100%, rgba(245,247,251,0.92), rgba(245,247,251,0.62))'
+              : 'radial-gradient(120% 80% at 50% 100%, rgba(0,0,0,0.85), rgba(0,0,0,0.35))',
+          }}
         />
       </div>
 
-      {/* Top Drag Handle + Header (Swipe down anywhere here to dismiss) */}
+      {/* Grabber + header (swipe down anywhere here to dismiss) */}
       <div
         onTouchStart={handleHeaderTouchStart}
         onTouchMove={handleHeaderTouchMove}
@@ -210,16 +246,16 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         onTouchCancel={handleHeaderTouchCancel}
         className="relative z-10 shrink-0 pt-safe select-none"
       >
-        <div className="flex justify-center pt-2.5 pb-1">
-          <div className="h-1.5 w-12 rounded-full bg-slate-900/20" />
+        <div className="flex justify-center pt-2 pb-1">
+          <div className="h-[5px] w-9 rounded-full bg-label-3" />
         </div>
 
-        <header className="flex items-center justify-between px-4 sm:px-6 pt-1 pb-2.5">
+        <header className="grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 sm:px-6 pb-2">
           <button
             type="button"
             onClick={() => setNowPlayingOpen(false)}
             aria-label="Close Now Playing"
-            className="glass-pill flex h-12 w-12 items-center justify-center rounded-2xl text-slate-800 ring-1 ring-slate-900/[0.1] hover:bg-white active:scale-95 transition"
+            className="liquid flex h-11 w-11 items-center justify-center rounded-full text-label active:scale-90 transition"
           >
             <ChevronDown className="h-6 w-6" />
           </button>
@@ -230,90 +266,70 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               setNowPlayingOpen(false);
               onOpenAlbum(currentTrack.albumSlug);
             }}
-            className="min-w-0 px-3 text-center group"
+            className="min-w-0 px-2 text-center"
           >
-            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
-              Chapter {currentTrack.albumNumber}
+            <div className="text-[12px] font-medium uppercase tracking-wide text-label-2">
+              Playing from Chapter {currentTrack.albumNumber}
             </div>
-            <div className="truncate text-base font-extrabold text-slate-900 group-hover:underline">
-              {currentTrack.albumName}
-            </div>
+            <div className="truncate text-[15px] font-semibold text-label">{currentTrack.albumName}</div>
           </button>
 
           <button
             type="button"
-            onClick={() =>
-              setNowPlayingTab(nowPlayingTab === 'lyrics' ? 'artwork' : 'lyrics')
-            }
+            onClick={() => setNowPlayingTab(nowPlayingTab === 'lyrics' ? 'artwork' : 'lyrics')}
             aria-label="Toggle synced Arabic lyrics"
-            className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 active:scale-95 transition ${
-              nowPlayingTab === 'lyrics'
-                ? 'bg-slate-900 text-white ring-slate-900 shadow-lg shadow-slate-900/20'
-                : 'glass-pill text-slate-800 ring-slate-900/[0.1] hover:bg-white'
+            className={`glass-nav-action flex h-11 w-11 items-center justify-center rounded-full active:scale-90 transition ${
+              nowPlayingTab === 'lyrics' ? 'text-accent' : 'text-label'
             }`}
           >
             <BookOpenText className="h-5 w-5" />
           </button>
         </header>
 
-        {/* Frosted Glass Segmented Mode Switcher */}
-        <div className="flex justify-center pb-2">
-          <div className="glass-pill inline-flex items-center gap-1 rounded-2xl p-1 ring-1 ring-slate-900/[0.08]">
-            {(
-              [
-                { id: 'artwork', label: 'Player', icon: Disc3 },
-                { id: 'lyrics', label: 'Arabic', icon: BookOpenText },
-                { id: 'queue', label: 'Playlist', icon: ListMusic },
-              ] as const
-            ).map(({ id, label, icon: Icon }) => {
-              const active = nowPlayingTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setNowPlayingTab(id)}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-xl px-3 sm:px-4 text-xs sm:text-sm font-bold transition ${
-                    active
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Segmented control (GPU transform pill, replaces WebGL GlassTabs) */}
+        <div className="flex justify-center px-4 pb-2">
+          <SegmentedTabs
+            aria-label="Now Playing view"
+            size="lg"
+            value={nowPlayingTab}
+            onValueChange={(v) => setNowPlayingTab(v)}
+            options={[
+              { value: 'artwork', label: 'Player' },
+              { value: 'lyrics', label: 'Arabic' },
+              { value: 'queue', label: 'Playlist' },
+            ]}
+            className="w-full max-w-xs"
+          />
         </div>
       </div>
 
-      {/* Main Content Area: guaranteed flex gap between upper card (lyrics/queue/artwork) and bottom controls */}
+      {/* Main content */}
       <div
-        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 sm:gap-4 [@media(max-height:700px)]:gap-2.5 px-4 sm:px-6 pt-1 pb-[calc(clamp(1.75rem,4.5dvh,3.25rem)+env(safe-area-inset-bottom,0px))] [@media(max-height:700px)]:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
+        className={`relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 [@media(max-height:700px)]:gap-2 px-5 sm:px-6 pt-1 pb-[calc(clamp(1rem,3dvh,2rem)+env(safe-area-inset-bottom,0px))] sm:pb-8 ${
           nowPlayingTab === 'lyrics' ? 'max-w-2xl' : 'max-w-lg'
         }`}
       >
         {nowPlayingTab === 'lyrics' && (
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
+          <div className="surface-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl">
             <SyncedLyrics compact />
           </div>
         )}
 
         {nowPlayingTab === 'queue' && (
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl glass-panel ring-1 ring-slate-900/[0.08]">
-            <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-4 py-3">
-              <span className="truncate text-xs font-bold uppercase tracking-wider text-slate-600">
-                {currentTrack.albumName} — {queue.length} Verses
+          <div className="surface-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl">
+            <div className="flex items-center justify-between border-b-[0.5px] border-separator px-4 py-2.5">
+              <span className="truncate text-[15px] font-semibold text-label">
+                {currentTrack.albumName} · {queue.length} Verses
               </span>
               <button
                 type="button"
                 onClick={() => setNowPlayingTab('artwork')}
-                className="flex h-9 shrink-0 items-center rounded-full bg-slate-900/[0.07] px-3.5 text-xs font-bold text-slate-800 hover:bg-slate-900/[0.12] active:scale-95 transition"
+                className="flex h-11 shrink-0 items-center px-2 text-[15px] font-semibold text-accent active:opacity-60"
               >
-                Player
+                Done
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto overscroll-contain p-2 space-y-1">
+            <div className="flex-1 overflow-y-auto overscroll-contain">
               {queue.map((item, idx) => {
                 const active = idx === currentIndex;
                 return (
@@ -322,33 +338,24 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                     ref={active ? activeQueueItemRef : undefined}
                     type="button"
                     onClick={() => playQueueIndex(idx)}
-                    className={`verse-row-cv flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-3 text-left transition ${
-                      active
-                        ? 'bg-emerald-600/[0.12] text-emerald-700 ring-1 ring-emerald-600/30'
-                        : 'hover:bg-white/75 active:bg-white text-slate-900'
-                    }`}
+                    className="verse-row-cv group flex w-full items-center gap-3 pl-3 text-left transition active:bg-fill"
                   >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="w-7 text-center text-xs font-bold tabular-nums text-slate-500">
-                        {active ? (
-                          <EqualizerBars playing={isPlaying} className="h-3.5 w-3.5 mx-auto" />
-                        ) : (
-                          item.ayah
-                        )}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="truncate text-sm font-bold">{item.title}</div>
-                        <div
-                          dir="rtl"
-                          className="truncate font-arabic text-sm text-slate-600"
-                        >
+                    <span className="flex w-7 shrink-0 justify-center text-[15px] tabular-nums text-label-2">
+                      {active ? <EqualizerBars playing={isPlaying} className="h-3.5 w-3.5" /> : item.ayah}
+                    </span>
+                    <div className="flex min-w-0 flex-1 items-center gap-3 border-b-[0.5px] border-separator py-2.5 pr-4 group-last:border-b-0">
+                      <div className="min-w-0 flex-1">
+                        <div className={`truncate text-[15px] ${active ? 'font-semibold text-accent' : 'text-label'}`}>
+                          {item.title}
+                        </div>
+                        <div dir="rtl" className="truncate text-right font-arabic text-[15px] text-label-2">
                           {item.arabicText}
                         </div>
                       </div>
+                      <span className="shrink-0 text-[13px] tabular-nums text-label-2">
+                        {item.durationFormatted}
+                      </span>
                     </div>
-                    <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-500">
-                      {item.durationFormatted}
-                    </span>
                   </button>
                 );
               })}
@@ -357,9 +364,9 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         )}
 
         {nowPlayingTab === 'artwork' && (
-          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
-            {/* Dynamically sized Artwork Slot: automatically shrinks on shorter phones so it never pushes the lyric card */}
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-1">
+          <div className="flex min-h-0 flex-1 flex-col gap-3">
+            {/* Artwork slot shrinks automatically on shorter phones */}
+            <div className="flex min-h-0 flex-1 items-center justify-center py-1">
               <div
                 onTouchStart={handleArtTouchStart}
                 onTouchMove={handleArtTouchMove}
@@ -367,54 +374,55 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                 onTouchCancel={handleArtTouchCancel}
                 className="aspect-square h-full touch-pan-y"
                 style={{
-                  maxHeight: 'min(240px, 58vw)',
-                  maxWidth: 'min(240px, 58vw)',
-                  transform: `translate3d(${artOffsetX}px, 0, 0) scale(${isPlaying ? 1 : 0.94})`,
+                  maxHeight: 'min(320px, 82vw)',
+                  maxWidth: 'min(320px, 82vw)',
+                  transform: `translate3d(${artOffsetX}px, 0, 0)`,
                   transition:
-                    artOffsetX === 0 ? 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+                    artOffsetX === 0 ? 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
                 }}
               >
-                <AlbumArtwork
-                  number={currentTrack.albumNumber}
-                  name={currentTrack.albumName}
-                  arabicName={currentTrack.albumArabicName}
-                  size="xl"
-                  className="h-full w-full shadow-[0_20px_48px_rgba(15,23,42,0.2)] ring-1 ring-slate-900/10"
-                />
+                {/* Apple Music's signature: artwork springs back to full size on play, settles smaller on pause */}
+                <motion.div
+                  className="h-full w-full"
+                  animate={{ scale: isPlaying ? 1 : 0.82 }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 16, mass: 0.9 }}
+                >
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.div
+                      key={currentTrack.albumNumber}
+                      className="h-full w-full"
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.04 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                    >
+                      <AlbumArtwork
+                        number={currentTrack.albumNumber}
+                        name={currentTrack.albumName}
+                        arabicName={currentTrack.albumArabicName}
+                        size="xl"
+                        className="h-full w-full rounded-[14px] shadow-[0_30px_60px_-18px_rgba(0,0,0,0.85)]"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.div>
               </div>
             </div>
 
-            {/* Live Synced Arabic Preview Card (shrink-0 with guaranteed separation from bottom console) */}
+            {/* Live synced Arabic preview */}
             {currentTrack.arabicText && (
               <button
                 type="button"
                 onClick={() => setNowPlayingTab('lyrics')}
-                className="glass-panel shrink-0 w-full rounded-3xl px-4 py-2.5 sm:py-3 text-right ring-1 ring-slate-900/[0.09] transition hover:bg-white/85 active:scale-[0.99]"
+                className="liquid shrink-0 w-full rounded-2xl px-4 py-2.5 text-right transition active:scale-[0.99]"
               >
-                <div className="mb-1 flex items-center justify-between text-left">
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${
-                      playbackStage === 'urdu' ? 'text-indigo-700' : 'text-emerald-700'
-                    }`}
-                  >
-                    {playbackStage === 'urdu' ? (
-                      <>
-                        <Languages className="h-3.5 w-3.5" />
-                        Urdu Translation • {currentTrack.verseKey}
-                      </>
-                    ) : (
-                      <>
-                        <BookOpenText className="h-3.5 w-3.5" />
-                        Live Arabic • {currentTrack.verseKey}
-                      </>
-                    )}
+                <div className="mb-0.5 flex items-center justify-between text-left">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-label-2">
+                    {playbackStage === 'urdu' ? 'Urdu Translation' : 'Live Arabic'} · {currentTrack.verseKey}
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-500">Tap to expand</span>
+                  <span className="text-[11px] text-label-2">Tap to expand</span>
                 </div>
-                <div
-                  dir="rtl"
-                  className="line-clamp-2 text-[clamp(1rem,4.2vw,1.25rem)] leading-relaxed"
-                >
+                <div dir="rtl" className="line-clamp-2 text-[clamp(1rem,4.2vw,1.25rem)] leading-relaxed">
                   <LiveActiveArabicVerse
                     text={currentTrack.arabicText}
                     segments={currentTrack.segments}
@@ -428,17 +436,17 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           </div>
         )}
 
-        {/* Bottom Glass Controls Console (Driving-First Ergonomics) */}
-        <div className="glass-panel shrink-0 rounded-3xl p-3.5 sm:p-5 [@media(max-height:700px)]:p-3 ring-1 ring-slate-900/[0.09] space-y-2.5 sm:space-y-3.5 [@media(max-height:700px)]:space-y-2">
+        {/* Controls (flat, on the sheet itself) */}
+        <div className="shrink-0 space-y-2.5 [@media(max-height:700px)]:space-y-1.5">
           {audioError && (
-            <div className="flex items-center justify-between gap-2 rounded-2xl bg-red-50/95 px-3 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
               <span className="min-w-0 flex-1 leading-snug">{audioError}</span>
               <div className="flex shrink-0 items-center gap-1.5">
                 {translationMode === 'urdu' && (
                   <button
                     type="button"
                     onClick={() => setTranslationMode('off')}
-                    className="h-9 rounded-xl bg-red-600 px-2.5 text-[11px] font-bold text-white hover:bg-red-700 active:scale-95 transition"
+                    className="h-9 rounded-lg bg-red-600 px-2.5 text-[11px] font-bold text-white active:scale-95 transition"
                   >
                     Arabic Only
                   </button>
@@ -447,7 +455,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                   type="button"
                   onClick={clearAudioError}
                   aria-label="Dismiss audio error"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-red-600 hover:bg-red-100 active:scale-95 transition"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-red-600 active:scale-95 transition"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -455,57 +463,39 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             </div>
           )}
 
-          {/* Title + Arabic + Urdu Toggle + Large Like Button */}
+          {/* Title / subtitle + Urdu + Like */}
           {nowPlayingTab !== 'lyrics' && (
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-base min-[390px]:text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
-                  {currentTrack.albumName} — {currentTrack.title}
-                </h2>
-                <div className="mt-0.5 flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.h2
+                    key={currentTrack.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    className="truncate text-[20px] font-semibold tracking-[-0.01em] leading-tight text-label"
+                  >
+                    {currentTrack.albumName} · {currentTrack.title}
+                  </motion.h2>
+                </AnimatePresence>
+                <div className="mt-0.5 flex items-center gap-1.5 truncate text-[17px] leading-tight text-label-2">
                   {playbackStage === 'urdu' ? (
-                    <span className="inline-flex items-center gap-1 truncate font-semibold text-indigo-700">
-                      <Languages className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">Urdu • Tafseer-e-Sagheer</span>
+                    <span className="truncate">
+                      <span className="text-[13px] font-semibold uppercase tracking-wide">Urdu</span> · Tafseer-e-Sagheer
                     </span>
                   ) : (
                     <span className="truncate">Mishary Rashid Alafasy</span>
                   )}
-                  <span>•</span>
-                  <span dir="rtl" className="shrink-0 font-arabic text-base text-slate-700">
-                    {currentTrack.albumArabicName}
-                  </span>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={toggleTranslationMode}
-                aria-label={
-                  translationMode === 'urdu'
-                    ? 'Disable Urdu translation after Arabic'
-                    : 'Enable Urdu translation after Arabic'
-                }
-                aria-pressed={translationMode === 'urdu'}
-                title="Play Urdu translation after each Arabic verse"
-                className={`flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl px-3 text-xs font-extrabold ring-1 active:scale-90 transition ${
-                  translationMode === 'urdu'
-                    ? 'bg-indigo-600/15 text-indigo-700 ring-indigo-600/35'
-                    : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
-                }`}
-              >
-                <Languages className="h-4 w-4" />
-                <span>Urdu</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={() => toggleLikeVerse(currentTrack)}
                 aria-label={liked ? 'Remove verse from liked' : 'Like verse'}
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 active:scale-90 transition ${
-                  liked
-                    ? 'bg-emerald-600/15 text-emerald-700 ring-emerald-600/35'
-                    : 'bg-slate-900/[0.06] text-slate-700 ring-slate-900/[0.1] hover:bg-slate-900/[0.12]'
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fill active:scale-90 transition ${
+                  liked ? 'text-accent' : 'text-label'
                 }`}
               >
                 <Heart className={`h-5 w-5 ${liked ? 'fill-current' : ''}`} />
@@ -513,131 +503,134 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             </div>
           )}
 
-          {/* 1. Scrubber Line */}
+          {/* Thin scrubber */}
           <Scrubber variant="modal" fallbackDuration={currentTrack.durationSeconds} />
 
-          {/* 2. Action Bar Directly Underneath Scrubber and Above Play Button (Arabic Speed, Urdu Speed, Ayah, Verse) */}
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={cycleArabicSpeed}
-              aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
-              className={`flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 tabular-nums whitespace-nowrap active:scale-95 transition ${
-                arabicPlaybackRate !== 1
-                  ? 'bg-emerald-500/18 text-emerald-800 border border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
-                  : 'glass-control text-slate-900'
-              }`}
-            >
-              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                Arabic
-              </span>
-              <span className="text-xs sm:text-sm font-extrabold">{arabicPlaybackRate}x</span>
+          {/* Large plain transport glyphs */}
+          <div className="flex items-center justify-between px-1 pt-0.5">
+            <button type="button" onClick={toggleShuffle} aria-label="Toggle shuffle" aria-pressed={shuffle} className={toggleGlyph(shuffle)}>
+              <Shuffle className="h-5 w-5" strokeWidth={2.4} />
             </button>
 
-            <button
-              type="button"
-              onClick={cycleUrduSpeed}
-              aria-label={`Urdu playback speed ${urduPlaybackRate}x. Tap to change`}
-              className={`flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 tabular-nums whitespace-nowrap active:scale-95 transition ${
-                urduPlaybackRate !== 1
-                  ? 'bg-indigo-500/18 text-indigo-800 border border-indigo-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
-                  : 'glass-control text-slate-900'
-              } ${translationMode === 'off' ? 'opacity-55' : ''}`}
-            >
-              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-indigo-700">
-                Urdu
-              </span>
-              <span className="text-xs sm:text-sm font-extrabold">{urduPlaybackRate}x</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setNowPlayingTab('lyrics')}
-              className="glass-control flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 text-slate-800 tabular-nums whitespace-nowrap active:scale-95 transition"
-            >
-              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Ayah
-              </span>
-              <span className="text-xs sm:text-sm font-extrabold">{currentTrack.verseKey}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setNowPlayingTab('queue')}
-              className="glass-control flex h-12 flex-col items-center justify-center rounded-2xl px-1.5 leading-none gap-0.5 text-slate-800 tabular-nums whitespace-nowrap active:scale-95 transition"
-            >
-              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Verse
-              </span>
-              <span className="text-xs sm:text-sm font-extrabold">
-                {currentIndex + 1}/{queue.length}
-              </span>
-            </button>
-          </div>
-
-          {/* 3. Extra-Large Driving-Safe Transport Controls */}
-          <div className="flex items-center justify-between gap-1 sm:gap-2 pt-1">
-            <button
-              type="button"
-              onClick={toggleShuffle}
-              aria-label="Toggle shuffle"
-              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl active:scale-90 transition ${
-                shuffle
-                  ? 'bg-emerald-500/18 text-emerald-700 border border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
-                  : 'glass-control text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Shuffle className="h-5 w-5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={playPrevious}
-              aria-label="Previous verse"
-              className="glass-control flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl text-slate-900 active:scale-90 transition"
-            >
-              <SkipBack className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 fill-current" />
+            <button type="button" onClick={playPrevious} aria-label="Previous verse" className={`${transportGlyph} h-16 w-16`}>
+              <SkipBack className="h-9 w-9 fill-current" />
             </button>
 
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? 'Pause' : 'Play'}
-              className="flex h-16 w-16 min-[390px]:h-19 min-[390px]:w-19 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-slate-900 text-white shadow-[0_12px_30px_rgba(15,23,42,0.3)] hover:bg-slate-800 active:scale-95 transition"
+              className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-accent text-white shadow-[0_10px_28px_-8px_rgba(10,132,255,0.65)] transition-[transform,filter] duration-150 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               {isBuffering ? (
-                <Loader2 className="h-7 w-7 min-[390px]:h-8 min-[390px]:w-8 animate-spin" />
+                <Loader2 className="h-9 w-9 animate-spin" />
               ) : isPlaying ? (
-                <Pause className="h-8 w-8 min-[390px]:h-9 min-[390px]:w-9 fill-current" />
+                <Pause className="h-10 w-10 fill-current" strokeWidth={0} />
               ) : (
-                <Play className="h-8 w-8 min-[390px]:h-9 min-[390px]:w-9 fill-current ml-1" />
+                <Play className="ml-1 h-10 w-10 fill-current" strokeWidth={0} />
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={playNext}
-              aria-label="Next verse"
-              className="glass-control flex h-12 w-12 min-[390px]:h-14 min-[390px]:w-14 items-center justify-center rounded-2xl text-slate-900 active:scale-90 transition"
-            >
-              <SkipForward className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 fill-current" />
+            <button type="button" onClick={playNext} aria-label="Next verse" className={`${transportGlyph} h-16 w-16`}>
+              <SkipForward className="h-9 w-9 fill-current" />
             </button>
 
             <button
               type="button"
               onClick={cycleRepeatMode}
               aria-label={`Repeat mode: ${repeatMode}`}
-              className={`flex h-11 w-11 min-[390px]:h-12 min-[390px]:w-12 items-center justify-center rounded-2xl active:scale-90 transition ${
-                repeatMode !== 'off'
-                  ? 'bg-emerald-500/18 text-emerald-700 border border-emerald-500/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
-                  : 'glass-control text-slate-600 hover:text-slate-900'
-              }`}
+              className={toggleGlyph(repeatMode !== 'off')}
             >
               {repeatMode === 'verse' ? (
-                <Repeat1 className="h-5 w-5" />
+                <Repeat1 className="h-5 w-5" strokeWidth={2.4} />
               ) : (
-                <Repeat className="h-5 w-5" />
+                <Repeat className="h-5 w-5" strokeWidth={2.4} />
               )}
+            </button>
+          </div>
+
+          {/* Volume */}
+          <div className="flex items-center gap-2.5 px-1 [@media(max-height:700px)]:hidden">
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? 'Unmute' : 'Mute'}
+              className="flex h-11 w-7 items-center justify-center text-label-2"
+            >
+              <Volume1 className="h-4 w-4" />
+            </button>
+            <div className="relative flex h-11 flex-1 items-center">
+              <div className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-fill-2">
+                <div className="h-full rounded-full bg-accent" style={{ width: `${(isMuted ? 0 : volume) * 100}%` }} />
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={isMuted ? 0 : volume}
+                onChange={(e) => setVolume(parseFloat(e.target.value))}
+                aria-label="Volume"
+                className="audio-slider touch-pan-x relative z-10 h-11 w-full"
+              />
+            </div>
+            <Volume2 className="h-4 w-4 shrink-0 text-label-2" />
+          </div>
+
+          {/* Bottom row, like Apple Music's lyrics · AirPlay · queue: speeds, lyrics, Urdu, playlist */}
+          <div className="grid grid-cols-5 items-center justify-items-center pt-0.5">
+            <button
+              type="button"
+              onClick={cycleArabicSpeed}
+              aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
+              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !w-14 flex-col gap-[2px] leading-none tabular-nums`}
+            >
+              <span className="text-[15px] font-semibold">{arabicPlaybackRate}×</span>
+              <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Arabic</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setNowPlayingTab(nowPlayingTab === 'lyrics' ? 'artwork' : 'lyrics')}
+              aria-label="Synced Arabic lyrics"
+              aria-pressed={nowPlayingTab === 'lyrics'}
+              className={toggleGlyph(nowPlayingTab === 'lyrics')}
+            >
+              <BookOpenText className="h-[22px] w-[22px]" strokeWidth={2} />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTranslationMode}
+              aria-label={urduOn ? 'Disable Urdu translation after Arabic' : 'Enable Urdu translation after Arabic'}
+              aria-pressed={urduOn}
+              title="Play Urdu translation after each Arabic verse"
+              className={`${toggleGlyph(urduOn)} !w-14 flex-col gap-[2px] leading-none`}
+            >
+              <Languages className="h-[19px] w-[19px]" strokeWidth={2} />
+              <span className="text-[9px] font-semibold uppercase tracking-wide">Urdu</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setNowPlayingTab(nowPlayingTab === 'queue' ? 'artwork' : 'queue')}
+              aria-label={`Playlist, verse ${currentIndex + 1} of ${queue.length}`}
+              aria-pressed={nowPlayingTab === 'queue'}
+              className={toggleGlyph(nowPlayingTab === 'queue')}
+            >
+              <ListMusic className="h-[22px] w-[22px]" strokeWidth={2} />
+            </button>
+
+            <button
+              type="button"
+              onClick={cycleUrduSpeed}
+              aria-label={`Urdu playback speed ${urduPlaybackRate}x. Tap to change`}
+              className={`${toggleGlyph(urduPlaybackRate !== 1)} !w-14 flex-col gap-[2px] leading-none tabular-nums ${
+                urduOn ? '' : 'opacity-50'
+              }`}
+            >
+              <span className="text-[15px] font-semibold">{urduPlaybackRate}×</span>
+              <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Urdu</span>
             </button>
           </div>
         </div>
