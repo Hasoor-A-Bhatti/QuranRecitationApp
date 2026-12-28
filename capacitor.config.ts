@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.qiraah.app',
-  appName: "Qira'ah",
+  appId: 'com.quranspace.app',
+  appName: 'Quran Space',
   webDir: 'dist',
   ios: {
     contentInset: 'never',

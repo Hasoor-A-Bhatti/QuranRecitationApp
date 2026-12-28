@@ -38,7 +38,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
           </div>
           <h1 className="mt-4 text-xl font-semibold">Something went wrong</h1>
           <p className="mt-2 text-sm leading-6 text-label-2">
-            Qira&apos;ah hit an unexpected screen error. Your library and playback state are safe.
+            Quran Space hit an unexpected screen error. Your library and playback state are safe.
           </p>
           <button
             type="button"

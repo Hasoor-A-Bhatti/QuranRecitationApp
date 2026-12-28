@@ -60,7 +60,7 @@ export function Sidebar({
             </div>
             <div className="min-w-0">
               <div className="truncate text-base font-extrabold tracking-tight text-label group-hover:text-accent transition-colors">
-                Qira&apos;ah
+                Quran Space
               </div>
               <div className="truncate text-[11px] font-medium text-label-2">
                 Noble Quran Audio
