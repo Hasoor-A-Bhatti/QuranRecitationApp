@@ -190,5 +190,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Quran Space Quran Player listening at http://${HOST}:${PORT}`);
+  console.log(`Minnatus Samee Quran Player listening at http://${HOST}:${PORT}`);
 });

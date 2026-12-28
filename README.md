@@ -1,4 +1,4 @@
-# Quran Space
+# Minnatus Samee
 
 - Stack:
   1. Web + iOS app powered by Vite, React, Capacitor, and native Swift playback.
@@ -28,7 +28,7 @@
   1. Open target `App`.
   2. Go to `Signing & Capabilities`.
   3. Confirm Team ID `8CRSK3BBP6` (or replace with your own Apple Individual Developer Team).
-  4. Confirm Bundle ID `com.quranspace.app`.
+  4. Confirm Bundle ID `com.minnatussamee.app`.
   5. If you change the Bundle ID, update `capacitor.config.ts`, update it in Xcode too, then re-run `npm run ios:sync`.
 - Run on device:
   1. Pick your connected iPhone as the run target.
@@ -39,8 +39,8 @@
 ## 2. Submit to the Apple App Store
 
 - Create the app record:
-  1. Register Bundle ID `com.quranspace.app` in Apple Developer if it is not already taken.
-  2. In App Store Connect, create app `Quran Space`.
+  1. Register Bundle ID `com.minnatussamee.app` in Apple Developer if it is not already taken.
+  2. In App Store Connect, create app `Minnatus Samee`.
   3. Set Privacy Policy URL to `https://quran-translation-114.vercel.app/privacy`.
   4. Set Support URL to `https://quran-translation-114.vercel.app/`.
   5. Set the category, age rating, and privacy answers.

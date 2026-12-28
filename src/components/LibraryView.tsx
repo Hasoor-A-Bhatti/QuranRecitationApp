@@ -127,6 +127,14 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
               </button>
             ))}
           </nav>
+          <a
+            className="inline-flex min-h-11 items-center text-sm font-medium text-accent"
+            href="https://quran-translation-114.vercel.app/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy Policy &amp; Support
+          </a>
 
           {/* Apple Music's artwork grid under the library rows */}
           <section className="mt-8">
