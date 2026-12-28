@@ -11,7 +11,7 @@ const THEME_COLORS: Record<Theme, string> = {
 };
 
 function readInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -20,7 +20,7 @@ function readInitialTheme(): Theme {
   }
   const attr = document.documentElement.dataset.theme;
   if (attr === 'light' || attr === 'dark') return attr;
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDom(theme: Theme) {

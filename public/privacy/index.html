@@ -20,8 +20,8 @@
         margin: 0;
         min-height: 100dvh;
         font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
-        background: linear-gradient(160deg, #eef2f7 0%, #e6f4ef 55%, #eef2f7 100%);
-        color: #0f172a;
+        background: #f5f7fb;
+        color: #111827;
         line-height: 1.65;
         padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(3rem, env(safe-area-inset-bottom));
         -webkit-font-smoothing: antialiased;
@@ -29,13 +29,11 @@
       main {
         max-width: 720px;
         margin: 0 auto;
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        border-radius: 24px;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 22px;
         padding: 2rem 1.75rem;
-        box-shadow: 0 18px 44px -12px rgba(15, 23, 42, 0.1);
+        box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
       }
       @media (min-width: 640px) {
         main {
@@ -49,10 +47,10 @@
         margin-bottom: 1.75rem;
       }
       .icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 13px;
-        box-shadow: 0 6px 16px rgba(6, 78, 59, 0.18);
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
       }
       h1 {
         margin: 0;
@@ -63,17 +61,17 @@
       .subtitle {
         margin: 0.25rem 0 0;
         font-size: 0.9rem;
-        color: #475569;
+        color: #4b5563;
       }
       h2 {
         margin: 1.75rem 0 0.5rem;
         font-size: 1.1rem;
-        color: #065f46;
+        color: #8c6218;
         letter-spacing: -0.01em;
       }
       p,
       li {
-        color: #334155;
+        color: #374151;
         font-size: 0.97rem;
       }
       ul {
@@ -85,16 +83,16 @@
       }
       .badge {
         display: inline-block;
-        margin-top: 0.25rem;
-        padding: 0.25rem 0.65rem;
+        margin-top: 0.35rem;
+        padding: 0.22rem 0.65rem;
         font-size: 0.78rem;
         font-weight: 600;
-        color: #065f46;
-        background: #d1fae5;
+        color: #8c6218;
+        background: #f5ebd6;
         border-radius: 9999px;
       }
       a {
-        color: #059669;
+        color: #0066cc;
         text-decoration: none;
         font-weight: 600;
       }
@@ -110,7 +108,11 @@
         justify-content: space-between;
         gap: 0.75rem;
         font-size: 0.85rem;
-        color: #64748b;
+        color: #6b7280;
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.1rem;
       }
     </style>
   </head>
@@ -126,19 +128,19 @@
       </div>
 
       <p>
-        <strong>Effective Date:</strong> December 7, 2026
+        <strong>Effective Date:</strong> December 28, 2026
       </p>
       <p>
-        Minnatus Samee ("the App") is designed to let you listen to the Noble Quran and its audio
-        translation privately and without distraction. We respect your privacy and do not collect,
-        store, sell, or share personal information.
+        Minnatus Samee (<code>com.minnatussamee.app</code>, "the App") is designed to let you
+        listen to the Noble Quran and its audio translation privately and without distraction. We
+        respect your privacy and do not collect, store, sell, or share personal information.
       </p>
 
       <h2>1. Data We Collect</h2>
       <p>
-        <strong>We do not collect any personal data.</strong> Minnatus Samee does not require an account,
-        does not ask for your name, email address, location, or device identifiers, and contains no
-        third-party advertising SDKs or behavioral analytics trackers.
+        <strong>We do not collect any personal data.</strong> Minnatus Samee does not require an
+        account, does not ask for your name, email address, location, or device identifiers, and
+        contains no third-party advertising SDKs or behavioral analytics trackers.
       </p>
 
       <h2>2. On-Device Local Storage</h2>
@@ -149,7 +151,7 @@
       <ul>
         <li>Favorite chapters and liked verses</li>
         <li>Recently played chapters and last played verse position</li>
-        <li>Playback speed, volume, repeat mode, and translation audio toggle</li>
+        <li>Playback speed, volume, repeat mode, theme, and translation audio toggle</li>
       </ul>
       <p>
         This information never leaves your device and is automatically deleted if you uninstall the
@@ -166,8 +168,8 @@
 
       <h2>4. Children's Privacy</h2>
       <p>
-        Because Minnatus Samee collects no personal information from any user, it is safe for audiences of
-        all ages and complies with children's privacy protections.
+        Because Minnatus Samee collects no personal information from any user, it is safe for
+        audiences of all ages and complies with children's privacy protections.
       </p>
 
       <h2>5. Changes to This Policy</h2>
@@ -176,18 +178,36 @@
         this page with an updated effective date.
       </p>
 
-      <h2>6. Contact &amp; Support</h2>
+      <h2>6. Direct Support &amp; Contact</h2>
       <p>
-        If you have questions or feedback about Minnatus Samee or this Privacy Policy, please open an issue
-        or reach out via our project repository:
-        <a href="https://github.com/Hasoor-A-Bhatti/QuranRecitationApp" rel="noopener noreferrer">
-          github.com/Hasoor-A-Bhatti/QuranRecitationApp
-        </a>
+        For questions, feedback, privacy inquiries, or App Store support, please contact us
+        directly:
       </p>
+      <ul>
+        <li>
+          <strong>Primary Support:</strong>
+          <a href="mailto:z@mlsense.ai?subject=Minnatus%20Samee%20Privacy%20%26%20Support">
+            z@mlsense.ai
+          </a>
+        </li>
+        <li>
+          <strong>Technical Support:</strong>
+          <a href="mailto:hasoor.bhatti@mlsense.ai?subject=Minnatus%20Samee%20Privacy%20%26%20Support">
+            hasoor.bhatti@mlsense.ai
+          </a>
+        </li>
+        <li>
+          <strong>Support Page:</strong>
+          <a href="/support">quran-translation-114.vercel.app/support</a>
+        </li>
+      </ul>
 
       <footer>
         <span>&copy; 2026 Minnatus Samee</span>
-        <a href="/">&larr; Back to Minnatus Samee Player</a>
+        <span class="footer-links">
+          <a href="/support">Support</a>
+          <a href="/">&larr; Back to Player</a>
+        </span>
       </footer>
     </main>
   </body>

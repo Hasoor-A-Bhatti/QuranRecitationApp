@@ -15,7 +15,7 @@ if (Capacitor.isNativePlatform()) {
       return null;
     }
   })();
-  StatusBar.setStyle({ style: saved === 'light' ? Style.Light : Style.Dark }).catch(() => {});
+  StatusBar.setStyle({ style: saved === 'dark' ? Style.Dark : Style.Light }).catch(() => {});
   SplashScreen.hide().catch(() => {});
 }
 
