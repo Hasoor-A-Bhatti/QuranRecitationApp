@@ -2,12 +2,10 @@ import { Check, ChevronDown, Languages, NotebookText, Volume2 } from 'lucide-rea
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { TranslationMode } from '../types/quran';
-import { SegmentedTabs } from './SegmentedTabs';
 
 export interface AudioModeOption {
   value: TranslationMode;
   shortLabel: string;
-  segLabel: string;
   label: string;
   description: string;
   icon: typeof Volume2;
@@ -17,7 +15,6 @@ export const AUDIO_MODE_OPTIONS: AudioModeOption[] = [
   {
     value: 'off',
     shortLabel: 'Arabic',
-    segLabel: 'Arabic',
     label: 'Arabic Only',
     description: 'Recitation by Mishary Rashid Alafasy',
     icon: Volume2,
@@ -25,7 +22,6 @@ export const AUDIO_MODE_OPTIONS: AudioModeOption[] = [
   {
     value: 'urdu',
     shortLabel: 'Urdu',
-    segLabel: 'Urdu',
     label: 'Urdu Translation',
     description: 'Clean translation after Arabic',
     icon: Languages,
@@ -33,7 +29,6 @@ export const AUDIO_MODE_OPTIONS: AudioModeOption[] = [
   {
     value: 'urdu_footnotes',
     shortLabel: 'Urdu + Notes',
-    segLabel: '+ Footnotes',
     label: 'Urdu + Footnotes',
     description: 'Adds Tafseer-e-Sagheer notes',
     icon: NotebookText,
@@ -207,32 +202,5 @@ export const AudioModePicker = memo(function AudioModePicker({
         </div>
       )}
     </div>
-  );
-});
-
-/**
- * Direct 3-segment Apple-HIG audio mode bar for NowPlayingModal bottom toolbar (zero extra tap).
- */
-export const AudioModeSegmented = memo(function AudioModeSegmented({
-  className = '',
-}: {
-  className?: string;
-}) {
-  const { translationMode, setTranslationMode } = usePlayer();
-  return (
-    <SegmentedTabs
-      aria-label="Audio playback mode"
-      size="bar"
-      tone="accent"
-      value={translationMode}
-      onValueChange={setTranslationMode}
-      options={AUDIO_MODE_OPTIONS.map((o) => ({
-        value: o.value,
-        label: o.segLabel,
-        ariaLabel: `${o.label} — ${o.description}`,
-        title: `${o.label}: ${o.description}`,
-      }))}
-      className={className}
-    />
   );
 });
