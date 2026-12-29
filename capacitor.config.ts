@@ -6,18 +6,18 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   ios: {
     contentInset: 'never',
-    backgroundColor: '#000000',
+    backgroundColor: '#f5f7fb',
     allowsLinkPreview: false,
   },
   plugins: {
     StatusBar: {
-      style: 'DARK',
+      style: 'LIGHT',
       overlaysWebView: true,
     },
     SplashScreen: {
       launchShowDuration: 1000,
       launchAutoHide: true,
-      backgroundColor: '#000000',
+      backgroundColor: '#f5f7fb',
       showSpinner: false,
     },
   },

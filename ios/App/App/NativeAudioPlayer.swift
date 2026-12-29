@@ -49,6 +49,67 @@ struct NativeAudioTrack {
 enum NativePlaybackStage: String {
     case arabic
     case urdu
+    case footnote
+}
+
+private struct FootnoteLookupResult {
+    let available: Bool
+    let url: URL?
+    let trimStartSec: Double
+    let trimEndSec: Double
+}
+
+private actor FootnoteAvailabilityCache {
+    static let shared = FootnoteAvailabilityCache()
+
+    private struct Entry {
+        let result: FootnoteLookupResult
+        let expiresAt: Date
+    }
+
+    private var cache: [String: Entry] = [:]
+    private let session: URLSession
+
+    private init() {
+        let config = URLSessionConfiguration.default
+        config.timeoutIntervalForRequest = 8
+        config.waitsForConnectivity = false
+        session = URLSession(configuration: config)
+    }
+
+    func lookup(apiBase: String, surah: Int, ayah: Int) async -> FootnoteLookupResult {
+        let key = "\(apiBase)|\(surah):\(ayah)"
+        if let cached = cache[key], cached.expiresAt > Date() {
+            return cached.result
+        }
+        guard let url = URL(string: "\(apiBase)/api/r2-audio?edition=footnote&surah=\(surah)&ayah=\(ayah)&format=json") else {
+            return FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+        }
+        do {
+            let (data, response) = try await session.data(from: url)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                let miss = FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+                cache[key] = Entry(result: miss, expiresAt: Date().addingTimeInterval(15))
+                return miss
+            }
+            if let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let avail = obj["available"] as? Bool,
+               avail,
+               let urlStr = obj["url"] as? String,
+               let signedUrl = URL(string: urlStr) {
+                let trimStart = max(0, (obj["trimStartSec"] as? Double) ?? 0.08)
+                let trimEnd = max(0, (obj["trimEndSec"] as? Double) ?? 0.24)
+                let hit = FootnoteLookupResult(available: true, url: signedUrl, trimStartSec: trimStart, trimEndSec: trimEnd)
+                cache[key] = Entry(result: hit, expiresAt: Date().addingTimeInterval(900))
+                return hit
+            }
+            let miss = FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+            cache[key] = Entry(result: miss, expiresAt: Date().addingTimeInterval(90))
+            return miss
+        } catch {
+            return FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+        }
+    }
 }
 
 private struct BundledCatalog: Decodable {
@@ -261,6 +322,9 @@ final class NativeAudioPlayer {
     private var nextQueued: (clip: QueuedClip, item: AVPlayerItem, isLocalFile: Bool)?
     private var isReplacingQueue: Bool = false
     private var queueGeneration: Int = 0
+    private var footnoteTask: Task<Void, Never>?
+    private var activeFootnoteTrim: (start: Double, end: Double) = (0, 0)
+    private var activeFootnoteAudioMixConfigured: Bool = false
     private var isForeground: Bool = true
     private var cachedArtwork: MPMediaItemArtwork?
 
@@ -364,6 +428,9 @@ final class NativeAudioPlayer {
         isInterrupted = false
         resumeAfterInterruption = false
         isBuffering = false
+        footnoteTask?.cancel()
+        footnoteTask = nil
+        queueGeneration += 1
         cancelScheduledRetries()
         player.pause()
         endTransitionBackgroundTask()
@@ -377,6 +444,9 @@ final class NativeAudioPlayer {
         isInterrupted = false
         resumeAfterInterruption = false
         isBuffering = false
+        footnoteTask?.cancel()
+        footnoteTask = nil
+        queueGeneration += 1
         cancelScheduledRetries()
         player.pause()
         replaceCurrentQueueItem(with: nil)
@@ -406,7 +476,7 @@ final class NativeAudioPlayer {
         }
     }
 
-    func next() {
+    func next(autoPlay: Bool = true) {
         guard !tracks.isEmpty, tracks.indices.contains(currentIndex) else { return }
         audioError = nil
         pendingSeekTime = nil
@@ -417,28 +487,28 @@ final class NativeAudioPlayer {
                queued.clip.stage == .arabic,
                queued.clip.trackIndex != currentIndex,
                tracks.indices.contains(queued.clip.trackIndex) {
-                loadTrack(at: queued.clip.trackIndex, stage: .arabic, autoPlay: true)
+                loadTrack(at: queued.clip.trackIndex, stage: .arabic, autoPlay: autoPlay)
                 return
             }
             var nextIdx = currentIndex
             while nextIdx == currentIndex {
                 nextIdx = Int.random(in: 0..<tracks.count)
             }
-            loadTrack(at: nextIdx, stage: .arabic, autoPlay: true)
+            loadTrack(at: nextIdx, stage: .arabic, autoPlay: autoPlay)
             return
         }
 
         if currentIndex + 1 < tracks.count {
-            loadTrack(at: currentIndex + 1, stage: .arabic, autoPlay: true)
+            loadTrack(at: currentIndex + 1, stage: .arabic, autoPlay: autoPlay)
             return
         }
 
         if repeatMode == "chapter" {
-            loadTrack(at: 0, stage: .arabic, autoPlay: true)
+            loadTrack(at: 0, stage: .arabic, autoPlay: autoPlay)
             return
         }
 
-        if loadNextBundledChapter(after: albumNumber) {
+        if loadNextBundledChapter(after: albumNumber, autoPlay: autoPlay) {
             return
         }
 
@@ -456,6 +526,12 @@ final class NativeAudioPlayer {
     func previous() {
         guard !tracks.isEmpty, tracks.indices.contains(currentIndex) else { return }
         audioError = nil
+
+        if stage == .footnote {
+            pendingSeekTime = nil
+            loadTrack(at: currentIndex, stage: .urdu, autoPlay: true)
+            return
+        }
 
         if stage == .urdu {
             pendingSeekTime = nil
@@ -505,9 +581,15 @@ final class NativeAudioPlayer {
             translationApiBase: translationApiBase ?? self.translationApiBase
         )
 
-        if self.translationMode == "off" && previousTranslationMode != "off" && stage == .urdu && tracks.indices.contains(currentIndex) {
+        let dropToArabic = self.translationMode == "off" && previousTranslationMode != "off" && (stage == .urdu || stage == .footnote)
+        let dropToUrdu = self.translationMode == "urdu" && previousTranslationMode == "urdu_footnotes" && stage == .footnote
+
+        if dropToArabic && tracks.indices.contains(currentIndex) {
             pendingSeekTime = nil
             loadTrack(at: currentIndex, stage: .arabic, autoPlay: wantToPlay)
+        } else if dropToUrdu && tracks.indices.contains(currentIndex) {
+            pendingSeekTime = nil
+            loadTrack(at: currentIndex, stage: .urdu, autoPlay: wantToPlay)
         } else {
             applyPlayerAudioProperties()
             scheduleNextInQueue()
@@ -536,7 +618,7 @@ final class NativeAudioPlayer {
     // MARK: - Internal Playback Logic
 
     private var activeRate: Float {
-        let raw = stage == .urdu ? urduRate : arabicRate
+        let raw = (stage == .urdu || stage == .footnote) ? urduRate : arabicRate
         return raw > 0 ? raw : 1.0
     }
 
@@ -581,7 +663,11 @@ final class NativeAudioPlayer {
         isMuted: Bool,
         translationApiBase: String
     ) {
-        self.translationMode = translationMode == "off" ? "off" : "urdu"
+        if translationMode == "off" || translationMode == "urdu" || translationMode == "urdu_footnotes" {
+            self.translationMode = translationMode
+        } else {
+            self.translationMode = "urdu"
+        }
         self.repeatMode = (repeatMode == "chapter" || repeatMode == "verse") ? repeatMode : "off"
         self.shuffle = shuffle
         self.arabicRate = arabicRate > 0 ? min(2.5, max(0.5, arabicRate)) : 1.0
@@ -610,14 +696,54 @@ final class NativeAudioPlayer {
         if stage == .urdu {
             return URL(string: "\(translationApiBase)/api/r2-audio?edition=urdu&surah=\(track.surah)&ayah=\(track.ayah)")
         }
+        if stage == .footnote {
+            return URL(string: "\(translationApiBase)/api/r2-audio?edition=footnote&surah=\(track.surah)&ayah=\(track.ayah)")
+        }
         return track.remoteUrl
     }
 
     private func localURLFor(track: NativeAudioTrack, stage: NativePlaybackStage) -> URL? {
+        if stage == .footnote {
+            return nil
+        }
         if let offline = OfflineStore.shared.localURL(edition: stage.rawValue, surah: track.surah, ayah: track.ayah) {
             return offline
         }
         return AudioPrefetchCache.shared.cachedURL(edition: stage.rawValue, surah: track.surah, ayah: track.ayah)
+    }
+
+    private func configureFootnoteTrimAndFadeIfNeeded(for item: AVPlayerItem) {
+        guard stage == .footnote, !activeFootnoteAudioMixConfigured else { return }
+        let dur = item.duration.seconds
+        guard dur.isFinite, dur > 0.6 else { return }
+
+        let trimStart = max(0, min(activeFootnoteTrim.start, dur * 0.2))
+        let trimEnd = max(0, min(activeFootnoteTrim.end, dur * 0.3))
+        let safeEnd = max(trimStart + 0.25, dur - trimEnd)
+        activeFootnoteAudioMixConfigured = true
+
+        item.forwardPlaybackEndTime = CMTime(seconds: safeEnd, preferredTimescale: 600)
+
+        let tracks = item.asset.tracks(withMediaType: .audio)
+        if let audioTrack = tracks.first {
+            let params = AVMutableAudioMixInputParameters(track: audioTrack)
+            let fadeInDur = min(0.04, (safeEnd - trimStart) * 0.1)
+            let fadeOutDur = min(0.05, (safeEnd - trimStart) * 0.1)
+            let tStart = CMTime(seconds: trimStart, preferredTimescale: 600)
+            let tFadeIn = CMTime(seconds: fadeInDur, preferredTimescale: 600)
+            let tFadeOutStart = CMTime(seconds: max(trimStart, safeEnd - fadeOutDur), preferredTimescale: 600)
+            let tFadeOut = CMTime(seconds: fadeOutDur, preferredTimescale: 600)
+            params.setVolumeRamp(fromStartVolume: 0.0, toEndVolume: 1.0, timeRange: CMTimeRange(start: tStart, duration: tFadeIn))
+            params.setVolumeRamp(fromStartVolume: 1.0, toEndVolume: 0.0, timeRange: CMTimeRange(start: tFadeOutStart, duration: tFadeOut))
+            let mix = AVMutableAudioMix()
+            mix.inputParameters = [params]
+            item.audioMix = mix
+        }
+
+        if pendingSeekTime == nil && trimStart > 0 {
+            let target = CMTime(seconds: trimStart, preferredTimescale: 600)
+            player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
+        }
     }
 
     private func resolveURL(for track: NativeAudioTrack, stage: NativePlaybackStage) -> (url: URL, isLocalFile: Bool)? {
@@ -670,6 +796,7 @@ final class NativeAudioPlayer {
                 guard let self, self.player.currentItem === observed else { return }
                 switch observed.status {
                 case .readyToPlay:
+                    self.configureFootnoteTrimAndFadeIfNeeded(for: observed)
                     self.applyPendingSeekIfNeeded()
                     if self.wantToPlay && !self.isInterrupted && self.player.timeControlStatus == .paused {
                         self.startPlaybackAtActiveRate()
@@ -694,6 +821,16 @@ final class NativeAudioPlayer {
     }
 
     private func handleCurrentItemFailure() {
+        if stage == .footnote {
+            // Gracefully skip unavailable/broken footnote audio while honoring current play/pause intent
+            let shouldAutoPlay = wantToPlay
+            if repeatMode == "verse", tracks.indices.contains(currentIndex) {
+                loadTrack(at: currentIndex, stage: .arabic, autoPlay: shouldAutoPlay)
+            } else {
+                next(autoPlay: shouldAutoPlay)
+            }
+            return
+        }
         isBuffering = false
         wantToPlay = false
         player.pause()
@@ -709,6 +846,64 @@ final class NativeAudioPlayer {
     private func loadTrack(at index: Int, stage: NativePlaybackStage, autoPlay: Bool) {
         guard tracks.indices.contains(index) else { return }
         let track = tracks[index]
+        footnoteTask?.cancel()
+        footnoteTask = nil
+        activeFootnoteAudioMixConfigured = false
+        activeFootnoteTrim = (0, 0)
+
+        if stage == .footnote {
+            cancelScheduledRetries()
+            currentIndex = index
+            self.stage = .footnote
+            wantToPlay = autoPlay
+            isBuffering = autoPlay
+            audioError = nil
+            replaceCurrentQueueItem(with: nil)
+            emitState()
+            let generation = queueGeneration
+            let apiBase = translationApiBase
+            footnoteTask = Task { [weak self] in
+                let lookup = await FootnoteAvailabilityCache.shared.lookup(apiBase: apiBase, surah: track.surah, ayah: track.ayah)
+                await MainActor.run {
+                    guard let self, !Task.isCancelled, self.queueGeneration == generation else { return }
+                    self.footnoteTask = nil
+                    let currentAutoPlay = self.wantToPlay
+                    guard lookup.available, let signedUrl = lookup.url else {
+                        // Silently skip verses without footnote audio while honoring current pause intent
+                        if self.repeatMode == "verse" {
+                            self.loadTrack(at: index, stage: .arabic, autoPlay: currentAutoPlay)
+                        } else {
+                            self.next(autoPlay: currentAutoPlay)
+                        }
+                        return
+                    }
+                    // If user paused during lookup, stop cleanly without mutating the player item
+                    if autoPlay && !currentAutoPlay {
+                        self.isBuffering = false
+                        self.emitState()
+                        return
+                    }
+                    self.activeFootnoteTrim = (lookup.trimStartSec, lookup.trimEndSec)
+                    self.activeFootnoteAudioMixConfigured = false
+                    let item = self.makePlayerItem(for: signedUrl, isLocalFile: false)
+                    self.replaceCurrentQueueItem(with: item)
+                    self.applyPlayerAudioProperties()
+                    self.observeCurrentItem(item)
+                    if currentAutoPlay {
+                        self.beginTransitionBackgroundTask()
+                        self.resumeWithRetry(attempt: 0)
+                    } else {
+                        self.player.pause()
+                        self.stopTimeObserver()
+                        self.updateNowPlaying()
+                        self.emitState()
+                    }
+                    self.scheduleNextInQueue()
+                }
+            }
+            return
+        }
+
         guard let resolved = resolveURL(for: track, stage: stage) else { return }
 
         cancelScheduledRetries()
@@ -863,15 +1058,21 @@ final class NativeAudioPlayer {
         guard tracks.indices.contains(currentIndex) else { return }
         beginTransitionBackgroundTask()
 
-        if stage == .arabic && translationMode == "urdu" {
+        if stage == .arabic && (translationMode == "urdu" || translationMode == "urdu_footnotes") {
             pendingSeekTime = nil
             loadTrack(at: currentIndex, stage: .urdu, autoPlay: true)
             return
         }
 
+        if stage == .urdu && translationMode == "urdu_footnotes" {
+            pendingSeekTime = nil
+            loadTrack(at: currentIndex, stage: .footnote, autoPlay: true)
+            return
+        }
+
         if repeatMode == "verse" {
             pendingSeekTime = nil
-            if stage == .urdu {
+            if stage == .urdu || stage == .footnote {
                 loadTrack(at: currentIndex, stage: .arabic, autoPlay: true)
             } else {
                 player.seek(to: .zero) { [weak self] _ in
@@ -891,7 +1092,7 @@ final class NativeAudioPlayer {
         guard tracks.indices.contains(index) else { return nil }
         let currentTrack = tracks[index]
 
-        if stage == .arabic && translationMode == "urdu" {
+        if stage == .arabic && (translationMode == "urdu" || translationMode == "urdu_footnotes") {
             return QueuedClip(
                 albumSlug: albumSlug,
                 trackIndex: index,
@@ -899,6 +1100,11 @@ final class NativeAudioPlayer {
                 ayah: currentTrack.ayah,
                 stage: .urdu
             )
+        }
+
+        // Footnotes are resolved via JSON availability check + trimmed AVAudioMix in loadTrack (never queued blindly).
+        if stage == .urdu && translationMode == "urdu_footnotes" {
+            return nil
         }
 
         if repeatMode == "verse" {
@@ -1030,7 +1236,7 @@ final class NativeAudioPlayer {
         }
     }
 
-    private func loadNextBundledChapter(after currentChapterNumber: Int) -> Bool {
+    private func loadNextBundledChapter(after currentChapterNumber: Int, autoPlay: Bool = true) -> Bool {
         let nextNumber = currentChapterNumber + 1
         let catalogUrl = Bundle.main.bundleURL.appendingPathComponent("public/data/albums.json")
         guard let catalogData = try? Data(contentsOf: catalogUrl),
@@ -1063,7 +1269,7 @@ final class NativeAudioPlayer {
         }
         nextQueued = nil
         pendingSeekTime = nil
-        loadTrack(at: 0, stage: .arabic, autoPlay: true)
+        loadTrack(at: 0, stage: .arabic, autoPlay: autoPlay)
         return true
     }
 
@@ -1374,10 +1580,16 @@ final class NativeAudioPlayer {
 
         let track = tracks[currentIndex]
         let baseTitle = track.title.hasPrefix(albumName) ? track.title : "\(albumName) — \(track.title)"
-        let title = stage == .urdu ? "\(baseTitle) (Urdu)" : baseTitle
-        let artist = stage == .urdu
-            ? "Urdu Translation • Tafseer-e-Sagheer"
-            : reciterName
+        let title = stage == .footnote
+            ? "\(baseTitle) (Footnote)"
+            : stage == .urdu
+                ? "\(baseTitle) (Urdu)"
+                : baseTitle
+        let artist = stage == .footnote
+            ? "Urdu Footnote • Tafseer-e-Sagheer"
+            : stage == .urdu
+                ? "Urdu Translation • Tafseer-e-Sagheer"
+                : reciterName
         let paddedNumber = String(format: "%03d", albumNumber)
         let albumTitle = albumEnglishTitle.isEmpty
             ? "\(paddedNumber) • \(albumName)"

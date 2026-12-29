@@ -80,7 +80,6 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.01em;
-    transition: background-color 200ms ease, color 200ms ease;
   }
 
   ::selection {
@@ -131,6 +130,25 @@
       0 2px 8px rgba(15, 23, 42, 0.06);
   }
 
+  /* Solid high-contrast popover menu so labels stay razor-sharp over dark album artwork */
+  .audio-mode-menu {
+    background: #1c1c1e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 18px 40px -12px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  [data-theme='light'] .audio-mode-menu {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 16px 36px -12px rgba(15, 23, 42, 0.24),
+      0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+
   /* Sticky nav bars: glass fading into content below */
   .glass-bar {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.52));
@@ -171,11 +189,10 @@
       inset 0 0 0 0.5px rgba(255, 255, 255, 0.06),
       0 14px 28px -16px rgba(0, 0, 0, 0.8),
       0 4px 12px rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    contain: paint;
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
     transform: translateZ(0);
-    backface-visibility: hidden;
+    -webkit-transform: translateZ(0);
   }
 
   [data-theme='light'] .glass-nav-shell,
@@ -212,25 +229,27 @@
 
   .glass-nav-indicator {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06)),
-      rgba(72, 76, 88, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)),
+      rgba(72, 76, 88, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 8px 18px -12px rgba(0, 0, 0, 0.7);
-    will-change: transform;
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 6px 16px -8px rgba(0, 0, 0, 0.72);
+    transition:
+      transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 180ms ease;
+    will-change: transform, opacity;
   }
 
   [data-theme='light'] .glass-nav-indicator {
-    background:
-      linear-gradient(180deg, #ffffff, #f3f6fb);
-    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: linear-gradient(180deg, #ffffff, #f2f5fb);
+    border: 1px solid rgba(15, 23, 42, 0.09);
     box-shadow:
       inset 0 1px 0 #ffffff,
-      0 4px 12px -4px rgba(15, 23, 42, 0.16);
+      0 4px 14px -4px rgba(15, 23, 42, 0.18);
   }
 
-  /* Segmented control pill (replaces heavy WebGL GlassTabs) */
+  /* Segmented control pill (GPU translate3d, zero WebGL / layout thrash) */
   .seg-track {
     position: relative;
     display: flex;
@@ -238,7 +257,7 @@
     padding: 3px;
     border-radius: 9999px;
     background: var(--app-fill);
-    border: 1px solid var(--app-separator);
+    border: 0.5px solid var(--app-separator);
     isolation: isolate;
   }
 
@@ -249,9 +268,10 @@
     left: 3px;
     border-radius: 9999px;
     background: rgba(72, 76, 88, 0.92);
-    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.45);
     pointer-events: none;
+    transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
     will-change: transform;
   }
 
@@ -345,8 +365,19 @@
 }
 
 .verse-row-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 96px;
+  /* Avoid content-visibility:auto inside iOS WKWebView overflow containers (causes black/blank tiles on tab switch until scrolled). */
+}
+
+/* Smooth GPU-composited scroll containers on iOS WKWebView */
+.app-scroll-pane {
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--app-bg);
+}
+
+@media (min-width: 1024px) {
+  .app-scroll-pane {
+    background-color: var(--app-canvas);
+  }
 }
 
 @layer utilities {

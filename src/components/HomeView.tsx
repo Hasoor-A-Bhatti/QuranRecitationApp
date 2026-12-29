@@ -1,4 +1,4 @@
-import { ArrowDownUp, ChevronDown, ChevronRight, Languages, LayoutGrid, List, Pause, Play } from 'lucide-react';
+import { ArrowDownUp, ChevronDown, ChevronRight, LayoutGrid, List, Pause, Play } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
@@ -6,6 +6,7 @@ import { getAlbumPalette } from '../utils/artwork';
 import { formatLongDuration, getGreeting } from '../utils/format';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
+import { AudioModePicker } from './AudioModeControl';
 import { EqualizerBars } from './EqualizerBars';
 import { SegmentedTabs } from './SegmentedTabs';
 import { ThemeToggle } from './ThemeToggle';
@@ -75,8 +76,6 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
     playAlbum,
     togglePlay,
     recentChapters,
-    translationMode,
-    toggleTranslationMode,
   } = usePlayer();
   const [filter, setFilter] = useState<FilterType>('all');
   const [sort, setSort] = useState<SortType>('order-asc');
@@ -143,26 +142,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
     return list;
   }, [catalog.albums, filter, sort]);
 
-  const urduOn = translationMode === 'urdu';
-  const urduToggle = (
-    <button
-      type="button"
-      onClick={toggleTranslationMode}
-      aria-label={urduOn ? 'Disable Urdu translation after Arabic' : 'Enable Urdu translation after Arabic'}
-      aria-pressed={urduOn}
-      title="Play Urdu translation after each Arabic verse"
-      className={`liquid inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full pl-3 pr-3.5 text-[15px] font-semibold transition-[transform,color] duration-200 active:scale-95 ${
-        urduOn ? 'text-accent' : 'text-label'
-      }`}
-    >
-      <Languages className="h-[18px] w-[18px]" strokeWidth={2.2} />
-      <span>Urdu</span>
-      <span
-        aria-hidden="true"
-        className={`ml-0.5 h-1.5 w-1.5 rounded-full transition-opacity duration-200 bg-accent ${urduOn ? 'opacity-100' : 'opacity-0'}`}
-      />
-    </button>
-  );
+  const urduToggle = <AudioModePicker variant="glass" align="right" />;
 
   const shelfCard = (album: AlbumSummary) => (
     <div key={album.slug} className="w-[38vw] max-w-[180px] min-w-[136px] shrink-0 snap-start">

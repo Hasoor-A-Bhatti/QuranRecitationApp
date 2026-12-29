@@ -8,6 +8,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
+        let lightBg = UIColor(red: 245.0 / 255.0, green: 247.0 / 255.0, blue: 251.0 / 255.0, alpha: 1.0)
+        window?.backgroundColor = lightBg
+        window?.overrideUserInterfaceStyle = .light
         window?.rootViewController = QiraahBridgeViewController()
         window?.makeKeyAndVisible()
 

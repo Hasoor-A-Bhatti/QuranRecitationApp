@@ -2,6 +2,7 @@ import { Languages, LocateFixed, Minus, Plus, Repeat, X } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePlaybackTime, usePlayer } from '../context/PlayerContext';
 import type { PlaybackStage, QueueTrack, WordSegment } from '../types/quran';
+import { AudioModePicker } from './AudioModeControl';
 import { EqualizerBars } from './EqualizerBars';
 
 const FONT_SIZE_KEY = 'qiraah:lyricsFontSize:v1';
@@ -174,8 +175,8 @@ export function LiveActiveArabicVerse({
     [tokens]
   );
 
-  // While Urdu translation is speaking, keep the full Arabic verse cleanly illuminated
-  if (playbackStage === 'urdu') {
+  // While Urdu translation or footnote commentary is speaking, keep the full Arabic verse cleanly illuminated
+  if (playbackStage === 'urdu' || playbackStage === 'footnote') {
     return (
       <span dir="rtl" className={`font-arabic text-label ${className}`}>
         {text}
@@ -229,7 +230,8 @@ function ActiveLyricsVerseCard({
     [tokens]
   );
 
-  const isUrduStage = playbackStage === 'urdu';
+  const isUrduStage = playbackStage === 'urdu' || playbackStage === 'footnote';
+  const isFootnoteStage = playbackStage === 'footnote';
   const currentTimeMs = currentTime * 1000;
   const durationMs =
     (duration > 0 ? duration : isUrduStage ? 0 : track.durationSeconds || 0) * 1000;
@@ -259,9 +261,17 @@ function ActiveLyricsVerseCard({
           </span>
           <EqualizerBars playing={isPlaying} className="h-3 w-3 shrink-0" />
           {isUrduStage && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-fill px-2 py-0.5 text-[10px] font-semibold text-label-2">
+            <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+              isFootnoteStage ? 'bg-accent/12 text-accent' : 'bg-fill text-label-2'
+            }`}>
               <Languages className="h-2.5 w-2.5" />
-              <span>Urdu<span className="hidden min-[390px]:inline"> Translation</span></span>
+              <span>
+                {isFootnoteStage ? (
+                  <>Footnote<span className="hidden min-[390px]:inline"> Commentary</span></>
+                ) : (
+                  <>Urdu<span className="hidden min-[390px]:inline"> Translation</span></>
+                )}
+              </span>
             </span>
           )}
           {!isUrduStage && isRepeatingPhrase && (
@@ -368,8 +378,6 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     currentTrack,
     isPlaying,
     playbackStage,
-    translationMode,
-    toggleTranslationMode,
     playQueueIndex,
     togglePlay,
   } = usePlayer();
@@ -490,25 +498,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={toggleTranslationMode}
-            aria-label={
-              translationMode === 'urdu'
-                ? 'Disable Urdu translation after Arabic'
-                : 'Enable Urdu translation after Arabic'
-            }
-            aria-pressed={translationMode === 'urdu'}
-            title="Play Urdu translation after each Arabic verse"
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 sm:px-3 text-xs font-bold ring-1 active:scale-95 transition ${
-              translationMode === 'urdu'
-                ? 'bg-accent/12 text-accent ring-transparent'
-                : 'bg-fill text-label hover:bg-fill-2'
-            }`}
-          >
-            <Languages className="h-3.5 w-3.5 shrink-0" />
-            <span>Urdu</span>
-          </button>
+          {!compact && <AudioModePicker variant="pill" align="right" />}
 
           <div className="flex items-center gap-0.5 rounded-full bg-fill p-0.5">
             <button

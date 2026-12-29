@@ -2,9 +2,29 @@ import Capacitor
 import Foundation
 
 class QiraahBridgeViewController: CAPBridgeViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        applyAppearance(isDark: false)
+    }
+
     override func capacitorDidLoad() {
         CarPlayPlayer.shared.webView = bridge?.webView
         bridge?.registerPluginInstance(PlaybackBridge())
+        applyAppearance(isDark: false)
+    }
+
+    func applyAppearance(isDark: Bool) {
+        let bg = isDark
+            ? UIColor.black
+            : UIColor(red: 245.0 / 255.0, green: 247.0 / 255.0, blue: 251.0 / 255.0, alpha: 1.0)
+        overrideUserInterfaceStyle = isDark ? .dark : .light
+        view.backgroundColor = bg
+        if let webView = bridge?.webView {
+            webView.isOpaque = false
+            webView.backgroundColor = bg
+            webView.scrollView.backgroundColor = bg
+        }
+        view.window?.backgroundColor = bg
     }
 }
 
@@ -22,6 +42,7 @@ class PlaybackBridge: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "previous", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "updateSettings", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getState", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setAppearance", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "downloadVerses", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cancelDownload", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "removeVerses", returnType: CAPPluginReturnPromise),
@@ -180,6 +201,16 @@ class PlaybackBridge: CAPPlugin, CAPBridgedPlugin {
     @objc func getState(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             call.resolve(NativeAudioPlayer.shared.stateSnapshot())
+        }
+    }
+
+    @objc func setAppearance(_ call: CAPPluginCall) {
+        let isDark = call.getBool("isDark") ?? false
+        DispatchQueue.main.async { [weak self] in
+            if let vc = self?.bridge?.viewController as? QiraahBridgeViewController {
+                vc.applyAppearance(isDark: isDark)
+            }
+            call.resolve()
         }
     }
 

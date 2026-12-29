@@ -223,9 +223,11 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
                           <span className={`truncate text-[17px] text-label ${isCurrent ? 'font-semibold' : ''}`}>
                             {v.albumName} · {v.title}
                           </span>
-                          {isCurrent && playbackStage === 'urdu' && (
-                            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-label-2">
-                              Urdu
+                          {isCurrent && (playbackStage === 'urdu' || playbackStage === 'footnote') && (
+                            <span className={`shrink-0 text-[11px] font-semibold uppercase tracking-wide ${
+                              playbackStage === 'footnote' ? 'text-accent' : 'text-label-2'
+                            }`}>
+                              {playbackStage === 'footnote' ? 'Footnote' : 'Urdu'}
                             </span>
                           )}
                         </div>

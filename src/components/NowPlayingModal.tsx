@@ -21,6 +21,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { usePlayer } from '../context/PlayerContext';
 import { useTheme } from '../context/ThemeContext';
 import { SegmentedTabs } from './SegmentedTabs';
+import { AudioModeSegmented } from './AudioModeControl';
 import { PLAYBACK_SPEED_STEPS } from '../types/quran';
 import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
@@ -192,7 +193,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     `flex h-11 w-11 items-center justify-center rounded-[10px] transition-[transform,background-color,color] duration-150 active:scale-90 ${
       on ? 'bg-accent/18 text-accent' : 'text-label-2 hover:text-label'
     }`;
-  const urduOn = translationMode === 'urdu';
+  const urduOn = translationMode !== 'off';
 
   return (
     <div
@@ -418,7 +419,12 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               >
                 <div className="mb-0.5 flex items-center justify-between text-left">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-label-2">
-                    {playbackStage === 'urdu' ? 'Urdu Translation' : 'Live Arabic'} · {currentTrack.verseKey}
+                    {playbackStage === 'footnote'
+                      ? 'Urdu Footnote'
+                      : playbackStage === 'urdu'
+                        ? 'Urdu Translation'
+                        : 'Live Arabic'}{' '}
+                    · {currentTrack.verseKey}
                   </span>
                   <span className="text-[11px] text-label-2">Tap to expand</span>
                 </div>
@@ -442,7 +448,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             <div className="flex items-center justify-between gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
               <span className="min-w-0 flex-1 leading-snug">{audioError}</span>
               <div className="flex shrink-0 items-center gap-1.5">
-                {translationMode === 'urdu' && (
+                {translationMode !== 'off' && (
                   <button
                     type="button"
                     onClick={() => setTranslationMode('off')}
@@ -480,7 +486,11 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                   </motion.h2>
                 </AnimatePresence>
                 <div className="mt-0.5 flex items-center gap-1.5 truncate text-[17px] leading-tight text-label-2">
-                  {playbackStage === 'urdu' ? (
+                  {playbackStage === 'footnote' ? (
+                    <span className="truncate">
+                      <span className="text-[13px] font-semibold uppercase tracking-wide text-accent">Footnote</span> · Tafseer-e-Sagheer
+                    </span>
+                  ) : playbackStage === 'urdu' ? (
                     <span className="truncate">
                       <span className="text-[13px] font-semibold uppercase tracking-wide">Urdu</span> · Tafseer-e-Sagheer
                     </span>
@@ -502,6 +512,11 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               </button>
             </div>
           )}
+
+          {/* Direct 3-mode audio selector: Arabic Only | Urdu Translation | Urdu + Footnotes */}
+          <div className="flex justify-center pt-0.5">
+            <AudioModeSegmented className="w-full" />
+          </div>
 
           {/* Thin scrubber */}
           <Scrubber variant="modal" fallbackDuration={currentTrack.durationSeconds} />
@@ -602,13 +617,15 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             <button
               type="button"
               onClick={toggleTranslationMode}
-              aria-label={urduOn ? 'Disable Urdu translation after Arabic' : 'Enable Urdu translation after Arabic'}
+              aria-label={`Audio mode: ${translationMode === 'urdu_footnotes' ? 'Urdu with footnotes' : translationMode === 'urdu' ? 'Urdu translation' : 'Arabic only'}. Tap to cycle`}
               aria-pressed={urduOn}
-              title="Play Urdu translation after each Arabic verse"
-              className={`${toggleGlyph(urduOn)} !w-14 flex-col gap-[2px] leading-none`}
+              title="Cycle: Arabic → Urdu → Urdu + Footnotes"
+              className={`${toggleGlyph(urduOn)} !w-16 flex-col gap-[2px] leading-none`}
             >
               <Languages className="h-[19px] w-[19px]" strokeWidth={2} />
-              <span className="text-[9px] font-semibold uppercase tracking-wide">Urdu</span>
+              <span className="text-[9px] font-semibold uppercase tracking-wide">
+                {translationMode === 'urdu_footnotes' ? '+Notes' : urduOn ? 'Urdu' : 'Arabic'}
+              </span>
             </button>
 
             <button

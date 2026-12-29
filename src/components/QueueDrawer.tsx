@@ -22,7 +22,8 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
   if (!isQueueOpen) return null;
 
   const upcoming = queue.slice(currentIndex + 1, currentIndex + 60);
-  const isUrduStage = playbackStage === 'urdu';
+  const isUrduStage = playbackStage === 'urdu' || playbackStage === 'footnote';
+  const isFootnoteStage = playbackStage === 'footnote';
 
   return (
     <aside className="hidden lg:flex w-80 xl:w-88 shrink-0 flex-col p-3 pl-0 pb-2">
@@ -51,9 +52,11 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
                     Now Playing
                   </span>
                   {isUrduStage && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-fill px-2 py-0.5 text-[10px] font-semibold text-label-2">
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      isFootnoteStage ? 'bg-accent/12 text-accent' : 'bg-fill text-label-2'
+                    }`}>
                       <Languages className="h-2.5 w-2.5" />
-                      Urdu
+                      {isFootnoteStage ? 'Footnote' : 'Urdu'}
                     </span>
                   )}
                 </div>
@@ -81,7 +84,11 @@ export function QueueDrawer({ onOpenAlbum }: QueueDrawerProps) {
                       {currentTrack.albumName} — {currentTrack.title}
                     </div>
                     <div className="truncate text-[11px] text-label-2">
-                      {isUrduStage ? 'Urdu • Tafseer-e-Sagheer' : currentTrack.subtitle}
+                      {isFootnoteStage
+                        ? 'Footnote • Tafseer-e-Sagheer'
+                        : isUrduStage
+                          ? 'Urdu • Tafseer-e-Sagheer'
+                          : currentTrack.subtitle}
                     </div>
                   </div>
                   <EqualizerBars playing={isPlaying} />

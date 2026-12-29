@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { memo } from 'react';
 
 export interface SegmentedTabOption<T extends string> {
@@ -23,7 +22,6 @@ function SegmentedTabsInner<T extends string>({
   size = 'md',
   className = '',
 }: SegmentedTabsProps<T>) {
-  const reduceMotion = useReducedMotion();
   const activeIndex = Math.max(
     0,
     options.findIndex((o) => o.value === value)
@@ -37,16 +35,13 @@ function SegmentedTabsInner<T extends string>({
       aria-label={ariaLabel}
       className={`seg-track ${className}`}
     >
-      <motion.span
-        aria-hidden
+      <span
+        aria-hidden="true"
         className="seg-pill"
-        style={{ width: `calc((100% - 6px) / ${count})` }}
-        animate={{ x: `${activeIndex * 100}%` }}
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { type: 'spring', stiffness: 520, damping: 42, mass: 0.72 }
-        }
+        style={{
+          width: `calc((100% - 6px) / ${count})`,
+          transform: `translate3d(${activeIndex * 100}%, 0, 0)`,
+        }}
       />
       {options.map((option) => {
         const active = option.value === value;
@@ -57,7 +52,7 @@ function SegmentedTabsInner<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onValueChange(option.value)}
-            className={`relative z-10 flex flex-1 items-center justify-center rounded-full px-2 font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${heightClass} ${
+            className={`relative z-10 flex flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${heightClass} ${
               active ? 'text-label' : 'text-label-2 hover:text-label'
             }`}
           >

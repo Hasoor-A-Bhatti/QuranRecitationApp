@@ -54,12 +54,21 @@ export function resolveAudioUrl(localPath: string, remoteUrl: string, forceRemot
 }
 
 export function resolveTranslationAudioUrl(
-  edition: 'urdu',
+  edition: 'urdu' | 'footnote',
   surah: number,
-  ayah: number
+  ayah: number,
+  format?: 'json'
 ): string {
-  const path = `/api/r2-audio?edition=${encodeURIComponent(edition)}&surah=${surah}&ayah=${ayah}`;
+  const suffix = format === 'json' ? '&format=json' : '';
+  const path = `/api/r2-audio?edition=${encodeURIComponent(edition)}&surah=${surah}&ayah=${ayah}${suffix}`;
   return API_BASE ? `${API_BASE}${path}` : path;
+}
+
+export interface FootnoteAudioLookup {
+  available: boolean;
+  url?: string;
+  trimStartSec: number;
+  trimEndSec: number;
 }
 
 export function getGreeting(): string {

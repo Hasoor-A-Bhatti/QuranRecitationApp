@@ -34,7 +34,7 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
           onOpen(album.slug);
         }
       }}
-      className="group relative flex flex-col transition-transform duration-150 active:scale-[0.97] cursor-pointer [content-visibility:auto] [contain-intrinsic-size:auto_240px]"
+      className="group relative flex flex-col transition-transform duration-150 active:scale-[0.97] cursor-pointer"
     >
       <div className="relative mb-2">
         <AlbumArtwork

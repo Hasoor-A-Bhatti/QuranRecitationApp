@@ -26,7 +26,7 @@ export function Scrubber({ variant = 'desktop', fallbackDuration = 0 }: Scrubber
     duration > 0 ? duration : playbackStage === 'arabic' ? fallbackDuration : 0;
   const displayTime = dragTime !== null ? dragTime : currentTime;
   const pct = effectiveDuration > 0 ? Math.min(100, (displayTime / effectiveDuration) * 100) : 0;
-  const isUrdu = playbackStage === 'urdu';
+  const isUrdu = playbackStage === 'urdu' || playbackStage === 'footnote';
 
   const handleDragChange = (value: number) => {
     dragTimeRef.current = value;
@@ -135,7 +135,7 @@ export function MiniProgressBar({ fallbackDuration = 0 }: { fallbackDuration?: n
   const effectiveDuration =
     duration > 0 ? duration : playbackStage === 'arabic' ? fallbackDuration : 0;
   const pct = effectiveDuration > 0 ? Math.min(100, (currentTime / effectiveDuration) * 100) : 0;
-  const isUrdu = playbackStage === 'urdu';
+  const isUrdu = playbackStage === 'urdu' || playbackStage === 'footnote';
 
   return (
     <div className="h-1.5 w-full rounded-full bg-fill-2 overflow-hidden">

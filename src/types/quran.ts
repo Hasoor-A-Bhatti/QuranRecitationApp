@@ -86,9 +86,9 @@ export interface Catalog {
 
 export type RepeatMode = 'off' | 'chapter' | 'verse';
 
-export type TranslationMode = 'off' | 'urdu';
+export type TranslationMode = 'off' | 'urdu' | 'urdu_footnotes';
 
-export type PlaybackStage = 'arabic' | 'urdu';
+export type PlaybackStage = 'arabic' | 'urdu' | 'footnote';
 
 export const PLAYBACK_SPEED_STEPS = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5] as const;
 

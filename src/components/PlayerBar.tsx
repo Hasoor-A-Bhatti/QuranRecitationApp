@@ -20,6 +20,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { usePlaybackTime, usePlayer } from '../context/PlayerContext';
 import { PLAYBACK_SPEED_STEPS } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
+import { AudioModePicker } from './AudioModeControl';
 import { MOBILE_DOCK_BOTTOM } from './MobileNav';
 import { Scrubber } from './Scrubber';
 
@@ -64,7 +65,6 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     setUrduPlaybackRate,
     toggleShuffle,
     cycleRepeatMode,
-    toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
   } = usePlayer();
@@ -190,7 +190,11 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                 {currentTrack.albumName} · {currentTrack.title}
               </div>
               <div className="mt-0.5 truncate text-[13px] leading-tight text-label-2">
-                {playbackStage === 'urdu' ? (
+                {playbackStage === 'footnote' ? (
+                  <>
+                    <span className="font-semibold text-accent">Footnote</span> · Tafseer-e-Sagheer
+                  </>
+                ) : playbackStage === 'urdu' ? (
                   <>
                     <span className="font-semibold text-label">Urdu</span> · Tafseer-e-Sagheer
                   </>
@@ -239,7 +243,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
 
       {/* DESKTOP GLASS PLAYER CONSOLE (176px, driving-friendly targets) */}
       <footer
-        className="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(460px,560px)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1fr)_minmax(500px,600px)_minmax(0,1fr)] h-[176px] shrink-0 items-center gap-4 xl:gap-6 mx-3 mb-3 mt-1 rounded-xl glass-dock px-4 xl:px-6 select-none relative z-20 overflow-hidden"
+        className="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(460px,560px)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1fr)_minmax(500px,600px)_minmax(0,1fr)] h-[176px] shrink-0 items-center gap-4 xl:gap-6 mx-3 mb-3 mt-1 rounded-xl glass-dock px-4 xl:px-6 select-none relative z-20 overflow-visible"
       >
         {/* Left: Large Active Verse Info + Big Like Target */}
         <div className="flex min-w-0 items-center gap-3 xl:gap-4">
@@ -269,7 +273,12 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                   {currentTrack.albumName} — {currentTrack.title}
                 </button>
                 <div className="mt-1 flex items-center gap-1.5 xl:gap-2 truncate text-xs xl:text-sm text-label-2">
-                  {playbackStage === 'urdu' ? (
+                  {playbackStage === 'footnote' ? (
+                    <span className="inline-flex min-w-0 items-center gap-1 truncate font-semibold text-accent">
+                      <Languages className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">Footnote • Tafseer-e-Sagheer</span>
+                    </span>
+                  ) : playbackStage === 'urdu' ? (
                     <span className="inline-flex min-w-0 items-center gap-1 truncate font-semibold text-label-2">
                       <Languages className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">Urdu • Tafseer-e-Sagheer</span>
@@ -432,25 +441,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
         {/* Right: Urdu, Lyrics, Queue, Fullscreen & Volume */}
         <div className="flex min-w-0 flex-col items-end justify-center gap-3">
           <div className="flex items-center justify-end gap-1.5 xl:gap-2">
-            <button
-              type="button"
-              onClick={toggleTranslationMode}
-              aria-label={
-                translationMode === 'urdu'
-                  ? 'Disable Urdu translation after Arabic'
-                  : 'Enable Urdu translation after Arabic'
-              }
-              aria-pressed={translationMode === 'urdu'}
-              title="Play Urdu translation (Tafseer-e-Sagheer) after each Arabic verse"
-              className={`flex h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 xl:px-3.5 text-xs font-bold transition active:scale-95 ${
-                translationMode === 'urdu'
-                  ? 'bg-fill text-accent'
-                  : 'text-label-2 hover:bg-fill hover:text-label'
-              }`}
-            >
-              <Languages className="h-4 w-4 shrink-0" />
-              <span>Urdu</span>
-            </button>
+            <AudioModePicker variant="pill" align="right" direction="up" />
 
             <button
               type="button"

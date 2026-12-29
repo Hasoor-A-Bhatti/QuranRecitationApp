@@ -3,7 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-  Languages,
   Pause,
   Play,
   Search,
@@ -18,6 +17,7 @@ import { fetchAlbumManifest } from '../data/catalogService';
 import type { AlbumManifest, AlbumSummary, QueueTrack, VerseTrack } from '../types/quran';
 import { formatLongDuration } from '../utils/format';
 import { AlbumArtwork } from './AlbumArtwork';
+import { AudioModePicker } from './AudioModeControl';
 import { DownloadButton, DownloadedBadge } from './DownloadButton';
 import { motion } from 'motion/react';
 import { EqualizerBars } from './EqualizerBars';
@@ -36,7 +36,7 @@ interface VerseRowProps {
   reciterName: string;
   isTrackActive: boolean;
   isTrackPlaying: boolean;
-  isUrduStage: boolean;
+  activeStage: 'arabic' | 'urdu' | 'footnote';
   liked: boolean;
   downloaded: boolean;
   onPlay: (ayah: number, isActive: boolean) => void;
@@ -49,12 +49,14 @@ const VerseRow = React.memo(function VerseRow({
   reciterName,
   isTrackActive,
   isTrackPlaying,
-  isUrduStage,
+  activeStage,
   liked,
   downloaded,
   onPlay,
   onToggleLike,
 }: VerseRowProps) {
+  const isUrduStage = isTrackActive && activeStage === 'urdu';
+  const isFootnoteStage = isTrackActive && activeStage === 'footnote';
   return (
     <div
       role="button"
@@ -88,6 +90,11 @@ const VerseRow = React.memo(function VerseRow({
             <span className={`truncate text-[17px] ${isTrackActive ? 'text-label font-semibold' : 'text-label'}`}>
               Verse {track.ayah}
             </span>
+            {isFootnoteStage && (
+              <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-accent">
+                Footnote
+              </span>
+            )}
             {isUrduStage && (
               <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-label-2">
                 Urdu
@@ -131,7 +138,7 @@ const VerseRow = React.memo(function VerseRow({
                 segments={track.segments}
                 fallbackDurationSec={track.durationSeconds}
                 isPlaying={isTrackPlaying}
-                playbackStage={isUrduStage ? 'urdu' : 'arabic'}
+                playbackStage={activeStage}
               />
             ) : (
               track.arabicText
@@ -156,7 +163,6 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
     playAlbumManifest,
     togglePlay,
     toggleShuffle,
-    toggleTranslationMode,
     setLyricsOpen,
     setNowPlayingOpen,
     isFavoriteChapter,
@@ -389,20 +395,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
           </button>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTranslationMode}
-              aria-label={
-                translationMode === 'urdu'
-                  ? 'Disable Urdu translation after Arabic'
-                  : 'Enable Urdu translation after Arabic'
-              }
-              aria-pressed={translationMode === 'urdu'}
-              title="Play Urdu translation after each Arabic verse"
-              className={`${glassIconBtn} ${translationMode === 'urdu' ? '!text-accent' : ''}`}
-            >
-              <Languages className="h-5 w-5" />
-            </button>
+            <AudioModePicker variant="icon" align="right" />
             <button
               type="button"
               onClick={handleOpenLiveArabic}
@@ -461,6 +454,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
             <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.02em] text-label-2">
               {manifest.englishTitle} · {manifest.revelationType} · {manifest.verseCount} verses
               {translationMode === 'urdu' && ' · Urdu'}
+              {translationMode === 'urdu_footnotes' && ' · Urdu + Footnotes'}
             </p>
 
             {/* Play / Shuffle: crisp Apple-style tinted buttons (zero WebGL overhead, light & dark native) */}
@@ -537,7 +531,7 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 reciterName={manifest.reciter.name}
                 isTrackActive={isTrackActive}
                 isTrackPlaying={isTrackPlaying}
-                isUrduStage={isTrackActive && playbackStage === 'urdu'}
+                activeStage={isTrackActive ? playbackStage : 'arabic'}
                 liked={liked}
                 downloaded={isVerseDownloaded(track.surah, track.ayah)}
                 onPlay={handlePlayVerse}

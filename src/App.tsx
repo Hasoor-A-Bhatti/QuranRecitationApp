@@ -1,6 +1,7 @@
+import { Capacitor } from '@capacitor/core';
 import { Loader2, X } from 'lucide-react';
-import { MotionConfig, motion } from 'motion/react';
-import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlbumView } from './components/AlbumView';
 import { HomeView } from './components/HomeView';
 import { LibraryView } from './components/LibraryView';
@@ -13,8 +14,8 @@ import { Sidebar, type NavTab } from './components/Sidebar';
 import { SyncedLyrics } from './components/SyncedLyrics';
 import { getAlbumPalette } from './utils/artwork';
 import { DownloadsProvider } from './context/DownloadsContext';
-import { PlayerProvider, usePlayer } from './context/PlayerContext';
-import { ThemeProvider } from './context/ThemeContext';
+import { playbackBridge, PlayerProvider, usePlayer } from './context/PlayerContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { fetchCatalog } from './data/catalogService';
 import type { Catalog } from './types/quran';
 
@@ -50,11 +51,19 @@ function AppShell() {
     isLyricsOpen,
     setLyricsOpen,
   } = usePlayer();
+  const { theme } = useTheme();
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [route, setRoute] = useState<RouteState>(parseHashRoute);
   const previousTabRef = useRef<Exclude<NavTab, 'album'>>('home');
   const mainScrollRef = useRef<HTMLElement | null>(null);
+
+  // Sync native iOS UIWindow + WKWebView backing color with active theme (eliminates black flash in Light Mode)
+  useEffect(() => {
+    if (Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('PlaybackBridge')) {
+      void playbackBridge.setAppearance?.({ isDark: theme === 'dark' }).catch(() => {});
+    }
+  }, [theme]);
 
   const loadCatalog = useCallback(() => {
     setLoadError(null);
@@ -74,8 +83,7 @@ function AppShell() {
 
   useEffect(() => {
     const onHashChange = () => {
-      // Render the new page as a transition so the dock indicator stays smooth while the view swaps.
-      startTransition(() => setRoute(parseHashRoute()));
+      setRoute(parseHashRoute());
       if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
     };
     window.addEventListener('hashchange', onHashChange);
@@ -88,9 +96,8 @@ function AppShell() {
     const nextHash = tab === 'home' ? '#/' : `#/${tab}`;
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
-    } else {
-      startTransition(() => setRoute({ tab, albumSlug: null }));
     }
+    setRoute({ tab, albumSlug: null });
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [setLyricsOpen]);
 
@@ -102,9 +109,8 @@ function AppShell() {
     const nextHash = `#/album/${encodeURIComponent(slug)}`;
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
-    } else {
-      startTransition(() => setRoute({ tab: 'album', albumSlug: slug }));
     }
+    setRoute({ tab: 'album', albumSlug: slug });
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [route.tab, setLyricsOpen]);
 
@@ -170,13 +176,13 @@ function AppShell() {
 
         <main
           ref={mainScrollRef}
-          className={`relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-xl lg:bg-app-canvas lg:ring-[0.5px] lg:ring-separator ${mobileBottomPadding}`}
+          className={`app-scroll-pane relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-xl lg:ring-[0.5px] lg:ring-separator ${mobileBottomPadding}`}
         >
           {audioError && (
             <div className="sticky top-[calc(0.5rem+env(safe-area-inset-top,0px))] z-30 mx-3.5 sm:mx-4 mt-2 flex items-center justify-between gap-2.5 rounded-2xl bg-red-50/95 px-3.5 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200 shadow-sm backdrop-blur">
               <span className="min-w-0 flex-1">{audioError}</span>
               <div className="flex shrink-0 items-center gap-1.5">
-                {translationMode === 'urdu' && (
+                {translationMode !== 'off' && (
                   <button
                     type="button"
                     onClick={() => setTranslationMode('off')}
@@ -202,23 +208,22 @@ function AppShell() {
               <SyncedLyrics onOpenAlbum={openAlbum} onClose={() => setLyricsOpen(false)} />
             </div>
           ) : (
-            <motion.div
-                key={route.tab === 'album' ? `album:${route.albumSlug}` : route.tab}
-                initial={{ opacity: 0.92, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10"
-              >
-              {(route.tab === 'home' || route.tab === 'browse') && (
-                <HomeView key={route.tab} catalog={catalog} mode={route.tab} onOpenAlbum={openAlbum} />
-              )}
+            <div className="relative z-10 min-h-full">
+              {/* Keep primary tabs mounted & toggled via display to guarantee 0ms paint and eliminate iOS WKWebView black tile eviction on tab switches */}
+              <div className={route.tab === 'home' ? 'block' : 'hidden'}>
+                <HomeView catalog={catalog} mode="home" onOpenAlbum={openAlbum} />
+              </div>
+
+              <div className={route.tab === 'browse' ? 'block' : 'hidden'}>
+                <HomeView catalog={catalog} mode="browse" onOpenAlbum={openAlbum} />
+              </div>
+
+              <div className={route.tab === 'library' ? 'block' : 'hidden'}>
+                <LibraryView albums={catalog.albums} onOpenAlbum={openAlbum} />
+              </div>
 
               {route.tab === 'search' && (
                 <SearchView albums={catalog.albums} onOpenAlbum={openAlbum} />
-              )}
-
-              {route.tab === 'library' && (
-                <LibraryView albums={catalog.albums} onOpenAlbum={openAlbum} />
               )}
 
               {route.tab === 'album' && route.albumSlug && (
@@ -229,7 +234,7 @@ function AppShell() {
                   onOpenAlbum={openAlbum}
                 />
               )}
-              </motion.div>
+            </div>
           )}
         </main>
 
