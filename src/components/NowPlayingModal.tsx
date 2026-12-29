@@ -610,75 +610,83 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             </button>
           </div>
 
-          {/* Bottom toolbar: 4 spacious controls — Arabic speed · Urdu toggle · Footnotes toggle · Urdu speed */}
-          <div className="flex items-center justify-between gap-2.5 sm:gap-3 pt-1">
+          {/* Bottom toolbar: optically inset speed buttons + compact centered [Urdu] [Footnotes] pair */}
+          <div className="mx-auto flex w-full max-w-[336px] sm:max-w-[360px] items-center justify-between gap-2 pt-1">
             <button
               type="button"
               onClick={cycleArabicSpeed}
               aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
               title="Tap to change Arabic recitation speed"
-              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[50px] sm:!w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums`}
+              className={`flex h-[44px] min-w-[54px] shrink-0 flex-col items-center justify-center gap-[2px] rounded-2xl border leading-none tabular-nums transition-[transform,background-color,color,border-color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                arabicPlaybackRate !== 1
+                  ? 'border-accent/25 bg-accent/18 text-accent'
+                  : 'border-separator/50 bg-fill/45 text-label-2 hover:bg-fill hover:text-label'
+              }`}
             >
-              <span className="text-[14px] font-semibold">{arabicPlaybackRate}×</span>
+              <span className="text-[13.5px] font-semibold">{arabicPlaybackRate}×</span>
               <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Arabic</span>
             </button>
 
-            <button
-              type="button"
-              onClick={toggleUrdu}
-              aria-pressed={urduOn}
-              aria-label={urduOn ? 'Turn off Urdu translation' : 'Turn on Urdu translation'}
-              title={urduOn ? 'Urdu translation ON — tap to turn off' : 'Urdu translation OFF — tap to turn on'}
-              className={`flex min-h-[44px] h-11 sm:h-12 flex-1 min-w-0 items-center justify-center rounded-full px-3 sm:px-4 text-[13.5px] sm:text-[14px] font-semibold whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
-                urduOn
-                  ? 'bg-accent text-white shadow-[0_6px_16px_-6px_rgba(10,132,255,0.55)]'
-                  : 'border border-separator bg-fill text-label hover:bg-fill-2'
-              }`}
-            >
-              Urdu
-            </button>
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                onClick={toggleUrdu}
+                aria-pressed={urduOn}
+                aria-label={urduOn ? 'Turn off Urdu translation' : 'Turn on Urdu translation'}
+                title={urduOn ? 'Urdu translation ON — tap to turn off' : 'Urdu translation OFF — tap to turn on'}
+                className={`relative flex h-[40px] sm:h-[42px] min-w-[70px] shrink-0 items-center justify-center rounded-full px-4 text-[13px] font-semibold whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow] duration-150 after:absolute after:-inset-y-[2px] after:inset-x-0 after:content-[''] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                  urduOn
+                    ? 'bg-accent text-white shadow-[0_6px_16px_-6px_rgba(10,132,255,0.55)]'
+                    : 'border border-separator bg-fill text-label hover:bg-fill-2'
+                }`}
+              >
+                Urdu
+              </button>
 
-            <button
-              type="button"
-              onClick={toggleFootnotes}
-              disabled={!urduOn}
-              aria-pressed={footnotesOn}
-              aria-disabled={!urduOn}
-              aria-label={
-                !urduOn
-                  ? 'Footnotes (turn on Urdu first)'
-                  : footnotesOn
-                    ? 'Turn off Urdu footnotes'
-                    : 'Turn on Urdu footnotes'
-              }
-              title={
-                !urduOn
-                  ? 'Turn on Urdu first to enable footnotes'
-                  : footnotesOn
-                    ? 'Footnotes ON — tap to turn off'
-                    : 'Footnotes OFF — tap to turn on'
-              }
-              className={`flex min-h-[44px] h-11 sm:h-12 flex-1 min-w-0 items-center justify-center rounded-full px-3 sm:px-4 text-[13.5px] sm:text-[14px] font-semibold whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
-                !urduOn
-                  ? 'cursor-not-allowed border border-separator/60 bg-fill/50 text-label-2 opacity-40'
-                  : footnotesOn
-                    ? 'bg-accent text-white shadow-[0_6px_16px_-6px_rgba(10,132,255,0.55)] active:scale-[0.97]'
-                    : 'border border-separator bg-fill text-label hover:bg-fill-2 active:scale-[0.97]'
-              }`}
-            >
-              Footnotes
-            </button>
+              <button
+                type="button"
+                onClick={toggleFootnotes}
+                disabled={!urduOn}
+                aria-pressed={footnotesOn}
+                aria-disabled={!urduOn}
+                aria-label={
+                  !urduOn
+                    ? 'Footnotes (turn on Urdu first)'
+                    : footnotesOn
+                      ? 'Turn off Urdu footnotes'
+                      : 'Turn on Urdu footnotes'
+                }
+                title={
+                  !urduOn
+                    ? 'Turn on Urdu first to enable footnotes'
+                    : footnotesOn
+                      ? 'Footnotes ON — tap to turn off'
+                      : 'Footnotes OFF — tap to turn on'
+                }
+                className={`relative flex h-[40px] sm:h-[42px] min-w-[96px] shrink-0 items-center justify-center rounded-full px-4 text-[13px] font-semibold whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow,opacity] duration-150 after:absolute after:-inset-y-[2px] after:inset-x-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                  !urduOn
+                    ? 'cursor-not-allowed border border-separator/60 bg-fill/50 text-label-2 opacity-40'
+                    : footnotesOn
+                      ? 'bg-accent text-white shadow-[0_6px_16px_-6px_rgba(10,132,255,0.55)] active:scale-[0.96]'
+                      : 'border border-separator bg-fill text-label hover:bg-fill-2 active:scale-[0.96]'
+                }`}
+              >
+                Footnotes
+              </button>
+            </div>
 
             <button
               type="button"
               onClick={cycleUrduSpeed}
               aria-label={`Urdu and footnotes playback speed ${urduPlaybackRate}x. Tap to change`}
               title="Tap to change Urdu translation and footnotes speed"
-              className={`${toggleGlyph(urduPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[50px] sm:!w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums ${
-                urduOn ? '' : 'opacity-45'
-              }`}
+              className={`flex h-[44px] min-w-[54px] shrink-0 flex-col items-center justify-center gap-[2px] rounded-2xl border leading-none tabular-nums transition-[transform,background-color,color,border-color,opacity] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                urduPlaybackRate !== 1
+                  ? 'border-accent/25 bg-accent/18 text-accent'
+                  : 'border-separator/50 bg-fill/45 text-label-2 hover:bg-fill hover:text-label'
+              } ${urduOn ? '' : 'opacity-45'}`}
             >
-              <span className="text-[14px] font-semibold">{urduPlaybackRate}×</span>
+              <span className="text-[13.5px] font-semibold">{urduPlaybackRate}×</span>
               <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Urdu</span>
             </button>
           </div>
