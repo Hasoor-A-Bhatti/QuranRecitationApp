@@ -61,6 +61,24 @@ function getOriginOf(rawUrl: string): string | null {
   }
 }
 
+/**
+ * Returns true only for guaranteed CORS-safe same-origin static files or `blob:` URLs.
+ * Cross-origin streams and `/api/r2-audio` (which 302-redirects to presigned R2 URLs without
+ * CORS headers) return false so WebAudio never mutes playback or triggers CORS errors.
+ */
+function isWebAudioDspSafeUrl(rawUrl: string): boolean {
+  if (!rawUrl || typeof window === 'undefined') return false;
+  if (rawUrl.startsWith('blob:')) return true;
+  try {
+    const parsed = new URL(rawUrl, window.location.href);
+    if (parsed.origin !== window.location.origin) return false;
+    if (parsed.pathname.startsWith('/api/r2-audio')) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function getCachedFootnoteMeta(surah: number, ayah: number): FootnoteAudioLookup | null {
   const key = `${surah}:${ayah}`;
   const entry = footnoteMetaCache.get(key);
@@ -448,6 +466,17 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const standbyAudioRef = useRef<HTMLAudioElement | null>(null);
   const standbyDescriptorRef = useRef<AudioSourceDescriptor | null>(null);
+  const dspAudioRef = useRef<HTMLAudioElement | null>(null);
+  const webAudioDspRef = useRef<{
+    ctx: AudioContext;
+    source: MediaElementAudioSourceNode;
+    shelf: BiquadFilterNode;
+    limiter: DynamicsCompressorNode;
+  } | null>(null);
+  const activateAudioForUrlRef = useRef<
+    ((resolvedUrl: string, stage: PlaybackStage) => HTMLAudioElement | null) | null
+  >(null);
+  const resumeWebAudioDspRef = useRef<(() => void) | null>(null);
   const activeSourceRef = useRef<ActiveAudioSource | null>(null);
   const activeBlobUrlRef = useRef<string | null>(null);
   const footnoteBlobUrlRef = useRef<string | null>(null);
@@ -883,13 +912,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           activeTrimRef.current = { start: trimStart, end: trimEnd };
         } else {
           const descriptor = getTrackSourceDescriptor(track, stage);
-          const primedAudio = activateStandbyAudioRef.current?.(descriptor.prefetchKey) ?? null;
+          const prefersDsp = isWebAudioDspSafeUrl(descriptor.sourceUrl);
+          const primedAudio = prefersDsp
+            ? null
+            : activateStandbyAudioRef.current?.(descriptor.prefetchKey) ?? null;
           if (!primedAudio) {
             clearStandbyAudioElement();
           }
-
-          const targetAudio = primedAudio ?? audioRef.current;
-          if (!targetAudio) return;
 
           const bestSourceUrl = primedAudio
             ? descriptor.sourceUrl
@@ -899,6 +928,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
                 shouldAutoPlay ? 180 : 0
               );
           if (playRequestIdRef.current !== reqId) return;
+
+          const targetAudio =
+            primedAudio ??
+            activateAudioForUrlRef.current?.(bestSourceUrl, stage) ??
+            audioRef.current;
+          if (!targetAudio) return;
 
           targetAudio.preload = 'auto';
           targetAudio.volume = volumeRef.current;
@@ -981,7 +1016,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         clearStandbyAudioElement();
-        const targetAudio = audioRef.current;
+        const targetAudio =
+          activateAudioForUrlRef.current?.(resolvedSourceUrl, 'footnote') ?? audioRef.current;
         if (!targetAudio) return;
 
         const fnDescriptor: AudioSourceDescriptor = {
@@ -1378,6 +1414,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (audio.paused) {
       const reqId = ++playRequestIdRef.current;
       shouldAutoPlayRef.current = true;
+      resumeWebAudioDspRef.current?.();
       const activeRate = getActivePlaybackRate();
       audio.defaultPlaybackRate = activeRate;
       audio.playbackRate = activeRate;
@@ -1844,10 +1881,60 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
     const primaryAudio = new Audio();
     const standbyAudio = new Audio();
+    const dspAudio = new Audio();
     primaryAudio.preload = 'auto';
     standbyAudio.preload = 'auto';
+    dspAudio.preload = 'auto';
     primaryAudio.volume = initialVolumeRef.current;
     standbyAudio.volume = initialVolumeRef.current;
+    dspAudio.volume = initialVolumeRef.current;
+    dspAudioRef.current = dspAudio;
+
+    const ensureWebAudioDsp = (stage: PlaybackStage): boolean => {
+      const freq = stage === 'arabic' ? 9500 : 8000;
+      const gainDb = stage === 'arabic' ? -1 : -3;
+      const existing = webAudioDspRef.current;
+      if (existing) {
+        const now = existing.ctx.currentTime;
+        existing.shelf.frequency.setTargetAtTime(freq, now, 0.015);
+        existing.shelf.gain.setTargetAtTime(gainDb, now, 0.015);
+        if (existing.ctx.state === 'suspended') {
+          void existing.ctx.resume().catch(() => {});
+        }
+        return true;
+      }
+      if (typeof window === 'undefined') return false;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return false;
+      try {
+        const ctx = new AudioCtx();
+        const source = ctx.createMediaElementSource(dspAudio);
+        const shelf = ctx.createBiquadFilter();
+        shelf.type = 'highshelf';
+        shelf.frequency.value = freq;
+        shelf.gain.value = gainDb;
+
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 8;
+        limiter.attack.value = 0.002;
+        limiter.release.value = 0.06;
+
+        source.connect(shelf);
+        shelf.connect(limiter);
+        limiter.connect(ctx.destination);
+        webAudioDspRef.current = { ctx, source, shelf, limiter };
+        if (ctx.state === 'suspended') {
+          void ctx.resume().catch(() => {});
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    };
 
     const syncAudioState = (
       target: HTMLAudioElement,
@@ -2041,13 +2128,15 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           },
           activeSource.sourceUrl
         );
+        const retryTarget =
+          activateAudioForUrlRef.current?.(activeSource.sourceUrl, activeSource.stage) ?? target;
         const activeRate = getActivePlaybackRate(activeSource.stage);
-        target.defaultPlaybackRate = activeRate;
-        target.src = activeSource.sourceUrl;
-        target.playbackRate = activeRate;
+        retryTarget.defaultPlaybackRate = activeRate;
+        retryTarget.src = activeSource.sourceUrl;
+        retryTarget.playbackRate = activeRate;
         preloadNextTrackRef.current(tracks, idx, playbackStageRef.current);
         if (shouldAutoPlayRef.current) {
-          void playPhoneAudio(target).catch(() => {
+          void playPhoneAudio(retryTarget).catch(() => {
             setIsPlaying(false);
             setIsBuffering(false);
           });
@@ -2091,13 +2180,15 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           allowBlobPrefetch: canPrefetchAudioSourceViaFetch(active.remoteUrl),
         };
         setActiveResolvedSource(fallbackDescriptor, active.remoteUrl);
+        const fallbackTarget =
+          activateAudioForUrlRef.current?.(active.remoteUrl, 'arabic') ?? target;
         const arabicRate = getActivePlaybackRate('arabic');
-        target.defaultPlaybackRate = arabicRate;
-        target.src = active.remoteUrl;
-        target.playbackRate = arabicRate;
+        fallbackTarget.defaultPlaybackRate = arabicRate;
+        fallbackTarget.src = active.remoteUrl;
+        fallbackTarget.playbackRate = arabicRate;
         preloadNextTrackRef.current(tracks, idx, 'arabic');
         if (shouldAutoPlayRef.current) {
-          void playPhoneAudio(target).catch(() => {
+          void playPhoneAudio(fallbackTarget).catch(() => {
             setIsPlaying(false);
             setIsBuffering(false);
           });
@@ -2150,12 +2241,39 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         }
         audioRef.current = nextAudio;
         attachAudioListeners(nextAudio);
-        if (currentActive && currentActive !== nextAudio) {
+        if (currentActive && currentActive !== nextAudio && currentActive !== dspAudio) {
           standbyAudioRef.current = currentActive;
         }
       }
       syncAudioState(nextAudio, stage);
       return nextAudio;
+    };
+
+    activateAudioForUrlRef.current = (resolvedUrl: string, stage: PlaybackStage) => {
+      if (isWebAudioDspSafeUrl(resolvedUrl) && ensureWebAudioDsp(stage)) {
+        return activateAudioElement(dspAudio, stage);
+      }
+      if (audioRef.current === dspAudio) {
+        const directTarget =
+          standbyAudioRef.current && standbyAudioRef.current !== dspAudio
+            ? standbyAudioRef.current
+            : primaryAudio;
+        const otherDirect = directTarget === primaryAudio ? standbyAudio : primaryAudio;
+        // Detach dspAudio listeners before resetting it so onPause never flickers isPlaying=false
+        const activated = activateAudioElement(directTarget, stage);
+        resetAudioElement(dspAudio);
+        standbyAudioRef.current = otherDirect;
+        return activated;
+      }
+      const active = audioRef.current ?? primaryAudio;
+      syncAudioState(active, stage);
+      return active;
+    };
+
+    resumeWebAudioDspRef.current = () => {
+      if (audioRef.current === dspAudio && webAudioDspRef.current?.ctx.state === 'suspended') {
+        void webAudioDspRef.current.ctx.resume().catch(() => {});
+      }
     };
 
     resetAudioElementRef.current = resetAudioElement;
@@ -2207,6 +2325,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       footnoteAbortRef.current = null;
       cancelVolumeFade();
       activateStandbyAudioRef.current = null;
+      activateAudioForUrlRef.current = null;
+      resumeWebAudioDspRef.current = null;
       primeStandbyAudioRef.current = null;
       resetAudioElementRef.current = null;
       blobRetrySourceRef.current = null;
@@ -2217,14 +2337,23 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
       detachAudioListeners(primaryAudio);
       detachAudioListeners(standbyAudio);
+      detachAudioListeners(dspAudio);
       primaryAudio.pause();
       standbyAudio.pause();
+      dspAudio.pause();
       primaryAudio.removeAttribute('src');
       standbyAudio.removeAttribute('src');
+      dspAudio.removeAttribute('src');
       primaryAudio.load();
       standbyAudio.load();
+      dspAudio.load();
+      if (webAudioDspRef.current) {
+        void webAudioDspRef.current.ctx.close().catch(() => {});
+        webAudioDspRef.current = null;
+      }
       audioRef.current = null;
       standbyAudioRef.current = null;
+      dspAudioRef.current = null;
       clearAudioPrefetchCache();
     };
   }, [abortPreloadCycle, cancelVolumeFade, getActivePlaybackRate, releaseActiveObjectUrlPin, restoreTargetVolume, revokeFootnoteBlobUrl, setActiveResolvedSource, useNativeIosAudio]);
