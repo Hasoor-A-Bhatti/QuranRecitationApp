@@ -605,27 +605,27 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             </button>
           </div>
 
-          {/* Bottom toolbar: Arabic speed · 1-tap Audio Mode (Arabic | Urdu | Urdu + Notes) · Urdu & Footnotes speed */}
-          <div className="flex items-center justify-between gap-1.5 sm:gap-3 pt-1">
+          {/* Bottom toolbar: Arabic speed · 1-tap Audio Mode (Arabic | Urdu | + Footnotes) · Urdu & Footnotes speed */}
+          <div className="-mx-1 sm:mx-0 flex items-center justify-between gap-1 sm:gap-2.5 pt-1">
             <button
               type="button"
               onClick={cycleArabicSpeed}
               aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
               title="Tap to change Arabic recitation speed"
-              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[50px] sm:!w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums`}
+              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[44px] sm:!w-[52px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums`}
             >
               <span className="text-[14px] font-semibold">{arabicPlaybackRate}×</span>
               <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Arabic</span>
             </button>
 
-            <AudioModeSegmented className="min-w-0 flex-1 max-w-[276px]" />
+            <AudioModeSegmented className="min-w-0 flex-1 max-w-[300px]" />
 
             <button
               type="button"
               onClick={cycleUrduSpeed}
               aria-label={`Urdu and footnotes playback speed ${urduPlaybackRate}x. Tap to change`}
               title="Tap to change Urdu translation and footnotes speed"
-              className={`${toggleGlyph(urduPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[50px] sm:!w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums ${
+              className={`${toggleGlyph(urduPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[44px] sm:!w-[52px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums ${
                 urduOn ? '' : 'opacity-50'
               }`}
             >

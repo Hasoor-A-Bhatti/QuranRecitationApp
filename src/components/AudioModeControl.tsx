@@ -8,7 +8,6 @@ export interface AudioModeOption {
   value: TranslationMode;
   shortLabel: string;
   segLabel: string;
-  segSublabel?: string;
   label: string;
   description: string;
   icon: typeof Volume2;
@@ -34,8 +33,7 @@ export const AUDIO_MODE_OPTIONS: AudioModeOption[] = [
   {
     value: 'urdu_footnotes',
     shortLabel: 'Urdu + Notes',
-    segLabel: 'Urdu',
-    segSublabel: '+ Notes',
+    segLabel: '+ Footnotes',
     label: 'Urdu + Footnotes',
     description: 'Adds Tafseer-e-Sagheer notes',
     icon: NotebookText,
@@ -231,7 +229,6 @@ export const AudioModeSegmented = memo(function AudioModeSegmented({
       options={AUDIO_MODE_OPTIONS.map((o) => ({
         value: o.value,
         label: o.segLabel,
-        sublabel: o.segSublabel,
         ariaLabel: `${o.label} — ${o.description}`,
         title: `${o.label}: ${o.description}`,
       }))}

@@ -3,7 +3,6 @@ import { memo, useRef } from 'react';
 export interface SegmentedTabOption<T extends string> {
   value: T;
   label: string;
-  sublabel?: string;
   ariaLabel?: string;
   title?: string;
 }
@@ -36,7 +35,7 @@ function SegmentedTabsInner<T extends string>({
   const isBar = size === 'bar';
   const trackSizeClass = isBar ? 'h-11 sm:h-12 !py-0' : '';
   const heightClass = isBar
-    ? 'h-full px-1 sm:px-2'
+    ? 'h-full px-1 sm:px-2 text-[12px] sm:text-[13px]'
     : size === 'lg'
       ? 'h-10 px-1.5 sm:px-2 text-[14px]'
       : 'h-9 sm:h-10 px-1.5 sm:px-2 text-[12.5px] sm:text-[13px]';
@@ -75,7 +74,6 @@ function SegmentedTabsInner<T extends string>({
       />
       {options.map((option, index) => {
         const active = option.value === value;
-        const hasSublabel = Boolean(option.sublabel);
         return (
           <button
             key={option.value}
@@ -97,24 +95,7 @@ function SegmentedTabsInner<T extends string>({
                 : 'text-label-2 hover:text-label'
             }`}
           >
-            {hasSublabel ? (
-              <span className="flex flex-col items-center justify-center gap-[1.5px] leading-none">
-                <span className="text-[11.5px] sm:text-[12.5px] font-semibold leading-[1.05]">
-                  {option.label}
-                </span>
-                <span
-                  className={`text-[9.5px] sm:text-[10.5px] font-medium leading-[1.05] tracking-[0.01em] ${
-                    active ? (isAccent ? 'text-white/95' : 'text-label-2') : 'text-label-2'
-                  }`}
-                >
-                  {option.sublabel}
-                </span>
-              </span>
-            ) : isBar ? (
-              <span className="text-[12px] sm:text-[13px] leading-none">{option.label}</span>
-            ) : (
-              option.label
-            )}
+            {option.label}
           </button>
         );
       })}
