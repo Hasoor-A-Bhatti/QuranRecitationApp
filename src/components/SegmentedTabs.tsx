@@ -3,6 +3,8 @@ import { memo } from 'react';
 export interface SegmentedTabOption<T extends string> {
   value: T;
   label: string;
+  ariaLabel?: string;
+  title?: string;
 }
 
 interface SegmentedTabsProps<T extends string> {
@@ -11,6 +13,7 @@ interface SegmentedTabsProps<T extends string> {
   onValueChange: (value: T) => void;
   'aria-label': string;
   size?: 'md' | 'lg';
+  tone?: 'neutral' | 'accent';
   className?: string;
 }
 
@@ -20,6 +23,7 @@ function SegmentedTabsInner<T extends string>({
   onValueChange,
   'aria-label': ariaLabel,
   size = 'md',
+  tone = 'neutral',
   className = '',
 }: SegmentedTabsProps<T>) {
   const activeIndex = Math.max(
@@ -27,7 +31,8 @@ function SegmentedTabsInner<T extends string>({
     options.findIndex((o) => o.value === value)
   );
   const count = options.length;
-  const heightClass = size === 'lg' ? 'h-10 text-[14px]' : 'h-9 text-[13px]';
+  const heightClass = size === 'lg' ? 'h-10 text-[14px]' : 'h-9 sm:h-10 text-[12.5px] sm:text-[13px]';
+  const isAccent = tone === 'accent';
 
   return (
     <div
@@ -37,7 +42,7 @@ function SegmentedTabsInner<T extends string>({
     >
       <span
         aria-hidden="true"
-        className="seg-pill"
+        className={`seg-pill ${isAccent ? 'seg-pill-accent' : ''}`}
         style={{
           width: `calc((100% - 6px) / ${count})`,
           transform: `translate3d(${activeIndex * 100}%, 0, 0)`,
@@ -51,9 +56,15 @@ function SegmentedTabsInner<T extends string>({
             type="button"
             role="tab"
             aria-selected={active}
+            aria-label={option.ariaLabel}
+            title={option.title}
             onClick={() => onValueChange(option.value)}
-            className={`relative z-10 flex flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${heightClass} ${
-              active ? 'text-label' : 'text-label-2 hover:text-label'
+            className={`relative z-10 flex flex-1 items-center justify-center whitespace-nowrap rounded-full px-1.5 sm:px-2 font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${heightClass} ${
+              active
+                ? isAccent
+                  ? 'text-white'
+                  : 'text-label'
+                : 'text-label-2 hover:text-label'
             }`}
           >
             {option.label}

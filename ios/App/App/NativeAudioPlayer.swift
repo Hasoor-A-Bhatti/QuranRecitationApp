@@ -529,6 +529,7 @@ final class NativeAudioPlayer {
     private var stallRetryWorkItem: DispatchWorkItem?
     private var transitionBackgroundTask: UIBackgroundTaskIdentifier = .invalid
     private var nextQueued: (clip: QueuedClip, item: AVPlayerItem, isLocalFile: Bool)?
+    private var activeItemID: ObjectIdentifier? = nil
     private var isReplacingQueue: Bool = false
     private var queueGeneration: Int = 0
     private var footnoteTask: Task<Void, Never>?
@@ -540,7 +541,7 @@ final class NativeAudioPlayer {
     private init() {
         player.automaticallyWaitsToMinimizeStalling = true
         player.allowsExternalPlayback = false
-        player.actionAtItemEnd = .advance
+        player.actionAtItemEnd = .pause
         if #available(iOS 15.0, *) {
             player.audiovisualBackgroundPlaybackPolicy = .continuesIfPossible
         }
@@ -933,25 +934,35 @@ final class NativeAudioPlayer {
 
         item.forwardPlaybackEndTime = CMTime(seconds: safeEnd, preferredTimescale: 600)
 
-        let tracks = item.asset.tracks(withMediaType: .audio)
-        if let audioTrack = tracks.first {
-            let params = AVMutableAudioMixInputParameters(track: audioTrack)
-            let fadeInDur = min(0.04, (safeEnd - trimStart) * 0.1)
-            let fadeOutDur = min(0.05, (safeEnd - trimStart) * 0.1)
-            let tStart = CMTime(seconds: trimStart, preferredTimescale: 600)
-            let tFadeIn = CMTime(seconds: fadeInDur, preferredTimescale: 600)
-            let tFadeOutStart = CMTime(seconds: max(trimStart, safeEnd - fadeOutDur), preferredTimescale: 600)
-            let tFadeOut = CMTime(seconds: fadeOutDur, preferredTimescale: 600)
-            params.setVolumeRamp(fromStartVolume: 0.0, toEndVolume: 1.0, timeRange: CMTimeRange(start: tStart, duration: tFadeIn))
-            params.setVolumeRamp(fromStartVolume: 1.0, toEndVolume: 0.0, timeRange: CMTimeRange(start: tFadeOutStart, duration: tFadeOut))
-            let mix = AVMutableAudioMix()
-            mix.inputParameters = [params]
-            item.audioMix = mix
-        }
-
         if pendingSeekTime == nil && trimStart > 0 {
             let target = CMTime(seconds: trimStart, preferredTimescale: 600)
             player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
+        }
+
+        let fadeInDur = min(0.04, (safeEnd - trimStart) * 0.1)
+        let fadeOutDur = min(0.05, (safeEnd - trimStart) * 0.1)
+        let targetItem = item
+        Task { [weak self] in
+            let audioTrack: AVAssetTrack?
+            if #available(iOS 15.0, *) {
+                audioTrack = (try? await targetItem.asset.loadTracks(withMediaType: .audio))?.first
+            } else {
+                audioTrack = targetItem.asset.tracks(withMediaType: .audio).first
+            }
+            guard let audioTrack else { return }
+            await MainActor.run {
+                guard let self, self.player.currentItem === targetItem, self.stage == .footnote else { return }
+                let params = AVMutableAudioMixInputParameters(track: audioTrack)
+                let tStart = CMTime(seconds: trimStart, preferredTimescale: 600)
+                let tFadeIn = CMTime(seconds: fadeInDur, preferredTimescale: 600)
+                let tFadeOutStart = CMTime(seconds: max(trimStart, safeEnd - fadeOutDur), preferredTimescale: 600)
+                let tFadeOut = CMTime(seconds: fadeOutDur, preferredTimescale: 600)
+                params.setVolumeRamp(fromStartVolume: 0.0, toEndVolume: 1.0, timeRange: CMTimeRange(start: tStart, duration: tFadeIn))
+                params.setVolumeRamp(fromStartVolume: 1.0, toEndVolume: 0.0, timeRange: CMTimeRange(start: tFadeOutStart, duration: tFadeOut))
+                let mix = AVMutableAudioMix()
+                mix.inputParameters = [params]
+                targetItem.audioMix = mix
+            }
         }
     }
 
@@ -975,16 +986,27 @@ final class NativeAudioPlayer {
         return item
     }
 
+    /// Keeps `actionAtItemEnd` aligned with queue depth:
+    /// - `.advance` when a pre-buffered successor is queued (true gapless playback)
+    /// - `.pause` when the current item is the only item in `AVQueuePlayer` (e.g. Urdu -> Footnote
+    ///   in `+ Notes` mode or end of Surah), preventing `AVQueuePlayer` from emptying `currentItem`
+    ///   to `nil` and getting stuck in `AVPlayerWaitingWithNoItemToPlayReason` before EOF handling.
+    private func syncActionAtItemEnd() {
+        player.actionAtItemEnd = (nextQueued != nil) ? .advance : .pause
+    }
+
     private func replaceCurrentQueueItem(with item: AVPlayerItem?) {
         isReplacingQueue = true
         queueGeneration += 1
         nextQueued = nil
         itemStatusObserver = nil
         itemDurationObserver = nil
+        activeItemID = item.map { ObjectIdentifier($0) }
         player.removeAllItems()
         if let item {
             player.insert(item, after: nil)
         }
+        syncActionAtItemEnd()
         isReplacingQueue = false
     }
 
@@ -994,6 +1016,25 @@ final class NativeAudioPlayer {
             player.remove(item)
         }
         nextQueued = nil
+        syncActionAtItemEnd()
+    }
+
+    private func handleCurrentItemStatus(_ observed: AVPlayerItem) {
+        guard player.currentItem === observed else { return }
+        switch observed.status {
+        case .readyToPlay:
+            configureFootnoteTrimAndFadeIfNeeded(for: observed)
+            applyPendingSeekIfNeeded()
+            if wantToPlay && !isInterrupted && player.timeControlStatus == .paused {
+                startPlaybackAtActiveRate()
+            }
+            updateNowPlaying()
+            emitState()
+        case .failed:
+            handleCurrentItemFailure()
+        default:
+            break
+        }
     }
 
     private func observeCurrentItem(_ item: AVPlayerItem) {
@@ -1002,30 +1043,22 @@ final class NativeAudioPlayer {
 
         itemStatusObserver = item.observe(\.status, options: [.new]) { [weak self] observed, _ in
             DispatchQueue.main.async {
-                guard let self, self.player.currentItem === observed else { return }
-                switch observed.status {
-                case .readyToPlay:
-                    self.configureFootnoteTrimAndFadeIfNeeded(for: observed)
-                    self.applyPendingSeekIfNeeded()
-                    if self.wantToPlay && !self.isInterrupted && self.player.timeControlStatus == .paused {
-                        self.startPlaybackAtActiveRate()
-                    }
-                    self.updateNowPlaying()
-                    self.emitState()
-                case .failed:
-                    self.handleCurrentItemFailure()
-                default:
-                    break
-                }
+                self?.handleCurrentItemStatus(observed)
             }
         }
 
         itemDurationObserver = item.observe(\.duration, options: [.new]) { [weak self] observed, _ in
             DispatchQueue.main.async {
                 guard let self, self.player.currentItem === observed else { return }
+                self.configureFootnoteTrimAndFadeIfNeeded(for: observed)
                 self.updateNowPlaying()
                 self.emitState()
             }
+        }
+
+        // Handle already-resolved local/cached/pre-buffered items so status transitions are never missed.
+        if item.status != .unknown {
+            handleCurrentItemStatus(item)
         }
     }
 
@@ -1171,8 +1204,10 @@ final class NativeAudioPlayer {
     private func handleGaplessAdvance(to item: AVPlayerItem, clip: QueuedClip, isLocalFile: Bool) {
         guard tracks.indices.contains(clip.trackIndex), clip.albumSlug == albumSlug else { return }
 
-        // Clear nextQueued immediately so KVO + DidPlayToEndTime can never double-handle.
+        // Clear nextQueued & record activeItemID immediately so KVO + DidPlayToEndTime can never double-handle.
         nextQueued = nil
+        activeItemID = ObjectIdentifier(item)
+        syncActionAtItemEnd()
         cancelScheduledRetries()
         currentIndex = clip.trackIndex
         stage = clip.stage
@@ -1184,12 +1219,12 @@ final class NativeAudioPlayer {
             beginTransitionBackgroundTask()
         }
 
-        observeCurrentItem(item)
-
         if item.status == .failed {
             handleCurrentItemFailure()
             return
         }
+
+        observeCurrentItem(item)
 
         applyPlayerAudioProperties()
         if wantToPlay && !isInterrupted {
@@ -1306,13 +1341,16 @@ final class NativeAudioPlayer {
             pendingSeekTime = nil
             if stage == .urdu || stage == .footnote {
                 loadTrack(at: currentIndex, stage: .arabic, autoPlay: true)
-            } else {
+            } else if let currentItem = player.currentItem {
+                activeItemID = ObjectIdentifier(currentItem)
                 player.seek(to: .zero) { [weak self] _ in
                     DispatchQueue.main.async {
                         guard let self, self.wantToPlay else { return }
                         self.resumeWithRetry(attempt: 0)
                     }
                 }
+            } else {
+                loadTrack(at: currentIndex, stage: .arabic, autoPlay: true)
             }
             return
         }
@@ -1393,6 +1431,7 @@ final class NativeAudioPlayer {
         let nextItem = makePlayerItem(for: localUrl, isLocalFile: true)
         player.insert(nextItem, after: activeItem)
         nextQueued = (clip, nextItem, true)
+        syncActionAtItemEnd()
     }
 
     private func enqueueNextRemoteInPlayer(_ clip: QueuedClip, remoteUrl: URL) {
@@ -1401,14 +1440,50 @@ final class NativeAudioPlayer {
         let nextItem = makePlayerItem(for: remoteUrl, isLocalFile: false)
         player.insert(nextItem, after: activeItem)
         nextQueued = (clip, nextItem, false)
+        syncActionAtItemEnd()
     }
 
     /// Keeps the immediate next clip pre-buffered in `AVQueuePlayer` from a local `file://` URL,
-    /// and prefetches 2 clips ahead (e.g. current Urdu + next Arabic) into `Caches/QiraahPrefetch`.
+    /// prefetches 2 clips ahead into `Caches/QiraahPrefetch`, and in `+ Notes` mode pre-warms
+    /// footnote availability metadata (and WAV cleaning if needed) + next-verse Arabic audio.
     private func scheduleNextInQueue() {
         guard tracks.indices.contains(currentIndex), player.currentItem != nil else {
             clearUpcomingQueuedItems()
             return
+        }
+
+        if translationMode == "urdu_footnotes", stage == .arabic || stage == .urdu {
+            let currentTrack = tracks[currentIndex]
+            let apiBase = translationApiBase
+            Task {
+                let lookup = await FootnoteAvailabilityCache.shared.lookup(
+                    apiBase: apiBase,
+                    surah: currentTrack.surah,
+                    ayah: currentTrack.ayah
+                )
+                if lookup.available, let signedUrl = lookup.url, lookup.audioFormat == "wav", lookup.needsWavClean {
+                    _ = await CleanFootnoteWavCache.shared.fetchAndClean(
+                        surah: currentTrack.surah,
+                        ayah: currentTrack.ayah,
+                        remoteUrl: signedUrl
+                    )
+                }
+            }
+            if let nextArabic = computeNextClip(afterIndex: currentIndex, stage: .footnote, allowExistingShuffle: false),
+               tracks.indices.contains(nextArabic.trackIndex) {
+                let nextArabicTrack = tracks[nextArabic.trackIndex]
+                if localURLFor(track: nextArabicTrack, stage: nextArabic.stage) == nil,
+                   let remoteArabicUrl = remoteURLFor(track: nextArabicTrack, stage: nextArabic.stage) {
+                    Task {
+                        _ = await AudioPrefetchCache.shared.prefetch(
+                            edition: nextArabic.stage.rawValue,
+                            surah: nextArabic.surah,
+                            ayah: nextArabic.ayah,
+                            remoteUrl: remoteArabicUrl
+                        )
+                    }
+                }
+            }
         }
 
         guard let next1 = computeNextClip(afterIndex: currentIndex, stage: stage, allowExistingShuffle: true) else {
@@ -1522,7 +1597,11 @@ final class NativeAudioPlayer {
                     }
                     self.startTimeObserverIfNeeded()
                 case .waitingToPlayAtSpecifiedRate:
-                    self.isBuffering = self.wantToPlay
+                    if observed.reasonForWaitingToPlay == .noItemToPlay && self.footnoteTask == nil {
+                        self.isBuffering = false
+                    } else {
+                        self.isBuffering = self.wantToPlay
+                    }
                 case .paused:
                     if !self.wantToPlay {
                         self.isBuffering = false
@@ -1539,12 +1618,19 @@ final class NativeAudioPlayer {
         currentItemObserver = player.observe(\.currentItem, options: [.new]) { [weak self] observed, _ in
             DispatchQueue.main.async {
                 guard let self, !self.isReplacingQueue else { return }
-                guard let newItem = observed.currentItem,
-                      let queued = self.nextQueued,
-                      newItem === queued.item else {
+                if let newItem = observed.currentItem {
+                    guard let queued = self.nextQueued, newItem === queued.item else {
+                        return
+                    }
+                    self.handleGaplessAdvance(to: newItem, clip: queued.clip, isLocalFile: queued.isLocalFile)
                     return
                 }
-                self.handleGaplessAdvance(to: newItem, clip: queued.clip, isLocalFile: queued.isLocalFile)
+                // Defensive recovery if AVQueuePlayer unexpectedly emptied the queue at EOF
+                if self.wantToPlay && !self.isInterrupted && self.footnoteTask == nil && self.activeItemID != nil {
+                    self.activeItemID = nil
+                    self.syncActionAtItemEnd()
+                    self.handleTrackEnded()
+                }
             }
         }
     }
@@ -1555,13 +1641,15 @@ final class NativeAudioPlayer {
         notificationObservers.append(
             center.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: nil, queue: .main) { [weak self] notification in
                 guard let item = notification.object as? AVPlayerItem else { return }
-                DispatchQueue.main.async {
+                MainActor.assumeIsolated {
                     guard let self else { return }
                     if let queued = self.nextQueued, self.player.currentItem === queued.item {
                         self.handleGaplessAdvance(to: queued.item, clip: queued.clip, isLocalFile: queued.isLocalFile)
                         return
                     }
-                    guard self.player.currentItem === item else { return }
+                    let isCurrentOrActive = self.player.currentItem === item
+                        || self.activeItemID == ObjectIdentifier(item)
+                    guard isCurrentOrActive else { return }
                     if let queued = self.nextQueued, self.player.items().contains(where: { $0 === queued.item }) {
                         self.player.advanceToNextItem()
                         if self.player.currentItem === queued.item {
@@ -1569,6 +1657,7 @@ final class NativeAudioPlayer {
                         }
                         return
                     }
+                    self.activeItemID = nil
                     self.handleTrackEnded()
                 }
             }

@@ -207,7 +207,7 @@ export const AudioModePicker = memo(function AudioModePicker({
 });
 
 /**
- * Direct 3-segment Apple-style audio mode bar for NowPlayingModal (zero extra tap).
+ * Direct 3-segment Apple-HIG audio mode bar for NowPlayingModal bottom toolbar (zero extra tap).
  */
 export const AudioModeSegmented = memo(function AudioModeSegmented({
   className = '',
@@ -219,9 +219,15 @@ export const AudioModeSegmented = memo(function AudioModeSegmented({
     <SegmentedTabs
       aria-label="Audio playback mode"
       size="md"
+      tone="accent"
       value={translationMode}
       onValueChange={setTranslationMode}
-      options={AUDIO_MODE_OPTIONS.map((o) => ({ value: o.value, label: o.shortLabel }))}
+      options={AUDIO_MODE_OPTIONS.map((o) => ({
+        value: o.value,
+        label: o.shortLabel,
+        ariaLabel: `${o.label} — ${o.description}`,
+        title: `${o.label}: ${o.description}`,
+      }))}
       className={className}
     />
   );

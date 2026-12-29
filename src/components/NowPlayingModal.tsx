@@ -2,8 +2,6 @@ import {
   BookOpenText,
   ChevronDown,
   Heart,
-  Languages,
-  ListMusic,
   Loader2,
   Pause,
   Play,
@@ -66,7 +64,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     toggleShuffle,
     cycleRepeatMode,
     setTranslationMode,
-    toggleTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
     volume,
@@ -513,11 +510,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             </div>
           )}
 
-          {/* Direct 3-mode audio selector: Arabic Only | Urdu Translation | Urdu + Footnotes */}
-          <div className="flex justify-center pt-0.5">
-            <AudioModeSegmented className="w-full" />
-          </div>
-
           {/* Thin scrubber */}
           <Scrubber variant="modal" fallbackDuration={currentTrack.durationSeconds} />
 
@@ -592,61 +584,31 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             <Volume2 className="h-4 w-4 shrink-0 text-label-2" />
           </div>
 
-          {/* Bottom row, like Apple Music's lyrics · AirPlay · queue: speeds, lyrics, Urdu, playlist */}
-          <div className="grid grid-cols-5 items-center justify-items-center pt-0.5">
+          {/* Bottom toolbar: Arabic speed · 1-tap Audio Mode (Arabic | Urdu | + Notes) · Urdu & Footnotes speed */}
+          <div className="flex items-center justify-between gap-2 sm:gap-3 pt-1">
             <button
               type="button"
               onClick={cycleArabicSpeed}
               aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
-              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !w-14 flex-col gap-[2px] leading-none tabular-nums`}
+              title="Tap to change Arabic recitation speed"
+              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !h-11 !w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums`}
             >
-              <span className="text-[15px] font-semibold">{arabicPlaybackRate}×</span>
+              <span className="text-[14px] font-semibold">{arabicPlaybackRate}×</span>
               <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Arabic</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setNowPlayingTab(nowPlayingTab === 'lyrics' ? 'artwork' : 'lyrics')}
-              aria-label="Synced Arabic lyrics"
-              aria-pressed={nowPlayingTab === 'lyrics'}
-              className={toggleGlyph(nowPlayingTab === 'lyrics')}
-            >
-              <BookOpenText className="h-[22px] w-[22px]" strokeWidth={2} />
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTranslationMode}
-              aria-label={`Audio mode: ${translationMode === 'urdu_footnotes' ? 'Urdu with footnotes' : translationMode === 'urdu' ? 'Urdu translation' : 'Arabic only'}. Tap to cycle`}
-              aria-pressed={urduOn}
-              title="Cycle: Arabic → Urdu → Urdu + Footnotes"
-              className={`${toggleGlyph(urduOn)} !w-16 flex-col gap-[2px] leading-none`}
-            >
-              <Languages className="h-[19px] w-[19px]" strokeWidth={2} />
-              <span className="text-[9px] font-semibold uppercase tracking-wide">
-                {translationMode === 'urdu_footnotes' ? '+Notes' : urduOn ? 'Urdu' : 'Arabic'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setNowPlayingTab(nowPlayingTab === 'queue' ? 'artwork' : 'queue')}
-              aria-label={`Playlist, verse ${currentIndex + 1} of ${queue.length}`}
-              aria-pressed={nowPlayingTab === 'queue'}
-              className={toggleGlyph(nowPlayingTab === 'queue')}
-            >
-              <ListMusic className="h-[22px] w-[22px]" strokeWidth={2} />
-            </button>
+            <AudioModeSegmented className="min-w-0 flex-1 max-w-[264px]" />
 
             <button
               type="button"
               onClick={cycleUrduSpeed}
-              aria-label={`Urdu playback speed ${urduPlaybackRate}x. Tap to change`}
-              className={`${toggleGlyph(urduPlaybackRate !== 1)} !w-14 flex-col gap-[2px] leading-none tabular-nums ${
+              aria-label={`Urdu and footnotes playback speed ${urduPlaybackRate}x. Tap to change`}
+              title="Tap to change Urdu translation and footnotes speed"
+              className={`${toggleGlyph(urduPlaybackRate !== 1)} !h-11 !w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums ${
                 urduOn ? '' : 'opacity-50'
               }`}
             >
-              <span className="text-[15px] font-semibold">{urduPlaybackRate}×</span>
+              <span className="text-[14px] font-semibold">{urduPlaybackRate}×</span>
               <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Urdu</span>
             </button>
           </div>
