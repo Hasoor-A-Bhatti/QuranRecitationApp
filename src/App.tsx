@@ -239,10 +239,10 @@ function AppShell() {
     </div>
   ) : null;
 
-  // Reserve bottom space on mobile for the floating glass tab bar (+ mini player capsule)
+  // Reserve exact height of the floating mobile tab bar (+ mini-player capsule); views supply inner bottom gap
   const mobileBottomPadding = currentTrack
-    ? 'pb-[calc(10.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0'
-    : 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
+    ? 'pb-[calc(max(0.75rem,env(safe-area-inset-bottom,0px)-0.25rem)+8rem)] lg:pb-0'
+    : 'pb-[calc(max(0.75rem,env(safe-area-inset-bottom,0px)-0.25rem)+3.875rem)] lg:pb-0';
 
   return (
     <>

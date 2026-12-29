@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
 import { getAlbumPalette } from '../utils/artwork';
-import { formatLongDuration, getGreeting } from '../utils/format';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
 import { AudioModePicker } from './AudioModeControl';
@@ -152,7 +151,7 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
 
   return (
     <div className="relative min-h-full">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-5 sm:pb-6">
         {mode === 'home' ? (
           <div className="space-y-8">
             <header className="flex items-end justify-between gap-3 pt-safe">
@@ -247,13 +246,6 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
               <ShelfHeader title="All 114 Chapters" onSeeAll={goToBrowse} />
               <Shelf>{catalog.albums.map(shelfCard)}</Shelf>
             </section>
-
-            <p className="pt-2 text-center text-[13px] text-label-3">
-              {catalog.reciter.name} · {catalog.albumCount} chapters · {catalog.totalVerses.toLocaleString()} verses ·{' '}
-              {formatLongDuration(catalog.totalDurationSeconds)}
-              <br />
-              {getGreeting()}
-            </p>
           </div>
         ) : (
           <section aria-label="All 114 Chapters">
