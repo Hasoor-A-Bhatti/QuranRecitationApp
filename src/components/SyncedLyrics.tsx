@@ -401,7 +401,8 @@ export function LiveCompactVersePreview({
           currentTime,
           duration,
           effectiveStage === 'footnote' ? trimStartSec : 0,
-          effectiveStage === 'footnote' ? trimEndSec : 0
+          effectiveStage === 'footnote' ? trimEndSec : 0,
+          effectiveStage === 'footnote' ? verseTafsir?.footnoteTiming : undefined
         )
       : { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
 
@@ -573,7 +574,14 @@ function ActiveLyricsVerseCard({
 
   const footnoteSync =
     isFootnoteStage && footnoteDoc
-      ? resolveActiveUrduWord(footnoteDoc, currentTime, duration, trimStartSec, trimEndSec)
+      ? resolveActiveUrduWord(
+          footnoteDoc,
+          currentTime,
+          duration,
+          trimStartSec,
+          trimEndSec,
+          tafsir?.footnoteTiming
+        )
       : { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
 
   const verseProgress = isArabicStage
@@ -581,8 +589,12 @@ function ActiveLyricsVerseCard({
       ? Math.min(1, currentTimeMs / arabicDurationMs)
       : 0
     : isFootnoteStage
-      ? computeSpokenProgress(currentTime, duration, trimStartSec, trimEndSec, 'footnote')
-      : computeSpokenProgress(currentTime, duration, 0, 0, 'translation');
+      ? footnoteDoc
+        ? footnoteSync.progress
+        : computeSpokenProgress(currentTime, duration, trimStartSec, trimEndSec, 'footnote')
+      : translationDoc
+        ? urduSync.progress
+        : computeSpokenProgress(currentTime, duration, 0, 0, 'translation');
 
   const trackedWordIdx = isArabicStage
     ? arabicWordIdx

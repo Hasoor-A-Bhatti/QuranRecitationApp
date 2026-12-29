@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
+import type { FootnoteTimingAnchor, FootnoteTimingData } from './urduKaraoke';
 
 export interface VerseTafsir {
   translation: string;
   footnote?: string;
+  footnoteTiming?: FootnoteTimingData;
 }
 
 export type ChapterTafsirMap = Record<number, VerseTafsir>;
 
 interface RawTafsirFile {
   surah: number;
-  verses: Record<string, { t?: string; f?: string }>;
+  verses: Record<string, { t?: string; f?: string; fd?: unknown; fa?: unknown }>;
 }
 
 const chapterCache = new Map<number, ChapterTafsirMap>();
@@ -17,6 +19,39 @@ const inFlightCache = new Map<number, Promise<ChapterTafsirMap>>();
 
 function isValidSurah(surah: number): boolean {
   return Number.isInteger(surah) && surah >= 1 && surah <= 114;
+}
+
+function parseFootnoteTiming(fd: unknown, fa: unknown): FootnoteTimingData | undefined {
+  if (typeof fd !== 'number' || !Number.isFinite(fd) || fd <= 0) return undefined;
+  if (!Array.isArray(fa) || fa.length === 0) return undefined;
+
+  const anchors: FootnoteTimingAnchor[] = [];
+  let prevWord = -1;
+  let prevSec = -1;
+  for (let i = 0; i < fa.length; i++) {
+    const item = fa[i];
+    if (!Array.isArray(item) || item.length !== 2) return undefined;
+    const w = item[0];
+    const sec = item[1];
+    if (
+      typeof w !== 'number' ||
+      !Number.isInteger(w) ||
+      w < 0 ||
+      w <= prevWord ||
+      typeof sec !== 'number' ||
+      !Number.isFinite(sec) ||
+      sec < 0 ||
+      sec > fd + 0.05 ||
+      sec <= prevSec
+    ) {
+      return undefined;
+    }
+    anchors.push([w, sec]);
+    prevWord = w;
+    prevSec = sec;
+  }
+
+  return { durationSec: fd, anchors };
 }
 
 function parseRawTafsirFile(raw: unknown): ChapterTafsirMap | null {
@@ -31,7 +66,12 @@ function parseRawTafsirFile(raw: unknown): ChapterTafsirMap | null {
     const translation = typeof value.t === 'string' ? value.t : '';
     const footnote = typeof value.f === 'string' && value.f.length > 0 ? value.f : undefined;
     if (translation || footnote) {
-      out[ayah] = footnote ? { translation, footnote } : { translation };
+      const footnoteTiming = footnote ? parseFootnoteTiming(value.fd, value.fa) : undefined;
+      out[ayah] = footnote
+        ? footnoteTiming
+          ? { translation, footnote, footnoteTiming }
+          : { translation, footnote }
+        : { translation };
     }
   }
   return out;

@@ -45,6 +45,21 @@ export interface UrduKaraokeDocument {
   spokenCount: number;
 }
 
+/** Compact audio-anchored footnote timing pair: [0-based spoken word index, startSec in raw media time]. */
+export type FootnoteTimingAnchor = readonly [wordIdx: number, startSec: number];
+
+/** Verified audio-anchored footnote timing metadata stored on aligned verses in `tafsir/{SSS}.json`. */
+export interface FootnoteTimingData {
+  /** Reference served audio duration in seconds (used for duration-mismatch safety guard). */
+  durationSec: number;
+  /** Strictly monotonic [0-based wordIdx, startSec] pairs in raw media time. */
+  anchors: readonly FootnoteTimingAnchor[];
+}
+
+// Duration-mismatch safety tolerance: fall back to parametric model if R2 audio is replaced with a different take
+const ANCHOR_DURATION_MIN_TOLERANCE_SEC = 1.0;
+const ANCHOR_DURATION_RATIO_TOLERANCE = 0.03;
+
 // Urdu/Arabic combining diacritics, harakat, superscript alef, Koranic annotation marks
 const COMBINING_MARKS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
 // Vocalization harakat marks used to identify deliberate Quranic Arabic quotations
@@ -358,7 +373,162 @@ export function computeSpokenProgress(
 }
 
 /**
- * Resolves the 1-based active spoken word index in O(log N) via binary search.
+ * Validates whether precomputed audio-anchored footnote timing (`fa`/`fd`) is safe to use
+ * for the currently playing audio duration. Automatically rejects mismatched durations
+ * (e.g., if a new TTS take of different length is uploaded to R2) so playback falls back
+ * seamlessly to the calibrated parametric model.
+ */
+export function isFootnoteTimingCompatible(
+  doc: UrduKaraokeDocument,
+  timing: FootnoteTimingData | null | undefined,
+  durationSec: number
+): timing is FootnoteTimingData {
+  if (doc.kind !== 'footnote' || !timing || doc.spokenCount === 0) return false;
+  if (!Number.isFinite(durationSec) || durationSec <= 0) return false;
+  if (!Number.isFinite(timing.durationSec) || timing.durationSec <= 0) return false;
+
+  const maxDiff = Math.max(
+    ANCHOR_DURATION_MIN_TOLERANCE_SEC,
+    timing.durationSec * ANCHOR_DURATION_RATIO_TOLERANCE
+  );
+  if (Math.abs(durationSec - timing.durationSec) > maxDiff) return false;
+
+  const { anchors } = timing;
+  if (!anchors || anchors.length === 0) return false;
+  const first = anchors[0];
+  const last = anchors[anchors.length - 1];
+  if (!first || !last) return false;
+  if (first[0] < 0 || last[0] >= doc.spokenCount) return false;
+  return true;
+}
+
+function binarySearchSpanRange(
+  spans: readonly UrduWordSpan[],
+  loIdx: number,
+  hiIdx: number,
+  targetRatio: number
+): UrduWordSpan {
+  let lo = loIdx;
+  let hi = hiIdx;
+  let found = hiIdx;
+
+  while (lo <= hi) {
+    const mid = (lo + hi) >>> 1;
+    if (targetRatio < spans[mid].endRatio) {
+      found = mid;
+      hi = mid - 1;
+    } else {
+      lo = mid + 1;
+    }
+  }
+  return spans[found];
+}
+
+function resolveAnchoredFootnoteWord(
+  doc: UrduKaraokeDocument,
+  timing: FootnoteTimingData,
+  currentTimeSec: number,
+  durationSec: number,
+  trimEndSec: number
+): { activeWordIdx: number; activeParagraphIdx: number; progress: number } {
+  const { spans, spokenCount } = doc;
+  const { anchors } = timing;
+
+  if (!Number.isFinite(currentTimeSec) || currentTimeSec < anchors[0][1]) {
+    return { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
+  }
+
+  const safeEnd =
+    trimEndSec > 0
+      ? Math.max(0.25, durationSec - Math.min(trimEndSec, durationSec * 0.3))
+      : durationSec;
+  const lastAnchor = anchors[anchors.length - 1];
+  const finishAt = Math.max(lastAnchor[1] + 0.08, safeEnd - 0.04);
+
+  if (currentTimeSec >= finishAt || currentTimeSec >= durationSec - 0.02) {
+    const last = spans[spans.length - 1];
+    return {
+      activeWordIdx: spokenCount + 1,
+      activeParagraphIdx: last.paragraphIdx,
+      progress: 1,
+    };
+  }
+
+  // Binary search anchors for the largest index k with anchors[k][1] <= currentTimeSec
+  let aLo = 0;
+  let aHi = anchors.length - 1;
+  let k = 0;
+  while (aLo <= aHi) {
+    const mid = (aLo + aHi) >>> 1;
+    if (anchors[mid][1] <= currentTimeSec) {
+      k = mid;
+      aLo = mid + 1;
+    } else {
+      aHi = mid - 1;
+    }
+  }
+
+  const w0 = Math.max(0, Math.min(spokenCount - 1, anchors[k][0]));
+  const t0 = anchors[k][1];
+
+  if (k < anchors.length - 1) {
+    const w1 = Math.max(w0 + 1, Math.min(spokenCount, anchors[k + 1][0]));
+    const t1 = anchors[k + 1][1];
+    const segFrac = t1 > t0 ? Math.max(0, Math.min(1, (currentTimeSec - t0) / (t1 - t0))) : 0;
+
+    // Single-word / silence-hold segment: hold calmly on word w0 across inter-sentence/paragraph
+    // breath pauses until t1 when the narrator actually speaks word w1.
+    if (w1 === w0 + 1) {
+      const span = spans[w0];
+      const progress = span.startRatio + segFrac * (span.endRatio - span.startRatio);
+      return {
+        activeWordIdx: span.wordIdx,
+        activeParagraphIdx: span.paragraphIdx,
+        progress: Math.max(0, Math.min(1, progress)),
+      };
+    }
+
+    // Intra-segment weighted interpolation across words [w0 .. w1 - 1]
+    const r0 = spans[w0].startRatio;
+    const r1 = spans[w1 - 1].endRatio;
+    const targetRatio = r0 + segFrac * (r1 - r0);
+    const span = binarySearchSpanRange(spans, w0, w1 - 1, targetRatio);
+    return {
+      activeWordIdx: span.wordIdx,
+      activeParagraphIdx: span.paragraphIdx,
+      progress: Math.max(0, Math.min(1, targetRatio)),
+    };
+  }
+
+  // Final segment at or after the last anchor
+  if (w0 === spokenCount - 1) {
+    const span = spans[w0];
+    const segEnd = Math.max(t0 + 0.08, finishAt);
+    const segFrac = Math.max(0, Math.min(1, (currentTimeSec - t0) / (segEnd - t0)));
+    const progress = span.startRatio + segFrac * (1 - span.startRatio);
+    return {
+      activeWordIdx: span.wordIdx,
+      activeParagraphIdx: span.paragraphIdx,
+      progress: Math.max(0, Math.min(1, progress)),
+    };
+  }
+
+  const segEnd = Math.max(t0 + 0.08, finishAt);
+  const segFrac = Math.max(0, Math.min(1, (currentTimeSec - t0) / (segEnd - t0)));
+  const r0 = spans[w0].startRatio;
+  const targetRatio = r0 + segFrac * (1 - r0);
+  const span = binarySearchSpanRange(spans, w0, spokenCount - 1, targetRatio);
+  return {
+    activeWordIdx: span.wordIdx,
+    activeParagraphIdx: span.paragraphIdx,
+    progress: Math.max(0, Math.min(1, targetRatio)),
+  };
+}
+
+/**
+ * Resolves the 1-based active spoken word index in O(log K + log N) via binary search.
+ * Uses audio-anchored piecewise timing (`timing`) when present and duration-compatible
+ * for `kind === 'footnote'`, falling back cleanly to the calibrated parametric model.
  * Returns 0 before speech begins, 1..spokenCount while speaking, and spokenCount + 1 when finished.
  */
 export function resolveActiveUrduWord(
@@ -366,11 +536,16 @@ export function resolveActiveUrduWord(
   currentTimeSec: number,
   durationSec: number,
   trimStartSec = 0,
-  trimEndSec = 0
+  trimEndSec = 0,
+  timing?: FootnoteTimingData | null
 ): { activeWordIdx: number; activeParagraphIdx: number; progress: number } {
   const { spans, spokenCount, kind } = doc;
   if (spokenCount === 0) {
     return { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
+  }
+
+  if (isFootnoteTimingCompatible(doc, timing, durationSec)) {
+    return resolveAnchoredFootnoteWord(doc, timing, currentTimeSec, durationSec, trimEndSec);
   }
 
   const progress = computeSpokenProgress(
@@ -397,21 +572,7 @@ export function resolveActiveUrduWord(
     };
   }
 
-  let lo = 0;
-  let hi = spans.length - 1;
-  let found = spans.length - 1;
-
-  while (lo <= hi) {
-    const mid = (lo + hi) >>> 1;
-    if (progress < spans[mid].endRatio) {
-      found = mid;
-      hi = mid - 1;
-    } else {
-      lo = mid + 1;
-    }
-  }
-
-  const span = spans[found];
+  const span = binarySearchSpanRange(spans, 0, spans.length - 1, progress);
   return {
     activeWordIdx: span.wordIdx,
     activeParagraphIdx: span.paragraphIdx,

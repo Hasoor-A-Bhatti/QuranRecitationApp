@@ -15,7 +15,7 @@ import re
 import sqlite3
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 DEFAULT_DB_PATH = "/Users/hasoorbhatti/Downloads/quran_db_updated.sqlite"
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -81,7 +81,7 @@ def extract(db_path: str, out_dir: Path) -> None:
     finally:
         conn.close()
 
-    by_surah: Dict[int, Dict[str, Dict[str, str]]] = {s: {} for s in range(1, 115)}
+    by_surah: Dict[int, Dict[str, Dict[str, Any]]] = {s: {} for s in range(1, 115)}
     db_pairs: set[Tuple[int, int]] = set()
     translation_count = 0
     footnote_count = 0
@@ -100,7 +100,7 @@ def extract(db_path: str, out_dir: Path) -> None:
             raise RuntimeError(f"Empty translation_text at {surah}:{ayah}")
 
         translation_count += 1
-        entry: Dict[str, str] = {"t": trans}
+        entry: Dict[str, Any] = {"t": trans}
         if fn:
             entry["f"] = fn
             footnote_count += 1
@@ -128,12 +128,31 @@ def extract(db_path: str, out_dir: Path) -> None:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     total_bytes = 0
+    preserved_timing = 0
     for surah in range(1, 115):
+        out_path = out_dir / f"{surah:03d}.json"
+        if out_path.exists():
+            try:
+                existing = json.loads(out_path.read_text(encoding="utf-8"))
+                existing_verses = existing.get("verses", {}) if isinstance(existing, dict) else {}
+                for ayah_key, entry in by_surah[surah].items():
+                    prev = existing_verses.get(ayah_key)
+                    if (
+                        isinstance(prev, dict)
+                        and entry.get("f")
+                        and prev.get("f") == entry.get("f")
+                        and "fd" in prev
+                        and "fa" in prev
+                    ):
+                        entry["fd"] = prev["fd"]
+                        entry["fa"] = prev["fa"]
+                        preserved_timing += 1
+            except Exception:
+                pass
         payload = {
             "surah": surah,
             "verses": by_surah[surah],
         }
-        out_path = out_dir / f"{surah:03d}.json"
         serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
         out_path.write_text(serialized, encoding="utf-8")
         total_bytes += out_path.stat().st_size
@@ -143,6 +162,7 @@ def extract(db_path: str, out_dir: Path) -> None:
         f"  Total verses aligned : {len(db_pairs)} / {len(album_pairs)} (100.0%)\n"
         f"  Translations         : {translation_count}\n"
         f"  Footnotes            : {footnote_count}\n"
+        f"  Preserved fa/fd      : {preserved_timing}\n"
         f"  Total disk size      : {total_bytes:,} bytes ({total_bytes / (1024 * 1024):.2f} MB)"
     )
 
