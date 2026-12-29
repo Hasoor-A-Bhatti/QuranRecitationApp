@@ -1,5 +1,3 @@
-import { Capacitor } from '@capacitor/core';
-import { StatusBar, Style } from '@capacitor/status-bar';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 export type Theme = 'light' | 'dark';
@@ -32,10 +30,6 @@ function applyThemeToDom(theme: Theme) {
 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) meta.content = THEME_COLORS[theme];
-
-  if (Capacitor.isNativePlatform()) {
-    StatusBar.setStyle({ style: theme === 'dark' ? Style.Dark : Style.Light }).catch(() => {});
-  }
 }
 
 interface ThemeContextValue {

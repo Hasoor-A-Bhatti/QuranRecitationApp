@@ -35,6 +35,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="/icon-512.png" />
+    <link rel="preload" as="image" href="/splash-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -44,7 +45,17 @@
     <title>Minnatus Samee — Noble Quran Audio Player</title>
   </head>
   <body class="antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <div
+        style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000000"
+      >
+        <img
+          src="/splash-logo.png"
+          alt="Minnatus Samee"
+          style="display:block;width:auto;height:min(24.19vmax,28vh);object-fit:contain"
+        />
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

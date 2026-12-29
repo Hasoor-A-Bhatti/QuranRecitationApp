@@ -1,5 +1,7 @@
 import { Capacitor } from '@capacitor/core';
-import { Loader2, X } from 'lucide-react';
+import { SplashScreen } from '@capacitor/splash-screen';
+import { StatusBar, Style } from '@capacitor/status-bar';
+import { X } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlbumView } from './components/AlbumView';
@@ -54,9 +56,78 @@ function AppShell() {
   const { theme } = useTheme();
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [launchPhase, setLaunchPhase] = useState<'visible' | 'fading' | 'hidden'>('visible');
   const [route, setRoute] = useState<RouteState>(parseHashRoute);
   const previousTabRef = useRef<Exclude<NavTab, 'album'>>('home');
   const mainScrollRef = useRef<HTMLElement | null>(null);
+  const nativeSplashHiddenRef = useRef(false);
+
+  const hideNativeSplashOnce = useCallback(() => {
+    if (!Capacitor.isNativePlatform() || nativeSplashHiddenRef.current) return;
+    nativeSplashHiddenRef.current = true;
+    // Exact black-and-gold match underneath -> instant handoff with zero flash or jump
+    SplashScreen.hide({ fadeOutDuration: 0 }).catch(() => {});
+  }, []);
+
+  // Reveal the matching WebView launch cover seamlessly once its first frame has painted
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        hideNativeSplashOnce();
+      });
+    });
+    const fallbackTimer = window.setTimeout(hideNativeSplashOnce, 1200);
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [hideNativeSplashOnce]);
+
+  // Keep native iOS status bar glyphs light over the black launch cover, then match active theme
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const style =
+      launchPhase === 'visible' && !loadError
+        ? Style.Dark
+        : theme === 'dark'
+          ? Style.Dark
+          : Style.Light;
+    StatusBar.setStyle({ style }).catch(() => {});
+  }, [theme, launchPhase, loadError]);
+
+  // Dismiss native splash & start cross-fade once catalog is ready (or hide immediately on error)
+  useEffect(() => {
+    if (loadError) {
+      hideNativeSplashOnce();
+      setLaunchPhase('hidden');
+      return;
+    }
+    if (!catalog || launchPhase !== 'visible') return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const raf = window.requestAnimationFrame(() => {
+      hideNativeSplashOnce();
+      setLaunchPhase(prefersReducedMotion ? 'hidden' : 'fading');
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+    };
+  }, [catalog, loadError, launchPhase, hideNativeSplashOnce]);
+
+  // Unmount the launch cover cleanly after the 240ms cross-fade finishes
+  useEffect(() => {
+    if (launchPhase !== 'fading') return;
+    const fadeTimer = window.setTimeout(() => setLaunchPhase('hidden'), 260);
+    return () => window.clearTimeout(fadeTimer);
+  }, [launchPhase]);
 
   // Sync native iOS UIWindow + WKWebView backing color with active theme (eliminates black flash in Light Mode)
   useEffect(() => {
@@ -143,14 +214,30 @@ function AppShell() {
     );
   }
 
-  if (!catalog) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-app-bg pt-safe pb-safe text-label-2">
-        <Loader2 className="h-7 w-7 animate-spin text-accent" />
-        <p className="text-sm font-medium">Loading 114 chapter albums...</p>
+  const showLaunchCover = launchPhase !== 'hidden';
+  const launchCover = showLaunchCover ? (
+    <div
+      data-testid="launch-cover"
+      data-phase={launchPhase}
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Minnatus Samee"
+      className={`launch-cover ${launchPhase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+    >
+      <img
+        src="/splash-logo.png"
+        alt="Minnatus Samee"
+        className="launch-cover-logo"
+        decoding="sync"
+      />
+      <div className="launch-cover-status">
+        <span className="launch-spinner" aria-hidden="true" />
+        <span className="text-[13px] font-medium tracking-[0.01em] text-[#e6d5ad]/72">
+          Loading chapters
+        </span>
       </div>
-    );
-  }
+    </div>
+  ) : null;
 
   // Reserve bottom space on mobile for the floating glass tab bar (+ mini player capsule)
   const mobileBottomPadding = currentTrack
@@ -158,10 +245,12 @@ function AppShell() {
     : 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0';
 
   return (
-    <div
-      className="relative flex h-[100dvh] flex-col overflow-hidden bg-app-bg text-label"
-      style={{ ['--ambient' as string]: ambientColor }}
-    >
+    <>
+      {catalog && (
+        <div
+          className="relative flex h-[100dvh] flex-col overflow-hidden bg-app-bg text-label"
+          style={{ ['--ambient' as string]: ambientColor }}
+        >
       <div className="ambient-aura" data-on={route.tab === 'album' ? '' : undefined} aria-hidden="true" />
 
       {/* Middle Workspace: Sidebar + Main Viewport + Optional Queue Drawer */}
@@ -250,9 +339,12 @@ function AppShell() {
       {/* Mobile Bottom Navigation */}
       <MobileNav activeTab={route.tab} onSelectTab={navigateTab} />
 
-      {/* Full-Screen Now Playing Sheet */}
-      <NowPlayingModal onOpenAlbum={openAlbum} />
-    </div>
+          {/* Full-Screen Now Playing Sheet */}
+          <NowPlayingModal onOpenAlbum={openAlbum} />
+        </div>
+      )}
+      {launchCover}
+    </>
   );
 }
 
