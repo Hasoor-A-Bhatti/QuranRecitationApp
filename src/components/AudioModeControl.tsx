@@ -7,6 +7,8 @@ import { SegmentedTabs } from './SegmentedTabs';
 export interface AudioModeOption {
   value: TranslationMode;
   shortLabel: string;
+  segLabel: string;
+  segSublabel?: string;
   label: string;
   description: string;
   icon: typeof Volume2;
@@ -16,6 +18,7 @@ export const AUDIO_MODE_OPTIONS: AudioModeOption[] = [
   {
     value: 'off',
     shortLabel: 'Arabic',
+    segLabel: 'Arabic',
     label: 'Arabic Only',
     description: 'Recitation by Mishary Rashid Alafasy',
     icon: Volume2,
@@ -23,13 +26,16 @@ export const AUDIO_MODE_OPTIONS: AudioModeOption[] = [
   {
     value: 'urdu',
     shortLabel: 'Urdu',
+    segLabel: 'Urdu',
     label: 'Urdu Translation',
     description: 'Clean translation after Arabic',
     icon: Languages,
   },
   {
     value: 'urdu_footnotes',
-    shortLabel: '+ Notes',
+    shortLabel: 'Urdu + Notes',
+    segLabel: 'Urdu',
+    segSublabel: '+ Notes',
     label: 'Urdu + Footnotes',
     description: 'Adds Tafseer-e-Sagheer notes',
     icon: NotebookText,
@@ -218,13 +224,14 @@ export const AudioModeSegmented = memo(function AudioModeSegmented({
   return (
     <SegmentedTabs
       aria-label="Audio playback mode"
-      size="md"
+      size="bar"
       tone="accent"
       value={translationMode}
       onValueChange={setTranslationMode}
       options={AUDIO_MODE_OPTIONS.map((o) => ({
         value: o.value,
-        label: o.shortLabel,
+        label: o.segLabel,
+        sublabel: o.segSublabel,
         ariaLabel: `${o.label} — ${o.description}`,
         title: `${o.label}: ${o.description}`,
       }))}

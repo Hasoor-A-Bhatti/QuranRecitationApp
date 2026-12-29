@@ -61,6 +61,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
     playPrevious,
     setVolume,
     toggleMute,
+    setVolumeDragging,
     setArabicPlaybackRate,
     setUrduPlaybackRate,
     toggleShuffle,
@@ -510,8 +511,16 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
                 max={1}
                 step={0.01}
                 value={isMuted ? 0 : volume}
+                onPointerDown={() => setVolumeDragging(true)}
+                onPointerUp={() => setVolumeDragging(false)}
+                onPointerCancel={() => setVolumeDragging(false)}
+                onTouchStart={() => setVolumeDragging(true)}
+                onTouchEnd={() => setVolumeDragging(false)}
+                onTouchCancel={() => setVolumeDragging(false)}
+                onBlur={() => setVolumeDragging(false)}
                 onChange={(e) => setVolume(parseFloat(e.target.value))}
                 aria-label="Volume"
+                aria-valuetext={`${Math.round((isMuted ? 0 : volume) * 100)}%`}
                 className="audio-slider relative z-10 w-full h-7"
               />
             </div>

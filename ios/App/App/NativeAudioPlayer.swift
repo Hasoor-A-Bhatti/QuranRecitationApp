@@ -821,6 +821,7 @@ final class NativeAudioPlayer {
 
     var onStateChange: (([String: Any]) -> Void)?
     var onTimeUpdate: (([String: Any]) -> Void)?
+    var onVolumeChange: (([String: Any]) -> Void)?
 
     private let player = AVQueuePlayer()
     private let remote = MPRemoteCommandCenter.shared()
@@ -878,6 +879,18 @@ final class NativeAudioPlayer {
     private var isForeground: Bool = true
     private var cachedArtwork: MPMediaItemArtwork?
 
+    #if !targetEnvironment(simulator)
+    private var systemVolumeView: MPVolumeView?
+    private weak var systemVolumeHostView: UIView?
+    private var outputVolumeObserver: NSKeyValueObservation?
+    private var lastSystemVolumeWriteTime: CFTimeInterval = 0
+    private var suppressSystemVolumeEchoUntil: CFTimeInterval = 0
+    private var pendingSystemVolumeValue: Float? = nil
+    private var systemVolumeThrottleWorkItem: DispatchWorkItem?
+    private var systemVolumeSettleWorkItem: DispatchWorkItem?
+    private var lastEmittedSystemVolume: Float = -1.0
+    #endif
+
     private init() {
         player.automaticallyWaitsToMinimizeStalling = true
         player.allowsExternalPlayback = false
@@ -889,6 +902,25 @@ final class NativeAudioPlayer {
         cachedArtwork = loadBundledArtwork()
         observePlayer()
         observeSystemNotifications()
+        #if !targetEnvironment(simulator)
+        setupSystemVolumeObservation()
+        #endif
+    }
+
+    func attachSystemVolumeHostView(_ view: UIView?) {
+        #if !targetEnvironment(simulator)
+        systemVolumeHostView = view
+        _ = ensureSystemVolumeSlider()
+        applyPlayerAudioProperties()
+        syncFromSystemVolume(forceEmit: true)
+        #endif
+    }
+
+    func syncFromSystemVolume(forceEmit: Bool = false) {
+        #if !targetEnvironment(simulator)
+        let current = AVAudioSession.sharedInstance().outputVolume
+        handleSystemOutputVolumeChanged(current, forceEmit: forceEmit)
+        #endif
     }
 
     // MARK: - Public API (called by PlaybackBridge)
@@ -923,7 +955,8 @@ final class NativeAudioPlayer {
                 urduRate: urduRate,
                 volume: volume,
                 isMuted: isMuted,
-                translationApiBase: translationApiBase
+                translationApiBase: translationApiBase,
+                applyVolumeChange: false
             )
 
             self.albumSlug = albumSlug
@@ -1137,15 +1170,25 @@ final class NativeAudioPlayer {
         translationApiBase: String?
     ) {
         let previousTranslationMode = self.translationMode
+        let hasExplicitVolumeChange = (volume != nil || isMuted != nil)
+        let targetVolume: Float
+        if let volume {
+            targetVolume = volume
+        } else if isMuted == false && self.volume <= 0.001 {
+            targetVolume = 0.8
+        } else {
+            targetVolume = self.volume
+        }
         applySettings(
             translationMode: translationMode ?? self.translationMode,
             repeatMode: repeatMode ?? self.repeatMode,
             shuffle: shuffle ?? self.shuffle,
             arabicRate: arabicRate ?? self.arabicRate,
             urduRate: urduRate ?? self.urduRate,
-            volume: volume ?? self.volume,
+            volume: targetVolume,
             isMuted: isMuted ?? self.isMuted,
-            translationApiBase: translationApiBase ?? self.translationApiBase
+            translationApiBase: translationApiBase ?? self.translationApiBase,
+            applyVolumeChange: hasExplicitVolumeChange
         )
 
         let dropToArabic = self.translationMode == "off" && previousTranslationMode != "off" && (stage == .urdu || stage == .footnote)
@@ -1164,7 +1207,28 @@ final class NativeAudioPlayer {
         }
     }
 
+    func volumeSnapshot() -> [String: Any] {
+        #if !targetEnvironment(simulator)
+        if isUsingSystemVolume {
+            let current = CACurrentMediaTime() < suppressSystemVolumeEchoUntil
+                ? self.volume
+                : min(1.0, max(0.0, AVAudioSession.sharedInstance().outputVolume))
+            return [
+                "volume": Double(current),
+                "muted": current <= 0.001,
+                "isSystemVolume": true,
+            ]
+        }
+        #endif
+        return [
+            "volume": Double(volume),
+            "muted": isMuted,
+            "isSystemVolume": false,
+        ]
+    }
+
     func stateSnapshot() -> [String: Any] {
+        let volInfo = volumeSnapshot()
         var payload: [String: Any] = [
             "hasQueue": !tracks.isEmpty && tracks.indices.contains(currentIndex),
             "albumSlug": albumSlug,
@@ -1175,6 +1239,9 @@ final class NativeAudioPlayer {
             "isBuffering": isBuffering,
             "currentTime": currentElapsedTime,
             "duration": currentDuration,
+            "volume": volInfo["volume"] ?? Double(volume),
+            "muted": volInfo["muted"] ?? isMuted,
+            "isSystemVolume": volInfo["isSystemVolume"] ?? false,
         ]
         if let audioError {
             payload["audioError"] = audioError
@@ -1222,6 +1289,14 @@ final class NativeAudioPlayer {
         return 0
     }
 
+    private var isUsingSystemVolume: Bool {
+        #if targetEnvironment(simulator)
+        return false
+        #else
+        return ensureSystemVolumeSlider() != nil
+        #endif
+    }
+
     private func applySettings(
         translationMode: String,
         repeatMode: String,
@@ -1230,7 +1305,8 @@ final class NativeAudioPlayer {
         urduRate: Float,
         volume: Float,
         isMuted: Bool,
-        translationApiBase: String
+        translationApiBase: String,
+        applyVolumeChange: Bool = false
     ) {
         if translationMode == "off" || translationMode == "urdu" || translationMode == "urdu_footnotes" {
             self.translationMode = translationMode
@@ -1241,8 +1317,27 @@ final class NativeAudioPlayer {
         self.shuffle = shuffle
         self.arabicRate = arabicRate > 0 ? min(2.5, max(0.5, arabicRate)) : 1.0
         self.urduRate = urduRate > 0 ? min(2.5, max(0.5, urduRate)) : 1.0
-        self.volume = min(1.0, max(0.0, volume))
+
+        let clampedVol = min(1.0, max(0.0, volume))
+        #if !targetEnvironment(simulator)
+        if isUsingSystemVolume {
+            if applyVolumeChange {
+                _ = writeSystemVolume(isMuted ? 0.0 : clampedVol)
+            } else {
+                // Never overwrite the iPhone's hardware volume from startup/localStorage defaults.
+                let hardwareVol = min(1.0, max(0.0, AVAudioSession.sharedInstance().outputVolume))
+                self.volume = hardwareVol
+                self.isMuted = hardwareVol <= 0.001
+            }
+        } else {
+            self.volume = clampedVol
+            self.isMuted = isMuted
+        }
+        #else
+        self.volume = clampedVol
         self.isMuted = isMuted
+        #endif
+
         let trimmed = translationApiBase.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty {
             self.translationApiBase = trimmed.hasSuffix("/") ? String(trimmed.dropLast()) : trimmed
@@ -1251,8 +1346,14 @@ final class NativeAudioPlayer {
     }
 
     private func applyPlayerAudioProperties() {
-        player.volume = volume
-        player.isMuted = isMuted
+        if isUsingSystemVolume {
+            // Keep AVQueuePlayer at unity gain so hardware system volume controls output with zero double-attenuation.
+            player.volume = 1.0
+            player.isMuted = false
+        } else {
+            player.volume = volume
+            player.isMuted = isMuted
+        }
         if #available(iOS 16.0, *) {
             player.defaultRate = activeRate
         }
@@ -1260,6 +1361,165 @@ final class NativeAudioPlayer {
             player.rate = activeRate
         }
     }
+
+    #if !targetEnvironment(simulator)
+    private func ensureAudioSessionReadyForSystemVolume() {
+        let session = AVAudioSession.sharedInstance()
+        AudioSessionManager.configureCategory()
+        if !session.isOtherAudioPlaying {
+            _ = AudioSessionManager.activate()
+        }
+    }
+
+    private func setupSystemVolumeObservation() {
+        ensureAudioSessionReadyForSystemVolume()
+        let session = AVAudioSession.sharedInstance()
+        outputVolumeObserver?.invalidate()
+        outputVolumeObserver = session.observe(\.outputVolume, options: [.initial, .new]) { [weak self] audioSession, change in
+            let rawVol = change.newValue ?? audioSession.outputVolume
+            DispatchQueue.main.async {
+                self?.handleSystemOutputVolumeChanged(rawVol)
+            }
+        }
+    }
+
+    private func activeHostContainerView() -> UIView? {
+        if let host = systemVolumeHostView, host.window != nil {
+            return host
+        }
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let activeScene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first
+        if let keyWindow = activeScene?.windows.first(where: { $0.isKeyWindow }) ?? activeScene?.windows.first {
+            return keyWindow.rootViewController?.view ?? keyWindow
+        }
+        return systemVolumeHostView
+    }
+
+    private func findSystemVolumeSlider(in volumeView: MPVolumeView) -> UISlider? {
+        if let direct = volumeView.subviews.compactMap({ $0 as? UISlider }).first {
+            return direct
+        }
+        for subview in volumeView.subviews {
+            if let nested = subview.subviews.compactMap({ $0 as? UISlider }).first {
+                return nested
+            }
+        }
+        return nil
+    }
+
+    private func ensureSystemVolumeSlider() -> UISlider? {
+        let volumeView: MPVolumeView
+        if let existing = systemVolumeView {
+            volumeView = existing
+        } else {
+            let v = MPVolumeView(frame: CGRect(x: -1000, y: -1000, width: 100, height: 40))
+            v.alpha = 0.01
+            v.isUserInteractionEnabled = false
+            v.clipsToBounds = true
+            v.isAccessibilityElement = false
+            v.accessibilityElementsHidden = true
+            systemVolumeView = v
+            volumeView = v
+        }
+
+        if volumeView.superview == nil || volumeView.window == nil {
+            if let container = activeHostContainerView(), volumeView.superview !== container {
+                volumeView.removeFromSuperview()
+                container.addSubview(volumeView)
+                volumeView.layoutIfNeeded()
+            }
+        }
+
+        return findSystemVolumeSlider(in: volumeView)
+    }
+
+    private func handleSystemOutputVolumeChanged(_ rawVol: Float, forceEmit: Bool = false) {
+        let clamped = min(1.0, max(0.0, rawVol.isFinite ? rawVol : self.volume))
+        let now = CACurrentMediaTime()
+        if !forceEmit && now < suppressSystemVolumeEchoUntil {
+            return
+        }
+        self.volume = clamped
+        self.isMuted = clamped <= 0.001
+        if isUsingSystemVolume {
+            player.volume = 1.0
+            player.isMuted = false
+        }
+        if forceEmit || abs(clamped - lastEmittedSystemVolume) > 0.002 {
+            lastEmittedSystemVolume = clamped
+            emitVolumeChange()
+        }
+    }
+
+    private func writeSystemVolume(_ target: Float) -> Bool {
+        guard ensureSystemVolumeSlider() != nil else {
+            return false
+        }
+        let clamped = min(1.0, max(0.0, target))
+        self.volume = clamped
+        self.isMuted = clamped <= 0.001
+        player.volume = 1.0
+        player.isMuted = false
+
+        let now = CACurrentMediaTime()
+        suppressSystemVolumeEchoUntil = now + 0.22
+        lastEmittedSystemVolume = clamped
+
+        let minInterval: CFTimeInterval = 0.04
+        let elapsed = now - lastSystemVolumeWriteTime
+
+        if elapsed >= minInterval {
+            systemVolumeThrottleWorkItem?.cancel()
+            systemVolumeThrottleWorkItem = nil
+            pendingSystemVolumeValue = nil
+            performSystemVolumeSliderWrite(clamped)
+        } else {
+            pendingSystemVolumeValue = clamped
+            if systemVolumeThrottleWorkItem == nil {
+                let delay = max(0.005, minInterval - elapsed)
+                let work = DispatchWorkItem { [weak self] in
+                    guard let self else { return }
+                    self.systemVolumeThrottleWorkItem = nil
+                    if let pending = self.pendingSystemVolumeValue {
+                        self.pendingSystemVolumeValue = nil
+                        self.performSystemVolumeSliderWrite(pending)
+                    }
+                }
+                systemVolumeThrottleWorkItem = work
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+            }
+        }
+
+        scheduleSystemVolumeSettle()
+        return true
+    }
+
+    private func performSystemVolumeSliderWrite(_ value: Float) {
+        guard let slider = ensureSystemVolumeSlider() else { return }
+        let now = CACurrentMediaTime()
+        lastSystemVolumeWriteTime = now
+        suppressSystemVolumeEchoUntil = now + 0.22
+        slider.setValue(value, animated: false)
+        slider.sendActions(for: .touchUpInside)
+    }
+
+    private func scheduleSystemVolumeSettle() {
+        systemVolumeSettleWorkItem?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.systemVolumeSettleWorkItem = nil
+            let actual = min(1.0, max(0.0, AVAudioSession.sharedInstance().outputVolume))
+            self.volume = actual
+            self.isMuted = actual <= 0.001
+            if abs(actual - self.lastEmittedSystemVolume) > 0.005 {
+                self.lastEmittedSystemVolume = actual
+                self.emitVolumeChange()
+            }
+        }
+        systemVolumeSettleWorkItem = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.28, execute: work)
+    }
+    #endif
 
     private func remoteURLFor(track: NativeAudioTrack, stage: NativePlaybackStage) -> URL? {
         if stage == .urdu {
@@ -2295,11 +2555,28 @@ final class NativeAudioPlayer {
                 DispatchQueue.main.async {
                     guard let self else { return }
                     self.isForeground = true
+                    #if !targetEnvironment(simulator)
+                    self.ensureAudioSessionReadyForSystemVolume()
+                    _ = self.ensureSystemVolumeSlider()
+                    self.syncFromSystemVolume(forceEmit: true)
+                    #endif
                     if self.wantToPlay && !self.isInterrupted {
                         self.startTimeObserverIfNeeded()
                     }
                     self.emitState()
                     self.emitTimeUpdate()
+                }
+            }
+        )
+
+        notificationObservers.append(
+            center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    #if !targetEnvironment(simulator)
+                    _ = self.ensureSystemVolumeSlider()
+                    self.syncFromSystemVolume(forceEmit: false)
+                    #endif
                 }
             }
         )
@@ -2391,6 +2668,10 @@ final class NativeAudioPlayer {
 
     private func handleMediaServicesReset() {
         AudioSessionManager.configureCategory()
+        #if !targetEnvironment(simulator)
+        setupSystemVolumeObservation()
+        syncFromSystemVolume(forceEmit: true)
+        #endif
         if !tracks.isEmpty && tracks.indices.contains(currentIndex) {
             unregisterRemoteCommands()
             registerRemoteCommands()
@@ -2438,6 +2719,10 @@ final class NativeAudioPlayer {
 
     private func emitState() {
         onStateChange?(stateSnapshot())
+    }
+
+    private func emitVolumeChange() {
+        onVolumeChange?(volumeSnapshot())
     }
 
     private func emitTimeUpdate(overrideTime: Double? = nil) {

@@ -7,6 +7,11 @@ class QiraahBridgeViewController: CAPBridgeViewController {
         applyAppearance(isDark: false)
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        NativeAudioPlayer.shared.attachSystemVolumeHostView(view)
+    }
+
     override func capacitorDidLoad() {
         CarPlayPlayer.shared.webView = bridge?.webView
         bridge?.registerPluginInstance(PlaybackBridge())
@@ -51,12 +56,16 @@ class PlaybackBridge: CAPPlugin, CAPBridgedPlugin {
     ]
 
     override func load() {
-        DispatchQueue.main.async {
+        DispatchQueue.main.async { [weak self] in
+            NativeAudioPlayer.shared.attachSystemVolumeHostView(self?.bridge?.viewController?.view)
             NativeAudioPlayer.shared.onStateChange = { [weak self] payload in
                 self?.notifyListeners("playbackState", data: payload)
             }
             NativeAudioPlayer.shared.onTimeUpdate = { [weak self] payload in
                 self?.notifyListeners("timeUpdate", data: payload)
+            }
+            NativeAudioPlayer.shared.onVolumeChange = { [weak self] payload in
+                self?.notifyListeners("volumeChange", data: payload)
             }
             OfflineStore.shared.onProgress = { [weak self] payload in
                 self?.notifyListeners("downloadProgress", data: payload)

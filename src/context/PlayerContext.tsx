@@ -178,11 +178,20 @@ interface NativePlaybackStatePayload {
   currentTime: number;
   duration: number;
   audioError?: string;
+  volume?: number;
+  muted?: boolean;
+  isSystemVolume?: boolean;
 }
 
 interface NativeTimeUpdatePayload {
   currentTime: number;
   duration: number;
+}
+
+interface NativeVolumeChangePayload {
+  volume: number;
+  muted: boolean;
+  isSystemVolume?: boolean;
 }
 
 interface AudioSourceDescriptor {
@@ -252,6 +261,10 @@ interface PlaybackBridgePlugin {
   addListener(
     eventName: 'timeUpdate',
     listenerFunc: (payload: NativeTimeUpdatePayload) => void
+  ): Promise<PluginListenerHandle>;
+  addListener(
+    eventName: 'volumeChange',
+    listenerFunc: (payload: NativeVolumeChangePayload) => void
   ): Promise<PluginListenerHandle>;
 }
 
@@ -387,6 +400,7 @@ interface PlayerContextValue {
   seek: (timeSeconds: number) => void;
   setVolume: (vol: number) => void;
   toggleMute: () => void;
+  setVolumeDragging: (dragging: boolean) => void;
   setArabicPlaybackRate: (rate: number) => void;
   setUrduPlaybackRate: (rate: number) => void;
   setPlaybackRate: (rate: number) => void;
@@ -501,6 +515,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const pendingSeekRef = useRef<number | null>(null);
   const initialVolumeRef = useRef(initialPrefs.volume);
   const lastNonZeroVolumeRef = useRef(initialPrefs.volume > 0 ? initialPrefs.volume : 0.8);
+  const isVolumeDraggingRef = useRef(false);
+  const lastVolumeWriteAtRef = useRef(0);
+  const pendingNativeVolumeRef = useRef<NativeVolumeChangePayload | null>(null);
+  const volumeSettleTimerRef = useRef<number | null>(null);
+  const nativeSystemVolumeActiveRef = useRef(false);
   const nativeLoadedSlugRef = useRef<string | null>(null);
   const nativeAlbumSyncSlugRef = useRef<string | null>(null);
 
@@ -1548,9 +1567,70 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     [clearStandbyAudioElement, updateMediaPositionState, useNativeIosAudio]
   );
 
+  const applyNativeVolume = useCallback(
+    (payload: NativeVolumeChangePayload, force = false) => {
+      if (typeof payload.isSystemVolume === 'boolean') {
+        nativeSystemVolumeActiveRef.current = payload.isSystemVolume;
+      }
+      if (!payload.isSystemVolume) return;
+      if (typeof payload.volume !== 'number' || !Number.isFinite(payload.volume)) return;
+
+      const clamped = normalizeVolume(payload.volume, volumeRef.current);
+      const muted = Boolean(payload.muted) || clamped <= 0.001;
+      const inGraceWindow = performance.now() - lastVolumeWriteAtRef.current < 220;
+
+      if (!force && (isVolumeDraggingRef.current || inGraceWindow)) {
+        pendingNativeVolumeRef.current = { volume: clamped, muted, isSystemVolume: true };
+        return;
+      }
+
+      pendingNativeVolumeRef.current = null;
+      volumeRef.current = clamped;
+      isMutedRef.current = muted;
+      if (clamped > 0.001) {
+        lastNonZeroVolumeRef.current = clamped;
+      }
+      setVolumeState(clamped);
+      setIsMuted(muted);
+    },
+    []
+  );
+
+  const setVolumeDragging = useCallback(
+    (dragging: boolean) => {
+      isVolumeDraggingRef.current = dragging;
+      if (volumeSettleTimerRef.current !== null) {
+        window.clearTimeout(volumeSettleTimerRef.current);
+        volumeSettleTimerRef.current = null;
+      }
+      if (!dragging && pendingNativeVolumeRef.current) {
+        const remaining = 240 - (performance.now() - lastVolumeWriteAtRef.current);
+        if (remaining <= 0) {
+          const pending = pendingNativeVolumeRef.current;
+          pendingNativeVolumeRef.current = null;
+          applyNativeVolume(pending, true);
+        } else {
+          volumeSettleTimerRef.current = window.setTimeout(() => {
+            volumeSettleTimerRef.current = null;
+            if (!isVolumeDraggingRef.current && pendingNativeVolumeRef.current) {
+              const pending = pendingNativeVolumeRef.current;
+              pendingNativeVolumeRef.current = null;
+              applyNativeVolume(pending, true);
+            }
+          }, remaining + 20);
+        }
+      }
+    },
+    [applyNativeVolume]
+  );
+
   const setVolume = useCallback(
     (vol: number) => {
       const clamped = normalizeVolume(vol, 0.9);
+      lastVolumeWriteAtRef.current = performance.now();
+      pendingNativeVolumeRef.current = null;
+      volumeRef.current = clamped;
+      isMutedRef.current = clamped === 0;
       setVolumeState(clamped);
       if (clamped > 0) {
         lastNonZeroVolumeRef.current = clamped;
@@ -1569,27 +1649,47 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleMute = useCallback(() => {
-    setIsMuted((prev) => {
-      const next = !prev;
-      if (!next && volume === 0) {
-        const restored = lastNonZeroVolumeRef.current > 0 ? lastNonZeroVolumeRef.current : 0.8;
-        setVolumeState(restored);
-        if (useNativeIosAudio) {
-          void playbackBridge.updateSettings({ volume: restored, muted: false });
-        } else if (audioRef.current) {
-          audioRef.current.volume = restored;
-          audioRef.current.muted = false;
-        }
-        return false;
-      }
+    lastVolumeWriteAtRef.current = performance.now();
+    pendingNativeVolumeRef.current = null;
+    const nextMuted = !isMutedRef.current;
+
+    if (!nextMuted) {
+      const restored =
+        volumeRef.current > 0.001
+          ? volumeRef.current
+          : lastNonZeroVolumeRef.current > 0.001
+            ? lastNonZeroVolumeRef.current
+            : 0.8;
+      volumeRef.current = restored;
+      isMutedRef.current = false;
+      setVolumeState(restored);
+      setIsMuted(false);
       if (useNativeIosAudio) {
-        void playbackBridge.updateSettings({ muted: next });
+        void playbackBridge.updateSettings({ volume: restored, muted: false });
       } else if (audioRef.current) {
-        audioRef.current.muted = next;
+        audioRef.current.volume = restored;
+        audioRef.current.muted = false;
       }
-      return next;
-    });
-  }, [useNativeIosAudio, volume]);
+      return;
+    }
+
+    if (volumeRef.current > 0.001) {
+      lastNonZeroVolumeRef.current = volumeRef.current;
+    }
+    isMutedRef.current = true;
+    setIsMuted(true);
+    if (useNativeIosAudio) {
+      if (nativeSystemVolumeActiveRef.current) {
+        volumeRef.current = 0;
+        setVolumeState(0);
+        void playbackBridge.updateSettings({ volume: 0, muted: true });
+      } else {
+        void playbackBridge.updateSettings({ muted: true });
+      }
+    } else if (audioRef.current) {
+      audioRef.current.muted = true;
+    }
+  }, [useNativeIosAudio]);
 
   const setArabicPlaybackRate = useCallback(
     (rate: number) => {
@@ -1778,6 +1878,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       if (Number.isFinite(state.duration) && state.duration >= 0) {
         setDuration(state.duration);
       }
+      if (typeof state.volume === 'number' && Number.isFinite(state.volume)) {
+        applyNativeVolume({
+          volume: state.volume,
+          muted: Boolean(state.muted),
+          isSystemVolume: state.isSystemVolume,
+        });
+      }
 
       if (!state.hasQueue || !state.albumSlug) return;
       nativeLoadedSlugRef.current = state.albumSlug;
@@ -1847,6 +1954,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           setDuration(payload.duration);
         }
       }),
+      playbackBridge.addListener('volumeChange', (payload) => {
+        if (cancelled) return;
+        applyNativeVolume(payload);
+      }),
     ]).then((registered) => {
       if (cancelled) {
         registered.forEach((h) => void h.remove());
@@ -1870,10 +1981,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       cancelled = true;
+      if (volumeSettleTimerRef.current !== null) {
+        window.clearTimeout(volumeSettleTimerRef.current);
+        volumeSettleTimerRef.current = null;
+      }
       document.removeEventListener('visibilitychange', onVisibilityChange);
       handles.forEach((h) => void h.remove());
     };
-  }, [recordRecentChapter, useNativeIosAudio]);
+  }, [applyNativeVolume, recordRecentChapter, useNativeIosAudio]);
 
   // Initialize persistent HTMLAudioElements once (web/desktop only; iOS uses NativeAudioPlayer)
   useEffect(() => {
@@ -2640,6 +2755,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       seek,
       setVolume,
       toggleMute,
+      setVolumeDragging,
       setArabicPlaybackRate,
       setUrduPlaybackRate,
       setPlaybackRate,
@@ -2688,6 +2804,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       seek,
       setVolume,
       toggleMute,
+      setVolumeDragging,
       setArabicPlaybackRate,
       setUrduPlaybackRate,
       setPlaybackRate,

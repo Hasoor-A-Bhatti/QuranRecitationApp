@@ -12,6 +12,7 @@ import {
   SkipForward,
   Volume1,
   Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -70,6 +71,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     isMuted,
     setVolume,
     toggleMute,
+    setVolumeDragging,
   } = usePlayer();
 
   // Swipe-down to dismiss gesture from top handle/header
@@ -561,10 +563,14 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             <button
               type="button"
               onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute' : 'Mute'}
-              className="flex h-11 w-7 items-center justify-center text-label-2"
+              aria-label={isMuted || volume === 0 ? 'Unmute' : 'Mute'}
+              className="flex h-11 w-7 shrink-0 items-center justify-center rounded-full text-label-2 hover:text-label active:scale-90 transition"
             >
-              <Volume1 className="h-4 w-4" />
+              {isMuted || volume === 0 ? (
+                <VolumeX className="h-4 w-4" />
+              ) : (
+                <Volume1 className="h-4 w-4" />
+              )}
             </button>
             <div className="relative flex h-11 flex-1 items-center">
               <div className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-fill-2">
@@ -576,35 +582,50 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                 max={1}
                 step={0.01}
                 value={isMuted ? 0 : volume}
+                onPointerDown={() => setVolumeDragging(true)}
+                onPointerUp={() => setVolumeDragging(false)}
+                onPointerCancel={() => setVolumeDragging(false)}
+                onTouchStart={() => setVolumeDragging(true)}
+                onTouchEnd={() => setVolumeDragging(false)}
+                onTouchCancel={() => setVolumeDragging(false)}
+                onBlur={() => setVolumeDragging(false)}
                 onChange={(e) => setVolume(parseFloat(e.target.value))}
                 aria-label="Volume"
+                aria-valuetext={`${Math.round((isMuted ? 0 : volume) * 100)}%`}
                 className="audio-slider touch-pan-x relative z-10 h-11 w-full"
               />
             </div>
-            <Volume2 className="h-4 w-4 shrink-0 text-label-2" />
+            <button
+              type="button"
+              onClick={() => setVolume(1)}
+              aria-label="Maximum volume"
+              className="flex h-11 w-7 shrink-0 items-center justify-center rounded-full text-label-2 hover:text-label active:scale-90 transition"
+            >
+              <Volume2 className="h-4 w-4" />
+            </button>
           </div>
 
-          {/* Bottom toolbar: Arabic speed · 1-tap Audio Mode (Arabic | Urdu | + Notes) · Urdu & Footnotes speed */}
-          <div className="flex items-center justify-between gap-2 sm:gap-3 pt-1">
+          {/* Bottom toolbar: Arabic speed · 1-tap Audio Mode (Arabic | Urdu | Urdu + Notes) · Urdu & Footnotes speed */}
+          <div className="flex items-center justify-between gap-1.5 sm:gap-3 pt-1">
             <button
               type="button"
               onClick={cycleArabicSpeed}
               aria-label={`Arabic playback speed ${arabicPlaybackRate}x. Tap to change`}
               title="Tap to change Arabic recitation speed"
-              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !h-11 !w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums`}
+              className={`${toggleGlyph(arabicPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[50px] sm:!w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums`}
             >
               <span className="text-[14px] font-semibold">{arabicPlaybackRate}×</span>
               <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80">Arabic</span>
             </button>
 
-            <AudioModeSegmented className="min-w-0 flex-1 max-w-[264px]" />
+            <AudioModeSegmented className="min-w-0 flex-1 max-w-[276px]" />
 
             <button
               type="button"
               onClick={cycleUrduSpeed}
               aria-label={`Urdu and footnotes playback speed ${urduPlaybackRate}x. Tap to change`}
               title="Tap to change Urdu translation and footnotes speed"
-              className={`${toggleGlyph(urduPlaybackRate !== 1)} !h-11 !w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums ${
+              className={`${toggleGlyph(urduPlaybackRate !== 1)} !h-11 sm:!h-12 !w-[50px] sm:!w-[54px] shrink-0 flex-col gap-[2px] rounded-xl leading-none tabular-nums ${
                 urduOn ? '' : 'opacity-50'
               }`}
             >
