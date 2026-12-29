@@ -4,7 +4,16 @@
  * Weights each spoken token by its spoken base-character count (excluding Urdu/Arabic
  * combining diacritics & zero-width marks) plus realistic speech pause weights for
  * Urdu punctuation (`۔`, `،`, `؛`, `؟`, `:`, parentheses) and paragraph breaks.
+ *
+ * Footnote mode (`kind: 'footnote'`) applies measurement-calibrated Gemini TTS pacing:
+ * - Accounts for the spoken "حاشیہ" intro + breath pause (~1.26s) before word 1 starts.
+ * - Splits glued Urdu full-stops (`ہے۔جب`) without altering rendered spacing.
+ * - Weights slow diacritized Arabic quotations, post-quote breath pauses, Muqatta'at
+ *   (`الٓـــمٓـ`), honorific sign glyphs (`ؓ`, `ؑ`, `ؒ`, `ؐ`, `ﷺ`), and spoken Urdu digits.
+ * - Applies the measured gentle prosodic tempo ramp across long footnotes.
  */
+
+export type UrduKaraokeKind = 'translation' | 'footnote';
 
 export interface UrduToken {
   text: string;
@@ -13,6 +22,8 @@ export interface UrduToken {
   /** Anchored spoken word index (used to keep standalone punctuation visually consistent) */
   anchorWordIdx: number;
   paragraphIdx: number;
+  /** Suppresses trailing space when a glued punctuation token (e.g. `ہے۔جب`) was split for timing */
+  noTrailingSpace?: boolean;
 }
 
 export interface UrduParagraph {
@@ -28,13 +39,17 @@ export interface UrduWordSpan {
 }
 
 export interface UrduKaraokeDocument {
+  kind: UrduKaraokeKind;
   paragraphs: UrduParagraph[];
   spans: UrduWordSpan[];
   spokenCount: number;
 }
 
-// Urdu/Arabic combining diacritics, harakat, superscipt alef, Koranic annotation marks
+// Urdu/Arabic combining diacritics, harakat, superscript alef, Koranic annotation marks
 const COMBINING_MARKS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+// Vocalization harakat marks used to identify deliberate Quranic Arabic quotations
+const HARAKAT_RE = /[\u064B-\u065F\u0670]/g;
+const STRONG_ARABIC_MARK_RE = /[\u0651\u0653\u0670]/;
 // Tatweel, zero-width joiners/non-joiners, directional formatting marks
 const INVISIBLE_MARKS_RE = /[\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 // Punctuation, quotes, brackets, dashes stripped when counting spoken base letters
@@ -46,18 +61,48 @@ const SENTENCE_END_RE = /[\u06D4.!\u061F?][)\]}»'""’‘]*$/;
 const CLAUSE_PAUSE_RE = /[\u060C,\u061B;:‘][)\]}»'""’‘]*$/;
 const CLOSING_PAREN_RE = /[)\]}»”’]$/;
 
+// Honorific Unicode signs expanded by TTS into multi-word spoken phrases:
+// ؐ / ﷺ -> "صلی اللہ علیہ و سلم" (4-5 words), ؑ / ؒ / ؓ -> "علیہ السلام" / "رضی اللہ تعالیٰ عنہ" (2-4 words)
+const HONORIFIC_LONG_RE = /[\u0610\uFDFA]/g;
+const HONORIFIC_MED_RE = /[\u0611\u0612\u0613]/g;
+const SPOKEN_DIGIT_RE = /[\u06F0-\u06F9\u0660-\u06690-9]/g;
+// Stretched isolated Quranic letters (Muqatta'at, e.g. الٓـــمٓـ -> "الف لام میم")
+const MUQATTAAT_RE = /[\u0653].*[\u0640\u0653]|[\u0640]{2,}/;
+// Glued Urdu full-stop missing space (e.g. "ہے۔جب") while preserving digit ranges ("۱۲۔۱۳")
+const GLUED_URDU_PERIOD_RE =
+  /([^\s\u06F0-\u06F9\u0660-\u06690-9]\u06D4)([^\s\u06F0-\u06F9\u0660-\u06690-9)\]}»''""’‘\u06D4.!\u061F?])/g;
+
+// Calibrated Gemini 3.8 Flash TTS footnote timing constants (measured across 12 live R2 clips)
+const FOOTNOTE_INTRO_OFFSET_SEC = 1.26; // Spoken "حاشیہ" (~0.47s) + breath pause (~0.79s)
+const FOOTNOTE_INTRO_MAX_FRACTION = 0.28; // Safety cap for ultra-short footnotes
+const FOOTNOTE_TEMPO_CURVE = 0.038; // Measured Q1 (0.963x) -> Q4 (1.035x) gentle prosodic ramp
+const FOOTNOTE_SENTENCE_PAUSE = 3.5;
+const FOOTNOTE_CLAUSE_PAUSE = 1.8;
+const FOOTNOTE_CLOSING_PAREN_PAUSE = 0.6;
+const FOOTNOTE_PARAGRAPH_PAUSE = 4.5;
+const FOOTNOTE_ARABIC_WEIGHT_MULT = 1.35;
+const FOOTNOTE_ARABIC_QUOTE_END_PAUSE = 2.5;
+const FOOTNOTE_HONORIFIC_MED_WEIGHT = 8.5;
+const FOOTNOTE_HONORIFIC_LONG_WEIGHT = 12.0;
+const FOOTNOTE_DIGIT_EXTRA_WEIGHT = 2.0;
+const FOOTNOTE_MUQATTAAT_EXTRA_WEIGHT = 6.5;
+
 const PARSE_CACHE_LIMIT = 128;
 const parseCache = new Map<string, UrduKaraokeDocument>();
 
-function punctuationPauseWeight(token: string): number {
+function punctuationPauseWeight(token: string, kind: UrduKaraokeKind): number {
+  const sentW = kind === 'footnote' ? FOOTNOTE_SENTENCE_PAUSE : 4.2;
+  const clauseW = kind === 'footnote' ? FOOTNOTE_CLAUSE_PAUSE : 2.2;
+  const parenW = kind === 'footnote' ? FOOTNOTE_CLOSING_PAREN_PAUSE : 0.7;
+
   let pause = 0;
   if (SENTENCE_END_RE.test(token)) {
-    pause += 4.2;
+    pause += sentW;
   } else if (CLAUSE_PAUSE_RE.test(token)) {
-    pause += 2.2;
+    pause += clauseW;
   }
   if (CLOSING_PAREN_RE.test(token)) {
-    pause += 0.7;
+    pause += parenW;
   }
   return pause;
 }
@@ -70,24 +115,85 @@ function spokenBaseLength(token: string): number {
   return stripped.length;
 }
 
-function baseWordWeight(token: string): number {
+function isVocalizedArabicToken(token: string): boolean {
+  const harakatMatches = token.match(HARAKAT_RE);
+  const count = harakatMatches ? harakatMatches.length : 0;
+  return count >= 2 || (count >= 1 && STRONG_ARABIC_MARK_RE.test(token));
+}
+
+function baseWordWeight(token: string, kind: UrduKaraokeKind, isArabic: boolean): number {
   const chars = spokenBaseLength(token);
-  if (chars === 0) return 1.2;
-  // Smooth sublinear-floor weighting: short function words (کا، ہے، اور) keep realistic beat duration
-  return Math.max(1.5, chars * 0.85 + 1.15);
+  let weight = chars === 0 ? 1.2 : Math.max(1.5, chars * 0.85 + 1.15);
+
+  if (kind === 'footnote') {
+    if (isArabic) {
+      weight *= FOOTNOTE_ARABIC_WEIGHT_MULT;
+    }
+    if (MUQATTAAT_RE.test(token)) {
+      weight += FOOTNOTE_MUQATTAAT_EXTRA_WEIGHT;
+    }
+    const medHon = token.match(HONORIFIC_MED_RE);
+    if (medHon) {
+      weight += medHon.length * FOOTNOTE_HONORIFIC_MED_WEIGHT;
+    }
+    const longHon = token.match(HONORIFIC_LONG_RE);
+    if (longHon) {
+      weight += longHon.length * FOOTNOTE_HONORIFIC_LONG_WEIGHT;
+    }
+    const digits = token.match(SPOKEN_DIGIT_RE);
+    if (digits) {
+      weight += digits.length * FOOTNOTE_DIGIT_EXTRA_WEIGHT;
+    }
+  }
+
+  return weight;
+}
+
+interface RawSplitToken {
+  text: string;
+  noTrailingSpace: boolean;
+}
+
+function tokenizeParagraph(paragraph: string, kind: UrduKaraokeKind): RawSplitToken[] {
+  const wsTokens = paragraph.split(/\s+/).filter(Boolean);
+  if (kind !== 'footnote') {
+    return wsTokens.map((text) => ({ text, noTrailingSpace: false }));
+  }
+
+  const out: RawSplitToken[] = [];
+  for (const raw of wsTokens) {
+    if (!raw.includes('\u06D4')) {
+      out.push({ text: raw, noTrailingSpace: false });
+      continue;
+    }
+    const separated = raw.replace(GLUED_URDU_PERIOD_RE, '$1\u0000$2');
+    if (!separated.includes('\u0000')) {
+      out.push({ text: raw, noTrailingSpace: false });
+      continue;
+    }
+    const parts = separated.split('\u0000').filter(Boolean);
+    for (let i = 0; i < parts.length; i++) {
+      out.push({ text: parts[i], noTrailingSpace: i < parts.length - 1 });
+    }
+  }
+  return out;
 }
 
 /**
  * Tokenizes Urdu translation or multi-paragraph footnote text and precomputes a normalized
  * [0..1] cumulative speech timeline per spoken word. Cached for zero-cost reuse across renders.
  */
-export function parseUrduKaraokeDocument(rawText: string): UrduKaraokeDocument {
-  const cached = parseCache.get(rawText);
+export function parseUrduKaraokeDocument(
+  rawText: string,
+  kind: UrduKaraokeKind = 'translation'
+): UrduKaraokeDocument {
+  const cacheKey = `${kind}:${rawText}`;
+  const cached = parseCache.get(cacheKey);
   if (cached) return cached;
 
   const normalized = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
   if (!normalized) {
-    return { paragraphs: [], spans: [], spokenCount: 0 };
+    return { kind, paragraphs: [], spans: [], spokenCount: 0 };
   }
 
   const rawParagraphs = normalized
@@ -97,47 +203,71 @@ export function parseUrduKaraokeDocument(rawText: string): UrduKaraokeDocument {
 
   const paragraphs: UrduParagraph[] = [];
   const wordWeights: Array<{ wordIdx: number; paragraphIdx: number; weight: number }> = [];
+  const arabicFlags: boolean[] = [];
   let spokenCounter = 0;
 
   for (let pIdx = 0; pIdx < rawParagraphs.length; pIdx++) {
-    const rawTokens = rawParagraphs[pIdx].split(/\s+/).filter(Boolean);
+    const rawTokens = tokenizeParagraph(rawParagraphs[pIdx], kind);
     const tokens: UrduToken[] = [];
     let lastWordWeightIdx = -1;
 
-    for (const text of rawTokens) {
+    for (const { text, noTrailingSpace } of rawTokens) {
       if (STANDALONE_PUNCT_RE.test(text)) {
         // Attach standalone punctuation pause to the preceding spoken word
         if (lastWordWeightIdx >= 0) {
-          wordWeights[lastWordWeightIdx].weight += punctuationPauseWeight(text);
+          wordWeights[lastWordWeightIdx].weight += punctuationPauseWeight(text, kind);
         }
         tokens.push({
           text,
           wordIdx: null,
           anchorWordIdx: spokenCounter,
           paragraphIdx: pIdx,
+          ...(noTrailingSpace ? { noTrailingSpace: true } : {}),
         });
         continue;
       }
 
+      const isArabic = kind === 'footnote' && isVocalizedArabicToken(text);
+
+      // Add natural breath pause at the end of a multi-word Quranic Arabic quotation
+      if (
+        kind === 'footnote' &&
+        lastWordWeightIdx >= 0 &&
+        arabicFlags[lastWordWeightIdx] &&
+        !isArabic
+      ) {
+        let arabicRun = 0;
+        for (let k = lastWordWeightIdx; k >= 0 && arabicFlags[k]; k--) {
+          arabicRun += 1;
+        }
+        if (arabicRun >= 2) {
+          wordWeights[lastWordWeightIdx].weight += FOOTNOTE_ARABIC_QUOTE_END_PAUSE;
+        }
+      }
+
       spokenCounter += 1;
-      const weight = baseWordWeight(text) + punctuationPauseWeight(text);
+      const weight =
+        baseWordWeight(text, kind, isArabic) + punctuationPauseWeight(text, kind);
       lastWordWeightIdx = wordWeights.length;
       wordWeights.push({
         wordIdx: spokenCounter,
         paragraphIdx: pIdx,
         weight,
       });
+      arabicFlags.push(isArabic);
       tokens.push({
         text,
         wordIdx: spokenCounter,
         anchorWordIdx: spokenCounter,
         paragraphIdx: pIdx,
+        ...(noTrailingSpace ? { noTrailingSpace: true } : {}),
       });
     }
 
     // Add natural narrator breath pause at paragraph boundary (except final paragraph)
     if (pIdx < rawParagraphs.length - 1 && lastWordWeightIdx >= 0) {
-      wordWeights[lastWordWeightIdx].weight += 6.5;
+      wordWeights[lastWordWeightIdx].weight +=
+        kind === 'footnote' ? FOOTNOTE_PARAGRAPH_PAUSE : 6.5;
     }
 
     if (tokens.length > 0) {
@@ -162,6 +292,7 @@ export function parseUrduKaraokeDocument(rawText: string): UrduKaraokeDocument {
   }
 
   const doc: UrduKaraokeDocument = {
+    kind,
     paragraphs,
     spans,
     spokenCount: spokenCounter,
@@ -173,19 +304,20 @@ export function parseUrduKaraokeDocument(rawText: string): UrduKaraokeDocument {
       parseCache.delete(oldestKey);
     }
   }
-  parseCache.set(rawText, doc);
+  parseCache.set(cacheKey, doc);
   return doc;
 }
 
 /**
  * Computes normalized [0..1] playback progress across the actual spoken audio window,
- * accounting for footnote head/tail trim boundaries when present.
+ * accounting for footnote head/tail trim boundaries, spoken "حاشیہ" intro, and prosodic tempo.
  */
 export function computeSpokenProgress(
   currentTimeSec: number,
   durationSec: number,
   trimStartSec = 0,
-  trimEndSec = 0
+  trimEndSec = 0,
+  kind: UrduKaraokeKind = 'translation'
 ): number {
   if (!Number.isFinite(durationSec) || durationSec <= 0) return 0;
   if (!Number.isFinite(currentTimeSec) || currentTimeSec <= 0) return 0;
@@ -196,6 +328,23 @@ export function computeSpokenProgress(
     trimEndSec > 0
       ? Math.max(safeStart + 0.25, durationSec - Math.min(trimEndSec, durationSec * 0.3))
       : durationSec;
+
+  if (kind === 'footnote') {
+    const effectiveStart = Math.max(
+      safeStart,
+      Math.min(FOOTNOTE_INTRO_OFFSET_SEC, safeEnd * FOOTNOTE_INTRO_MAX_FRACTION)
+    );
+    const spokenWindow = safeEnd - effectiveStart;
+    if (spokenWindow <= 0.05) {
+      return Math.max(0, Math.min(1, currentTimeSec / durationSec));
+    }
+
+    const elapsed = currentTimeSec - effectiveStart;
+    if (elapsed <= 0) return 0;
+    const linear = Math.max(0, Math.min(1, elapsed / spokenWindow));
+    // Smooth strictly-monotonic tempo ramp matching measured Gemini TTS cadence (slower Q1 -> brisker Q4)
+    return Math.max(0, Math.min(1, linear - FOOTNOTE_TEMPO_CURVE * linear * (1 - linear)));
+  }
 
   const spokenWindow = safeEnd - safeStart;
   if (spokenWindow <= 0.05) {
@@ -219,12 +368,23 @@ export function resolveActiveUrduWord(
   trimStartSec = 0,
   trimEndSec = 0
 ): { activeWordIdx: number; activeParagraphIdx: number; progress: number } {
-  const { spans, spokenCount } = doc;
+  const { spans, spokenCount, kind } = doc;
   if (spokenCount === 0) {
     return { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
   }
 
-  const progress = computeSpokenProgress(currentTimeSec, durationSec, trimStartSec, trimEndSec);
+  const progress = computeSpokenProgress(
+    currentTimeSec,
+    durationSec,
+    trimStartSec,
+    trimEndSec,
+    kind
+  );
+
+  // Hold before word 1 while footnote narrator announces "حاشیہ" intro (matches Arabic pre-speech state)
+  if (kind === 'footnote' && progress <= 0) {
+    return { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
+  }
   if (currentTimeSec <= 0.01 && progress <= 0.015) {
     return { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
   }

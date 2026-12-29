@@ -246,7 +246,7 @@ function TokenizedUrduDocument({
           className={`transition-colors duration-100 ${wordStyle}`}
         >
           {tok.text}
-          {i < tokens.length - 1 ? ' ' : ''}
+          {i < tokens.length - 1 && !tok.noTrailingSpace ? ' ' : ''}
         </span>
       );
     });
@@ -374,8 +374,14 @@ export function LiveCompactVersePreview({
         : '';
 
   const urduDoc = useMemo(
-    () => (activeUrduText ? parseUrduKaraokeDocument(activeUrduText) : null),
-    [activeUrduText]
+    () =>
+      activeUrduText
+        ? parseUrduKaraokeDocument(
+            activeUrduText,
+            effectiveStage === 'footnote' ? 'footnote' : 'translation'
+          )
+        : null,
+    [activeUrduText, effectiveStage]
   );
 
   const arabicSync =
@@ -541,11 +547,11 @@ function ActiveLyricsVerseCard({
   );
 
   const translationDoc = useMemo(
-    () => (tafsir?.translation ? parseUrduKaraokeDocument(tafsir.translation) : null),
+    () => (tafsir?.translation ? parseUrduKaraokeDocument(tafsir.translation, 'translation') : null),
     [tafsir?.translation]
   );
   const footnoteDoc = useMemo(
-    () => (tafsir?.footnote ? parseUrduKaraokeDocument(tafsir.footnote) : null),
+    () => (tafsir?.footnote ? parseUrduKaraokeDocument(tafsir.footnote, 'footnote') : null),
     [tafsir?.footnote]
   );
 
@@ -575,8 +581,8 @@ function ActiveLyricsVerseCard({
       ? Math.min(1, currentTimeMs / arabicDurationMs)
       : 0
     : isFootnoteStage
-      ? computeSpokenProgress(currentTime, duration, trimStartSec, trimEndSec)
-      : computeSpokenProgress(currentTime, duration, 0, 0);
+      ? computeSpokenProgress(currentTime, duration, trimStartSec, trimEndSec, 'footnote')
+      : computeSpokenProgress(currentTime, duration, 0, 0, 'translation');
 
   const trackedWordIdx = isArabicStage
     ? arabicWordIdx
@@ -758,7 +764,11 @@ function ActiveLyricsVerseCard({
                   key={para.index}
                   className={`py-0.5 text-label-2 ${fontScale.footnoteClass}`}
                 >
-                  {para.tokens.map((t) => t.text).join(' ')}
+                  {para.tokens
+                    .map((t, tIdx) =>
+                      tIdx < para.tokens.length - 1 && !t.noTrailingSpace ? `${t.text} ` : t.text
+                    )
+                    .join('')}
                 </p>
               ))}
             </div>
