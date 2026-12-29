@@ -67,6 +67,9 @@ export function resolveTranslationAudioUrl(
 export interface FootnoteAudioLookup {
   available: boolean;
   url?: string;
+  source?: 'footnote_mp3' | 'footnote_wav' | 'missing';
+  audioFormat?: 'mp3' | 'wav';
+  needsWavClean?: boolean;
   trimStartSec: number;
   trimEndSec: number;
 }

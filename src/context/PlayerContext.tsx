@@ -21,6 +21,7 @@ import {
   type TranslationMode,
 } from '../types/quran';
 import { getMediaArtworkUrl } from '../utils/artwork';
+import { cleanGeminiWavBuffer } from '../utils/cleanWav';
 import {
   canPrefetchAudioSourceViaFetch,
   clearAudioPrefetchCache,
@@ -50,6 +51,15 @@ interface FootnoteCacheEntry {
 
 const footnoteMetaCache = new Map<string, FootnoteCacheEntry>();
 const footnoteInFlight = new Map<string, Promise<FootnoteAudioLookup>>();
+const blockedCorsOrigins = new Set<string>();
+
+function getOriginOf(rawUrl: string): string | null {
+  try {
+    return new URL(rawUrl, typeof window !== 'undefined' ? window.location.href : undefined).origin;
+  } catch {
+    return null;
+  }
+}
 
 function getCachedFootnoteMeta(surah: number, ayah: number): FootnoteAudioLookup | null {
   const key = `${surah}:${ayah}`;
@@ -86,13 +96,24 @@ function fetchFootnoteMeta(
       const json = (await res.json()) as {
         available?: boolean;
         url?: string;
+        source?: 'footnote_mp3' | 'footnote_wav' | 'missing';
+        audioFormat?: 'mp3' | 'wav';
+        needsWavClean?: boolean;
         trimStartSec?: number;
         trimEndSec?: number;
       };
       if (json.available && typeof json.url === 'string' && json.url.length > 0) {
+        const inferredFormat: 'mp3' | 'wav' =
+          json.audioFormat === 'wav' || /\.wav(\?|$)/i.test(json.url) ? 'wav' : 'mp3';
         const data: FootnoteAudioLookup = {
           available: true,
           url: json.url,
+          source: json.source,
+          audioFormat: inferredFormat,
+          needsWavClean:
+            typeof json.needsWavClean === 'boolean'
+              ? json.needsWavClean
+              : inferredFormat === 'wav',
           trimStartSec:
             typeof json.trimStartSec === 'number' && Number.isFinite(json.trimStartSec)
               ? Math.max(0, json.trimStartSec)
@@ -429,6 +450,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const standbyDescriptorRef = useRef<AudioSourceDescriptor | null>(null);
   const activeSourceRef = useRef<ActiveAudioSource | null>(null);
   const activeBlobUrlRef = useRef<string | null>(null);
+  const footnoteBlobUrlRef = useRef<string | null>(null);
   const blobRetrySourceRef = useRef<string | null>(null);
   const preloadAbortRef = useRef<AbortController | null>(null);
   const footnoteAbortRef = useRef<AbortController | null>(null);
@@ -571,10 +593,23 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     activeBlobUrlRef.current = null;
   }, []);
 
+  const revokeFootnoteBlobUrl = useCallback(() => {
+    if (!footnoteBlobUrlRef.current) return;
+    try {
+      URL.revokeObjectURL(footnoteBlobUrlRef.current);
+    } catch {
+      // Ignore already-revoked object URL
+    }
+    footnoteBlobUrlRef.current = null;
+  }, []);
+
   const setActiveResolvedSource = useCallback(
     (descriptor: AudioSourceDescriptor, resolvedUrl: string) => {
       releaseActiveObjectUrlPin();
-      if (resolvedUrl.startsWith('blob:')) {
+      if (footnoteBlobUrlRef.current && footnoteBlobUrlRef.current !== resolvedUrl) {
+        revokeFootnoteBlobUrl();
+      }
+      if (resolvedUrl.startsWith('blob:') && resolvedUrl !== footnoteBlobUrlRef.current) {
         pinAudioObjectUrl(resolvedUrl);
         activeBlobUrlRef.current = resolvedUrl;
       }
@@ -585,7 +620,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         stage: descriptor.stage,
       };
     },
-    [releaseActiveObjectUrlPin]
+    [releaseActiveObjectUrlPin, revokeFootnoteBlobUrl]
   );
 
   const clearStandbyAudioElement = useCallback(() => {
@@ -726,6 +761,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const reqId = ++playRequestIdRef.current;
       footnoteAbortRef.current?.abort();
       footnoteAbortRef.current = null;
+      revokeFootnoteBlobUrl();
       trimTriggeredRef.current = false;
       activeTrimRef.current = { start: 0, end: 0 };
       cancelVolumeFade();
@@ -783,6 +819,67 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           resolvedSourceUrl = fnMeta.url;
           trimStart = fnMeta.trimStartSec;
           trimEnd = fnMeta.trimEndSec;
+
+          // For uncleaned WAV footnotes, download & strip double-RIFF/C2PA + apply 5ms fades in-browser.
+          // If CORS blocks fetch on an origin, cache the origin and fall back cleanly to presigned URL + trim.
+          if (fnMeta.audioFormat === 'wav' && fnMeta.needsWavClean) {
+            const wavOrigin = getOriginOf(fnMeta.url);
+            const isSameOrigin =
+              typeof window !== 'undefined' && wavOrigin === window.location.origin;
+            const skipFetch = Boolean(wavOrigin && !isSameOrigin && blockedCorsOrigins.has(wavOrigin));
+            if (!skipFetch) {
+              const wavAbort = new AbortController();
+              footnoteAbortRef.current = wavAbort;
+              try {
+                const wavRes = await fetch(fnMeta.url, { signal: wavAbort.signal });
+                if (wavRes.ok) {
+                  const rawBuf = await wavRes.arrayBuffer();
+                  if (playRequestIdRef.current !== reqId) return;
+                  if (shouldAutoPlay && !shouldAutoPlayRef.current) {
+                    setIsPlaying(false);
+                    setIsBuffering(false);
+                    return;
+                  }
+                  const cleanedBlob = cleanGeminiWavBuffer(rawBuf);
+                  if (cleanedBlob) {
+                    revokeFootnoteBlobUrl();
+                    const blobUrl = URL.createObjectURL(cleanedBlob);
+                    footnoteBlobUrlRef.current = blobUrl;
+                    resolvedSourceUrl = blobUrl;
+                    trimStart = 0;
+                    trimEnd = 0;
+                  }
+                }
+              } catch (err: unknown) {
+                if (footnoteAbortRef.current === wavAbort) {
+                  footnoteAbortRef.current = null;
+                }
+                if (
+                  (err instanceof DOMException && err.name === 'AbortError') ||
+                  playRequestIdRef.current !== reqId ||
+                  (shouldAutoPlay && !shouldAutoPlayRef.current)
+                ) {
+                  setIsPlaying(false);
+                  setIsBuffering(false);
+                  return;
+                }
+                // Cross-origin fetch blocked (e.g. R2 bucket without CORS): remember origin & fall back to trimmed direct URL
+                if (wavOrigin && !isSameOrigin) {
+                  blockedCorsOrigins.add(wavOrigin);
+                }
+                trimStart = fnMeta.trimStartSec > 0 ? fnMeta.trimStartSec : FOOTNOTE_DEFAULT_TRIM_START;
+                trimEnd = fnMeta.trimEndSec > 0 ? fnMeta.trimEndSec : FOOTNOTE_DEFAULT_TRIM_END;
+              } finally {
+                if (footnoteAbortRef.current === wavAbort) {
+                  footnoteAbortRef.current = null;
+                }
+              }
+            } else {
+              trimStart = fnMeta.trimStartSec > 0 ? fnMeta.trimStartSec : FOOTNOTE_DEFAULT_TRIM_START;
+              trimEnd = fnMeta.trimEndSec > 0 ? fnMeta.trimEndSec : FOOTNOTE_DEFAULT_TRIM_END;
+            }
+          }
+
           activeTrimRef.current = { start: trimStart, end: trimEnd };
         } else {
           const descriptor = getTrackSourceDescriptor(track, stage);
@@ -894,7 +991,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           allowBlobPrefetch: false,
         };
         targetAudio.preload = 'auto';
-        targetAudio.volume = 0;
+        const isCleanedWavBlob =
+          resolvedSourceUrl.startsWith('blob:') && trimStart === 0 && trimEnd === 0;
+        targetAudio.volume = isCleanedWavBlob ? volumeRef.current : 0;
         targetAudio.muted = isMutedRef.current;
         targetAudio.defaultPlaybackRate = stageRate;
         targetAudio.src = resolvedSourceUrl;
@@ -902,7 +1001,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         setActiveResolvedSource(fnDescriptor, resolvedSourceUrl);
         blobRetrySourceRef.current = null;
 
-        // Schedule start seek right past the embedded 44B inner RIFF header pop
+        // Schedule start seek right past the embedded 44B inner RIFF header pop (only needed when uncleaned)
         if (pendingSeekRef.current === null && trimStart > 0) {
           pendingSeekRef.current = trimStart;
           setCurrentTime(trimStart);
@@ -933,7 +1032,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
                 const activeRate = getActivePlaybackRate('footnote');
                 targetAudio.defaultPlaybackRate = activeRate;
                 targetAudio.playbackRate = activeRate;
-                runMicroFadeIn(targetAudio);
+                if (!isCleanedWavBlob) {
+                  runMicroFadeIn(targetAudio);
+                }
                 setIsPlaying(true);
                 setIsBuffering(false);
                 updateMediaPositionState();
@@ -963,6 +1064,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       getActivePlaybackRate,
       getTrackSourceDescriptor,
       restoreTargetVolume,
+      revokeFootnoteBlobUrl,
       runMicroFadeIn,
       setActiveResolvedSource,
       updateMediaPositionState,
@@ -1921,7 +2023,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const activeSource = activeSourceRef.current;
       const blobRetryKey = activeSource ? `${activeSource.prefetchKey}|${failingSrc}` : null;
 
-      if (failingSrc.startsWith('blob:') && activeSource && blobRetrySourceRef.current !== blobRetryKey) {
+      // Skip blob retry when the blob is our own cleaned footnote WAV
+      if (
+        failingSrc.startsWith('blob:') &&
+        activeSource &&
+        activeSource.stage !== 'footnote' &&
+        blobRetrySourceRef.current !== blobRetryKey
+      ) {
         blobRetrySourceRef.current = blobRetryKey;
         clearCachedAudioSource(activeSource.prefetchKey);
         setActiveResolvedSource(
@@ -2105,6 +2213,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       standbyDescriptorRef.current = null;
       activeSourceRef.current = null;
       releaseActiveObjectUrlPin();
+      revokeFootnoteBlobUrl();
 
       detachAudioListeners(primaryAudio);
       detachAudioListeners(standbyAudio);
@@ -2118,7 +2227,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       standbyAudioRef.current = null;
       clearAudioPrefetchCache();
     };
-  }, [abortPreloadCycle, cancelVolumeFade, getActivePlaybackRate, releaseActiveObjectUrlPin, restoreTargetVolume, setActiveResolvedSource, useNativeIosAudio]);
+  }, [abortPreloadCycle, cancelVolumeFade, getActivePlaybackRate, releaseActiveObjectUrlPin, restoreTargetVolume, revokeFootnoteBlobUrl, setActiveResolvedSource, useNativeIosAudio]);
 
   // High-frequency ~30fps time sync while playing for crisp millisecond word highlighting (web/desktop)
   useEffect(() => {

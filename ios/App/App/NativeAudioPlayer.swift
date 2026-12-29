@@ -55,8 +55,215 @@ enum NativePlaybackStage: String {
 private struct FootnoteLookupResult {
     let available: Bool
     let url: URL?
+    let audioFormat: String
+    let needsWavClean: Bool
     let trimStartSec: Double
     let trimEndSec: Double
+}
+
+/// Cleans Gemini 3.8 Flash TTS WAV downloads on iOS (no CORS limits via URLSession):
+/// - Strips double-RIFF inner 44B header + trailing C2PA/JUMBF bytes of arbitrary length.
+/// - Applies 5ms linear fade-in/out on 16-bit LE PCM samples and writes a canonical 44B RIFF/WAVE.
+/// - Keeps a bounded cache in `Caches/cleaned-footnotes/` (max 5 files).
+private actor CleanFootnoteWavCache {
+    static let shared = CleanFootnoteWavCache()
+
+    private let rootDir: URL
+    private let session: URLSession
+    private let maxCachedFiles = 5
+
+    private init() {
+        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        rootDir = caches.appendingPathComponent("cleaned-footnotes", isDirectory: true)
+        try? FileManager.default.createDirectory(at: rootDir, withIntermediateDirectories: true)
+
+        let config = URLSessionConfiguration.default
+        config.timeoutIntervalForRequest = 30
+        config.waitsForConnectivity = false
+        session = URLSession(configuration: config)
+    }
+
+    private func fileURL(surah: Int, ayah: Int) -> URL {
+        rootDir.appendingPathComponent(String(format: "%03d_%03d.wav", surah, ayah))
+    }
+
+    func cachedCleanURL(surah: Int, ayah: Int) -> URL? {
+        let url = fileURL(surah: surah, ayah: ayah)
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: url.path) else { return nil }
+        let size = (try? fm.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.intValue ?? 0
+        guard size > 44 else {
+            try? fm.removeItem(at: url)
+            return nil
+        }
+        try? fm.setAttributes([.modificationDate: Date()], ofItemAtPath: url.path)
+        return url
+    }
+
+    func fetchAndClean(surah: Int, ayah: Int, remoteUrl: URL) async -> URL? {
+        if let existing = cachedCleanURL(surah: surah, ayah: ayah) {
+            return existing
+        }
+        guard !Task.isCancelled else { return nil }
+        do {
+            let (rawData, response) = try await session.data(from: remoteUrl)
+            guard !Task.isCancelled else { return nil }
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                return nil
+            }
+            guard let cleanData = Self.cleanGeminiWavData(rawData) else {
+                return nil
+            }
+            guard !Task.isCancelled else { return nil }
+            let fm = FileManager.default
+            try fm.createDirectory(at: rootDir, withIntermediateDirectories: true)
+            let dest = fileURL(surah: surah, ayah: ayah)
+            try cleanData.write(to: dest, options: .atomic)
+            pruneIfNeeded()
+            return dest
+        } catch {
+            return nil
+        }
+    }
+
+    private func pruneIfNeeded() {
+        let fm = FileManager.default
+        guard let urls = try? fm.contentsOfDirectory(
+            at: rootDir,
+            includingPropertiesForKeys: [.contentModificationDateKey],
+            options: [.skipsHiddenFiles]
+        ), urls.count > maxCachedFiles else {
+            return
+        }
+        let sorted = urls.sorted { a, b in
+            let da = (try? a.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            let db = (try? b.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            return da < db
+        }
+        for old in sorted.prefix(urls.count - maxCachedFiles) {
+            try? fm.removeItem(at: old)
+        }
+    }
+
+    nonisolated static func readUInt16LE(_ data: Data, at offset: Int) -> UInt16 {
+        data.withUnsafeBytes { buf in
+            let b0 = UInt16(buf[offset])
+            let b1 = UInt16(buf[offset + 1])
+            return b0 | (b1 << 8)
+        }
+    }
+
+    nonisolated static func readUInt32LE(_ data: Data, at offset: Int) -> UInt32 {
+        data.withUnsafeBytes { buf in
+            let b0 = UInt32(buf[offset])
+            let b1 = UInt32(buf[offset + 1])
+            let b2 = UInt32(buf[offset + 2])
+            let b3 = UInt32(buf[offset + 3])
+            return b0 | (b1 << 8) | (b2 << 16) | (b3 << 24)
+        }
+    }
+
+    nonisolated static func fourCC(_ data: Data, at offset: Int) -> String {
+        String(bytes: data[offset..<(offset + 4)], encoding: .ascii) ?? ""
+    }
+
+    nonisolated static func cleanGeminiWavData(_ raw: Data, fadeMs: Double = 5.0) -> Data? {
+        guard raw.count >= 44 else { return nil }
+        guard fourCC(raw, at: 0) == "RIFF", fourCC(raw, at: 8) == "WAVE" else { return nil }
+
+        let isDouble = raw.count >= 88 && fourCC(raw, at: 44) == "RIFF" && fourCC(raw, at: 52) == "WAVE"
+        let riffStart = isDouble ? 44 : 0
+        let declaredRiffSize = Int(readUInt32LE(raw, at: riffStart + 4))
+        let riffEnd = min(raw.count, riffStart + 8 + declaredRiffSize)
+
+        var pos = riffStart + 12
+        var audioFormat: UInt16 = 0
+        var channels: UInt16 = 0
+        var sampleRate: UInt32 = 0
+        var bitsPerSample: UInt16 = 0
+        var hasFmt = false
+        var dataRange: Range<Int>?
+
+        while pos + 8 <= riffEnd {
+            let chunkId = fourCC(raw, at: pos)
+            let chunkSize = Int(readUInt32LE(raw, at: pos + 4))
+            let bodyStart = pos + 8
+            let bodyEnd = bodyStart + chunkSize
+            if bodyEnd > raw.count || chunkSize < 0 { break }
+
+            if chunkId == "fmt " && chunkSize >= 16 {
+                audioFormat = readUInt16LE(raw, at: bodyStart)
+                channels = readUInt16LE(raw, at: bodyStart + 2)
+                sampleRate = readUInt32LE(raw, at: bodyStart + 4)
+                bitsPerSample = readUInt16LE(raw, at: bodyStart + 14)
+                hasFmt = true
+            } else if chunkId == "data" {
+                dataRange = bodyStart..<bodyEnd
+            }
+
+            pos = bodyEnd + (chunkSize & 1)
+        }
+
+        guard hasFmt, let range = dataRange, audioFormat == 1, bitsPerSample == 16, channels >= 1, sampleRate > 0 else {
+            return nil
+        }
+
+        let frameBytes = Int(channels) * 2
+        let alignedSize = range.count - (range.count % frameBytes)
+        guard alignedSize > 0 else { return nil }
+
+        var pcm = Data(raw[range.lowerBound..<(range.lowerBound + alignedSize)])
+        let totalFrames = alignedSize / frameBytes
+        let fadeFrames = min(totalFrames / 2, Int((Double(sampleRate) * (fadeMs / 1000.0)).rounded()))
+
+        if fadeFrames > 0 {
+            pcm.withUnsafeMutableBytes { rawBuf in
+                let samples = rawBuf.bindMemory(to: Int16.self)
+                let chCount = Int(channels)
+                for f in 0..<fadeFrames {
+                    let gainIn = Double(f) / Double(fadeFrames)
+                    let gainOut = Double(fadeFrames - 1 - f) / Double(fadeFrames)
+                    let outFrame = totalFrames - fadeFrames + f
+                    for c in 0..<chCount {
+                        let inIdx = f * chCount + c
+                        let inVal = Double(Int16(littleEndian: samples[inIdx]))
+                        let inScaled = Int16(max(-32768.0, min(32767.0, (inVal * gainIn).rounded())))
+                        samples[inIdx] = inScaled.littleEndian
+
+                        let outIdx = outFrame * chCount + c
+                        let outVal = Double(Int16(littleEndian: samples[outIdx]))
+                        let outScaled = Int16(max(-32768.0, min(32767.0, (outVal * gainOut).rounded())))
+                        samples[outIdx] = outScaled.littleEndian
+                    }
+                }
+            }
+        }
+
+        var header = Data(capacity: 44)
+        func appendASCII(_ s: String) { header.append(contentsOf: s.utf8) }
+        func appendU32(_ v: UInt32) { var le = v.littleEndian; Swift.withUnsafeBytes(of: &le) { header.append(contentsOf: $0) } }
+        func appendU16(_ v: UInt16) { var le = v.littleEndian; Swift.withUnsafeBytes(of: &le) { header.append(contentsOf: $0) } }
+
+        let byteRate = sampleRate * UInt32(frameBytes)
+        appendASCII("RIFF")
+        appendU32(UInt32(36 + alignedSize))
+        appendASCII("WAVE")
+        appendASCII("fmt ")
+        appendU32(16)
+        appendU16(1)
+        appendU16(channels)
+        appendU32(sampleRate)
+        appendU32(byteRate)
+        appendU16(UInt16(frameBytes))
+        appendU16(16)
+        appendASCII("data")
+        appendU32(UInt32(alignedSize))
+
+        var out = Data(capacity: 44 + alignedSize)
+        out.append(header)
+        out.append(pcm)
+        return out
+    }
 }
 
 private actor FootnoteAvailabilityCache {
@@ -83,12 +290,12 @@ private actor FootnoteAvailabilityCache {
             return cached.result
         }
         guard let url = URL(string: "\(apiBase)/api/r2-audio?edition=footnote&surah=\(surah)&ayah=\(ayah)&format=json") else {
-            return FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+            return FootnoteLookupResult(available: false, url: nil, audioFormat: "mp3", needsWavClean: false, trimStartSec: 0, trimEndSec: 0)
         }
         do {
             let (data, response) = try await session.data(from: url)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-                let miss = FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+                let miss = FootnoteLookupResult(available: false, url: nil, audioFormat: "mp3", needsWavClean: false, trimStartSec: 0, trimEndSec: 0)
                 cache[key] = Entry(result: miss, expiresAt: Date().addingTimeInterval(15))
                 return miss
             }
@@ -97,17 +304,19 @@ private actor FootnoteAvailabilityCache {
                avail,
                let urlStr = obj["url"] as? String,
                let signedUrl = URL(string: urlStr) {
+                let inferredFormat = (obj["audioFormat"] as? String) ?? (urlStr.lowercased().contains(".wav") ? "wav" : "mp3")
+                let needsClean = (obj["needsWavClean"] as? Bool) ?? (inferredFormat == "wav")
                 let trimStart = max(0, (obj["trimStartSec"] as? Double) ?? 0.08)
                 let trimEnd = max(0, (obj["trimEndSec"] as? Double) ?? 0.24)
-                let hit = FootnoteLookupResult(available: true, url: signedUrl, trimStartSec: trimStart, trimEndSec: trimEnd)
+                let hit = FootnoteLookupResult(available: true, url: signedUrl, audioFormat: inferredFormat, needsWavClean: needsClean, trimStartSec: trimStart, trimEndSec: trimEnd)
                 cache[key] = Entry(result: hit, expiresAt: Date().addingTimeInterval(900))
                 return hit
             }
-            let miss = FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+            let miss = FootnoteLookupResult(available: false, url: nil, audioFormat: "mp3", needsWavClean: false, trimStartSec: 0, trimEndSec: 0)
             cache[key] = Entry(result: miss, expiresAt: Date().addingTimeInterval(90))
             return miss
         } catch {
-            return FootnoteLookupResult(available: false, url: nil, trimStartSec: 0, trimEndSec: 0)
+            return FootnoteLookupResult(available: false, url: nil, audioFormat: "mp3", needsWavClean: false, trimStartSec: 0, trimEndSec: 0)
         }
     }
 }
@@ -864,6 +1073,19 @@ final class NativeAudioPlayer {
             let apiBase = translationApiBase
             footnoteTask = Task { [weak self] in
                 let lookup = await FootnoteAvailabilityCache.shared.lookup(apiBase: apiBase, surah: track.surah, ayah: track.ayah)
+                guard !Task.isCancelled else { return }
+
+                // If uncleaned WAV, download & strip double-RIFF/C2PA + apply 5ms fades locally via URLSession (no CORS limits)
+                var localCleanWavUrl: URL? = nil
+                if lookup.available, let signedUrl = lookup.url, lookup.audioFormat == "wav", lookup.needsWavClean {
+                    localCleanWavUrl = await CleanFootnoteWavCache.shared.fetchAndClean(
+                        surah: track.surah,
+                        ayah: track.ayah,
+                        remoteUrl: signedUrl
+                    )
+                    guard !Task.isCancelled else { return }
+                }
+
                 await MainActor.run {
                     guard let self, !Task.isCancelled, self.queueGeneration == generation else { return }
                     self.footnoteTask = nil
@@ -877,15 +1099,25 @@ final class NativeAudioPlayer {
                         }
                         return
                     }
-                    // If user paused during lookup, stop cleanly without mutating the player item
+                    // If user paused during lookup/download, stop cleanly without mutating the player item
                     if autoPlay && !currentAutoPlay {
                         self.isBuffering = false
                         self.emitState()
                         return
                     }
-                    self.activeFootnoteTrim = (lookup.trimStartSec, lookup.trimEndSec)
-                    self.activeFootnoteAudioMixConfigured = false
-                    let item = self.makePlayerItem(for: signedUrl, isLocalFile: false)
+                    let playUrl: URL
+                    let isLocalClean: Bool
+                    if let localCleanWavUrl {
+                        playUrl = localCleanWavUrl
+                        isLocalClean = true
+                        self.activeFootnoteTrim = (0, 0)
+                    } else {
+                        playUrl = signedUrl
+                        isLocalClean = false
+                        self.activeFootnoteTrim = (lookup.trimStartSec, lookup.trimEndSec)
+                    }
+                    self.activeFootnoteAudioMixConfigured = isLocalClean
+                    let item = self.makePlayerItem(for: playUrl, isLocalFile: isLocalClean)
                     self.replaceCurrentQueueItem(with: item)
                     self.applyPlayerAudioProperties()
                     self.observeCurrentItem(item)
