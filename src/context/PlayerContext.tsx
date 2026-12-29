@@ -177,6 +177,8 @@ interface NativePlaybackStatePayload {
   isBuffering: boolean;
   currentTime: number;
   duration: number;
+  trimStartSec?: number;
+  trimEndSec?: number;
   audioError?: string;
   volume?: number;
   muted?: boolean;
@@ -360,6 +362,8 @@ export type NowPlayingTab = 'artwork' | 'lyrics' | 'queue';
 interface PlaybackTimeContextValue {
   currentTime: number;
   duration: number;
+  trimStartSec: number;
+  trimEndSec: number;
 }
 
 interface PlayerContextValue {
@@ -419,6 +423,8 @@ const PlayerContext = createContext<PlayerContextValue | null>(null);
 const PlaybackTimeContext = createContext<PlaybackTimeContextValue>({
   currentTime: 0,
   duration: 0,
+  trimStartSec: 0,
+  trimEndSec: 0,
 });
 
 export function PlayerProvider({ children }: { children: React.ReactNode }) {
@@ -442,6 +448,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [isBuffering, setIsBuffering] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [activeTrim, setActiveTrim] = useState<{ start: number; end: number }>({
+    start: 0,
+    end: 0,
+  });
   const [volume, setVolumeState] = useState(initialPrefs.volume);
   const [isMuted, setIsMuted] = useState(initialPrefs.volume === 0);
   const [arabicPlaybackRate, setArabicPlaybackRateState] = useState(
@@ -597,9 +607,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           }
           return;
         }
-        const t = Math.min(1, (now - startTime) / FOOTNOTE_FADE_MS);
+        const t = Math.max(0, Math.min(1, (now - startTime) / FOOTNOTE_FADE_MS));
         const goal = isMutedRef.current ? 0 : volumeRef.current;
-        target.volume = goal * t;
+        target.volume = Math.max(0, Math.min(1, goal * t));
         if (t < 1) {
           fadeRafRef.current = window.requestAnimationFrame(step);
         } else {
@@ -812,6 +822,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       revokeFootnoteBlobUrl();
       trimTriggeredRef.current = false;
       activeTrimRef.current = { start: 0, end: 0 };
+      setActiveTrim((prev) => (prev.start === 0 && prev.end === 0 ? prev : { start: 0, end: 0 }));
       cancelVolumeFade();
 
       shouldAutoPlayRef.current = shouldAutoPlay;
@@ -929,6 +940,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           }
 
           activeTrimRef.current = { start: trimStart, end: trimEnd };
+          setActiveTrim((prev) =>
+            prev.start === trimStart && prev.end === trimEnd
+              ? prev
+              : { start: trimStart, end: trimEnd }
+          );
         } else {
           const descriptor = getTrackSourceDescriptor(track, stage);
           const prefersDsp = isWebAudioDspSafeUrl(descriptor.sourceUrl);
@@ -1878,6 +1894,22 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       if (Number.isFinite(state.duration) && state.duration >= 0) {
         setDuration(state.duration);
       }
+      if (typeof state.trimStartSec === 'number' || typeof state.trimEndSec === 'number') {
+        const nextStart =
+          typeof state.trimStartSec === 'number' && Number.isFinite(state.trimStartSec)
+            ? Math.max(0, state.trimStartSec)
+            : 0;
+        const nextEnd =
+          typeof state.trimEndSec === 'number' && Number.isFinite(state.trimEndSec)
+            ? Math.max(0, state.trimEndSec)
+            : 0;
+        activeTrimRef.current = { start: nextStart, end: nextEnd };
+        setActiveTrim((prev) =>
+          prev.start === nextStart && prev.end === nextEnd
+            ? prev
+            : { start: nextStart, end: nextEnd }
+        );
+      }
       if (typeof state.volume === 'number' && Number.isFinite(state.volume)) {
         applyNativeVolume({
           volume: state.volume,
@@ -2712,8 +2744,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   }, [playNext, playPrevious, seek, toggleMute, togglePlay]);
 
   const timeValue = useMemo<PlaybackTimeContextValue>(
-    () => ({ currentTime, duration }),
-    [currentTime, duration]
+    () => ({
+      currentTime,
+      duration,
+      trimStartSec: activeTrim.start,
+      trimEndSec: activeTrim.end,
+    }),
+    [currentTime, duration, activeTrim.start, activeTrim.end]
   );
 
   const value = useMemo<PlayerContextValue>(

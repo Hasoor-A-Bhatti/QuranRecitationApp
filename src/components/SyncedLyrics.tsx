@@ -1,18 +1,63 @@
-import { Languages, LocateFixed, Minus, Plus, Repeat, X } from 'lucide-react';
+import { BookOpenText, Languages, LocateFixed, Minus, NotebookText, Plus, Repeat, X } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePlaybackTime, usePlayer } from '../context/PlayerContext';
-import type { PlaybackStage, QueueTrack, WordSegment } from '../types/quran';
+import type { PlaybackStage, QueueTrack, TranslationMode, WordSegment } from '../types/quran';
+import { useChapterTafsir, type VerseTafsir } from '../utils/tafsirData';
+import {
+  computeSpokenProgress,
+  parseUrduKaraokeDocument,
+  resolveActiveUrduWord,
+  type UrduKaraokeDocument,
+} from '../utils/urduKaraoke';
 import { AudioModePicker } from './AudioModeControl';
 import { EqualizerBars } from './EqualizerBars';
 
 const FONT_SIZE_KEY = 'qiraah:lyricsFontSize:v1';
 
 const FONT_SCALES = [
-  { label: 'S', textClass: 'text-xl sm:text-2xl leading-[2.1]' },
-  { label: 'M', textClass: 'text-2xl sm:text-3xl leading-[2.2]' },
-  { label: 'L', textClass: 'text-3xl sm:text-4xl leading-[2.25]' },
-  { label: 'XL', textClass: 'text-4xl sm:text-[42px] leading-[2.3]' },
+  {
+    label: 'S',
+    arabicClass: 'text-xl sm:text-2xl leading-[2.1]',
+    urduClass: 'text-[15.5px] sm:text-[17px] leading-[2.08]',
+    footnoteClass: 'text-[14px] sm:text-[15.5px] leading-[2.1]',
+  },
+  {
+    label: 'M',
+    arabicClass: 'text-2xl sm:text-3xl leading-[2.2]',
+    urduClass: 'text-[17.5px] sm:text-[19.5px] leading-[2.12]',
+    footnoteClass: 'text-[15.5px] sm:text-[17px] leading-[2.12]',
+  },
+  {
+    label: 'L',
+    arabicClass: 'text-3xl sm:text-4xl leading-[2.25]',
+    urduClass: 'text-[20px] sm:text-[23px] leading-[2.15]',
+    footnoteClass: 'text-[17px] sm:text-[19px] leading-[2.15]',
+  },
+  {
+    label: 'XL',
+    arabicClass: 'text-4xl sm:text-[42px] leading-[2.3]',
+    urduClass: 'text-[23px] sm:text-[27px] leading-[2.2]',
+    footnoteClass: 'text-[19px] sm:text-[21.5px] leading-[2.2]',
+  },
 ] as const;
+
+type FontScale = (typeof FONT_SCALES)[number];
+
+interface ReadLayers {
+  arabic: boolean;
+  urdu: boolean;
+  footnotes: boolean;
+}
+
+function layersForTranslationMode(mode: TranslationMode): ReadLayers {
+  if (mode === 'urdu_footnotes') {
+    return { arabic: true, urdu: true, footnotes: true };
+  }
+  if (mode === 'urdu') {
+    return { arabic: true, urdu: true, footnotes: false };
+  }
+  return { arabic: true, urdu: false, footnotes: false };
+}
 
 const ARABIC_INDIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const PAUSE_SIGN_RE = /^[\u06D6-\u06ED\u06DE\u06E9]+$/;
@@ -98,25 +143,26 @@ export function resolveActiveWordFromSegments(
 }
 
 /**
- * Shared pure renderer for tokenized Arabic verse text in Light Mode calligraphy.
- * Used by both LiveActiveArabicVerse and ActiveLyricsVerseCard so ActiveLyricsVerseCard
- * computes resolveActiveWordFromSegments only ONCE per 30fps tick.
+ * Shared pure renderer for tokenized Arabic verse text.
+ * Uses pure color transitions (no font-weight/size changes) for zero RTL layout shift.
  */
 function TokenizedArabicVerse({
   tokens,
   activeWordIdx,
   isRepeatingPhrase,
   isPlaying,
+  activeWordRef,
   className = '',
 }: {
   tokens: ParsedToken[];
   activeWordIdx: number;
   isRepeatingPhrase: boolean;
   isPlaying: boolean;
+  activeWordRef?: React.RefObject<HTMLSpanElement | null>;
   className?: string;
 }) {
   return (
-    <span dir="rtl" className={`font-arabic ${className}`}>
+    <span dir="rtl" lang="ar" className={`font-arabic ${className}`}>
       {tokens.map((tok, i) => {
         const isPause = tok.wordIdx === null;
         const isCurrent = tok.wordIdx !== null && tok.wordIdx === activeWordIdx;
@@ -130,8 +176,8 @@ function TokenizedArabicVerse({
           wordStyle = isRepeatingPhrase
             ? 'text-amber-600'
             : isPlaying
-            ? 'text-accent'
-            : 'text-accent';
+              ? 'text-accent'
+              : 'text-accent';
         } else if (isPause) {
           wordStyle = 'text-label-2';
         } else if (isPast) {
@@ -139,13 +185,93 @@ function TokenizedArabicVerse({
         }
 
         return (
-          <span key={i} className={`transition-colors duration-100 ${wordStyle}`}>
+          <span
+            key={i}
+            ref={isCurrent && activeWordRef ? activeWordRef : undefined}
+            data-karaoke-word={isCurrent ? 'active' : isPast ? 'past' : 'upcoming'}
+            className={`transition-colors duration-100 ${wordStyle}`}
+          >
             {tok.text}
             {i < tokens.length - 1 ? ' ' : ''}
           </span>
         );
       })}
     </span>
+  );
+}
+
+/**
+ * Shared pure renderer for tokenized Urdu translation & multi-paragraph Tafseer footnotes.
+ * Mirrors the exact Apple System Blue karaoke sweep of Arabic live sync with zero layout shift.
+ */
+function TokenizedUrduDocument({
+  doc,
+  activeWordIdx,
+  activeWordRef,
+  paragraphClassName = '',
+  containerClassName = 'space-y-2.5',
+  inline = false,
+}: {
+  doc: UrduKaraokeDocument;
+  activeWordIdx: number;
+  activeWordRef?: React.RefObject<HTMLSpanElement | null>;
+  paragraphClassName?: string;
+  containerClassName?: string;
+  inline?: boolean;
+}) {
+  const renderTokens = (tokens: UrduKaraokeDocument['paragraphs'][number]['tokens']) =>
+    tokens.map((tok, i) => {
+      const isCurrent =
+        tok.wordIdx !== null
+          ? tok.wordIdx === activeWordIdx
+          : tok.anchorWordIdx > 0 && tok.anchorWordIdx === activeWordIdx;
+      const isPast =
+        tok.wordIdx !== null
+          ? tok.wordIdx < activeWordIdx
+          : tok.anchorWordIdx > 0 && tok.anchorWordIdx < activeWordIdx;
+
+      const wordStyle = isCurrent
+        ? 'text-accent'
+        : isPast
+          ? 'text-label'
+          : 'text-label/35';
+
+      return (
+        <span
+          key={i}
+          ref={tok.wordIdx !== null && isCurrent && activeWordRef ? activeWordRef : undefined}
+          data-karaoke-word={
+            tok.wordIdx === null ? undefined : isCurrent ? 'active' : isPast ? 'past' : 'upcoming'
+          }
+          className={`transition-colors duration-100 ${wordStyle}`}
+        >
+          {tok.text}
+          {i < tokens.length - 1 ? ' ' : ''}
+        </span>
+      );
+    });
+
+  if (inline) {
+    return (
+      <span dir="rtl" lang="ur" className={`font-urdu ${paragraphClassName}`}>
+        {doc.paragraphs.map((para, pIdx) => (
+          <React.Fragment key={para.index}>
+            {pIdx > 0 ? ' ' : null}
+            {renderTokens(para.tokens)}
+          </React.Fragment>
+        ))}
+      </span>
+    );
+  }
+
+  return (
+    <div dir="rtl" lang="ur" className={`font-urdu leading-[2.1] text-right ${containerClassName}`}>
+      {doc.paragraphs.map((para) => (
+        <p key={para.index} className={`py-0.5 ${paragraphClassName}`}>
+          {renderTokens(para.tokens)}
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -175,10 +301,9 @@ export function LiveActiveArabicVerse({
     [tokens]
   );
 
-  // While Urdu translation or footnote commentary is speaking, keep the full Arabic verse cleanly illuminated
   if (playbackStage === 'urdu' || playbackStage === 'footnote') {
     return (
-      <span dir="rtl" className={`font-arabic text-label ${className}`}>
+      <span dir="rtl" lang="ar" className={`font-arabic text-label ${className}`}>
         {text}
       </span>
     );
@@ -205,76 +330,331 @@ export function LiveActiveArabicVerse({
   );
 }
 
-/** Active verse card in SyncedLyrics: single subscriber for live word sync, progress & repetition pill */
-function ActiveLyricsVerseCard({
+/**
+ * Compact live karaoke preview card for the NowPlayingModal `Player` tab.
+ * Automatically tracks all 3 playback stages (Arabic -> Urdu Translation -> Tafseer Footnote)
+ * with smooth active-line scrolling so long footnotes always display the sentence being spoken.
+ */
+export function LiveCompactVersePreview({
   track,
   isPlaying,
   playbackStage,
-  compact,
-  activeFontClass,
-  onClick,
-  buttonRef,
+  onExpand,
 }: {
   track: QueueTrack;
   isPlaying: boolean;
   playbackStage: PlaybackStage;
-  compact: boolean;
-  activeFontClass: string;
-  onClick: () => void;
-  buttonRef: (node: HTMLButtonElement | null) => void;
+  onExpand: () => void;
 }) {
-  const { currentTime, duration } = usePlaybackTime();
-  const tokens = useMemo(() => parseArabicTokens(track.arabicText), [track.arabicText]);
-  const spokenCount = useMemo(
-    () => tokens.reduce((acc, t) => (t.wordIdx !== null ? acc + 1 : acc), 0),
-    [tokens]
+  const { currentTime, duration, trimStartSec, trimEndSec } = usePlaybackTime();
+  const chapterTafsir = useChapterTafsir(track.surah);
+  const verseTafsir = chapterTafsir?.[track.ayah];
+
+  const scrollBoxRef = useRef<HTMLDivElement | null>(null);
+  const activeWordRef = useRef<HTMLSpanElement | null>(null);
+
+  const effectiveStage: PlaybackStage =
+    playbackStage === 'footnote' && verseTafsir?.footnote
+      ? 'footnote'
+      : (playbackStage === 'urdu' || playbackStage === 'footnote') && verseTafsir?.translation
+        ? 'urdu'
+        : 'arabic';
+
+  const arabicTokens = useMemo(() => parseArabicTokens(track.arabicText), [track.arabicText]);
+  const arabicSpokenCount = useMemo(
+    () => arabicTokens.reduce((acc, t) => (t.wordIdx !== null ? acc + 1 : acc), 0),
+    [arabicTokens]
   );
 
-  const isUrduStage = playbackStage === 'urdu' || playbackStage === 'footnote';
-  const isFootnoteStage = playbackStage === 'footnote';
-  const currentTimeMs = currentTime * 1000;
-  const durationMs =
-    (duration > 0 ? duration : isUrduStage ? 0 : track.durationSeconds || 0) * 1000;
-  const verseProgress = durationMs > 0 ? Math.min(1, currentTimeMs / durationMs) : 0;
+  const activeUrduText =
+    effectiveStage === 'footnote'
+      ? verseTafsir?.footnote ?? ''
+      : effectiveStage === 'urdu'
+        ? verseTafsir?.translation ?? ''
+        : '';
 
-  const { activeWordIdx, isRepeatingPhrase } = isUrduStage
-    ? { activeWordIdx: spokenCount + 1, isRepeatingPhrase: false }
-    : resolveActiveWordFromSegments(track.segments, currentTimeMs, durationMs, spokenCount);
+  const urduDoc = useMemo(
+    () => (activeUrduText ? parseUrduKaraokeDocument(activeUrduText) : null),
+    [activeUrduText]
+  );
+
+  const arabicSync =
+    effectiveStage === 'arabic'
+      ? resolveActiveWordFromSegments(
+          track.segments,
+          currentTime * 1000,
+          (duration || track.durationSeconds || 0) * 1000,
+          arabicSpokenCount
+        )
+      : { activeWordIdx: arabicSpokenCount + 1, isRepeatingPhrase: false };
+
+  const urduSync =
+    effectiveStage !== 'arabic' && urduDoc
+      ? resolveActiveUrduWord(
+          urduDoc,
+          currentTime,
+          duration,
+          effectiveStage === 'footnote' ? trimStartSec : 0,
+          effectiveStage === 'footnote' ? trimEndSec : 0
+        )
+      : { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
+
+  const trackedWordIdx =
+    effectiveStage === 'arabic' ? arabicSync.activeWordIdx : urduSync.activeWordIdx;
+
+  const hasMountedScrollRef = useRef(false);
+
+  // Reset scroll to top on verse or stage change
+  useEffect(() => {
+    hasMountedScrollRef.current = false;
+    const box = scrollBoxRef.current;
+    if (box) {
+      box.scrollTop = 0;
+    }
+  }, [track.id, effectiveStage]);
+
+  // Smoothly keep the currently highlighted word centered inside the compact preview window
+  useEffect(() => {
+    const box = scrollBoxRef.current;
+    const wordEl = activeWordRef.current;
+    if (!box || !wordEl) return;
+    if (box.scrollHeight <= box.clientHeight + 2) return;
+
+    const boxRect = box.getBoundingClientRect();
+    const wordRect = wordEl.getBoundingClientRect();
+    const relTop = wordRect.top - boxRect.top;
+    const relBottom = wordRect.bottom - boxRect.top;
+
+    // On initial mount/stage entry jump immediately to the active phrase; smoothly follow thereafter
+    if (!hasMountedScrollRef.current || relTop < 4 || relBottom > boxRect.height - 4) {
+      const desiredOffset = Math.max(0, (boxRect.height - wordRect.height) * 0.42);
+      const nextTop = Math.max(
+        0,
+        Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + relTop - desiredOffset)
+      );
+      if (!hasMountedScrollRef.current) {
+        box.scrollTop = nextTop;
+        hasMountedScrollRef.current = true;
+      } else {
+        box.scrollTo({ top: nextTop, behavior: 'smooth' });
+      }
+    }
+  }, [trackedWordIdx, effectiveStage, track.id]);
+
+  if (!track.arabicText && !activeUrduText) return null;
+
+  const eyebrowLabel =
+    effectiveStage === 'footnote'
+      ? `Tafseer Footnote · ${track.verseKey}`
+      : effectiveStage === 'urdu'
+        ? `Urdu Translation · ${track.verseKey}`
+        : `Live Arabic · ${track.verseKey}`;
 
   return (
     <button
-      ref={buttonRef}
       type="button"
-      onClick={onClick}
-      className={`group relative block w-full rounded-2xl bg-grouped text-right ring-[0.5px] ring-separator shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-[background-color,box-shadow,transform] duration-200 ${compact ? 'px-4 py-3.5' : 'px-5 sm:px-7 py-5 sm:py-6'}`}
+      onClick={onExpand}
+      data-testid="compact-live-preview"
+      data-preview-stage={effectiveStage}
+      className="liquid shrink-0 w-full rounded-2xl px-4 py-2.5 text-right transition active:scale-[0.99]"
     >
-      <div className="mb-2 flex items-center justify-between gap-2 text-left">
+      <div className="mb-1 flex items-center justify-between gap-2 text-left">
+        <span
+          className={`truncate text-[11px] font-semibold uppercase tracking-wide ${
+            effectiveStage === 'arabic' ? 'text-label-2' : 'text-accent'
+          }`}
+        >
+          {eyebrowLabel}
+        </span>
+        <span className="shrink-0 text-[11px] text-label-2">Tap to expand</span>
+      </div>
+
+      <div
+        ref={scrollBoxRef}
+        dir="rtl"
+        lang={effectiveStage === 'arabic' ? 'ar' : 'ur'}
+        className="no-scrollbar pointer-events-none overflow-y-auto py-0.5 text-right"
+        style={{
+          maxHeight: effectiveStage === 'arabic' ? '4.4rem' : '4.9rem',
+        }}
+      >
+        {effectiveStage === 'arabic' ? (
+          <div className="text-[clamp(1rem,4.2vw,1.25rem)] leading-[1.9]">
+            <TokenizedArabicVerse
+              tokens={arabicTokens}
+              activeWordIdx={arabicSync.activeWordIdx}
+              isRepeatingPhrase={arabicSync.isRepeatingPhrase}
+              isPlaying={isPlaying}
+              activeWordRef={activeWordRef}
+            />
+          </div>
+        ) : urduDoc ? (
+          <div className="text-[clamp(0.95rem,3.8vw,1.1rem)] leading-[2.05]">
+            <TokenizedUrduDocument
+              doc={urduDoc}
+              activeWordIdx={urduSync.activeWordIdx}
+              activeWordRef={activeWordRef}
+              inline
+            />
+          </div>
+        ) : null}
+      </div>
+    </button>
+  );
+}
+
+/** Active verse card in SyncedLyrics: single subscriber for live Arabic, Urdu & Footnote karaoke */
+function ActiveLyricsVerseCard({
+  track,
+  tafsir,
+  isPlaying,
+  playbackStage,
+  layers,
+  compact,
+  fontScale,
+  onClick,
+  cardRef,
+  urduSectionRef,
+  footnoteSectionRef,
+  onActiveWordAnchor,
+}: {
+  track: QueueTrack;
+  tafsir?: VerseTafsir;
+  isPlaying: boolean;
+  playbackStage: PlaybackStage;
+  layers: ReadLayers;
+  compact: boolean;
+  fontScale: FontScale;
+  onClick: () => void;
+  cardRef: (node: HTMLDivElement | null) => void;
+  urduSectionRef: React.RefObject<HTMLDivElement | null>;
+  footnoteSectionRef: React.RefObject<HTMLDivElement | null>;
+  onActiveWordAnchor: (el: HTMLSpanElement | null) => void;
+}) {
+  const { currentTime, duration, trimStartSec, trimEndSec } = usePlaybackTime();
+  const activeWordElRef = useRef<HTMLSpanElement | null>(null);
+
+  const arabicTokens = useMemo(() => parseArabicTokens(track.arabicText), [track.arabicText]);
+  const arabicSpokenCount = useMemo(
+    () => arabicTokens.reduce((acc, t) => (t.wordIdx !== null ? acc + 1 : acc), 0),
+    [arabicTokens]
+  );
+
+  const translationDoc = useMemo(
+    () => (tafsir?.translation ? parseUrduKaraokeDocument(tafsir.translation) : null),
+    [tafsir?.translation]
+  );
+  const footnoteDoc = useMemo(
+    () => (tafsir?.footnote ? parseUrduKaraokeDocument(tafsir.footnote) : null),
+    [tafsir?.footnote]
+  );
+
+  const isUrduStage = playbackStage === 'urdu';
+  const isFootnoteStage = playbackStage === 'footnote';
+  const isArabicStage = playbackStage === 'arabic';
+
+  const currentTimeMs = currentTime * 1000;
+  const arabicDurationMs = (duration > 0 ? duration : track.durationSeconds || 0) * 1000;
+
+  const { activeWordIdx: arabicWordIdx, isRepeatingPhrase } = isArabicStage
+    ? resolveActiveWordFromSegments(track.segments, currentTimeMs, arabicDurationMs, arabicSpokenCount)
+    : { activeWordIdx: arabicSpokenCount + 1, isRepeatingPhrase: false };
+
+  const urduSync =
+    isUrduStage && translationDoc
+      ? resolveActiveUrduWord(translationDoc, currentTime, duration, 0, 0)
+      : { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
+
+  const footnoteSync =
+    isFootnoteStage && footnoteDoc
+      ? resolveActiveUrduWord(footnoteDoc, currentTime, duration, trimStartSec, trimEndSec)
+      : { activeWordIdx: 0, activeParagraphIdx: 0, progress: 0 };
+
+  const verseProgress = isArabicStage
+    ? arabicDurationMs > 0
+      ? Math.min(1, currentTimeMs / arabicDurationMs)
+      : 0
+    : isFootnoteStage
+      ? computeSpokenProgress(currentTime, duration, trimStartSec, trimEndSec)
+      : computeSpokenProgress(currentTime, duration, 0, 0);
+
+  const trackedWordIdx = isArabicStage
+    ? arabicWordIdx
+    : isUrduStage
+      ? urduSync.activeWordIdx
+      : footnoteSync.activeWordIdx;
+
+  // Notify parent scroll tracker only when the highlighted word actually advances
+  useEffect(() => {
+    if (trackedWordIdx > 0) {
+      onActiveWordAnchor(activeWordElRef.current);
+    }
+  }, [trackedWordIdx, playbackStage, track.id, onActiveWordAnchor]);
+
+  const showArabicBlock = layers.arabic;
+  const showUrduBlock = layers.urdu && Boolean(translationDoc);
+  const showFootnoteBlock = layers.footnotes && Boolean(footnoteDoc);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
+  };
+
+  const handleCardClick = () => {
+    if (typeof window !== 'undefined' && window.getSelection()?.toString()) {
+      return;
+    }
+    onClick();
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      role="button"
+      tabIndex={0}
+      onClick={handleCardClick}
+      onKeyDown={handleKeyDown}
+      data-testid="active-verse-card"
+      data-verse-key={track.verseKey}
+      data-stage={playbackStage}
+      className={`group relative block w-full cursor-pointer rounded-2xl bg-grouped text-right ring-[0.5px] ring-separator shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-[background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
+        compact ? 'px-4 py-3.5' : 'px-5 sm:px-7 py-5 sm:py-6'
+      }`}
+    >
+      {/* Card Metadata Header */}
+      <div className="mb-2.5 flex items-center justify-between gap-2 text-left">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
           <span
-            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ring-1 ${
-              isUrduStage
-                ? 'bg-fill text-label-2 ring-transparent'
-                : 'bg-accent/10 text-accent ring-transparent'
+            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ${
+              isArabicStage ? 'bg-accent/12 text-accent' : 'bg-fill text-label-2'
             }`}
           >
             {track.verseKey}
           </span>
           <EqualizerBars playing={isPlaying} className="h-3 w-3 shrink-0" />
-          {isUrduStage && (
-            <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-              isFootnoteStage ? 'bg-accent/12 text-accent' : 'bg-fill text-label-2'
-            }`}>
-              <Languages className="h-2.5 w-2.5" />
+          {(isUrduStage || isFootnoteStage) && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-accent">
+              {isFootnoteStage ? (
+                <NotebookText className="h-2.5 w-2.5" />
+              ) : (
+                <Languages className="h-2.5 w-2.5" />
+              )}
               <span>
                 {isFootnoteStage ? (
-                  <>Footnote<span className="hidden min-[390px]:inline"> Commentary</span></>
+                  <>
+                    Tafseer<span className="hidden min-[380px]:inline"> Footnote</span>
+                  </>
                 ) : (
-                  <>Urdu<span className="hidden min-[390px]:inline"> Translation</span></>
+                  <>
+                    Urdu<span className="hidden min-[380px]:inline"> Translation</span>
+                  </>
                 )}
               </span>
             </span>
           )}
-          {!isUrduStage && isRepeatingPhrase && (
+          {isArabicStage && isRepeatingPhrase && (
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-500/30">
               <Repeat className="h-2.5 w-2.5" />
               Repeating
@@ -286,56 +666,160 @@ function ActiveLyricsVerseCard({
         </span>
       </div>
 
-      <div dir="rtl" className={`w-full text-right ${activeFontClass}`}>
-        <TokenizedArabicVerse
-          tokens={tokens}
-          activeWordIdx={activeWordIdx}
-          isRepeatingPhrase={isRepeatingPhrase}
-          isPlaying={isPlaying}
-        />
-        <span
-          className={`mr-2.5 inline-block font-arabic text-[0.72em] align-middle ${
-            isUrduStage ? 'text-label-2' : 'text-accent'
-          }`}
-          aria-hidden="true"
-        >
-          ﴿{toArabicIndic(track.ayah)}﴾
-        </span>
-      </div>
+      {/* Arabic Verse */}
+      {showArabicBlock && (
+        <div dir="rtl" lang="ar" className={`w-full text-right ${fontScale.arabicClass}`}>
+          {isArabicStage ? (
+            <TokenizedArabicVerse
+              tokens={arabicTokens}
+              activeWordIdx={arabicWordIdx}
+              isRepeatingPhrase={isRepeatingPhrase}
+              isPlaying={isPlaying}
+              activeWordRef={activeWordElRef}
+            />
+          ) : (
+            <span className="font-arabic text-label">{track.arabicText}</span>
+          )}
+          <span
+            className={`mr-2.5 inline-block font-arabic text-[0.72em] align-middle ${
+              isArabicStage ? 'text-accent' : 'text-label-2'
+            }`}
+            aria-hidden="true"
+          >
+            ﴿{toArabicIndic(track.ayah)}﴾
+          </span>
+        </div>
+      )}
 
+      {/* Urdu Translation */}
+      {showUrduBlock && translationDoc && (
+        <div
+          ref={urduSectionRef}
+          data-testid="active-urdu-translation"
+          className={showArabicBlock ? 'mt-3.5 border-t border-separator/70 pt-3' : ''}
+        >
+          {isUrduStage ? (
+            <TokenizedUrduDocument
+              doc={translationDoc}
+              activeWordIdx={urduSync.activeWordIdx}
+              activeWordRef={activeWordElRef}
+              paragraphClassName={fontScale.urduClass}
+            />
+          ) : (
+            <p
+              dir="rtl"
+              lang="ur"
+              className={`font-urdu py-0.5 text-right ${fontScale.urduClass} ${
+                showArabicBlock ? 'text-label-2' : 'text-label'
+              }`}
+            >
+              {tafsir?.translation}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Tafseer-e-Sagheer Footnote Inset Card — never rendered if verse has no footnote */}
+      {showFootnoteBlock && footnoteDoc && (
+        <div
+          ref={footnoteSectionRef}
+          data-testid="active-footnote-card"
+          className={`mt-3.5 rounded-xl border px-3.5 py-3 sm:px-4 sm:py-3.5 transition-colors duration-200 ${
+            isFootnoteStage
+              ? 'border-accent/30 bg-accent/[0.05] shadow-[inset_0_1px_0_rgba(10,132,255,0.08)]'
+              : 'border-separator/70 bg-fill/40'
+          }`}
+        >
+          <div className="mb-2 flex items-center justify-between gap-2 text-left">
+            <span
+              className={`inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider ${
+                isFootnoteStage ? 'text-accent' : 'text-label-2'
+              }`}
+            >
+              <BookOpenText className="h-3 w-3 shrink-0" />
+              <span>
+                {isFootnoteStage ? 'Tafseer-e-Sagheer · Live Footnote' : 'Tafseer-e-Sagheer · Footnote'}
+              </span>
+            </span>
+          </div>
+
+          {isFootnoteStage ? (
+            <TokenizedUrduDocument
+              doc={footnoteDoc}
+              activeWordIdx={footnoteSync.activeWordIdx}
+              activeWordRef={activeWordElRef}
+              paragraphClassName={fontScale.footnoteClass}
+              containerClassName="space-y-3"
+            />
+          ) : (
+            <div dir="rtl" lang="ur" className="font-urdu leading-[2.1] space-y-2.5 text-right">
+              {footnoteDoc.paragraphs.map((para) => (
+                <p
+                  key={para.index}
+                  className={`py-0.5 text-label-2 ${fontScale.footnoteClass}`}
+                >
+                  {para.tokens.map((t) => t.text).join(' ')}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Stage Progress Hairline */}
       <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-fill">
         <div
-          className={`ml-auto h-full rounded-full ${
-            isUrduStage ? 'bg-label-2' : 'bg-accent'
-          }`}
+          className="ml-auto h-full rounded-full bg-accent"
           style={{ width: `${verseProgress * 100}%` }}
         />
       </div>
-    </button>
+    </div>
   );
 }
 
-/** Memoized inactive verse card — performs ZERO re-renders during playback! */
+/** Memoized inactive verse card — performs ZERO re-renders during 30fps playback ticks! */
 const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
   track,
+  tafsir,
   index,
   isPast,
+  layers,
   compact,
-  activeFontClass,
+  fontScale,
   onSelect,
 }: {
   track: QueueTrack;
+  tafsir?: VerseTafsir;
   index: number;
   isPast: boolean;
+  layers: ReadLayers;
   compact: boolean;
-  activeFontClass: string;
+  fontScale: FontScale;
   onSelect: (idx: number) => void;
 }) {
+  const showArabicBlock = layers.arabic;
+  const showUrduBlock = layers.urdu && Boolean(tafsir?.translation);
+  const showFootnoteBlock = layers.footnotes && Boolean(tafsir?.footnote);
+  const footnoteParagraphs = useMemo(
+    () => (showFootnoteBlock && tafsir?.footnote ? tafsir.footnote.split(/\n+/).filter(Boolean) : []),
+    [showFootnoteBlock, tafsir?.footnote]
+  );
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(index);
+    }
+  };
+
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect(index)}
-      className={`verse-row-cv group relative block w-full rounded-2xl text-right transition-opacity duration-200 ${
+      onKeyDown={handleKeyDown}
+      data-verse-key={track.verseKey}
+      className={`verse-row-cv group relative block w-full cursor-pointer rounded-2xl text-right transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
         compact ? 'px-4 py-3' : 'px-5 sm:px-7 py-4 sm:py-5'
       } ${
         isPast
@@ -352,16 +836,51 @@ const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
         </span>
       </div>
 
-      <div dir="rtl" className={`w-full text-right ${activeFontClass}`}>
-        <span className="font-arabic text-label">{track.arabicText}</span>
-        <span
-          className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-label-3"
-          aria-hidden="true"
+      {showArabicBlock && (
+        <div dir="rtl" lang="ar" className={`w-full text-right ${fontScale.arabicClass}`}>
+          <span className="font-arabic text-label">{track.arabicText}</span>
+          <span
+            className="mr-2.5 inline-block font-arabic text-[0.72em] align-middle text-label-3"
+            aria-hidden="true"
+          >
+            ﴿{toArabicIndic(track.ayah)}﴾
+          </span>
+        </div>
+      )}
+
+      {showUrduBlock && tafsir?.translation && (
+        <p
+          dir="rtl"
+          lang="ur"
+          className={`font-urdu py-0.5 text-right ${fontScale.urduClass} ${
+            showArabicBlock
+              ? 'mt-2.5 border-t border-separator/60 pt-2.5 text-label-2'
+              : 'text-label'
+          }`}
         >
-          ﴿{toArabicIndic(track.ayah)}﴾
-        </span>
-      </div>
-    </button>
+          {tafsir.translation}
+        </p>
+      )}
+
+      {showFootnoteBlock && footnoteParagraphs.length > 0 && (
+        <div
+          data-testid={`inactive-footnote-${track.verseKey}`}
+          className="mt-2.5 rounded-xl border border-separator/60 bg-fill/35 px-3.5 py-2.5"
+        >
+          <div className="mb-1.5 flex items-center gap-1.5 text-left text-[10px] font-semibold uppercase tracking-wider text-label-2">
+            <BookOpenText className="h-3 w-3 shrink-0" />
+            <span>Tafseer-e-Sagheer · Footnote</span>
+          </div>
+          <div dir="rtl" lang="ur" className="font-urdu leading-[2.1] space-y-2 text-right">
+            {footnoteParagraphs.map((para, pIdx) => (
+              <p key={pIdx} className={`py-0.5 text-label-2 ${fontScale.footnoteClass}`}>
+                {para}
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 });
 
@@ -378,9 +897,32 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     currentTrack,
     isPlaying,
     playbackStage,
+    translationMode,
     playQueueIndex,
     togglePlay,
   } = usePlayer();
+
+  const chapterTafsir = useChapterTafsir(currentTrack?.surah);
+
+  const [layers, setLayers] = useState<ReadLayers>(() =>
+    layersForTranslationMode(translationMode)
+  );
+
+  // Automatically reflect player Urdu / Footnotes toggles whenever translationMode changes
+  useEffect(() => {
+    setLayers(layersForTranslationMode(translationMode));
+  }, [translationMode]);
+
+  const toggleLayer = useCallback((key: keyof ReadLayers) => {
+    setLayers((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      // Prevent turning off every layer at once
+      if (!next.arabic && !next.urdu && !next.footnotes) {
+        return prev;
+      }
+      return next;
+    });
+  }, []);
 
   const [fontScaleIdx, setFontScaleIdx] = useState<number>(() => {
     try {
@@ -396,7 +938,14 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
   });
 
   const [autoScrollLocked, setAutoScrollLocked] = useState(true);
-  const activeVerseElRef = useRef<HTMLButtonElement | null>(null);
+  const autoScrollLockedRef = useRef(true);
+  autoScrollLockedRef.current = autoScrollLocked;
+
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const activeVerseElRef = useRef<HTMLDivElement | null>(null);
+  const activeUrduSectionRef = useRef<HTMLDivElement | null>(null);
+  const activeFootnoteSectionRef = useRef<HTMLDivElement | null>(null);
+  const activeWordAnchorRef = useRef<HTMLSpanElement | null>(null);
 
   const changeFontScale = (delta: number) => {
     setFontScaleIdx((prev) => {
@@ -410,18 +959,105 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     });
   };
 
-  const scrollToActiveVerse = useCallback((behavior: ScrollBehavior = 'smooth') => {
-    const el = activeVerseElRef.current;
-    if (!el) return;
-    el.scrollIntoView({ behavior, block: 'center' });
-  }, []);
+  /** Scrolls an element inside the lyrics container without disturbing outer sheets or page scroll. */
+  const scrollTargetIntoContainer = useCallback(
+    (
+      target: HTMLElement | null,
+      anchorRatio = 0.36,
+      behavior: ScrollBehavior = 'smooth',
+      alignTopInsetPx?: number
+    ) => {
+      const container = scrollContainerRef.current;
+      if (!container || !target) return;
+      const containerRect = container.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const relTop = targetRect.top - containerRect.top;
 
+      let offset: number;
+      if (alignTopInsetPx !== undefined) {
+        offset = alignTopInsetPx;
+      } else if (targetRect.height < containerRect.height * 0.65) {
+        offset = (containerRect.height - targetRect.height) * 0.45;
+      } else {
+        offset = containerRect.height * anchorRatio;
+      }
+
+      const nextTop = Math.max(
+        0,
+        Math.min(container.scrollHeight - container.clientHeight, container.scrollTop + relTop - offset)
+      );
+      container.scrollTo({ top: nextTop, behavior });
+    },
+    []
+  );
+
+  const scrollToActiveContext = useCallback(
+    (behavior: ScrollBehavior = 'smooth') => {
+      if (playbackStage === 'footnote') {
+        const fnEl = activeFootnoteSectionRef.current;
+        const wordEl = activeWordAnchorRef.current;
+        if (fnEl && wordEl) {
+          const wordOffsetInFn = wordEl.getBoundingClientRect().top - fnEl.getBoundingClientRect().top;
+          const containerH = scrollContainerRef.current?.clientHeight ?? 320;
+          // Near the start of a footnote, frame the footnote card header cleanly with 12px top breathing room
+          if (wordOffsetInFn < containerH * 0.55) {
+            scrollTargetIntoContainer(fnEl, 0.08, behavior, 12);
+            return;
+          }
+          scrollTargetIntoContainer(wordEl, 0.38, behavior);
+          return;
+        }
+        if (fnEl) {
+          scrollTargetIntoContainer(fnEl, 0.08, behavior, 12);
+          return;
+        }
+      }
+      if (playbackStage === 'urdu' && activeVerseElRef.current) {
+        // Frame the active verse card cleanly from top inset so header badge + Arabic + live Urdu are never clipped
+        scrollTargetIntoContainer(activeVerseElRef.current, 0.1, behavior, 12);
+        return;
+      }
+      scrollTargetIntoContainer(activeVerseElRef.current, 0.35, behavior);
+    },
+    [playbackStage, scrollTargetIntoContainer]
+  );
+
+  const hasChapterTafsir = Boolean(chapterTafsir);
+
+  // Smoothly scroll to active verse / active stage section when verse, stage, or tafsir load changes
   useEffect(() => {
     if (autoScrollLocked && currentIndex >= 0) {
-      const timer = window.setTimeout(() => scrollToActiveVerse('smooth'), 40);
+      const timer = window.setTimeout(() => scrollToActiveContext('smooth'), 45);
       return () => window.clearTimeout(timer);
     }
-  }, [autoScrollLocked, currentIndex, scrollToActiveVerse]);
+  }, [autoScrollLocked, currentIndex, playbackStage, hasChapterTafsir, scrollToActiveContext]);
+
+  // Smooth paragraph-aware word tracking inside long footnotes & verses
+  const handleActiveWordAnchor = useCallback((wordEl: HTMLSpanElement | null) => {
+    activeWordAnchorRef.current = wordEl;
+    if (!autoScrollLockedRef.current || !wordEl) return;
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const wordRect = wordEl.getBoundingClientRect();
+    const relTop = wordRect.top - containerRect.top;
+    const relBottom = wordRect.bottom - containerRect.top;
+
+    const upperBound = containerRect.height * 0.2;
+    const lowerBound = containerRect.height * 0.64;
+
+    if (relTop < upperBound || relBottom > lowerBound) {
+      const targetTop = Math.max(
+        0,
+        Math.min(
+          container.scrollHeight - container.clientHeight,
+          container.scrollTop + relTop - containerRect.height * 0.38
+        )
+      );
+      container.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
+  }, []);
 
   const handleUserScrollIntent = useCallback(() => {
     setAutoScrollLocked((prev) => (prev ? false : prev));
@@ -429,6 +1065,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
   const handleResync = () => {
     setAutoScrollLocked(true);
+    scrollToActiveContext('smooth');
   };
 
   const handleVerseClick = useCallback(
@@ -448,130 +1085,179 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
       <div className="flex h-full flex-col items-center justify-center p-8 text-center text-label-2">
         <p className="text-base font-semibold text-label">No recitation playing</p>
         <p className="mt-1 text-sm text-label-2">
-          Start any chapter to follow along with synced Arabic verses.
+          Start any chapter to follow along with synced Arabic, Urdu translation, and footnotes.
         </p>
       </div>
     );
   }
 
-  const activeFontClass = FONT_SCALES[fontScaleIdx].textClass;
+  const activeFontScale = FONT_SCALES[fontScaleIdx];
+
+  const filterPills: Array<{ key: keyof ReadLayers; label: string }> = [
+    { key: 'arabic', label: 'Arabic' },
+    { key: 'urdu', label: 'Urdu' },
+    { key: 'footnotes', label: 'Footnotes' },
+  ];
 
   return (
     <div className="relative flex h-full min-h-0 flex-col">
       {/* Top Bar */}
       <div
-        className={`flex shrink-0 items-center justify-between gap-2 sm:gap-3 border-b border-separator ${
+        className={`shrink-0 border-b border-separator ${
           compact
-            ? 'px-3 sm:px-4 py-2.5'
-            : 'px-4 sm:px-8 pt-[calc(1rem+env(safe-area-inset-top,0px))] lg:pt-4 pb-4'
+            ? 'px-3 sm:px-4 pt-2.5 pb-2.5'
+            : 'px-4 sm:px-8 pt-[calc(1rem+env(safe-area-inset-top,0px))] lg:pt-4 pb-3.5'
         }`}
       >
-        <div className="min-w-0">
-          {onOpenAlbum ? (
-            <button
-              type="button"
-              onClick={() => onOpenAlbum(currentTrack.albumSlug)}
-              className="group flex min-w-0 items-center gap-2 text-left"
-            >
-              <span className="truncate text-sm sm:text-base font-bold text-label group-hover:underline">
-                {currentTrack.albumNumber}. {currentTrack.albumName}
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <div className="min-w-0">
+            {onOpenAlbum ? (
+              <button
+                type="button"
+                onClick={() => onOpenAlbum(currentTrack.albumSlug)}
+                className="group flex min-w-0 items-center gap-2 text-left"
+              >
+                <span className="truncate text-sm sm:text-base font-bold text-label group-hover:underline">
+                  {currentTrack.albumNumber}. {currentTrack.albumName}
+                </span>
+                <span
+                  dir="rtl"
+                  lang="ar"
+                  className="hidden sm:inline shrink-0 font-arabic text-base sm:text-lg text-accent"
+                >
+                  {currentTrack.albumArabicName}
+                </span>
+              </button>
+            ) : (
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="truncate text-xs font-bold uppercase tracking-wide text-label-2">
+                  Read
+                </span>
+                <span className="shrink-0 rounded-full bg-accent/12 px-2 py-0.5 text-[10.5px] font-bold text-accent tabular-nums">
+                  {currentTrack.verseKey}
+                </span>
+              </div>
+            )}
+            {!compact && (
+              <div className="mt-0.5 truncate text-xs text-label-2">
+                Live word-synced Arabic, Urdu & Tafseer-e-Sagheer • Tap any verse to jump
+              </div>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {!compact && <AudioModePicker variant="pill" align="right" />}
+
+            <div className="flex items-center gap-0.5 rounded-full bg-fill p-0.5">
+              <button
+                type="button"
+                onClick={() => changeFontScale(-1)}
+                disabled={fontScaleIdx === 0}
+                aria-label="Decrease reading font size"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-label-2 hover:bg-fill active:bg-fill-2 disabled:opacity-35 transition"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <span className="w-5 text-center text-[11px] font-bold text-label select-none">
+                {FONT_SCALES[fontScaleIdx].label}
               </span>
-              <span dir="rtl" className="hidden sm:inline shrink-0 font-arabic text-base sm:text-lg text-accent">
-                {currentTrack.albumArabicName}
-              </span>
-            </button>
-          ) : (
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="truncate text-xs font-bold uppercase tracking-wide text-label-2">
-                <span className="hidden min-[400px]:inline">Synced </span>Arabic
-              </span>
-              <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold text-accent tabular-nums">
-                {currentTrack.verseKey}
-              </span>
+              <button
+                type="button"
+                onClick={() => changeFontScale(1)}
+                disabled={fontScaleIdx === FONT_SCALES.length - 1}
+                aria-label="Increase reading font size"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-label-2 hover:bg-fill active:bg-fill-2 disabled:opacity-35 transition"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
             </div>
-          )}
-          {!compact && (
-            <div className="mt-0.5 truncate text-xs text-label-2">
-              Word-synced to Mishary Rashid Alafasy • Tap any verse to jump
-            </div>
-          )}
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close synced reading view"
+                title="Close Read view (L)"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-fill text-label-2 hover:bg-fill-2 hover:text-label active:scale-95 transition"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {!compact && <AudioModePicker variant="pill" align="right" />}
-
-          <div className="flex items-center gap-0.5 rounded-full bg-fill p-0.5">
-            <button
-              type="button"
-              onClick={() => changeFontScale(-1)}
-              disabled={fontScaleIdx === 0}
-              aria-label="Decrease Arabic font size"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-label-2 hover:bg-fill active:bg-fill-2 disabled:opacity-35 transition"
-            >
-              <Minus className="h-3.5 w-3.5" />
-            </button>
-            <span className="w-5 text-center text-[11px] font-bold text-label select-none">
-              {FONT_SCALES[fontScaleIdx].label}
-            </span>
-            <button
-              type="button"
-              onClick={() => changeFontScale(1)}
-              disabled={fontScaleIdx === FONT_SCALES.length - 1}
-              aria-label="Increase Arabic font size"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-label-2 hover:bg-fill active:bg-fill-2 disabled:opacity-35 transition"
-            >
-              <Plus className="h-3.5 w-3.5" />
-            </button>
-          </div>
-          {onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close live lyrics view"
-              title="Close lyrics (L)"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-fill text-label-2 hover:bg-fill-2 hover:text-label active:scale-95 transition"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
+        {/* Crisp Apple Layer Toggle Pills (auto-synced with player mode, manually overridable) */}
+        <div
+          role="group"
+          aria-label="Visible text layers"
+          className={`flex items-center gap-1.5 ${compact ? 'mt-2' : 'mt-3'}`}
+        >
+          {filterPills.map((pill) => {
+            const active = layers[pill.key];
+            return (
+              <button
+                key={pill.key}
+                type="button"
+                onClick={() => toggleLayer(pill.key)}
+                aria-pressed={active}
+                data-testid={`read-filter-${pill.key}`}
+                className={`inline-flex h-8 sm:h-9 items-center justify-center rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                  active
+                    ? 'bg-accent text-white shadow-[0_4px_12px_-4px_rgba(10,132,255,0.55)]'
+                    : 'bg-fill text-label-2 hover:bg-fill-2 hover:text-label'
+                }`}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Scrollable Synced Verses Stream */}
       <div
+        ref={scrollContainerRef}
         onWheel={handleUserScrollIntent}
         onTouchMove={handleUserScrollIntent}
+        data-testid="read-scroll-container"
         className={`flex-1 overflow-y-auto overscroll-contain ${
-          compact ? 'px-3 py-5' : 'px-4 sm:px-10 lg:px-16 py-10'
+          compact ? 'px-3 py-4' : 'px-4 sm:px-10 lg:px-16 py-8'
         }`}
       >
         <div className="mx-auto max-w-3xl space-y-2.5 sm:space-y-4 pb-24">
-          {queue.map((track, idx) =>
-            idx === currentIndex ? (
+          {queue.map((track, idx) => {
+            const verseTafsir = chapterTafsir?.[track.ayah];
+            return idx === currentIndex ? (
               <ActiveLyricsVerseCard
                 key={track.id}
                 track={track}
+                tafsir={verseTafsir}
                 isPlaying={isPlaying}
                 playbackStage={playbackStage}
+                layers={layers}
                 compact={compact}
-                activeFontClass={activeFontClass}
+                fontScale={activeFontScale}
                 onClick={() => handleVerseClick(idx)}
-                buttonRef={(node) => {
+                cardRef={(node) => {
                   activeVerseElRef.current = node;
                 }}
+                urduSectionRef={activeUrduSectionRef}
+                footnoteSectionRef={activeFootnoteSectionRef}
+                onActiveWordAnchor={handleActiveWordAnchor}
               />
             ) : (
               <InactiveLyricsVerseCard
                 key={track.id}
                 track={track}
+                tafsir={verseTafsir}
                 index={idx}
                 isPast={idx < currentIndex}
+                layers={layers}
                 compact={compact}
-                activeFontClass={activeFontClass}
+                fontScale={activeFontScale}
                 onSelect={handleVerseClick}
               />
-            )
-          )}
+            );
+          })}
         </div>
       </div>
 
@@ -581,7 +1267,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
           <button
             type="button"
             onClick={handleResync}
-            className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-bold text-white hover:brightness-110 active:scale-95 transition"
+            className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_-6px_rgba(10,132,255,0.6)] hover:brightness-110 active:scale-95 transition"
           >
             <LocateFixed className="h-3.5 w-3.5" />
             <span>Sync to Verse {currentTrack.verseKey}</span>

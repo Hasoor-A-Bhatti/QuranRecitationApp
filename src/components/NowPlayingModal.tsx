@@ -25,7 +25,7 @@ import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
 import { Scrubber } from './Scrubber';
-import { LiveActiveArabicVerse, SyncedLyrics } from './SyncedLyrics';
+import { LiveCompactVersePreview, SyncedLyrics } from './SyncedLyrics';
 
 interface NowPlayingModalProps {
   onOpenAlbum: (slug: string) => void;
@@ -282,7 +282,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
           <button
             type="button"
             onClick={() => setNowPlayingTab(nowPlayingTab === 'lyrics' ? 'artwork' : 'lyrics')}
-            aria-label="Toggle synced Arabic lyrics"
+            aria-label="Toggle synced reading view"
             className={`glass-nav-action flex h-11 w-11 items-center justify-center rounded-full active:scale-90 transition ${
               nowPlayingTab === 'lyrics' ? 'text-accent' : 'text-label'
             }`}
@@ -300,7 +300,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
             onValueChange={(v) => setNowPlayingTab(v)}
             options={[
               { value: 'artwork', label: 'Player' },
-              { value: 'lyrics', label: 'Arabic' },
+              { value: 'lyrics', label: 'Read' },
               { value: 'queue', label: 'Playlist' },
             ]}
             className="w-full max-w-xs"
@@ -414,35 +414,13 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               </div>
             </div>
 
-            {/* Live synced Arabic preview */}
-            {currentTrack.arabicText && (
-              <button
-                type="button"
-                onClick={() => setNowPlayingTab('lyrics')}
-                className="liquid shrink-0 w-full rounded-2xl px-4 py-2.5 text-right transition active:scale-[0.99]"
-              >
-                <div className="mb-0.5 flex items-center justify-between text-left">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-label-2">
-                    {playbackStage === 'footnote'
-                      ? 'Urdu Footnote'
-                      : playbackStage === 'urdu'
-                        ? 'Urdu Translation'
-                        : 'Live Arabic'}{' '}
-                    · {currentTrack.verseKey}
-                  </span>
-                  <span className="text-[11px] text-label-2">Tap to expand</span>
-                </div>
-                <div dir="rtl" className="line-clamp-2 text-[clamp(1rem,4.2vw,1.25rem)] leading-relaxed">
-                  <LiveActiveArabicVerse
-                    text={currentTrack.arabicText}
-                    segments={currentTrack.segments}
-                    fallbackDurationSec={currentTrack.durationSeconds}
-                    isPlaying={isPlaying}
-                    playbackStage={playbackStage}
-                  />
-                </div>
-              </button>
-            )}
+            {/* Live synced preview following Arabic -> Urdu Translation -> Tafseer Footnote */}
+            <LiveCompactVersePreview
+              track={currentTrack}
+              isPlaying={isPlaying}
+              playbackStage={playbackStage}
+              onExpand={() => setNowPlayingTab('lyrics')}
+            />
           </div>
         )}
 

@@ -41,6 +41,7 @@
     --ambient: #0a4d8c;
     --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
     --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+    --font-urdu: 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri', 'Traditional Arabic', serif;
     color-scheme: dark;
   }
 
@@ -401,6 +402,11 @@
 
 .font-arabic {
   font-family: var(--font-arabic);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 /* Theme-aware scrollbars */

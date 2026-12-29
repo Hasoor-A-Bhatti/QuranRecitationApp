@@ -1239,6 +1239,8 @@ final class NativeAudioPlayer {
             "isBuffering": isBuffering,
             "currentTime": currentElapsedTime,
             "duration": currentDuration,
+            "trimStartSec": stage == .footnote ? activeFootnoteTrim.start : 0.0,
+            "trimEndSec": stage == .footnote ? activeFootnoteTrim.end : 0.0,
             "volume": volInfo["volume"] ?? Double(volume),
             "muted": volInfo["muted"] ?? isMuted,
             "isSystemVolume": volInfo["isSystemVolume"] ?? false,

@@ -447,8 +447,8 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
             <button
               type="button"
               onClick={() => setLyricsOpen(!isLyricsOpen)}
-              aria-label="Toggle synced Arabic lyrics"
-              title="Synced Arabic Lyrics (L)"
+              aria-label="Toggle synced reading view"
+              title="Read (L)"
               className={`flex h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 xl:px-3.5 text-xs font-bold transition active:scale-95 ${
                 isLyricsOpen
                   ? 'bg-fill text-accent'
@@ -456,7 +456,7 @@ export function PlayerBar({ onOpenAlbum, viewingAlbumSlug }: PlayerBarProps) {
               }`}
             >
               <BookOpenText className="h-4 w-4 shrink-0" />
-              <span>Arabic</span>
+              <span>Read</span>
             </button>
 
             <button
