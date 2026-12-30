@@ -105,39 +105,35 @@ Because we want a **manual-trigger (`workflow_dispatch` only)** workflow — tri
 | **B. Hybrid (`workflow_dispatch` on Linux → triggers Xcode Cloud via API)** | Apple's cloud Mac (Xcode Cloud) | **Yes** (`gh workflow run` runs a tiny Linux job that calls Apple's App Store Connect API to start & monitor the Xcode Cloud build) | **Zero cert/profile secrets** — Apple manages signing automatically! Only needs an App Store Connect API Key (`.p8`) in GitHub Secrets | **25 free cloud Mac hours/month** included with the \$99 Apple Developer Program + negligible Linux runner minutes |
 | **C. Native Xcode Cloud Only** | Apple's cloud Mac (Xcode Cloud) | Via App Store Connect UI / Xcode (or manual API curl) | **Zero cert/profile secrets** — Apple manages signing automatically | **25 free cloud Mac hours/month** included with Apple Developer Program |
 
-### Chosen Setup: Option B (GitHub `workflow_dispatch` → Xcode Cloud)
+### Active Setup: Path 1 (GitHub Actions `macos-latest` + Apple Cloud Signing)
 
-Minnatus Samee uses **Option B**:
-- **Shared Xcode Scheme:** `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme` (tells Xcode Cloud which target to archive).
-- **Xcode Cloud Post-Clone Script:** `ios/App/ci_scripts/ci_post_clone.sh` (installs Node `22` via Homebrew on Apple's cloud Mac, runs `npm ci`, `npm run build`, and `npx cap sync ios` **before** SwiftPM resolves `CapApp-SPM` and before Xcode archives).
-- **GitHub Actions Trigger:** `.github/workflows/ios-testflight.yml` (`workflow_dispatch` only, runs on `ubuntu-latest`, authenticates via App Store Connect Team Key, auto-discovers the enabled Xcode Cloud workflow, triggers `POST /v1/ciBuildRuns`, and polls until completion).
+Minnatus Samee currently uses **Path 1** (`workflow_dispatch` only on GitHub Actions `macos-latest`):
+- **Why Path 1 right now:** Zain's Apple Developer membership (`ZAINULL ABIDDIN DANIYAL`, Team `8CRSK3BBP6`) is an **Individual** account, so Apple restricts invited Admins in Xcode from `Certificates, Identifiers, & Profiles` and from creating Xcode Cloud workflows. However, the **App Store Connect Team Admin API Key** works immediately with Xcode's automatic cloud signing (`-allowProvisioningUpdates -authenticationKeyPath`), requiring **zero `.p12` certificate or provisioning profile secrets**.
+- **Workflow File:** `.github/workflows/ios-testflight.yml` (`workflow_dispatch` only — never runs on push).
+  - Caches `npm` and SwiftPM (`ios/App/.spm-cache`) for ~4–6 min builds (~33–50 free builds/month on GitHub Free private repo, or ~50–75 on Pro/Team).
+  - Auto-queries App Store Connect for the highest existing build number and increments by `+1` (no git mutation required).
+  - Archives with `CODE_SIGNING_ALLOWED=NO` (so no throwaway Development certs are ever minted), then cloud-signs & uploads directly via `xcodebuild -exportArchive` (`destination=upload`, `method=app-store-connect`, `signingStyle=automatic`).
+- **Shared Xcode Scheme:** `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme`.
 
-#### GitHub Secrets & Optional Variable (`zaindaniyal/minnatus-samee`)
-- **Secrets (already configured):** `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY`
-- **Optional Repo Variable:** `XCODE_CLOUD_WORKFLOW_ID` (only needed if you later create multiple enabled Xcode Cloud workflows)
+#### GitHub Secrets (`zaindaniyal/minnatus-samee`)
+- `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` (already configured; zero `.p12` / profile secrets needed).
 
 #### Triggering a TestFlight Build via `gh` CLI (Human or Coding Agent)
 ```bash
-# Trigger on main and wait for Xcode Cloud to finish (default)
-gh workflow run ios-testflight.yml -f ref=main
+# Default: auto-increment build number on main and upload to TestFlight
+gh workflow run ios-testflight.yml --ref main
 
-# Watch the GitHub Actions run live
+# Watch the run live
 gh run watch
 
-# Fire-and-forget without waiting in GitHub Actions
-gh workflow run ios-testflight.yml -f ref=main -f wait=false
+# Optional inputs (custom version, TestFlight notes, or external "Private Beta" distribution)
+gh workflow run ios-testflight.yml --ref main \
+  -f notes="Fixes audio scrubber & playback stability" \
+  -f distribute_external=false
 ```
 
-#### One-Time Xcode Cloud Link (2 Minutes, Done Once)
-1. Open `ios/App/App.xcodeproj` in Xcode (run `npm install && npm run ios:sync` first if `node_modules/` isn't installed locally).
-2. Open the **Report Navigator** (rightmost sidebar tab) → **Cloud** tab → **Get Started**.
-3. Select the **`App`** product and grant GitHub access to **`zaindaniyal/minnatus-samee`**.
-4. Configure the initial workflow:
-   - **Start Conditions:** Remove automatic Branch Changes (so builds only run when triggered via `gh workflow run`).
-   - **Actions:** `Archive — iOS` → Deployment Preparation: **TestFlight (Internal Testing Only)** (or **TestFlight and App Store**).
-   - **Post-Actions:** **TestFlight Internal Testing** → select **`Mlsense Internal`**.
-   - **General / Settings → Next Build Number:** Set to **`3`** (strictly higher than existing TestFlight Build `2`).
-5. Save the workflow. From this point on, neither your Mac nor Xcode is needed — trigger builds anytime with `gh workflow run ios-testflight.yml -f ref=main`.
+#### Optional Future Switch: Xcode Cloud (25 Free Mac Hours/Month)
+If build volume grows past ~30–40 builds/month (or more iOS apps are added to Zain's account), `ios/App/ci_scripts/ci_post_clone.sh` is already committed in the repo. Once Zain (Account Holder) links `zaindaniyal/minnatus-samee` once in Xcode → **Integrate → Create Workflow...** (or upgrades to an Organization account), you can switch to triggering Xcode Cloud from a Linux runner to use Apple's 25 free cloud Mac hours/month.
 
 ---
 
@@ -163,11 +159,10 @@ You **do not rebuild** a separate binary for the App Store. Once a TestFlight bu
 ## 7. Repo-Specific Setup Checklist
 
 - [x] **App Store Connect App Record:** Verified live — `Minnatus Samee`, App ID `6853298680`, Bundle ID `com.minnatussamee.app`, SKU `MINNATUS-SAMEE-IOS` under Zain / ML Sense (`8CRSK3BBP6`).
-- [x] **Chosen CI/CD Architecture:** Option B (GitHub `workflow_dispatch` → Xcode Cloud API).
-- [x] **Workflow & Xcode Cloud Repo Files:** Added `App.xcscheme`, `ios/App/ci_scripts/ci_post_clone.sh`, and `.github/workflows/ios-testflight.yml`.
+- [x] **Chosen CI/CD Architecture:** Path 1 — GitHub Actions `macos-latest` (`workflow_dispatch` only) with App Store Connect API-key cloud signing.
+- [x] **Workflow & Repo Files:** Added `App.xcscheme`, `.github/workflows/ios-testflight.yml` (plus `ios/App/ci_scripts/ci_post_clone.sh` kept for optional future Xcode Cloud switch).
 - [x] **GitHub Actions Secrets:** Uploaded `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` to `zaindaniyal/minnatus-samee`.
 - [x] **TestFlight Groups:** Verified live — `Mlsense Internal` (Internal) and `Private Beta` (External).
 - [x] **CarPlay Decision for v1.0:** Confirmed not enabled on Bundle ID `HP642L5R4P`; v1.0 ships with `QIRAAH_CARPLAY_ENTITLEMENTS` unset.
-- [ ] **One-Time Xcode Cloud Link:** Connect `zaindaniyal/minnatus-samee` in Xcode → Cloud → Get Started, configure manual workflow targeting `Mlsense Internal`, set Next Build Number = `3`.
-- [ ] **Test First Cloud Build:** Run `gh workflow run ios-testflight.yml -f ref=main` and verify Build `3` arrives in TestFlight.
+- [ ] **Test First Cloud Build:** Run `gh workflow run ios-testflight.yml --ref main` and verify Build `3` arrives in TestFlight.
 - [ ] **App Store Version 1.0 Metadata (`PREPARE_FOR_SUBMISSION`):** Add Support URL (`https://quran-translation-114.vercel.app/support` — currently empty in `en-GB`), confirm iPhone-only (`TARGETED_DEVICE_FAMILY = 1`), and verify iPhone `6.9"` screenshots before submitting.

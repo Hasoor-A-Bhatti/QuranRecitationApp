@@ -1,47 +1,68 @@
-name: iOS TestFlight (Xcode Cloud)
+name: iOS TestFlight
 
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: 'Git branch or tag to build in Xcode Cloud'
-        required: true
-        default: 'main'
-        type: string
-      workflow_id:
-        description: 'Optional Xcode Cloud workflow ID (auto-discovers enabled workflow if blank)'
+      version:
+        description: 'Optional MARKETING_VERSION override (e.g. 1.0 or 1.1); defaults to project.pbxproj'
         required: false
         default: ''
         type: string
-      wait:
-        description: 'Wait for Xcode Cloud build completion and report status'
+      build_number:
+        description: 'Optional explicit build number; auto-increments above latest App Store Connect build if blank'
         required: false
-        default: true
+        default: ''
+        type: string
+      notes:
+        description: 'Optional TestFlight "What to Test" notes (en-GB)'
+        required: false
+        default: ''
+        type: string
+      distribute_external:
+        description: 'Also distribute build to External group "Private Beta" after processing'
+        required: false
+        default: false
         type: boolean
 
 permissions:
   contents: read
 
 jobs:
-  trigger-xcode-cloud:
-    name: Trigger Xcode Cloud TestFlight Build
-    runs-on: ubuntu-latest
-    timeout-minutes: 55
+  build-and-upload:
+    name: Build & Upload to TestFlight
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
 
-      - name: Trigger and monitor Xcode Cloud build
+      - name: Cache SwiftPM packages
+        uses: actions/cache@v4
+        with:
+          path: ios/App/.spm-cache
+          key: spm-${{ runner.os }}-${{ hashFiles('ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Build web bundle and sync Capacitor iOS
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
+
+      - name: Resolve version and next build number
         env:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           ASC_BUNDLE_ID: com.minnatussamee.app
-          INPUT_REF: ${{ inputs.ref }}
-          INPUT_WORKFLOW_ID: ${{ inputs.workflow_id || vars.XCODE_CLOUD_WORKFLOW_ID }}
-          INPUT_WAIT: ${{ inputs.wait }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_BUILD_NUMBER: ${{ inputs.build_number }}
         run: |
           node <<'EOF'
           const crypto = require('node:crypto');
@@ -51,28 +72,169 @@ jobs:
           const KEY_ID = (process.env.ASC_KEY_ID || '').trim();
           const PRIVATE_KEY = (process.env.ASC_PRIVATE_KEY || '').trim();
           const BUNDLE_ID = (process.env.ASC_BUNDLE_ID || 'com.minnatussamee.app').trim();
-          const TARGET_REF = (process.env.INPUT_REF || 'main').trim();
-          const EXPLICIT_WF_ID = (process.env.INPUT_WORKFLOW_ID || '').trim();
-          const SHOULD_WAIT = String(process.env.INPUT_WAIT || 'true').toLowerCase() === 'true';
-          const SUMMARY_PATH = process.env.GITHUB_STEP_SUMMARY;
+          const INPUT_VERSION = (process.env.INPUT_VERSION || '').trim();
+          const INPUT_BUILD_NUMBER = (process.env.INPUT_BUILD_NUMBER || '').trim();
 
           if (!ISSUER_ID || !KEY_ID || !PRIVATE_KEY) {
-            console.error('Missing required secrets: ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY.');
-            process.exit(1);
+            throw new Error('Missing required secrets: ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY.');
           }
 
-          let cachedToken = null;
-          let tokenIssuedAt = 0;
+          const pbx = fs.readFileSync('ios/App/App.xcodeproj/project.pbxproj', 'utf8');
+          const verMatch = pbx.match(/MARKETING_VERSION\s*=\s*([0-9.]+);/);
+          const buildMatch = pbx.match(/CURRENT_PROJECT_VERSION\s*=\s*(\d+);/);
+          const pbxVersion = verMatch ? verMatch[1] : '1.0';
+          const pbxBuild = buildMatch ? Number.parseInt(buildMatch[1], 10) : 1;
 
-          function getToken() {
-            const now = Math.floor(Date.now() / 1000);
-            if (cachedToken && now - tokenIssuedAt < 600) {
-              return cachedToken;
+          const b64u = (str) => Buffer.from(str).toString('base64url');
+          const now = Math.floor(Date.now() / 1000);
+          const header = b64u(JSON.stringify({ alg: 'ES256', kid: KEY_ID, typ: 'JWT' }));
+          const payload = b64u(
+            JSON.stringify({ iss: ISSUER_ID, iat: now, exp: now + 600, aud: 'appstoreconnect-v1' })
+          );
+          const signingInput = `${header}.${payload}`;
+          const sig = crypto
+            .sign('sha256', Buffer.from(signingInput), {
+              key: PRIVATE_KEY,
+              dsaEncoding: 'ieee-p1363',
+            })
+            .toString('base64url');
+          const token = `${signingInput}.${sig}`;
+
+          async function asc(path) {
+            const res = await fetch(`https://api.appstoreconnect.apple.com${path}`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            const json = await res.json();
+            if (!res.ok) {
+              throw new Error(`ASC GET ${path} failed (${res.status}): ${JSON.stringify(json)}`);
             }
+            return json;
+          }
+
+          (async () => {
+            const apps = await asc(`/v1/apps?filter[bundleId]=${encodeURIComponent(BUNDLE_ID)}`);
+            const app = apps.data?.[0];
+            if (!app?.id) {
+              throw new Error(`App not found for bundleId=${BUNDLE_ID}`);
+            }
+
+            let highestAscBuild = 0;
+            const builds = await asc(`/v1/apps/${app.id}/builds?limit=200`);
+            for (const b of builds.data || []) {
+              const v = String(b.attributes?.version || '');
+              if (/^\d+$/.test(v)) {
+                highestAscBuild = Math.max(highestAscBuild, Number.parseInt(v, 10));
+              }
+            }
+
+            const marketingVersion = INPUT_VERSION || pbxVersion;
+            const buildNumber = INPUT_BUILD_NUMBER
+              ? INPUT_BUILD_NUMBER
+              : String(Math.max(highestAscBuild, pbxBuild) + 1);
+
+            if (!/^\d+$/.test(buildNumber)) {
+              throw new Error(`Invalid build_number "${buildNumber}" (expected integer)`);
+            }
+
+            console.log(
+              `Resolved App ID=${app.id}, MARKETING_VERSION=${marketingVersion}, BUILD_NUMBER=${buildNumber} (highest ASC build=${highestAscBuild}, pbxproj=${pbxBuild})`
+            );
+
+            fs.appendFileSync(
+              process.env.GITHUB_ENV,
+              `ASC_APP_ID=${app.id}\nMARKETING_VERSION=${marketingVersion}\nBUILD_NUMBER=${buildNumber}\n`
+            );
+          })().catch((err) => {
+            console.error(err.message || err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Prepare App Store Connect API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archive iOS app
+        run: |
+          xcodebuild -version
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/MinnatusSamee.xcarchive" \
+            -clonedSourcePackagesDirPath "$PWD/ios/App/.spm-cache" \
+            MARKETING_VERSION="$MARKETING_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            QIRAAH_CARPLAY_ENTITLEMENTS="" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Cloud-sign and upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>destination</key>
+            <string>upload</string>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>teamID</key>
+            <string>8CRSK3BBP6</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
+            <key>uploadSymbols</key>
+            <true/>
+          </dict>
+          </plist>
+          PLIST
+
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/MinnatusSamee.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Apply TestFlight notes or external beta distribution
+        if: ${{ inputs.notes != '' || inputs.distribute_external }}
+        env:
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          INPUT_NOTES: ${{ inputs.notes }}
+          INPUT_DISTRIBUTE_EXTERNAL: ${{ inputs.distribute_external }}
+        run: |
+          node <<'EOF'
+          const crypto = require('node:crypto');
+
+          const ISSUER_ID = (process.env.ASC_ISSUER_ID || '').trim();
+          const KEY_ID = (process.env.ASC_KEY_ID || '').trim();
+          const PRIVATE_KEY = (process.env.ASC_PRIVATE_KEY || '').trim();
+          const APP_ID = (process.env.ASC_APP_ID || '').trim();
+          const BUILD_NUMBER = (process.env.BUILD_NUMBER || '').trim();
+          const NOTES = (process.env.INPUT_NOTES || '').trim();
+          const DISTRIBUTE_EXTERNAL = String(process.env.INPUT_DISTRIBUTE_EXTERNAL || 'false').toLowerCase() === 'true';
+
+          function makeToken() {
             const b64u = (str) => Buffer.from(str).toString('base64url');
+            const now = Math.floor(Date.now() / 1000);
             const header = b64u(JSON.stringify({ alg: 'ES256', kid: KEY_ID, typ: 'JWT' }));
             const payload = b64u(
-              JSON.stringify({ iss: ISSUER_ID, iat: now, exp: now + 1100, aud: 'appstoreconnect-v1' })
+              JSON.stringify({ iss: ISSUER_ID, iat: now, exp: now + 900, aud: 'appstoreconnect-v1' })
             );
             const signingInput = `${header}.${payload}`;
             const sig = crypto
@@ -81,224 +243,108 @@ jobs:
                 dsaEncoding: 'ieee-p1363',
               })
               .toString('base64url');
-            cachedToken = `${signingInput}.${sig}`;
-            tokenIssuedAt = now;
-            return cachedToken;
+            return `${signingInput}.${sig}`;
           }
 
-          async function asc(urlOrPath, options = {}) {
-            const url = urlOrPath.startsWith('https://')
-              ? urlOrPath
-              : `https://api.appstoreconnect.apple.com${urlOrPath}`;
-            const res = await fetch(url, {
+          async function asc(path, options = {}) {
+            const res = await fetch(`https://api.appstoreconnect.apple.com${path}`, {
               method: options.method || 'GET',
               headers: {
-                Authorization: `Bearer ${getToken()}`,
+                Authorization: `Bearer ${makeToken()}`,
                 ...(options.body ? { 'Content-Type': 'application/json' } : {}),
               },
               body: options.body ? JSON.stringify(options.body) : undefined,
             });
             const text = await res.text();
             let json = null;
-            try {
-              json = text ? JSON.parse(text) : null;
-            } catch {
-              json = { raw: text };
-            }
+            try { json = text ? JSON.parse(text) : null; } catch { json = { raw: text }; }
             return { ok: res.ok, status: res.status, json };
           }
 
-          function writeSummary(lines) {
-            if (!SUMMARY_PATH) return;
-            fs.appendFileSync(SUMMARY_PATH, lines.join('\n') + '\n', 'utf8');
-          }
-
-          async function findGitRefId(repoId, targetRef) {
-            let nextUrl = `/v1/scmRepositories/${repoId}/gitReferences?limit=200`;
-            while (nextUrl) {
-              const res = await asc(nextUrl);
-              if (!res.ok) {
-                throw new Error(`Failed to list gitReferences (${res.status}): ${JSON.stringify(res.json)}`);
-              }
-              const refs = res.json?.data || [];
-              const match = refs.find((r) => {
-                const name = r.attributes?.name || '';
-                const canonical = r.attributes?.canonicalName || '';
-                return (
-                  name === targetRef ||
-                  canonical === targetRef ||
-                  canonical === `refs/heads/${targetRef}` ||
-                  canonical === `refs/tags/${targetRef}`
-                );
-              });
-              if (match) return match;
-              nextUrl = res.json?.links?.next || null;
-            }
-            return null;
-          }
-
-          async function main() {
-            // 1. Resolve App ID
-            const appsRes = await asc(`/v1/apps?filter[bundleId]=${encodeURIComponent(BUNDLE_ID)}`);
-            if (!appsRes.ok || !appsRes.json?.data?.length) {
-              throw new Error(`App not found for bundleId=${BUNDLE_ID} (${appsRes.status})`);
-            }
-            const app = appsRes.json.data[0];
-            const appId = app.id;
-            const appName = app.attributes?.name || BUNDLE_ID;
-            console.log(`App: ${appName} (id=${appId}, bundleId=${BUNDLE_ID})`);
-
-            // 2. Resolve Xcode Cloud workflow & linked SCM repository
-            let workflow = null;
-            let repoId = null;
-
-            if (EXPLICIT_WF_ID) {
-              const wfRes = await asc(`/v1/ciWorkflows/${EXPLICIT_WF_ID}?include=repository`);
-              if (!wfRes.ok || !wfRes.json?.data) {
-                throw new Error(`Xcode Cloud workflow ${EXPLICIT_WF_ID} not found (${wfRes.status}): ${JSON.stringify(wfRes.json)}`);
-              }
-              workflow = wfRes.json.data;
-              repoId = workflow.relationships?.repository?.data?.id || null;
-            } else {
-              const prodRes = await asc(`/v1/apps/${appId}/ciProduct`);
-              if (!prodRes.ok || !prodRes.json?.data?.id) {
-                throw new Error(
-                  `Xcode Cloud is not linked to ${appName} (${appId}) yet (HTTP ${prodRes.status}). ` +
-                  `Open Xcode -> Report Navigator -> Cloud -> Get Started once to connect GitHub and create a workflow.`
-                );
-              }
-              const ciProductId = prodRes.json.data.id;
-              const wfsRes = await asc(`/v1/ciProducts/${ciProductId}/workflows?include=repository&limit=50`);
-              if (!wfsRes.ok) {
-                throw new Error(`Failed to list Xcode Cloud workflows (${wfsRes.status}): ${JSON.stringify(wfsRes.json)}`);
-              }
-              const allWfs = wfsRes.json?.data || [];
-              const enabled = allWfs.filter((w) => w.attributes?.isEnabled !== false);
-              if (enabled.length === 0) {
-                throw new Error(`No enabled Xcode Cloud workflows found for ${appName} (ciProductId=${ciProductId}).`);
-              }
-              if (enabled.length > 1) {
-                const list = enabled.map((w) => `  - ${w.id}: ${w.attributes?.name}`).join('\n');
-                throw new Error(
-                  `Multiple enabled Xcode Cloud workflows found. Pass workflow_id input or set repo variable XCODE_CLOUD_WORKFLOW_ID:\n${list}`
-                );
-              }
-              workflow = enabled[0];
-              repoId = workflow.relationships?.repository?.data?.id || null;
-            }
-
-            const workflowId = workflow.id;
-            const workflowName = workflow.attributes?.name || workflowId;
-            console.log(`Workflow: ${workflowName} (id=${workflowId})`);
-
-            // 3. Resolve target branch/tag reference
-            if (!repoId) {
-              throw new Error(`Workflow ${workflowId} has no linked repository relationship.`);
-            }
-            const gitRef = await findGitRefId(repoId, TARGET_REF);
-            if (!gitRef) {
-              throw new Error(`Git reference "${TARGET_REF}" not found in Xcode Cloud repository ${repoId}.`);
-            }
-            console.log(`Target ref: ${gitRef.attributes?.canonicalName || TARGET_REF} (id=${gitRef.id})`);
-
-            // 4. Trigger ciBuildRun
-            const triggerRes = await asc('/v1/ciBuildRuns', {
-              method: 'POST',
-              body: {
-                data: {
-                  type: 'ciBuildRuns',
-                  relationships: {
-                    workflow: {
-                      data: { type: 'ciWorkflows', id: workflowId },
-                    },
-                    sourceBranchOrTag: {
-                      data: { type: 'scmGitReferences', id: gitRef.id },
-                    },
-                  },
-                },
-              },
-            });
-            if (!triggerRes.ok || !triggerRes.json?.data?.id) {
-              throw new Error(`Failed to start Xcode Cloud build (${triggerRes.status}): ${JSON.stringify(triggerRes.json)}`);
-            }
-
-            const run = triggerRes.json.data;
-            const runId = run.id;
-            const buildNum = run.attributes?.number ?? 'pending';
-            const ascBuildsUrl = `https://appstoreconnect.apple.com/apps/${appId}/ci/builds`;
-            console.log(`Triggered Xcode Cloud build run: id=${runId}, number=${buildNum}`);
-            console.log(`Track in App Store Connect: ${ascBuildsUrl}`);
-
-            if (!SHOULD_WAIT) {
-              writeSummary([
-                `### Xcode Cloud Build Triggered`,
-                `- **App:** ${appName} (\`${BUNDLE_ID}\`)`,
-                `- **Workflow:** ${workflowName} (\`${workflowId}\`)`,
-                `- **Ref:** \`${TARGET_REF}\``,
-                `- **Build Number:** \`${buildNum}\``,
-                `- **Run ID:** \`${runId}\``,
-                `- **App Store Connect:** ${ascBuildsUrl}`,
-              ]);
-              return;
-            }
-
-            // 5. Poll until COMPLETE (up to 45 minutes)
-            const deadline = Date.now() + 45 * 60 * 1000;
-            let lastProgress = '';
-            let finalRun = run;
-
+          (async () => {
+            const deadline = Date.now() + 10 * 60 * 1000;
+            let build = null;
+            console.log(`Waiting for Build ${BUILD_NUMBER} to appear in App Store Connect...`);
             while (Date.now() < deadline) {
-              await new Promise((r) => setTimeout(r, 20000));
-              const pollRes = await asc(`/v1/ciBuildRuns/${runId}`);
-              if (!pollRes.ok || !pollRes.json?.data) {
-                console.warn(`Transient poll error (${pollRes.status}); retrying...`);
-                continue;
-              }
-              finalRun = pollRes.json.data;
-              const progress = finalRun.attributes?.executionProgress || 'UNKNOWN';
-              const status = finalRun.attributes?.completionStatus || '';
-              if (progress !== lastProgress) {
-                console.log(`[${new Date().toISOString()}] Xcode Cloud progress: ${progress}${status ? ` (${status})` : ''}`);
-                lastProgress = progress;
-              }
-              if (progress === 'COMPLETE') {
-                break;
-              }
-            }
-
-            const finalProgress = finalRun.attributes?.executionProgress || 'UNKNOWN';
-            const finalStatus = finalRun.attributes?.completionStatus || 'UNKNOWN';
-            const finalBuildNum = finalRun.attributes?.number ?? buildNum;
-
-            writeSummary([
-              `### Xcode Cloud Build ${finalStatus === 'SUCCEEDED' ? 'Succeeded' : 'Finished'}`,
-              `- **App:** ${appName} (\`${BUNDLE_ID}\`)`,
-              `- **Workflow:** ${workflowName} (\`${workflowId}\`)`,
-              `- **Ref:** \`${TARGET_REF}\``,
-              `- **Build Number:** \`${finalBuildNum}\``,
-              `- **Execution Progress:** \`${finalProgress}\``,
-              `- **Completion Status:** \`${finalStatus}\``,
-              `- **App Store Connect:** ${ascBuildsUrl}`,
-            ]);
-
-            if (finalProgress !== 'COMPLETE' || finalStatus !== 'SUCCEEDED') {
-              const actionsRes = await asc(`/v1/ciBuildRuns/${runId}/actions`);
-              if (actionsRes.ok && Array.isArray(actionsRes.json?.data)) {
-                console.error('Build actions summary:');
-                for (const a of actionsRes.json.data) {
-                  console.error(
-                    `  - ${a.attributes?.name || a.id}: progress=${a.attributes?.executionProgress} status=${a.attributes?.completionStatus} issues=${JSON.stringify(a.attributes?.issueCounts || {})}`
-                  );
+              const res = await asc(`/v1/apps/${APP_ID}/builds?filter[version]=${encodeURIComponent(BUILD_NUMBER)}&limit=5`);
+              const found = res.json?.data?.[0];
+              if (found) {
+                const state = found.attributes?.processingState;
+                console.log(`Build ${BUILD_NUMBER} state=${state}`);
+                if (!DISTRIBUTE_EXTERNAL || state === 'VALID') {
+                  build = found;
+                  break;
+                }
+                if (state === 'INVALID' || state === 'FAILED') {
+                  throw new Error(`Build ${BUILD_NUMBER} entered state ${state}`);
                 }
               }
-              throw new Error(`Xcode Cloud build did not succeed (progress=${finalProgress}, status=${finalStatus}).`);
+              await new Promise((r) => setTimeout(r, 20000));
+            }
+            if (!build) {
+              throw new Error(`Timed out waiting for Build ${BUILD_NUMBER} in App Store Connect.`);
             }
 
-            console.log(`Xcode Cloud build #${finalBuildNum} SUCCEEDED and is uploading to TestFlight.`);
-          }
+            if (NOTES) {
+              const locs = await asc(`/v1/builds/${build.id}/betaBuildLocalizations`);
+              const existing = (locs.json?.data || []).find((l) => l.attributes?.locale === 'en-GB') || locs.json?.data?.[0];
+              if (existing) {
+                const upd = await asc(`/v1/betaBuildLocalizations/${existing.id}`, {
+                  method: 'PATCH',
+                  body: {
+                    data: {
+                      type: 'betaBuildLocalizations',
+                      id: existing.id,
+                      attributes: { whatsNew: NOTES },
+                    },
+                  },
+                });
+                if (!upd.ok) throw new Error(`Failed to update notes (${upd.status}): ${JSON.stringify(upd.json)}`);
+              } else {
+                const crt = await asc('/v1/betaBuildLocalizations', {
+                  method: 'POST',
+                  body: {
+                    data: {
+                      type: 'betaBuildLocalizations',
+                      attributes: { locale: 'en-GB', whatsNew: NOTES },
+                      relationships: { build: { data: { type: 'builds', id: build.id } } },
+                    },
+                  },
+                });
+                if (!crt.ok) throw new Error(`Failed to create notes (${crt.status}): ${JSON.stringify(crt.json)}`);
+              }
+              console.log('Updated TestFlight "What to Test" notes.');
+            }
 
-          main().catch((err) => {
+            if (DISTRIBUTE_EXTERNAL) {
+              const groups = await asc(`/v1/apps/${APP_ID}/betaGroups`);
+              const ext = (groups.json?.data || []).find((g) => g.attributes?.name === 'Private Beta');
+              if (!ext) throw new Error('External beta group "Private Beta" not found.');
+              const addRes = await asc(`/v1/betaGroups/${ext.id}/relationships/builds`, {
+                method: 'POST',
+                body: { data: [{ type: 'builds', id: build.id }] },
+              });
+              if (!addRes.ok) throw new Error(`Failed to add build to Private Beta (${addRes.status}): ${JSON.stringify(addRes.json)}`);
+              console.log(`Added Build ${BUILD_NUMBER} to external group "Private Beta".`);
+            }
+          })().catch((err) => {
             console.error(err.message || err);
             process.exit(1);
           });
           EOF
+
+      - name: Clean up API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
+
+      - name: Write job summary
+        if: success()
+        run: |
+          {
+            echo "### iOS TestFlight Upload Succeeded"
+            echo "- **App:** Minnatus Samee (\`com.minnatussamee.app\`)"
+            echo "- **Version:** \`${MARKETING_VERSION}\`"
+            echo "- **Build Number:** \`${BUILD_NUMBER}\`"
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+            echo "- **TestFlight:** https://appstoreconnect.apple.com/apps/${ASC_APP_ID}/testflight/ios"
+          } >> "$GITHUB_STEP_SUMMARY"
