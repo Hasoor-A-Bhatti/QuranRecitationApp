@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080807" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sign in — Minnatus Samee</title>
+    <style>
+      :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #080807; color: #f4f1e9; }
+      * { box-sizing: border-box; }
+      body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 28px 20px; background: #080807; }
+      main { width: min(100%, 390px); text-align: center; }
+      .mark { width: 104px; height: 104px; object-fit: contain; display: block; margin: 0 auto 31px; }
+      h1 { margin: 0; font-size: 27px; line-height: 1.2; letter-spacing: -.035em; font-weight: 600; }
+      .intro { margin: 12px 0 29px; color: #aaa69b; font-size: 15px; line-height: 1.55; }
+      .notice { display: none; margin: 0 0 18px; border: 1px solid #655331; border-radius: 10px; padding: 11px 13px; color: #e8d5a7; font-size: 13px; line-height: 1.45; text-align: left; }
+      .notice[data-show="true"] { display: block; }
+      .google { min-height: 52px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #c7a65a; border-radius: 9px; background: #c7a65a; color: #17140d; text-decoration: none; font-size: 15px; font-weight: 650; transition: background-color .15s ease, border-color .15s ease; }
+      .google:hover { background: #d8b96f; border-color: #d8b96f; }
+      .google:focus-visible, footer a:focus-visible { outline: 2px solid #f2d48d; outline-offset: 4px; }
+      .gmark { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #4285f4; font-size: 14px; font-weight: 700; }
+      footer { margin-top: 31px; color: #77746d; font-size: 12px; }
+      footer a { color: #c5b37e; text-decoration: none; }
+      footer a:hover { color: #ead7a7; }
+      .separator { padding: 0 9px; color: #49463e; }
+      @media (min-width: 700px) { body { padding: 48px; } .mark { width: 116px; height: 116px; margin-bottom: 35px; } h1 { font-size: 30px; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="mark" src="/splash-logo.png" alt="Minnatus Samee" />
+      <h1>Welcome to Minnatus Samee</h1>
+      <p class="intro">Sign in with your Google account to continue to your Quran library.</p>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      <a class="google" id="google-link" href="/api/auth/login">
+        <span class="gmark" aria-hidden="true">G</span>
+        <span>Continue with Google</span>
+      </a>
+      <footer><a href="/privacy">Privacy</a><span class="separator" aria-hidden="true">·</span><a href="/support">Support</a></footer>
+    </main>
+    <script>
+      (() => {
+        const query = new URLSearchParams(window.location.search);
+        const next = query.get('next');
+        const link = document.getElementById('google-link');
+        if (next) link.href = `/api/auth/login?next=${encodeURIComponent(next)}`;
+        const notice = document.getElementById('notice');
+        const errorMessages = {
+          cancelled: 'Sign-in was cancelled. You can try again when you’re ready.',
+          state: 'That sign-in link expired or could not be verified. Please try again.',
+          account: 'This Google account could not be verified or is not allowed.',
+          configuration: 'Google sign-in is temporarily unavailable. Please try again later.',
+          google: 'Google sign-in did not complete. Please try again.',
+        };
+        if (query.get('signedOut') === '1') notice.textContent = 'You have been signed out.';
+        else if (errorMessages[query.get('error')]) notice.textContent = errorMessages[query.get('error')];
+        if (notice.textContent) notice.dataset.show = 'true';
+      })();
+    </script>
+  </body>
+</html>

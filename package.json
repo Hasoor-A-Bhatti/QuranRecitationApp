@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "start": "node server.mjs",
     "sync-data": "python3 scripts/sync_public_data.py",
-    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:sync": "npm run build && node scripts/prepare-ios-dist.mjs && npx cap sync ios",
     "ios:open": "npx cap open ios",
     "ios:run": "npm run ios:sync && npx cap run ios"
   },
@@ -21,6 +21,7 @@
     "@capacitor/status-bar": "^8.0.4",
     "@ui-sdk/core": "^0.1.0-beta.13",
     "@ui-sdk/react": "^0.1.0-beta.13",
+    "@vercel/functions": "^4.0.9",
     "lucide-react": "^0.511.0",
     "motion": "^15.0.3",
     "react": "^19.1.0",
