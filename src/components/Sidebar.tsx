@@ -2,9 +2,11 @@ import { BookOpen, Home, Library, Search, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
+import type { WebSessionValue } from '../hooks/useWebSession';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
 import { ThemeToggle } from './ThemeToggle';
+import { WebSignOutButton } from './WebSignOutButton';
 
 export type NavTab = 'home' | 'browse' | 'search' | 'library' | 'album';
 
@@ -12,6 +14,7 @@ interface SidebarProps {
   activeTab: NavTab;
   selectedAlbumSlug: string | null;
   albums: AlbumSummary[];
+  webSession: WebSessionValue;
   onSelectTab: (tab: Exclude<NavTab, 'album'>) => void;
   onSelectAlbum: (slug: string) => void;
 }
@@ -20,6 +23,7 @@ export function Sidebar({
   activeTab,
   selectedAlbumSlug,
   albums,
+  webSession,
   onSelectTab,
   onSelectAlbum,
 }: SidebarProps) {
@@ -58,7 +62,7 @@ export function Sidebar({
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-sm">
               <Sparkles className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="truncate text-base font-extrabold tracking-tight text-label group-hover:text-accent transition-colors">
                 Minnatus Samee
               </div>
@@ -67,7 +71,10 @@ export function Sidebar({
               </div>
             </div>
           </button>
-          <ThemeToggle compact />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ThemeToggle compact />
+            <WebSignOutButton session={webSession} />
+          </div>
         </div>
 
         <nav className="space-y-1">

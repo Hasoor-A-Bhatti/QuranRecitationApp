@@ -19,6 +19,7 @@ import { DownloadsProvider } from './context/DownloadsContext';
 import { playbackBridge, PlayerProvider, usePlayer } from './context/PlayerContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { fetchCatalog } from './data/catalogService';
+import { useWebSession } from './hooks/useWebSession';
 import type { Catalog } from './types/quran';
 
 interface RouteState {
@@ -54,6 +55,7 @@ function AppShell() {
     setLyricsOpen,
   } = usePlayer();
   const { theme } = useTheme();
+  const webSession = useWebSession();
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [launchPhase, setLaunchPhase] = useState<'visible' | 'fading' | 'hidden'>('visible');
@@ -259,6 +261,7 @@ function AppShell() {
           activeTab={route.tab}
           selectedAlbumSlug={route.albumSlug}
           albums={catalog.albums}
+          webSession={webSession}
           onSelectTab={navigateTab}
           onSelectAlbum={openAlbum}
         />
@@ -300,19 +303,19 @@ function AppShell() {
             <div className="relative z-10 min-h-full">
               {/* Keep primary tabs mounted & toggled via display to guarantee 0ms paint and eliminate iOS WKWebView black tile eviction on tab switches */}
               <div className={route.tab === 'home' ? 'block' : 'hidden'}>
-                <HomeView catalog={catalog} mode="home" onOpenAlbum={openAlbum} />
+                <HomeView catalog={catalog} mode="home" onOpenAlbum={openAlbum} webSession={webSession} />
               </div>
 
               <div className={route.tab === 'browse' ? 'block' : 'hidden'}>
-                <HomeView catalog={catalog} mode="browse" onOpenAlbum={openAlbum} />
+                <HomeView catalog={catalog} mode="browse" onOpenAlbum={openAlbum} webSession={webSession} />
               </div>
 
               <div className={route.tab === 'library' ? 'block' : 'hidden'}>
-                <LibraryView albums={catalog.albums} onOpenAlbum={openAlbum} />
+                <LibraryView albums={catalog.albums} onOpenAlbum={openAlbum} webSession={webSession} />
               </div>
 
               {route.tab === 'search' && (
-                <SearchView albums={catalog.albums} onOpenAlbum={openAlbum} />
+                <SearchView albums={catalog.albums} onOpenAlbum={openAlbum} webSession={webSession} />
               )}
 
               {route.tab === 'album' && route.albumSlug && (

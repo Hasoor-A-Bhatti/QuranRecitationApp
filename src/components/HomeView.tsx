@@ -2,6 +2,7 @@ import { ArrowDownUp, ChevronDown, ChevronRight, LayoutGrid, List, Pause, Play }
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
+import type { WebSessionValue } from '../hooks/useWebSession';
 import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
@@ -9,11 +10,13 @@ import { AudioModePicker } from './AudioModeControl';
 import { EqualizerBars } from './EqualizerBars';
 import { SegmentedTabs } from './SegmentedTabs';
 import { ThemeToggle } from './ThemeToggle';
+import { WebSignOutButton } from './WebSignOutButton';
 
 interface HomeViewProps {
   catalog: Catalog;
   mode: 'home' | 'browse';
   onOpenAlbum: (slug: string) => void;
+  webSession: WebSessionValue;
 }
 
 type FilterType = 'all' | 'Meccan' | 'Medinan' | 'short' | 'long';
@@ -68,7 +71,7 @@ function Shelf({ children }: { children: ReactNode }) {
   );
 }
 
-export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
+export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewProps) {
   const {
     activeAlbumSlug,
     isPlaying,
@@ -156,9 +159,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
           <div className="space-y-8">
             <header className="flex items-end justify-between gap-3 pt-safe">
               <h1 className="large-title">Home</h1>
-              <div className="mb-1 flex items-center gap-2">
+              <div className="mb-1 flex items-center gap-1.5">
                 {urduToggle}
                 <ThemeToggle compact className="lg:hidden" />
+                <WebSignOutButton session={webSession} className="lg:hidden" />
               </div>
             </header>
 
@@ -252,9 +256,10 @@ export function HomeView({ catalog, mode, onOpenAlbum }: HomeViewProps) {
             <header className="pt-safe">
               <div className="flex items-end justify-between gap-3">
                 <h1 className="large-title">Chapters</h1>
-                <div className="mb-1 flex items-center gap-2">
+                <div className="mb-1 flex items-center gap-1.5">
                   {urduToggle}
                   <ThemeToggle compact className="lg:hidden" />
+                  <WebSignOutButton session={webSession} className="lg:hidden" />
                 </div>
               </div>
             </header>

@@ -1,19 +1,22 @@
 import { ChevronRight, Play, Search as SearchIcon, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
+import type { WebSessionValue } from '../hooks/useWebSession';
 import type { AlbumSummary } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
 import { ThemeToggle } from './ThemeToggle';
+import { WebSignOutButton } from './WebSignOutButton';
 
 interface SearchViewProps {
   albums: AlbumSummary[];
   onOpenAlbum: (slug: string) => void;
+  webSession: WebSessionValue;
 }
 
 const POPULAR_QUERIES = ['Al-Kahf', 'Ya-Sin', 'Ar-Rahman', 'Al-Mulk', '2:255', 'Al-Ikhlas'];
 
-export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
+export function SearchView({ albums, onOpenAlbum, webSession }: SearchViewProps) {
   const { playAlbum } = usePlayer();
   const [query, setQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -60,7 +63,10 @@ export function SearchView({ albums, onOpenAlbum }: SearchViewProps) {
       <header className="space-y-3 pt-safe">
         <div className="flex items-end justify-between gap-3">
           <h1 className="large-title">Search</h1>
-          <ThemeToggle compact className="mb-1 lg:hidden" />
+          <div className="mb-1 flex shrink-0 items-center gap-1.5 lg:hidden">
+            <ThemeToggle compact />
+            <WebSignOutButton session={webSession} />
+          </div>
         </div>
 
         <div className="relative max-w-2xl">

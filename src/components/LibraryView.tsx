@@ -4,20 +4,23 @@ import { LIKED_PLAYLIST_ID, albumJobId, useDownloads } from '../context/Download
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
 import { formatBytes } from '../utils/format';
+import type { WebSessionValue } from '../hooks/useWebSession';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
 import { DownloadButton } from './DownloadButton';
 import { EqualizerBars } from './EqualizerBars';
 import { ThemeToggle } from './ThemeToggle';
+import { WebSignOutButton } from './WebSignOutButton';
 
 interface LibraryViewProps {
   albums: AlbumSummary[];
   onOpenAlbum: (slug: string) => void;
+  webSession: WebSessionValue;
 }
 
 type LibraryTab = 'chapters' | 'verses' | 'downloaded' | 'recent';
 
-export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
+export function LibraryView({ albums, onOpenAlbum, webSession }: LibraryViewProps) {
   const {
     favoriteChapters,
     likedVerses,
@@ -103,7 +106,10 @@ export function LibraryView({ albums, onOpenAlbum }: LibraryViewProps) {
         )}
         <div className="flex items-end justify-between gap-3">
           <h1 className="large-title">{activeTab ? activeTab.label : 'Library'}</h1>
-          <ThemeToggle compact className="mb-1 lg:hidden" />
+          <div className="mb-1 flex shrink-0 items-center gap-1.5 lg:hidden">
+            <ThemeToggle compact />
+            <WebSignOutButton session={webSession} />
+          </div>
         </div>
       </header>
 
