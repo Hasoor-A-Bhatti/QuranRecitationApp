@@ -6,3 +6,6 @@ audio/
 *.tsbuildinfo
 .env
 .env.*
+*.p8
+*.p12
+*.mobileprovision

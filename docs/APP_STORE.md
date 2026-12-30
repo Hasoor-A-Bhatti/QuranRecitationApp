@@ -39,23 +39,25 @@ Turning the repo into an installable iOS build is always a **2-step pipeline**:
 2. **Xcode Archive & Sign:**
    Xcode compiles the Swift audio/offline/CarPlay code + SwiftPM Capacitor packages + the synced web bundle, signs it with your Apple Developer identity, and exports a signed `.ipa` archive for App Store Connect.
 
-### Current Committed Repo Settings
+### Current Committed Repo & Live App Store Connect Settings
 
-| Setting | Current Value | Source in Repo |
+| Setting | Current Value | Source |
 | --- | --- | --- |
-| **App Name** | `Minnatus Samee` | `capacitor.config.ts`, `ios/App/App/Info.plist` |
-| **Bundle ID** | `com.minnatussamee.app` | `capacitor.config.ts`, `ios/App/App.xcodeproj/project.pbxproj` |
+| **App Name** | `Minnatus Samee` | `capacitor.config.ts`, `ios/App/App/Info.plist`, App Store Connect |
+| **Bundle ID** | `com.minnatussamee.app` (Apple Resource ID `HP642L5R4P`) | `capacitor.config.ts`, `project.pbxproj`, App Store Connect |
+| **App Store Connect App ID** | `6853298680` (SKU `MINNATUS-SAMEE-IOS`) | Verified live via App Store Connect API |
 | **Apple Developer Team** | Zain / ML Sense (`8CRSK3BBP6`) | `ios/App/App.xcodeproj/project.pbxproj` |
 | **iOS Deployment Target** | `15.0` | `ios/App/App.xcodeproj/project.pbxproj` |
 | **Device Family** | `1` (iPhone-only) | `ios/App/App.xcodeproj/project.pbxproj` |
-| **Version (`MARKETING_VERSION`)** | `1.0` | `ios/App/App.xcodeproj/project.pbxproj` |
-| **Build (`CURRENT_PROJECT_VERSION`)** | `2` | `ios/App/App.xcodeproj/project.pbxproj` |
+| **Version (`MARKETING_VERSION`)** | `1.0` (`PREPARE_FOR_SUBMISSION`, primary locale `en-GB`) | `project.pbxproj`, App Store Connect |
+| **Existing TestFlight Builds** | Build `1` & Build `2` (`VALID`, uploaded 2026-12-28) | Verified live via App Store Connect API |
+| **TestFlight Beta Groups** | `Mlsense Internal` (Internal), `Private Beta` (External) | Verified live via App Store Connect API |
 | **Export Encryption** | `ITSAppUsesNonExemptEncryption = false` | `ios/App/App/Info.plist` |
 | **Privacy Manifest** | `NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`) | `ios/App/App/PrivacyInfo.xcprivacy` |
-| **CarPlay Entitlement** | `com.apple.developer.carplay-audio` (opt-in via `QIRAAH_CARPLAY_ENTITLEMENTS`; unset by default) | `ios/App/App/CarPlay.entitlements`, `ios/App/App.xcodeproj/project.pbxproj` |
+| **CarPlay Entitlement** | **Not enabled** on `com.minnatussamee.app` → v1.0 ships with `QIRAAH_CARPLAY_ENTITLEMENTS` unset | Verified via Bundle ID capabilities (`["IN_APP_PURCHASE"]`) |
 | **Live Web / API Host** | `https://quran-translation-114.vercel.app` | `src/utils/format.ts`, `ios/App/App/PlaybackBridge.swift` |
 | **Privacy Policy URL** | `https://quran-translation-114.vercel.app/privacy` | `public/privacy/index.html` |
-| **Support URL** | `https://quran-translation-114.vercel.app/support` | `public/support/index.html` |
+| **Support URL** | `https://quran-translation-114.vercel.app/support` *(currently blank in App Store Connect Version 1.0 `en-GB` — must be filled before submission)* | `public/support/index.html`, App Store Connect API |
 
 ---
 
@@ -103,8 +105,39 @@ Because we want a **manual-trigger (`workflow_dispatch` only)** workflow — tri
 | **B. Hybrid (`workflow_dispatch` on Linux → triggers Xcode Cloud via API)** | Apple's cloud Mac (Xcode Cloud) | **Yes** (`gh workflow run` runs a tiny Linux job that calls Apple's App Store Connect API to start & monitor the Xcode Cloud build) | **Zero cert/profile secrets** — Apple manages signing automatically! Only needs an App Store Connect API Key (`.p8`) in GitHub Secrets | **25 free cloud Mac hours/month** included with the \$99 Apple Developer Program + negligible Linux runner minutes |
 | **C. Native Xcode Cloud Only** | Apple's cloud Mac (Xcode Cloud) | Via App Store Connect UI / Xcode (or manual API curl) | **Zero cert/profile secrets** — Apple manages signing automatically | **25 free cloud Mac hours/month** included with Apple Developer Program |
 
-### What Xcode Cloud Needs in the Repo (if Option B or C is chosen)
-Because Minnatus Samee is a Capacitor app, Apple's cloud Mac needs Node.js to build `dist/` and run `npx cap sync ios` before Xcode archives. That is handled by a small script at `ios/App/ci_scripts/ci_post_clone.sh` that installs Node, runs `npm ci`, and runs `npm run ios:sync`.
+### Chosen Setup: Option B (GitHub `workflow_dispatch` → Xcode Cloud)
+
+Minnatus Samee uses **Option B**:
+- **Shared Xcode Scheme:** `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme` (tells Xcode Cloud which target to archive).
+- **Xcode Cloud Post-Clone Script:** `ios/App/ci_scripts/ci_post_clone.sh` (installs Node `22` via Homebrew on Apple's cloud Mac, runs `npm ci`, `npm run build`, and `npx cap sync ios` **before** SwiftPM resolves `CapApp-SPM` and before Xcode archives).
+- **GitHub Actions Trigger:** `.github/workflows/ios-testflight.yml` (`workflow_dispatch` only, runs on `ubuntu-latest`, authenticates via App Store Connect Team Key, auto-discovers the enabled Xcode Cloud workflow, triggers `POST /v1/ciBuildRuns`, and polls until completion).
+
+#### GitHub Secrets & Optional Variable (`zaindaniyal/minnatus-samee`)
+- **Secrets (already configured):** `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY`
+- **Optional Repo Variable:** `XCODE_CLOUD_WORKFLOW_ID` (only needed if you later create multiple enabled Xcode Cloud workflows)
+
+#### Triggering a TestFlight Build via `gh` CLI (Human or Coding Agent)
+```bash
+# Trigger on main and wait for Xcode Cloud to finish (default)
+gh workflow run ios-testflight.yml -f ref=main
+
+# Watch the GitHub Actions run live
+gh run watch
+
+# Fire-and-forget without waiting in GitHub Actions
+gh workflow run ios-testflight.yml -f ref=main -f wait=false
+```
+
+#### One-Time Xcode Cloud Link (2 Minutes, Done Once)
+1. Open `ios/App/App.xcodeproj` in Xcode (run `npm install && npm run ios:sync` first if `node_modules/` isn't installed locally).
+2. Open the **Report Navigator** (rightmost sidebar tab) → **Cloud** tab → **Get Started**.
+3. Select the **`App`** product and grant GitHub access to **`zaindaniyal/minnatus-samee`**.
+4. Configure the initial workflow:
+   - **Start Conditions:** Remove automatic Branch Changes (so builds only run when triggered via `gh workflow run`).
+   - **Actions:** `Archive — iOS` → Deployment Preparation: **TestFlight (Internal Testing Only)** (or **TestFlight and App Store**).
+   - **Post-Actions:** **TestFlight Internal Testing** → select **`Mlsense Internal`**.
+   - **General / Settings → Next Build Number:** Set to **`3`** (strictly higher than existing TestFlight Build `2`).
+5. Save the workflow. From this point on, neither your Mac nor Xcode is needed — trigger builds anytime with `gh workflow run ios-testflight.yml -f ref=main`.
 
 ---
 
@@ -127,13 +160,14 @@ You **do not rebuild** a separate binary for the App Store. Once a TestFlight bu
 
 ---
 
-## 7. Repo-Specific Setup Checklist (To Be Updated Together)
+## 7. Repo-Specific Setup Checklist
 
-- [ ] **App Store Connect App Record:** `[TBD]` Confirm whether `Minnatus Samee` (`com.minnatussamee.app`) is already created under Zain / ML Sense (Team `8CRSK3BBP6`) and record its numeric App ID.
-- [ ] **Chosen CI/CD Architecture:** `[TBD]` Option A (Pure GitHub Actions `macos-latest`) vs Option B (GitHub `workflow_dispatch` → Xcode Cloud API).
-- [ ] **Workflow File & `gh` CLI Command:** `[TBD]` Add `.github/workflows/ios-testflight.yml` (and `ios/App/ci_scripts/ci_post_clone.sh` if using Xcode Cloud) + exact `gh workflow run` command.
-- [ ] **Required GitHub Secrets:** `[TBD]` Document exact secret names once CI/CD option is chosen.
-- [ ] **TestFlight Groups:** `[TBD]` Internal testing group name(s) and whether External Beta testing is needed.
-- [ ] **CarPlay Decision for v1.0:** `[TBD]` Confirm whether v1.0 ships without CarPlay entitlement (`QIRAAH_CARPLAY_ENTITLEMENTS` unset) or with `App/CarPlay.entitlements`.
-- [ ] **iPhone-Only vs iPad:** `[TBD]` Confirm iPhone-only (`TARGETED_DEVICE_FAMILY = 1`) and whether to clean up leftover iPad orientation keys in `Info.plist`.
-- [ ] **App Store Listing Assets:** `[TBD]` Final description, keywords, category, age rating, and iPhone `6.9"` screenshots.
+- [x] **App Store Connect App Record:** Verified live — `Minnatus Samee`, App ID `6853298680`, Bundle ID `com.minnatussamee.app`, SKU `MINNATUS-SAMEE-IOS` under Zain / ML Sense (`8CRSK3BBP6`).
+- [x] **Chosen CI/CD Architecture:** Option B (GitHub `workflow_dispatch` → Xcode Cloud API).
+- [x] **Workflow & Xcode Cloud Repo Files:** Added `App.xcscheme`, `ios/App/ci_scripts/ci_post_clone.sh`, and `.github/workflows/ios-testflight.yml`.
+- [x] **GitHub Actions Secrets:** Uploaded `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` to `zaindaniyal/minnatus-samee`.
+- [x] **TestFlight Groups:** Verified live — `Mlsense Internal` (Internal) and `Private Beta` (External).
+- [x] **CarPlay Decision for v1.0:** Confirmed not enabled on Bundle ID `HP642L5R4P`; v1.0 ships with `QIRAAH_CARPLAY_ENTITLEMENTS` unset.
+- [ ] **One-Time Xcode Cloud Link:** Connect `zaindaniyal/minnatus-samee` in Xcode → Cloud → Get Started, configure manual workflow targeting `Mlsense Internal`, set Next Build Number = `3`.
+- [ ] **Test First Cloud Build:** Run `gh workflow run ios-testflight.yml -f ref=main` and verify Build `3` arrives in TestFlight.
+- [ ] **App Store Version 1.0 Metadata (`PREPARE_FOR_SUBMISSION`):** Add Support URL (`https://quran-translation-114.vercel.app/support` — currently empty in `en-GB`), confirm iPhone-only (`TARGETED_DEVICE_FAMILY = 1`), and verify iPhone `6.9"` screenshots before submitting.
