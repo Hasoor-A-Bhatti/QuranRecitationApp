@@ -2,7 +2,7 @@
 
 ## 1. System Context
 
-**Minnatus Samee** (`com.minnatussamee.app`, repository `arabic-quran`) is a privacy-first, account-free Noble Quran audio player for Web/PWA, iOS (iPhone via Capacitor 8), and Apple CarPlay.
+**Minnatus Samee** (`com.minnatussamee.app`, repository `minnatus-samee`) is a privacy-first, account-free Noble Quran audio player for Web/PWA, iOS (iPhone via Capacitor 8), and Apple CarPlay.
 
 - **Catalog:** All 114 Surahs (**6,348 verses** including Bismillah as Verse 1 for Surahs 2–8 and 10–114), recited by **Mishary Rashid Alafasy** (128 kbps).
 - **Audio Modes (`TranslationMode`):**

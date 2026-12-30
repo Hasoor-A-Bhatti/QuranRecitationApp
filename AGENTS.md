@@ -1,7 +1,7 @@
-# AGENTS.md — Minnatus Samee (`arabic-quran`)
+# AGENTS.md — Minnatus Samee (`minnatus-samee`)
 
 > **Brand:** Minnatus Samee — Noble Quran Audio Player (`com.minnatussamee.app`)  
-> **Repo / Package:** `arabic-quran` / `quran-recitation-player` (Node ESM, single package)  
+> **Repo / Package:** `minnatus-samee` / `quran-recitation-player` (Node ESM, single package)  
 > **Live API & Web Host:** `https://quran-translation-114.vercel.app`
 
 Minnatus Samee is a verse-by-verse Noble Quran audio player covering all 114 chapters (**6,348 verses** recited by Mishary Rashid Alafasy at 128 kbps) with sequential **Arabic → Urdu translation → Tafseer-e-Sagheer footnote** playback, live word-synced karaoke, offline iOS downloads, and Apple CarPlay support. It ships as a React 19 + Vite + Tailwind CSS v4 web/PWA app, a Capacitor 8 native iOS app (SwiftPM, no CocoaPods), and a zero-dependency Node/Vercel Cloudflare R2 presigning API.
