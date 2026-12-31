@@ -111,7 +111,7 @@ Minnatus Samee uses **Option B** — Apple's **25 free Xcode Cloud Mac hours/mon
 
 - **Shared Xcode Scheme:** `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme` (tells Xcode Cloud which target to archive).
 - **Xcode Cloud Post-Clone Script:** `ios/App/ci_scripts/ci_post_clone.sh` (`chmod +x`, downloads the official SHA-256-verified Node.js `v22.18.0` macOS tarball — avoiding Homebrew dylib mismatches on Xcode Cloud — and runs `npm ci`, `npm run build`, and `npx cap sync ios` **before** SwiftPM resolves `CapApp-SPM` and before Xcode archives).
-- **GitHub Actions Trigger:** `.github/workflows/ios-testflight.yml` (`workflow_dispatch` only — never runs on push; runs on a lightweight `ubuntu-latest` Linux runner, authenticates via the App Store Connect Team Key, auto-discovers the enabled Xcode Cloud workflow, triggers `POST /v1/ciBuildRuns`, and polls until completion).
+- **GitHub Actions Trigger:** `.github/workflows/ios-testflight.yml` (`workflow_dispatch` only — never runs on push; runs on a lightweight `ubuntu-latest` Linux runner, authenticates via the App Store Connect Team Key, triggers `POST /v1/ciBuildRuns`, polls until Xcode Cloud completes and App Store Connect marks the build `VALID`, and idempotently distributes it to the target TestFlight beta group via `beta_group` input, defaulting to `Mlsense Internal`).
 
 #### GitHub Secrets & Repo Variable (`zaindaniyal/minnatus-samee`)
 - **Secrets (already configured):** `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY`
