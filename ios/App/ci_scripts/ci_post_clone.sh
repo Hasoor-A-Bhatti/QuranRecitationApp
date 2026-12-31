@@ -61,12 +61,8 @@ echo "Repository root: $(pwd)"
 echo "Running npm ci..."
 npm ci
 
-# 2. Typecheck + build Vite bundle (dist/)
-echo "Running npm run build..."
-npm run build
-
-# 3. Sync dist/ and public/data/ into ios/App/App/public/ and generate Capacitor config files
-echo "Running npx cap sync ios..."
-npx cap sync ios
+# 2. Typecheck, build Vite bundle, strip web-only login page, and sync into ios/App/App/public/
+echo "Running npm run ios:sync..."
+npm run ios:sync
 
 echo "=== Xcode Cloud post-clone complete ==="
