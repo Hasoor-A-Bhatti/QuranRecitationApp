@@ -24,7 +24,7 @@ Minnatus Samee is a verse-by-verse Noble Quran audio player covering all 114 cha
 | `scripts/` | Offline Python 3 data, Whisper+RMS alignment, audio restoration & R2 inspection scripts | [docs/audio_ml_pipelines.md](docs/audio_ml_pipelines.md) |
 | `resources/` | Source icon/splash imagery (`icon.png`, `splash.png`) | [docs/legacy_quirks.md](docs/legacy_quirks.md) |
 
-Additional docs: [docs/architecture.md](docs/architecture.md) · [docs/infrastructure.md](docs/infrastructure.md) · [docs/operations.md](docs/operations.md) · [docs/legacy_quirks.md](docs/legacy_quirks.md)
+Additional docs: [docs/architecture.md](docs/architecture.md) · [docs/infrastructure.md](docs/infrastructure.md) · [docs/operations.md](docs/operations.md) · [docs/APP_STORE.md](docs/APP_STORE.md) · [docs/legacy_quirks.md](docs/legacy_quirks.md)
 
 ---
 
@@ -92,3 +92,12 @@ npm run ios:run
 - **Gemini 3.8 Flash TTS WAV Defect (`MLS-053`):** Uncleaned R2 `.wav` footnotes contain a double-wrapped 44-byte inner RIFF header pop and a trailing ~7,716-byte C2PA/SynthID static burst. Cleaned in-app by `src/utils/cleanWav.ts` (web) and `CleanFootnoteWavCache` (iOS), with a server-provided fallback trim window (`0.08s` start / `0.24s` end) controlled by `R2_FOOTNOTE_CLEANED=1`.
 - **`npm run sync-data` Prerequisite:** Fails in a fresh clone because `./audio/` is gitignored and must be populated via `scripts/build_albums.py` first.
 - **Verification Expectations:** After TypeScript/React changes, run `npx tsc -b` and `npm run build` (requires `npm install` first). After web or Swift changes affecting iOS, run `npm run ios:sync` and verify in Xcode across Light/Dark themes and all 3 audio modes (`Arabic`, `Urdu`, `Urdu + Notes`).
+
+---
+
+## Deploying a New iOS Version
+
+1. **Verify & commit:** Run `npx tsc -b && npm run build`, then commit and push to `main` (pushes do **not** auto-trigger Xcode Cloud).
+2. **Bump version only for a new release:** For a new App Store version (e.g., `1.0` → `1.1`), update `MARKETING_VERSION` in `ios/App/App.xcodeproj/project.pbxproj`. Do **not** manually bump `CURRENT_PROJECT_VERSION` — Xcode Cloud auto-increments build numbers.
+3. **Trigger TestFlight build:** Run `gh workflow run ios-testflight.yml -R zaindaniyal/minnatus-samee -f ref=main` (triggers Xcode Cloud `TestFlight Release`, workflow ID `7A8D9B0B-1826-4377-8F08-2CEDBA3C8299`, runs `ios/App/ci_scripts/ci_post_clone.sh`, archives, and uploads to TestFlight).
+4. **Promote to App Store:** After testing the build in TestFlight, select it in App Store Connect (`App ID 6853298680`) and submit for App Review. Full guide: [docs/APP_STORE.md](docs/APP_STORE.md).

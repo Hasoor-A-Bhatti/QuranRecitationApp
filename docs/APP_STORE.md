@@ -50,14 +50,14 @@ Turning the repo into an installable iOS build is always a **2-step pipeline**:
 | **iOS Deployment Target** | `15.0` | `ios/App/App.xcodeproj/project.pbxproj` |
 | **Device Family** | `1` (iPhone-only) | `ios/App/App.xcodeproj/project.pbxproj` |
 | **Version (`MARKETING_VERSION`)** | `1.0` (`PREPARE_FOR_SUBMISSION`, primary locale `en-GB`) | `project.pbxproj`, App Store Connect |
-| **Existing TestFlight Builds** | Build `1` & Build `2` (`VALID`, uploaded 2026-12-28) | Verified live via App Store Connect API |
+| **Existing TestFlight Builds** | Build `1`, Build `2`, & Build `4` (`VALID`; Build `4` built via Xcode Cloud and attached to v1.0 & `Mlsense Internal`) | Verified live via App Store Connect API |
 | **TestFlight Beta Groups** | `Mlsense Internal` (Internal), `Private Beta` (External) | Verified live via App Store Connect API |
 | **Export Encryption** | `ITSAppUsesNonExemptEncryption = false` | `ios/App/App/Info.plist` |
 | **Privacy Manifest** | `NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`) | `ios/App/App/PrivacyInfo.xcprivacy` |
 | **CarPlay Entitlement** | **Not enabled** on `com.minnatussamee.app` → v1.0 ships with `QIRAAH_CARPLAY_ENTITLEMENTS` unset | Verified via Bundle ID capabilities (`["IN_APP_PURCHASE"]`) |
 | **Live Web / API Host** | `https://quran-translation-114.vercel.app` | `src/utils/format.ts`, `ios/App/App/PlaybackBridge.swift` |
 | **Privacy Policy URL** | `https://quran-translation-114.vercel.app/privacy` | `public/privacy/index.html` |
-| **Support URL** | `https://quran-translation-114.vercel.app/support` *(currently blank in App Store Connect Version 1.0 `en-GB` — must be filled before submission)* | `public/support/index.html`, App Store Connect API |
+| **Support URL** | `https://quran-translation-114.vercel.app/support` *(set on App Store Version 1.0 `en-GB`)* | `public/support/index.html`, App Store Connect API |
 
 ---
 
@@ -110,12 +110,12 @@ Because we want a **manual-trigger (`workflow_dispatch` only)** workflow — tri
 Minnatus Samee uses **Option B** — Apple's **25 free Xcode Cloud Mac hours/month** (~185–300 builds/month, zero signing certificates/profiles in GitHub Secrets), triggered on demand by any developer or coding agent via `gh workflow run`:
 
 - **Shared Xcode Scheme:** `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme` (tells Xcode Cloud which target to archive).
-- **Xcode Cloud Post-Clone Script:** `ios/App/ci_scripts/ci_post_clone.sh` (`chmod +x`, installs Node `22` via Homebrew on Apple's cloud Mac, runs `npm ci`, `npm run build`, and `npx cap sync ios` **before** SwiftPM resolves `CapApp-SPM` and before Xcode archives).
+- **Xcode Cloud Post-Clone Script:** `ios/App/ci_scripts/ci_post_clone.sh` (`chmod +x`, downloads the official SHA-256-verified Node.js `v22.18.0` macOS tarball — avoiding Homebrew dylib mismatches on Xcode Cloud — and runs `npm ci`, `npm run build`, and `npx cap sync ios` **before** SwiftPM resolves `CapApp-SPM` and before Xcode archives).
 - **GitHub Actions Trigger:** `.github/workflows/ios-testflight.yml` (`workflow_dispatch` only — never runs on push; runs on a lightweight `ubuntu-latest` Linux runner, authenticates via the App Store Connect Team Key, auto-discovers the enabled Xcode Cloud workflow, triggers `POST /v1/ciBuildRuns`, and polls until completion).
 
-#### GitHub Secrets & Optional Variable (`zaindaniyal/minnatus-samee`)
+#### GitHub Secrets & Repo Variable (`zaindaniyal/minnatus-samee`)
 - **Secrets (already configured):** `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY`
-- **Optional Repo Variable:** `XCODE_CLOUD_WORKFLOW_ID` (only needed if multiple enabled Xcode Cloud workflows exist)
+- **Repo Variable (configured):** `XCODE_CLOUD_WORKFLOW_ID=7A8D9B0B-1826-4377-8F08-2CEDBA3C8299` (Xcode Cloud workflow `TestFlight Release`, Product ID `4563954a-645b-4e6d-9a49-eda5f830f649`)
 
 #### Triggering a TestFlight Build via `gh` CLI (Human or Coding Agent)
 ```bash
@@ -180,6 +180,11 @@ You **do not rebuild** a separate binary for the App Store. Once a TestFlight bu
 - [x] **GitHub Actions Secrets:** Uploaded `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` to `zaindaniyal/minnatus-samee`.
 - [x] **TestFlight Groups:** Verified live — `Mlsense Internal` (Internal) and `Private Beta` (External).
 - [x] **CarPlay Decision for v1.0:** Confirmed not enabled on Bundle ID `HP642L5R4P`; v1.0 ships with `QIRAAH_CARPLAY_ENTITLEMENTS` unset.
-- [ ] **One-Time Xcode Cloud Link (on Zain's Mac):** Clone/pull repo, run `npm ci && npm run ios:sync`, link `zaindaniyal/minnatus-samee` in Xcode → `Integrate → Create Workflow...`, save manual workflow (`TestFlight and App Store`, Post-Action `Mlsense Internal`), set Next Build Number = `3`.
-- [ ] **Test First Cloud Build:** Run `gh workflow run ios-testflight.yml -f ref=main` and verify Build `3` arrives in TestFlight.
-- [ ] **App Store Version 1.0 Metadata (`PREPARE_FOR_SUBMISSION`):** Add Support URL (`https://quran-translation-114.vercel.app/support` — currently empty in `en-GB`), confirm iPhone-only (`TARGETED_DEVICE_FAMILY = 1`), and verify iPhone `6.9"` screenshots before submitting.
+- [x] **One-Time Xcode Cloud Link (on Zain's Mac):** Linked `zaindaniyal/minnatus-samee` (Product `4563954a-645b-4e6d-9a49-eda5f830f649`, Workflow `TestFlight Release` `7A8D9B0B-1826-4377-8F08-2CEDBA3C8299`, manual-only `Archive - iOS` for `TestFlight and App Store`, Next Build Number initialized above `2`).
+- [x] **Test First Cloud Build:** Verified via `gh workflow run ios-testflight.yml -f ref=main` — Build `4` succeeded (~9 min) and landed `VALID` in TestFlight (`Mlsense Internal`).
+- [x] **App Store Version 1.0 API-Writable Metadata:** Set Support URL (`https://quran-translation-114.vercel.app/support`), attached Build `4`, and verified Age Rating (`4+`), Pricing/Availability, Privacy Policy URL, Export Compliance, and Review Notes.
+- [ ] **Remaining Before Clicking Submit for Review (v1.0):**
+  - Add **App Review Contact Phone** (name & email pre-filled; phone number required).
+  - Upload required **iPhone `6.9"` (or `6.5"`) screenshots** (currently only 1 `6.1"` screenshot is uploaded).
+  - Confirm & publish **App Privacy ("Data Not Collected")** in the App Store Connect web UI.
+  - Review/update `en-GB` subtitle (currently `"Qur'an, Hadiths and audiobooks"` — should match actual v1.0 Quran audio features to avoid Guideline 2.3 rejection).
