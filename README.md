@@ -10,8 +10,8 @@
 ## 1. Run on Your iPhone via Xcode
 
 - Clone and install:
-  1. `git clone https://github.com/zaindaniyal/arabic-quran.git`
-  2. `cd arabic-quran`
+  1. `git clone https://github.com/zaindaniyal/minnatus-samee.git`
+  2. `cd minnatus-samee`
   3. `npm install`
 - Sync the web build into iOS:
   1. `npm run ios:sync`

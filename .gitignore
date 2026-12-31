@@ -9,3 +9,6 @@ audio/
 !.env.example
 .local-dev-users.json
 .local-dev-users.json.*.tmp
+*.p8
+*.p12
+*.mobileprovision
