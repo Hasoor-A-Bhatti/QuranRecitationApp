@@ -5,8 +5,12 @@ import type { WebSessionValue } from '../hooks/useWebSession';
 import type { AlbumSummary } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
+import { verseJump } from './AlbumView';
 import { ThemeToggle } from './ThemeToggle';
 import { ProfileButton } from './ProfileButton';
+
+// Outlives the view so Back from a chapter returns to the same results (and scroll position)
+let savedQuery = '';
 
 interface SearchViewProps {
   albums: AlbumSummary[];
@@ -18,7 +22,8 @@ const POPULAR_QUERIES = ['Al-Kahf', 'Ya-Sin', 'Ar-Rahman', 'Al-Mulk', '2:255', '
 
 export function SearchView({ albums, onOpenAlbum, webSession }: SearchViewProps) {
   const { playAlbum } = usePlayer();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(savedQuery);
+  savedQuery = query;
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -37,6 +42,12 @@ export function SearchView({ albums, onOpenAlbum, webSession }: SearchViewProps)
     if (!album || ayahNum < 1 || ayahNum > album.verseCount) return null;
     return { album, ayah: ayahNum };
   }, [albums, query]);
+
+  const openDirectVerse = () => {
+    if (!directVerseMatch) return;
+    verseJump.key = `${directVerseMatch.album.number}:${directVerseMatch.ayah}`;
+    onOpenAlbum(directVerseMatch.album.slug);
+  };
 
   const matchingAlbums = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -128,11 +139,11 @@ export function SearchView({ albums, onOpenAlbum, webSession }: SearchViewProps)
             <div
               role="button"
               tabIndex={0}
-              onClick={() => onOpenAlbum(directVerseMatch.album.slug)}
+              onClick={openDirectVerse}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  onOpenAlbum(directVerseMatch.album.slug);
+                  openDirectVerse();
                 }
               }}
               className="flex min-w-0 flex-1 items-center gap-3.5 cursor-pointer"

@@ -43,6 +43,7 @@ final class CarPlayPlayer {
     private var trackIndex = 0
     private var playbackRequest = 0
     private var wantToPlay = false
+    private var isInterrupted = false
     private var resumeAfterInterruption = false
 
     private init() {
@@ -123,6 +124,7 @@ final class CarPlayPlayer {
         playbackRequest += 1
         album = nil
         wantToPlay = false
+        isInterrupted = false
         resumeAfterInterruption = false
         player.pause()
         player.replaceCurrentItem(with: nil)
@@ -173,9 +175,13 @@ final class CarPlayPlayer {
 
     private func resume() {
         wantToPlay = true
-        AudioSessionManager.activate()
-        player.play()
-        updateNowPlaying()
+        isInterrupted = false
+        let req = playbackRequest
+        AudioSessionManager.activateAsync { [weak self] activated in
+            guard let self, activated, self.wantToPlay, !self.isInterrupted, self.playbackRequest == req else { return }
+            self.player.play()
+            self.updateNowPlaying()
+        }
     }
 
     private func handleInterruption(_ notification: Notification) {
@@ -191,6 +197,7 @@ final class CarPlayPlayer {
                AVAudioSession.InterruptionReason(rawValue: reasonRaw) == .appWasSuspended {
                 return
             }
+            isInterrupted = true
             if wantToPlay || player.timeControlStatus != .paused {
                 resumeAfterInterruption = true
             }
@@ -200,11 +207,15 @@ final class CarPlayPlayer {
             let optionsRaw = userInfo[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
             let shouldResume = AVAudioSession.InterruptionOptions(rawValue: optionsRaw).contains(.shouldResume)
             let wasInterruptedPlaying = resumeAfterInterruption
+            isInterrupted = false
             resumeAfterInterruption = false
             if wasInterruptedPlaying && shouldResume && wantToPlay {
-                AudioSessionManager.activate()
-                player.play()
-                updateNowPlaying()
+                let req = playbackRequest
+                AudioSessionManager.activateAsync { [weak self] activated in
+                    guard let self, activated, self.wantToPlay, !self.isInterrupted, self.playbackRequest == req else { return }
+                    self.player.play()
+                    self.updateNowPlaying()
+                }
             } else if wasInterruptedPlaying && !shouldResume {
                 wantToPlay = false
                 updateNowPlaying()

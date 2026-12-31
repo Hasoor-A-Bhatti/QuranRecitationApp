@@ -1,5 +1,6 @@
 import { BookOpenText, Languages, LocateFixed, Minus, NotebookText, Plus, Repeat, X } from 'lucide-react';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { usePlaybackTime, usePlayer } from '../context/PlayerContext';
 import type { PlaybackStage, QueueTrack, TranslationMode, WordSegment } from '../types/quran';
 import { useChapterTafsir, type VerseTafsir } from '../utils/tafsirData';
@@ -16,26 +17,26 @@ const FONT_SCALES = [
   {
     label: 'S',
     arabicClass: 'text-xl sm:text-2xl leading-[2.1]',
-    urduClass: 'text-[15.5px] sm:text-[17px] leading-[2.08]',
-    footnoteClass: 'text-[14px] sm:text-[15.5px] leading-[2.1]',
+    urduClass: 'text-[18px] sm:text-[20px] leading-[2.38]',
+    footnoteClass: 'text-[16.5px] sm:text-[18px] leading-[2.4]',
   },
   {
     label: 'M',
     arabicClass: 'text-2xl sm:text-3xl leading-[2.2]',
-    urduClass: 'text-[17.5px] sm:text-[19.5px] leading-[2.12]',
-    footnoteClass: 'text-[15.5px] sm:text-[17px] leading-[2.12]',
+    urduClass: 'text-[20.5px] sm:text-[23px] leading-[2.4]',
+    footnoteClass: 'text-[18.5px] sm:text-[20px] leading-[2.42]',
   },
   {
     label: 'L',
     arabicClass: 'text-3xl sm:text-4xl leading-[2.25]',
-    urduClass: 'text-[20px] sm:text-[23px] leading-[2.15]',
-    footnoteClass: 'text-[17px] sm:text-[19px] leading-[2.15]',
+    urduClass: 'text-[23.5px] sm:text-[26.5px] leading-[2.45]',
+    footnoteClass: 'text-[20.5px] sm:text-[23px] leading-[2.45]',
   },
   {
     label: 'XL',
     arabicClass: 'text-4xl sm:text-[42px] leading-[2.3]',
-    urduClass: 'text-[23px] sm:text-[27px] leading-[2.2]',
-    footnoteClass: 'text-[19px] sm:text-[21.5px] leading-[2.2]',
+    urduClass: 'text-[27px] sm:text-[31px] leading-[2.5]',
+    footnoteClass: 'text-[23px] sm:text-[25.5px] leading-[2.5]',
   },
 ] as const;
 
@@ -144,7 +145,7 @@ export function resolveActiveWordFromSegments(
  * Shared pure renderer for tokenized Arabic verse text.
  * Uses pure color transitions (no font-weight/size changes) for zero RTL layout shift.
  */
-function TokenizedArabicVerse({
+const TokenizedArabicVerse = React.memo(function TokenizedArabicVerse({
   tokens,
   activeWordIdx,
   isRepeatingPhrase,
@@ -196,13 +197,13 @@ function TokenizedArabicVerse({
       })}
     </span>
   );
-}
+});
 
 /**
  * Shared pure renderer for tokenized Urdu translation & multi-paragraph Tafseer footnotes.
  * Mirrors the exact Apple System Blue karaoke sweep of Arabic live sync with zero layout shift.
  */
-function TokenizedUrduDocument({
+const TokenizedUrduDocument = React.memo(function TokenizedUrduDocument({
   doc,
   activeWordIdx,
   activeWordRef,
@@ -241,7 +242,7 @@ function TokenizedUrduDocument({
           data-karaoke-word={
             tok.wordIdx === null ? undefined : isCurrent ? 'active' : isPast ? 'past' : 'upcoming'
           }
-          className={`transition-colors duration-100 ${wordStyle}`}
+          className={`font-normal transition-colors duration-100 ${wordStyle}`}
         >
           {tok.text}
           {i < tokens.length - 1 && !tok.noTrailingSpace ? ' ' : ''}
@@ -263,15 +264,15 @@ function TokenizedUrduDocument({
   }
 
   return (
-    <div dir="rtl" lang="ur" className={`font-urdu leading-[2.1] text-right ${containerClassName}`}>
+    <div dir="rtl" lang="ur" className={`font-urdu overflow-visible leading-[2.4] text-right ${containerClassName}`}>
       {doc.paragraphs.map((para) => (
-        <p key={para.index} className={`py-0.5 ${paragraphClassName}`}>
+        <p key={para.index} className={`py-1.5 ${paragraphClassName}`}>
           {renderTokens(para.tokens)}
         </p>
       ))}
     </div>
   );
-}
+});
 
 /**
  * Self-contained live active Arabic verse text subscribing to PlaybackTimeContext
@@ -418,25 +419,32 @@ export function LiveCompactVersePreview({
     }
   }, [track.id, effectiveStage]);
 
-  // Smoothly keep the currently highlighted word centered inside the compact preview window
+  // Snap compact preview cleanly to whole integer line boundaries so no Nastaliq line is ever sliced.
   useEffect(() => {
     const box = scrollBoxRef.current;
     const wordEl = activeWordRef.current;
     if (!box || !wordEl) return;
     if (box.scrollHeight <= box.clientHeight + 2) return;
 
-    const boxRect = box.getBoundingClientRect();
-    const wordRect = wordEl.getBoundingClientRect();
-    const relTop = wordRect.top - boxRect.top;
-    const relBottom = wordRect.bottom - boxRect.top;
+    const lineH = effectiveStage === 'arabic' ? 38 : 44;
+    const visibleLines = 2;
+    const contentEl = box.firstElementChild as HTMLElement | null;
+    if (!contentEl) return;
 
-    // On initial mount/stage entry jump immediately to the active phrase; smoothly follow thereafter
-    if (!hasMountedScrollRef.current || relTop < 4 || relBottom > boxRect.height - 4) {
-      const desiredOffset = Math.max(0, (boxRect.height - wordRect.height) * 0.42);
-      const nextTop = Math.max(
-        0,
-        Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + relTop - desiredOffset)
-      );
+    const wordRect = wordEl.getBoundingClientRect();
+    const contentTop = contentEl.getBoundingClientRect().top;
+    const wordCenterInContent = wordRect.top - contentTop + wordRect.height * 0.5;
+    const wordLineIdx = Math.max(0, Math.floor(wordCenterInContent / lineH));
+    const totalLines = Math.max(1, Math.round(contentEl.scrollHeight / lineH));
+    const maxFirstLine = Math.max(0, totalLines - visibleLines);
+    const currentFirstLine = Math.round(box.scrollTop / lineH);
+
+    const outOfView =
+      wordLineIdx < currentFirstLine || wordLineIdx >= currentFirstLine + visibleLines;
+
+    if (!hasMountedScrollRef.current || outOfView) {
+      const targetFirstLine = Math.max(0, Math.min(maxFirstLine, wordLineIdx));
+      const nextTop = targetFirstLine * lineH;
       if (!hasMountedScrollRef.current) {
         box.scrollTop = nextTop;
         hasMountedScrollRef.current = true;
@@ -478,13 +486,13 @@ export function LiveCompactVersePreview({
         ref={scrollBoxRef}
         dir="rtl"
         lang={effectiveStage === 'arabic' ? 'ar' : 'ur'}
-        className="no-scrollbar pointer-events-none overflow-y-auto py-0.5 text-right"
+        className="no-scrollbar pointer-events-none overflow-hidden text-right"
         style={{
-          maxHeight: effectiveStage === 'arabic' ? '4.4rem' : '4.9rem',
+          height: effectiveStage === 'arabic' ? '76px' : '88px',
         }}
       >
         {effectiveStage === 'arabic' ? (
-          <div className="text-[clamp(1rem,4.2vw,1.25rem)] leading-[1.9]">
+          <div className="font-arabic text-[19px]" style={{ lineHeight: '38px' }}>
             <TokenizedArabicVerse
               tokens={arabicTokens}
               activeWordIdx={arabicSync.activeWordIdx}
@@ -494,7 +502,7 @@ export function LiveCompactVersePreview({
             />
           </div>
         ) : urduDoc ? (
-          <div className="text-[clamp(0.95rem,3.8vw,1.1rem)] leading-[2.05]">
+          <div className="font-urdu text-[18px]" style={{ lineHeight: '44px' }}>
             <TokenizedUrduDocument
               doc={urduDoc}
               activeWordIdx={urduSync.activeWordIdx}
@@ -552,6 +560,20 @@ function ActiveLyricsVerseCard({
   const footnoteDoc = useMemo(
     () => (tafsir?.footnote ? parseUrduKaraokeDocument(tafsir.footnote, 'footnote') : null),
     [tafsir?.footnote]
+  );
+
+  const staticFootnote = useMemo(
+    () =>
+      footnoteDoc?.paragraphs.map((para) => (
+        <p key={para.index} className={`py-1.5 text-label-2 ${fontScale.footnoteClass}`}>
+          {para.tokens
+            .map((t, tIdx) =>
+              tIdx < para.tokens.length - 1 && !t.noTrailingSpace ? `${t.text} ` : t.text
+            )
+            .join('')}
+        </p>
+      )),
+    [footnoteDoc, fontScale]
   );
 
   const isUrduStage = playbackStage === 'urdu';
@@ -712,7 +734,7 @@ function ActiveLyricsVerseCard({
         <div
           ref={urduSectionRef}
           data-testid="active-urdu-translation"
-          className={showArabicBlock ? 'mt-3.5 border-t border-separator/70 pt-3' : ''}
+          className={showArabicBlock ? 'mt-3.5 border-t border-separator/70 pt-3.5' : ''}
         >
           {isUrduStage ? (
             <TokenizedUrduDocument
@@ -725,7 +747,7 @@ function ActiveLyricsVerseCard({
             <p
               dir="rtl"
               lang="ur"
-              className={`font-urdu py-0.5 text-right ${fontScale.urduClass} ${
+              className={`font-urdu py-1.5 text-right ${fontScale.urduClass} ${
                 showArabicBlock ? 'text-label-2' : 'text-label'
               }`}
             >
@@ -768,19 +790,8 @@ function ActiveLyricsVerseCard({
               containerClassName="space-y-3"
             />
           ) : (
-            <div dir="rtl" lang="ur" className="font-urdu leading-[2.1] space-y-2.5 text-right">
-              {footnoteDoc.paragraphs.map((para) => (
-                <p
-                  key={para.index}
-                  className={`py-0.5 text-label-2 ${fontScale.footnoteClass}`}
-                >
-                  {para.tokens
-                    .map((t, tIdx) =>
-                      tIdx < para.tokens.length - 1 && !t.noTrailingSpace ? `${t.text} ` : t.text
-                    )
-                    .join('')}
-                </p>
-              ))}
+            <div dir="rtl" lang="ur" className="font-urdu overflow-visible leading-[2.4] space-y-2.5 text-right">
+              {staticFootnote}
             </div>
           )}
         </div>
@@ -872,9 +883,9 @@ const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
         <p
           dir="rtl"
           lang="ur"
-          className={`font-urdu py-0.5 text-right ${fontScale.urduClass} ${
+          className={`font-urdu py-1.5 text-right ${fontScale.urduClass} ${
             showArabicBlock
-              ? 'mt-2.5 border-t border-separator/60 pt-2.5 text-label-2'
+              ? 'mt-2.5 border-t border-separator/60 pt-3 text-label-2'
               : 'text-label'
           }`}
         >
@@ -891,9 +902,9 @@ const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
             <BookOpenText className="h-3 w-3 shrink-0" />
             <span>Tafseer-e-Sagheer · Footnote</span>
           </div>
-          <div dir="rtl" lang="ur" className="font-urdu leading-[2.1] space-y-2 text-right">
+          <div dir="rtl" lang="ur" className="font-urdu overflow-visible leading-[2.4] space-y-2 text-right">
             {footnoteParagraphs.map((para, pIdx) => (
-              <p key={pIdx} className={`py-0.5 text-label-2 ${fontScale.footnoteClass}`}>
+              <p key={pIdx} className={`py-1.5 text-label-2 ${fontScale.footnoteClass}`}>
                 {para}
               </p>
             ))}
@@ -903,6 +914,28 @@ const InactiveLyricsVerseCard = React.memo(function InactiveLyricsVerseCard({
     </div>
   );
 });
+
+// Read list renders only a window of verses; spacers stand in for the rest.
+const ROWS_BEFORE = 8;
+const ROWS_AFTER = 10;
+
+/** Rough height of a never-mounted row; replaced by the measured height once mounted. */
+function estimateRowHeight(
+  track: QueueTrack,
+  tafsir: VerseTafsir | undefined,
+  layers: ReadLayers,
+  scaleIdx: number,
+  width: number
+): number {
+  const px = [18, 22, 26, 32][scaleIdx];
+  const block = (text: string, lineH: number) =>
+    Math.ceil((text.length * px * 0.42) / width) * px * lineH;
+  let h = 70;
+  if (layers.arabic) h += block(track.arabicText, 2.2);
+  if (layers.urdu && tafsir?.translation) h += block(tafsir.translation, 2.1) + 24;
+  if (layers.footnotes && tafsir?.footnote) h += block(tafsir.footnote, 1.9) + 60;
+  return h;
+}
 
 interface SyncedLyricsProps {
   compact?: boolean;
@@ -952,6 +985,23 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
   const autoScrollLockedRef = useRef(true);
   autoScrollLockedRef.current = autoScrollLocked;
 
+  // Window centre: follows playback while locked, follows the user's scroll position otherwise.
+  const [scrollCenter, setScrollCenter] = useState(0);
+  const centerIdx = autoScrollLocked
+    ? currentIndex
+    : Math.min(scrollCenter, queue.length - 1);
+  const windowStart = Math.max(0, centerIdx - ROWS_BEFORE);
+  const windowEnd = Math.min(queue.length, centerIdx + ROWS_AFTER + 1);
+  const rowHeights = useMemo(
+    () => new Map<number, number>(),
+    [queue[0]?.id, compact, fontScaleIdx, layers, Boolean(chapterTafsir)]
+  );
+  const rowEls = useRef(new Map<number, HTMLDivElement>());
+  const scrollAnchorRef = useRef<{ idx: number; top: number } | null>(null);
+  const skipAutoScrollRef = useRef(false);
+  const lastScrolledIndexRef = useRef<number | null>(null);
+  const resyncRafRef = useRef(0);
+
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const activeVerseElRef = useRef<HTMLDivElement | null>(null);
   const activeUrduSectionRef = useRef<HTMLDivElement | null>(null);
@@ -961,6 +1011,61 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
   const changeFontScale = (delta: number) => {
     setFontScaleIdx(Math.max(0, Math.min(FONT_SCALES.length - 1, fontScaleIdx + delta)));
   };
+
+  const rowHeight = (idx: number) =>
+    rowHeights.get(idx) ??
+    estimateRowHeight(
+      queue[idx],
+      chapterTafsir?.[queue[idx].ayah],
+      layers,
+      fontScaleIdx,
+      (scrollContainerRef.current?.clientWidth || 360) - 40
+    );
+  const spacerHeight = (from: number, to: number) => {
+    let h = 0;
+    for (let i = from; i < to; i++) h += rowHeight(i);
+    return h;
+  };
+  const measureRows = () => {
+    rowEls.current.forEach((el, idx) => rowHeights.set(idx, el.offsetHeight));
+  };
+
+  // Measure what is mounted, then keep the on-screen verse still if rows above it changed height
+  // (WKWebView has no native scroll anchoring).
+  useLayoutEffect(() => {
+    measureRows();
+    const anchor = scrollAnchorRef.current;
+    scrollAnchorRef.current = null;
+    const container = scrollContainerRef.current;
+    const el = anchor && rowEls.current.get(anchor.idx);
+    if (!anchor || !container || !el) return;
+    const delta = el.getBoundingClientRect().top - anchor.top;
+    // shortcut: cuts iOS momentum when a never-measured row mounts above; better estimates if felt on device
+    if (Math.abs(delta) > 1) container.scrollTop += delta;
+  });
+
+  const handleScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container || autoScrollLockedRef.current) return;
+    measureRows();
+    const middle = container.scrollTop + container.clientHeight / 2;
+    let idx = 0;
+    for (let y = rowHeight(0); y < middle && idx < queue.length - 1; y += rowHeight(idx)) idx += 1;
+    if (Math.abs(idx - centerIdx) < 3) return;
+    const containerTop = container.getBoundingClientRect().top;
+    for (const [i, el] of rowEls.current) {
+      if (el.getBoundingClientRect().bottom > containerTop) {
+        scrollAnchorRef.current = { idx: i, top: el.getBoundingClientRect().top };
+        break;
+      }
+    }
+    setScrollCenter(idx);
+  };
+
+  // The list may have moved before the unlock rendered; catch the window up once
+  useLayoutEffect(() => {
+    if (!autoScrollLocked) handleScroll();
+  }, [autoScrollLocked]);
 
   /** Scrolls an element inside the lyrics container without disturbing outer sheets or page scroll. */
   const scrollTargetIntoContainer = useCallback(
@@ -999,7 +1104,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
       if (playbackStage === 'footnote') {
         const fnEl = activeFootnoteSectionRef.current;
         const wordEl = activeWordAnchorRef.current;
-        if (fnEl && wordEl) {
+        if (fnEl && wordEl?.isConnected) {
           const wordOffsetInFn = wordEl.getBoundingClientRect().top - fnEl.getBoundingClientRect().top;
           const containerH = scrollContainerRef.current?.clientHeight ?? 320;
           // Near the start of a footnote, frame the footnote card header cleanly with 12px top breathing room
@@ -1029,8 +1134,19 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
 
   // Smoothly scroll to active verse / active stage section when verse, stage, or tafsir load changes
   useEffect(() => {
+    if (skipAutoScrollRef.current) {
+      skipAutoScrollRef.current = false;
+      return;
+    }
     if (autoScrollLocked && currentIndex >= 0) {
-      const timer = window.setTimeout(() => scrollToActiveContext('smooth'), 45);
+      const timer = window.setTimeout(() => {
+        // Smooth only for neighbouring verses; a long glide would cross unmounted spacer
+        const last = lastScrolledIndexRef.current;
+        lastScrolledIndexRef.current = currentIndex;
+        scrollToActiveContext(
+          last !== null && Math.abs(currentIndex - last) <= 2 ? 'smooth' : 'auto'
+        );
+      }, 45);
       return () => window.clearTimeout(timer);
     }
   }, [autoScrollLocked, currentIndex, playbackStage, hasChapterTafsir, scrollToActiveContext]);
@@ -1062,26 +1178,53 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     }
   }, []);
 
+  const currentIndexRef = useRef(currentIndex);
+  currentIndexRef.current = currentIndex;
+
   const handleUserScrollIntent = useCallback(() => {
-    setAutoScrollLocked((prev) => (prev ? false : prev));
+    if (!autoScrollLockedRef.current) return;
+    window.cancelAnimationFrame(resyncRafRef.current);
+    setScrollCenter(currentIndexRef.current);
+    setAutoScrollLocked(false);
   }, []);
 
   const handleResync = () => {
-    setAutoScrollLocked(true);
-    scrollToActiveContext('smooth');
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    // Kill leftover iOS momentum so it cannot override the jump
+    container.style.overflowY = 'hidden';
+    void container.offsetHeight;
+    container.style.overflowY = '';
+
+    scrollAnchorRef.current = null;
+    skipAutoScrollRef.current = true;
+    lastScrolledIndexRef.current = currentIndex;
+    // Mount the target verse before jumping to it
+    flushSync(() => setAutoScrollLocked(true));
+    scrollToActiveContext('auto');
+
+    resyncRafRef.current = window.requestAnimationFrame(() => {
+      resyncRafRef.current = window.requestAnimationFrame(() => {
+        const card = activeVerseElRef.current?.getBoundingClientRect();
+        const view = container.getBoundingClientRect();
+        if (!card || card.bottom <= view.top || card.top >= view.bottom) {
+          scrollToActiveContext('auto');
+        }
+      });
+    });
   };
 
-  const handleVerseClick = useCallback(
-    (idx: number) => {
-      setAutoScrollLocked(true);
-      if (idx === currentIndex) {
-        togglePlay();
-      } else {
-        playQueueIndex(idx);
-      }
-    },
-    [currentIndex, playQueueIndex, togglePlay]
-  );
+  const playbackActionsRef = useRef({ playQueueIndex, togglePlay });
+  playbackActionsRef.current = { playQueueIndex, togglePlay };
+
+  const handleVerseClick = useCallback((idx: number) => {
+    setAutoScrollLocked(true);
+    if (idx === currentIndexRef.current) {
+      playbackActionsRef.current.togglePlay();
+    } else {
+      playbackActionsRef.current.playQueueIndex(idx);
+    }
+  }, []);
 
   if (!currentTrack || queue.length === 0) {
     return (
@@ -1221,46 +1364,70 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
         ref={scrollContainerRef}
         onWheel={handleUserScrollIntent}
         onTouchMove={handleUserScrollIntent}
+        onScroll={handleScroll}
+        onPointerDown={(e) => {
+          // Scrollbar drag counts as manual scrolling too
+          if (e.target === e.currentTarget && e.nativeEvent.offsetX >= e.currentTarget.clientWidth) {
+            handleUserScrollIntent();
+          }
+        }}
+        onKeyDown={(e) => {
+          if (/^(Page|Arrow(Up|Down)|Home|End)/.test(e.key)) handleUserScrollIntent();
+        }}
         data-testid="read-scroll-container"
-        className={`flex-1 overflow-y-auto overscroll-contain ${
+        className={`flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] ${
           compact ? 'px-3 py-4' : 'px-4 sm:px-10 lg:px-16 py-8'
         }`}
       >
-        <div className="mx-auto max-w-3xl space-y-2.5 sm:space-y-4 pb-24">
-          {queue.map((track, idx) => {
+        <div className="mx-auto max-w-3xl pb-24">
+          {windowStart > 0 && <div style={{ height: spacerHeight(0, windowStart) }} />}
+          {queue.slice(windowStart, windowEnd).map((track, offset) => {
+            const idx = windowStart + offset;
             const verseTafsir = chapterTafsir?.[track.ayah];
-            return idx === currentIndex ? (
-              <ActiveLyricsVerseCard
+            return (
+              <div
                 key={track.id}
-                track={track}
-                tafsir={verseTafsir}
-                isPlaying={isPlaying}
-                playbackStage={playbackStage}
-                layers={layers}
-                compact={compact}
-                fontScale={activeFontScale}
-                onClick={() => handleVerseClick(idx)}
-                cardRef={(node) => {
-                  activeVerseElRef.current = node;
+                ref={(node) => {
+                  if (node) rowEls.current.set(idx, node);
+                  else rowEls.current.delete(idx);
                 }}
-                urduSectionRef={activeUrduSectionRef}
-                footnoteSectionRef={activeFootnoteSectionRef}
-                onActiveWordAnchor={handleActiveWordAnchor}
-              />
-            ) : (
-              <InactiveLyricsVerseCard
-                key={track.id}
-                track={track}
-                tafsir={verseTafsir}
-                index={idx}
-                isPast={idx < currentIndex}
-                layers={layers}
-                compact={compact}
-                fontScale={activeFontScale}
-                onSelect={handleVerseClick}
-              />
+                className="pb-2.5 sm:pb-4"
+              >
+                {idx === currentIndex ? (
+                  <ActiveLyricsVerseCard
+                    track={track}
+                    tafsir={verseTafsir}
+                    isPlaying={isPlaying}
+                    playbackStage={playbackStage}
+                    layers={layers}
+                    compact={compact}
+                    fontScale={activeFontScale}
+                    onClick={() => handleVerseClick(idx)}
+                    cardRef={(node) => {
+                      activeVerseElRef.current = node;
+                    }}
+                    urduSectionRef={activeUrduSectionRef}
+                    footnoteSectionRef={activeFootnoteSectionRef}
+                    onActiveWordAnchor={handleActiveWordAnchor}
+                  />
+                ) : (
+                  <InactiveLyricsVerseCard
+                    track={track}
+                    tafsir={verseTafsir}
+                    index={idx}
+                    isPast={idx < currentIndex}
+                    layers={layers}
+                    compact={compact}
+                    fontScale={activeFontScale}
+                    onSelect={handleVerseClick}
+                  />
+                )}
+              </div>
             );
           })}
+          {windowEnd < queue.length && (
+            <div style={{ height: spacerHeight(windowEnd, queue.length) }} />
+          )}
         </div>
       </div>
 

@@ -444,7 +444,6 @@ interface PlayerContextValue {
   audioError: string | null;
   clearAudioError: () => void;
   isNowPlayingOpen: boolean;
-  nowPlayingTab: NowPlayingTab;
   isQueueOpen: boolean;
   isLyricsOpen: boolean;
   favoriteChapters: string[];
@@ -507,6 +506,8 @@ interface PlayerContextValue {
 }
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
+// Separate so switching Player/Read/Playlist does not re-render every usePlayer() consumer
+const NowPlayingTabContext = createContext<NowPlayingTab>('artwork');
 const PlaybackTimeContext = createContext<PlaybackTimeContextValue>({
   currentTime: 0,
   duration: 0,
@@ -2036,10 +2037,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const isVerseLiked = useCallback(
-    (verseKey: string) => likedVerses.some((v) => v.verseKey === verseKey),
-    [likedVerses]
-  );
+  const likedKeys = useMemo(() => new Set(likedVerses.map((v) => v.verseKey)), [likedVerses]);
+  const isVerseLiked = useCallback((verseKey: string) => likedKeys.has(verseKey), [likedKeys]);
 
   const registerCatalogAlbums = useCallback((albums: AlbumSummary[]) => {
     catalogAlbumsRef.current = albums;
@@ -3133,7 +3132,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       audioError,
       clearAudioError,
       isNowPlayingOpen,
-      nowPlayingTab,
       isQueueOpen,
       isLyricsOpen,
       favoriteChapters,
@@ -3230,7 +3228,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       audioError,
       clearAudioError,
       isNowPlayingOpen,
-      nowPlayingTab,
       isQueueOpen,
       isLyricsOpen,
       favoriteChapters,
@@ -3264,9 +3261,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <PlayerContext.Provider value={value}>
-      <PlaybackTimeContext.Provider value={timeValue}>
-        {children}
-      </PlaybackTimeContext.Provider>
+      <NowPlayingTabContext.Provider value={nowPlayingTab}>
+        <PlaybackTimeContext.Provider value={timeValue}>
+          {children}
+        </PlaybackTimeContext.Provider>
+      </NowPlayingTabContext.Provider>
     </PlayerContext.Provider>
   );
 }
@@ -3275,6 +3274,10 @@ export function usePlayer(): PlayerContextValue {
   const ctx = useContext(PlayerContext);
   if (!ctx) throw new Error('usePlayer must be used inside PlayerProvider');
   return ctx;
+}
+
+export function useNowPlayingTab(): NowPlayingTab {
+  return useContext(NowPlayingTabContext);
 }
 
 export function usePlaybackTime(): PlaybackTimeContextValue {

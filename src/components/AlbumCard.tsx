@@ -1,6 +1,7 @@
 import { Pause, Play } from 'lucide-react';
 import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary } from '../types/quran';
+import { tapGuardProps } from '../utils/tapGuard';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
 
@@ -14,8 +15,7 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
   const isCurrentAlbum = activeAlbumSlug === album.slug;
   const isAlbumPlaying = isCurrentAlbum && isPlaying;
 
-  const handlePlayClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handlePlayClick = () => {
     if (isCurrentAlbum) {
       togglePlay();
     } else {
@@ -27,14 +27,14 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
     <div
       role="button"
       tabIndex={0}
-      onClick={() => onOpen(album.slug)}
+      {...tapGuardProps(() => onOpen(album.slug))}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onOpen(album.slug);
         }
       }}
-      className="group relative flex flex-col transition-transform duration-150 active:scale-[0.97] cursor-pointer"
+      className="group relative flex flex-col [touch-action:pan-x_pan-y] transition-transform duration-150 active:scale-[0.97] cursor-pointer"
     >
       <div className="relative mb-2">
         <AlbumArtwork
@@ -48,10 +48,10 @@ export function AlbumCard({ album, onOpen }: AlbumCardProps) {
         {/* Apple Music hover play button (always visible while this chapter plays) */}
         <button
           type="button"
-          onClick={handlePlayClick}
+          {...tapGuardProps(handlePlayClick, { stopPropagation: true })}
           onKeyDown={(e) => e.stopPropagation()}
           aria-label={isAlbumPlaying ? `Pause ${album.name}` : `Play ${album.name}`}
-          className="absolute right-2 bottom-2 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white ring-[0.5px] ring-white/20 shadow-md transition-opacity duration-200 active:scale-95 opacity-0 pointer-events-none [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:pointer-events-auto focus-visible:opacity-100 focus-visible:pointer-events-auto"
+          className="absolute right-2 bottom-2 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white ring-[0.5px] ring-white/20 shadow-md [touch-action:pan-x_pan-y] transition-opacity duration-200 active:scale-95 opacity-0 pointer-events-none [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:pointer-events-auto focus-visible:opacity-100 focus-visible:pointer-events-auto"
         >
           {isAlbumPlaying ? (
             <Pause className="h-5 w-5 fill-current" strokeWidth={0} />

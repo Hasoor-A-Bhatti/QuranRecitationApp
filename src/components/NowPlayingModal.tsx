@@ -16,9 +16,10 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { usePlayer } from '../context/PlayerContext';
+import { useNowPlayingTab, usePlayer } from '../context/PlayerContext';
+import type { QueueTrack } from '../types/quran';
 import { SleepRemaining } from './Progress';
 import { SegmentedTabs } from './SegmentedTabs';
 import { PLAYBACK_SPEED_STEPS } from '../types/quran';
@@ -34,6 +35,111 @@ interface NowPlayingModalProps {
 function nextSpeed(current: number): number {
   const idx = PLAYBACK_SPEED_STEPS.findIndex((s) => s === current);
   return PLAYBACK_SPEED_STEPS[(idx + 1) % PLAYBACK_SPEED_STEPS.length];
+}
+
+const PlaylistRow = memo(function PlaylistRow({
+  item,
+  index,
+  active,
+  playing,
+  onPlay,
+}: {
+  item: QueueTrack;
+  index: number;
+  active: boolean;
+  playing: boolean;
+  onPlay: (index: number) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onPlay(index)}
+      data-playlist-row={item.verseKey}
+      aria-current={active ? 'true' : undefined}
+      className="verse-row-cv group flex w-full items-center gap-3 pl-3 text-left transition active:bg-fill"
+    >
+      <span className="flex w-7 shrink-0 justify-center text-[15px] tabular-nums text-label-2">
+        {active ? <EqualizerBars playing={playing} className="h-3.5 w-3.5" /> : item.ayah}
+      </span>
+      <div className="flex min-w-0 flex-1 items-center gap-3 border-b-[0.5px] border-separator py-2.5 pr-4 group-last:border-b-0">
+        <div className="min-w-0 flex-1">
+          <div className={`truncate text-[15px] ${active ? 'font-semibold text-accent' : 'text-label'}`}>
+            {item.title}
+          </div>
+          <div dir="rtl" className="truncate text-right font-arabic text-[15px] text-label-2">
+            {item.arabicText}
+          </div>
+        </div>
+        <span className="shrink-0 text-[13px] tabular-nums text-label-2">{item.durationFormatted}</span>
+      </div>
+    </button>
+  );
+});
+
+/** Windowed playlist: rows share one height, so only those near the viewport are mounted. */
+function PlaylistRows({
+  queue,
+  currentIndex,
+  isPlaying,
+  playQueueIndex,
+}: {
+  queue: QueueTrack[];
+  currentIndex: number;
+  isPlaying: boolean;
+  playQueueIndex: (index: number) => void;
+}) {
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const [rowHeight, setRowHeight] = useState(64);
+  const [first, setFirst] = useState(() => Math.max(0, currentIndex - 5));
+  const playRef = useRef(playQueueIndex);
+  playRef.current = playQueueIndex;
+  const onPlay = useCallback((index: number) => playRef.current(index), []);
+  const lastIndexRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const row = boxRef.current?.querySelector('button');
+    if (row) setRowHeight(row.getBoundingClientRect().height);
+  }, []);
+
+  // Instant on open and on far jumps; smooth only for neighbouring verses
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const last = lastIndexRef.current;
+    lastIndexRef.current = currentIndex;
+    const top = currentIndex * rowHeight - (box.clientHeight - rowHeight) / 2;
+    const near = last !== null && last !== currentIndex && Math.abs(currentIndex - last) <= 2;
+    box.scrollTo({ top, behavior: near ? 'smooth' : 'auto' });
+    if (!near) setFirst(Math.max(0, Math.floor(top / rowHeight) - 6));
+  }, [currentIndex, rowHeight]);
+
+  const start = Math.min(first, Math.max(0, queue.length - 1));
+  const end = Math.min(queue.length, start + 28);
+
+  return (
+    <div
+      ref={boxRef}
+      data-testid="playlist-scroll"
+      onScroll={(e) => setFirst(Math.max(0, Math.floor(e.currentTarget.scrollTop / rowHeight) - 6))}
+      className="flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]"
+    >
+      {start > 0 && <div style={{ height: start * rowHeight }} />}
+      {queue.slice(start, end).map((item, offset) => {
+        const idx = start + offset;
+        return (
+          <PlaylistRow
+            key={item.id}
+            item={item}
+            index={idx}
+            active={idx === currentIndex}
+            playing={idx === currentIndex && isPlaying}
+            onPlay={onPlay}
+          />
+        );
+      })}
+      {end < queue.length && <div style={{ height: (queue.length - end) * rowHeight }} />}
+    </div>
+  );
 }
 
 export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
@@ -52,7 +158,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     audioError,
     clearAudioError,
     isNowPlayingOpen,
-    nowPlayingTab,
     setNowPlayingOpen,
     setNowPlayingTab,
     playQueueIndex,
@@ -74,6 +179,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     toggleMute,
     setVolumeDragging,
   } = usePlayer();
+  const nowPlayingTab = useNowPlayingTab();
 
   // Swipe-down to dismiss gesture from top handle/header
   const dragStartYRef = useRef<number | null>(null);
@@ -84,18 +190,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
   const artSwipeRef = useRef<{ x: number; y: number } | null>(null);
   const artOffsetXRef = useRef(0);
   const [artOffsetX, setArtOffsetX] = useState(0);
-
-  const activeQueueItemRef = useRef<HTMLButtonElement | null>(null);
-
-  // Auto-scroll active verse into view when opening Playlist tab
-  useEffect(() => {
-    if (isNowPlayingOpen && nowPlayingTab === 'queue') {
-      const timer = window.setTimeout(() => {
-        activeQueueItemRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 40);
-      return () => window.clearTimeout(timer);
-    }
-  }, [isNowPlayingOpen, nowPlayingTab, currentIndex]);
 
   // Close modal on Escape key
   useEffect(() => {
@@ -301,37 +395,12 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                 Done
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto overscroll-contain">
-              {queue.map((item, idx) => {
-                const active = idx === currentIndex;
-                return (
-                  <button
-                    key={item.id}
-                    ref={active ? activeQueueItemRef : undefined}
-                    type="button"
-                    onClick={() => playQueueIndex(idx)}
-                    className="verse-row-cv group flex w-full items-center gap-3 pl-3 text-left transition active:bg-fill"
-                  >
-                    <span className="flex w-7 shrink-0 justify-center text-[15px] tabular-nums text-label-2">
-                      {active ? <EqualizerBars playing={isPlaying} className="h-3.5 w-3.5" /> : item.ayah}
-                    </span>
-                    <div className="flex min-w-0 flex-1 items-center gap-3 border-b-[0.5px] border-separator py-2.5 pr-4 group-last:border-b-0">
-                      <div className="min-w-0 flex-1">
-                        <div className={`truncate text-[15px] ${active ? 'font-semibold text-accent' : 'text-label'}`}>
-                          {item.title}
-                        </div>
-                        <div dir="rtl" className="truncate text-right font-arabic text-[15px] text-label-2">
-                          {item.arabicText}
-                        </div>
-                      </div>
-                      <span className="shrink-0 text-[13px] tabular-nums text-label-2">
-                        {item.durationFormatted}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+            <PlaylistRows
+              queue={queue}
+              currentIndex={currentIndex}
+              isPlaying={isPlaying}
+              playQueueIndex={playQueueIndex}
+            />
           </div>
         )}
 

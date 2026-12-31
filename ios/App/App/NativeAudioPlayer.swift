@@ -24,10 +24,16 @@ private struct AudioSmoothTapState {
     static let maxChannels = 8
 
     var profile: AudioSmoothProfile
+    var fadeInSec: Double
+    var trimStartSec: Double
     var isFloat32: Bool = false
     var isNonInterleaved: Bool = true
     var channelCount: Int = 1
     var sampleRate: Float = 44100.0
+
+    // Sample-accurate RT-safe fade-in (eliminates AVMutableAudioMix setVolumeRamp drops on iOS 27.3+)
+    var fadeInFrames: Int64 = 0
+    var fadeInFrameIndex: Int64 = 0
 
     // Adaptive impulse de-clicker thresholds
     var slewFloor: Float = 0.24
@@ -49,8 +55,10 @@ private struct AudioSmoothTapState {
     var declickHits: Int64 = 0
     var channels: UnsafeMutablePointer<AudioSmoothChannelState>
 
-    init(profile: AudioSmoothProfile) {
+    init(profile: AudioSmoothProfile, fadeInSec: Double, trimStartSec: Double) {
         self.profile = profile
+        self.fadeInSec = max(0.0, fadeInSec)
+        self.trimStartSec = max(0.0, trimStartSec)
         let ptr = UnsafeMutablePointer<AudioSmoothChannelState>.allocate(capacity: Self.maxChannels)
         ptr.initialize(repeating: AudioSmoothChannelState(), count: Self.maxChannels)
         self.channels = ptr
@@ -68,6 +76,8 @@ private struct AudioSmoothTapState {
         self.channelCount = max(1, ch)
         self.isFloat32 = isFloat32
         self.isNonInterleaved = isNonInterleaved
+        self.fadeInFrames = (sr > 0.0 && fadeInSec > 0.0) ? Int64(Double(safeSR) * fadeInSec) : 0
+        self.fadeInFrameIndex = 0
 
         let srScale = 24000.0 / max(safeSR, 24000.0)
         let fc: Float
@@ -158,9 +168,13 @@ private struct AudioSmoothTapState {
 }
 
 private enum AudioSmoothTap {
-    static func create(profile: AudioSmoothProfile) -> MTAudioProcessingTap? {
+    static func create(
+        profile: AudioSmoothProfile,
+        fadeInSec: Double = 0.004,
+        trimStartSec: Double = 0.0
+    ) -> MTAudioProcessingTap? {
         let statePtr = UnsafeMutablePointer<AudioSmoothTapState>.allocate(capacity: 1)
-        statePtr.initialize(to: AudioSmoothTapState(profile: profile))
+        statePtr.initialize(to: AudioSmoothTapState(profile: profile, fadeInSec: fadeInSec, trimStartSec: trimStartSec))
 
         var callbacks = MTAudioProcessingTapCallbacks(
             version: kMTAudioProcessingTapCallbacksVersion_0,
@@ -219,12 +233,13 @@ private enum AudioSmoothTap {
                 ptr.pointee.resetChannels()
             },
             process: { tap, numberFrames, flags, bufferListInOut, numberFramesOut, flagsOut in
+                var timeRange = CMTimeRange.zero
                 let status = MTAudioProcessingTapGetSourceAudio(
                     tap,
                     numberFrames,
                     bufferListInOut,
                     flagsOut,
-                    nil,
+                    &timeRange,
                     numberFramesOut
                 )
                 guard status == noErr else { return }
@@ -238,7 +253,24 @@ private enum AudioSmoothTap {
 
                 if ((flags | flagsOut.pointee) & kMTAudioProcessingTapFlag_StartOfStream) != 0 {
                     statePtr.pointee.resetChannels()
+                    statePtr.pointee.fadeInFrameIndex = 0
                 }
+
+                // Sample-accurate head-trim mute for uncleaned raw WAV footnotes (fail-open if timeRange invalid)
+                let trimStart = statePtr.pointee.trimStartSec
+                let sr = Double(statePtr.pointee.sampleRate > 8000.0 ? statePtr.pointee.sampleRate : 44100.0)
+                let bufStartSec: Double
+                if trimStart > 0.0 && timeRange.start.flags.contains(.valid) && !timeRange.start.flags.contains(.indefinite) {
+                    let s = CMTimeGetSeconds(timeRange.start)
+                    bufStartSec = s.isFinite ? s : -1.0
+                } else {
+                    bufStartSec = -1.0
+                }
+                let checkTrim = trimStart > 0.0 && bufStartSec >= 0.0 && bufStartSec < trimStart
+
+                let fadeInFrames = statePtr.pointee.fadeInFrames
+                let fadeBase = statePtr.pointee.fadeInFrameIndex
+                let applyFade = fadeInFrames > 0 && fadeBase < fadeInFrames
 
                 let buffers = UnsafeMutableAudioBufferListPointer(bufferListInOut)
                 let maxCh = AudioSmoothTapState.maxChannels
@@ -251,7 +283,18 @@ private enum AudioSmoothTap {
                         let sampleCount = min(frameCount, byteCount / MemoryLayout<Float>.size)
                         let samples = mData.assumingMemoryBound(to: Float.self)
                         for i in 0..<sampleCount {
-                            samples[i] = statePtr.pointee.processSample(samples[i], channel: b)
+                            if checkTrim && (bufStartSec + Double(i) / sr) < trimStart {
+                                samples[i] = 0.0
+                                continue
+                            }
+                            var y = statePtr.pointee.processSample(samples[i], channel: b)
+                            if applyFade {
+                                let idx = fadeBase &+ Int64(i)
+                                if idx < fadeInFrames {
+                                    y *= Float(idx) / Float(fadeInFrames)
+                                }
+                            }
+                            samples[i] = y
                         }
                     }
                 } else if buffers.count > 0, let mData = buffers[0].mData {
@@ -260,15 +303,32 @@ private enum AudioSmoothTap {
                     let totalSamples = min(frameCount * chCount, byteCount / MemoryLayout<Float>.size)
                     let samples = mData.assumingMemoryBound(to: Float.self)
                     var ch = 0
+                    var frameIdx = 0
                     for i in 0..<totalSamples {
-                        if ch < maxCh {
-                            samples[i] = statePtr.pointee.processSample(samples[i], channel: ch)
+                        if checkTrim && (bufStartSec + Double(frameIdx) / sr) < trimStart {
+                            samples[i] = 0.0
+                        } else if ch < maxCh {
+                            var y = statePtr.pointee.processSample(samples[i], channel: ch)
+                            if applyFade {
+                                let idx = fadeBase &+ Int64(frameIdx)
+                                if idx < fadeInFrames {
+                                    y *= Float(idx) / Float(fadeInFrames)
+                                }
+                            }
+                            samples[i] = y
                         }
                         ch += 1
-                        if ch == chCount { ch = 0 }
+                        if ch == chCount {
+                            ch = 0
+                            frameIdx += 1
+                        }
                     }
                 }
 
+                if applyFade {
+                    let nextFade = fadeBase &+ Int64(frameCount)
+                    statePtr.pointee.fadeInFrameIndex = nextFade < fadeInFrames ? nextFade : fadeInFrames
+                }
                 statePtr.pointee.processedFrames &+= Int64(frameCount)
             }
         )
@@ -291,7 +351,9 @@ private enum AudioSmoothTap {
 }
 
 enum AudioSessionManager {
-    static func configureCategory() {
+    private static let queue = DispatchQueue(label: "com.minnatussamee.audioSession", qos: .userInitiated)
+
+    private static func configureCategorySync() {
         let session = AVAudioSession.sharedInstance()
         do {
             // Use .default mode (not .spokenAudio) so navigation apps like Google Maps / Waze
@@ -312,15 +374,46 @@ enum AudioSessionManager {
         }
     }
 
+    static func configureCategory() {
+        queue.async {
+            configureCategorySync()
+        }
+    }
+
+    static func activateAsync(onlyIfNoOtherAudioPlaying: Bool = false, completion: ((Bool) -> Void)? = nil) {
+        queue.async {
+            configureCategorySync()
+            let session = AVAudioSession.sharedInstance()
+            if onlyIfNoOtherAudioPlaying && session.isOtherAudioPlaying {
+                if let completion {
+                    DispatchQueue.main.async { completion(true) }
+                }
+                return
+            }
+            let ok: Bool
+            do {
+                try session.setActive(true)
+                ok = true
+            } catch {
+                print("Failed to activate AVAudioSession: \(error.localizedDescription)")
+                ok = false
+            }
+            if let completion {
+                DispatchQueue.main.async { completion(ok) }
+            }
+        }
+    }
+
     @discardableResult
     static func activate() -> Bool {
-        configureCategory()
-        do {
-            try AVAudioSession.sharedInstance().setActive(true)
-            return true
-        } catch {
-            print("Failed to activate AVAudioSession: \(error.localizedDescription)")
-            return false
+        activateAsync()
+        return true
+    }
+
+    static func readOutputVolumeAsync(completion: @escaping (Float) -> Void) {
+        queue.async {
+            let vol = AVAudioSession.sharedInstance().outputVolume
+            DispatchQueue.main.async { completion(vol) }
         }
     }
 }
@@ -882,6 +975,12 @@ final class NativeAudioPlayer {
     private var configuringAudioMixItemID: ObjectIdentifier? = nil
     private var footnoteTrimAppliedItemID: ObjectIdentifier? = nil
     private var awaitingReadyToStart: Bool = false
+    private var isActivatingSession: Bool = false
+    private var watchdogTimer: Timer?
+    private var watchdogItemID: ObjectIdentifier? = nil
+    private var watchdogLastTime: Double = 0
+    private var watchdogLastProgressAt: CFTimeInterval = 0
+    private var watchdogRecoveredClipKey: String? = nil
     private var isForeground: Bool = true
     private var cachedArtwork: MPMediaItemArtwork?
 
@@ -924,8 +1023,9 @@ final class NativeAudioPlayer {
 
     func syncFromSystemVolume(forceEmit: Bool = false) {
         #if !targetEnvironment(simulator)
-        let current = AVAudioSession.sharedInstance().outputVolume
-        handleSystemOutputVolumeChanged(current, forceEmit: forceEmit)
+        AudioSessionManager.readOutputVolumeAsync { [weak self] current in
+            self?.handleSystemOutputVolumeChanged(current, forceEmit: forceEmit)
+        }
         #endif
     }
 
@@ -1033,11 +1133,13 @@ final class NativeAudioPlayer {
         resumeAfterInterruption = false
         isBuffering = false
         awaitingReadyToStart = false
+        isActivatingSession = false
         footnoteTask?.cancel()
         footnoteTask = nil
         queueGeneration += 1
         cancelScheduledRetries()
         player.pause()
+        stopWatchdog(clearRecovery: true)
         endTransitionBackgroundTask()
         stopTimeObserver()
         updateNowPlaying()
@@ -1095,11 +1197,13 @@ final class NativeAudioPlayer {
         resumeAfterInterruption = false
         isBuffering = false
         awaitingReadyToStart = false
+        isActivatingSession = false
         footnoteTask?.cancel()
         footnoteTask = nil
         queueGeneration += 1
         cancelScheduledRetries()
         player.pause()
+        stopWatchdog(clearRecovery: true)
         replaceCurrentQueueItem(with: nil)
         unregisterRemoteCommands()
         endTransitionBackgroundTask()
@@ -1109,6 +1213,7 @@ final class NativeAudioPlayer {
 
     func seek(to timeSeconds: Double) {
         guard timeSeconds.isFinite else { return }
+        resetWatchdogProgress()
         let clamped = max(0, min(timeSeconds, currentDuration > 0 ? currentDuration : timeSeconds))
         guard let item = player.currentItem, item.status == .readyToPlay else {
             pendingSeekTime = clamped
@@ -1304,16 +1409,20 @@ final class NativeAudioPlayer {
 
     // MARK: - Internal Playback Logic
 
-    private var activeRate: Float {
+    private func rate(for stage: NativePlaybackStage) -> Float {
         let raw = (stage == .urdu || stage == .footnote) ? urduRate : arabicRate
         return raw > 0 ? raw : 1.0
+    }
+
+    private var activeRate: Float {
+        rate(for: stage)
     }
 
     private var isEffectivelyPlaying: Bool {
         if player.timeControlStatus == .playing {
             return true
         }
-        if (player.timeControlStatus == .waitingToPlayAtSpecifiedRate || awaitingReadyToStart)
+        if (player.timeControlStatus == .waitingToPlayAtSpecifiedRate || awaitingReadyToStart || isActivatingSession)
             && wantToPlay
             && !isInterrupted {
             return true
@@ -1416,22 +1525,16 @@ final class NativeAudioPlayer {
     }
 
     #if !targetEnvironment(simulator)
-    private func ensureAudioSessionReadyForSystemVolume() {
-        let session = AVAudioSession.sharedInstance()
-        AudioSessionManager.configureCategory()
-        if !session.isOtherAudioPlaying {
-            _ = AudioSessionManager.activate()
-        }
-    }
-
     private func setupSystemVolumeObservation() {
-        ensureAudioSessionReadyForSystemVolume()
-        let session = AVAudioSession.sharedInstance()
-        outputVolumeObserver?.invalidate()
-        outputVolumeObserver = session.observe(\.outputVolume, options: [.initial, .new]) { [weak self] audioSession, change in
-            let rawVol = change.newValue ?? audioSession.outputVolume
-            DispatchQueue.main.async {
-                self?.handleSystemOutputVolumeChanged(rawVol)
+        AudioSessionManager.activateAsync(onlyIfNoOtherAudioPlaying: true) { [weak self] _ in
+            guard let self else { return }
+            let session = AVAudioSession.sharedInstance()
+            self.outputVolumeObserver?.invalidate()
+            self.outputVolumeObserver = session.observe(\.outputVolume, options: [.initial, .new]) { [weak self] audioSession, change in
+                let rawVol = change.newValue ?? audioSession.outputVolume
+                DispatchQueue.main.async {
+                    self?.handleSystemOutputVolumeChanged(rawVol)
+                }
             }
         }
     }
@@ -1561,12 +1664,15 @@ final class NativeAudioPlayer {
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
             self.systemVolumeSettleWorkItem = nil
-            let actual = min(1.0, max(0.0, AVAudioSession.sharedInstance().outputVolume))
-            self.volume = actual
-            self.isMuted = actual <= 0.001
-            if abs(actual - self.lastEmittedSystemVolume) > 0.005 {
-                self.lastEmittedSystemVolume = actual
-                self.emitVolumeChange()
+            AudioSessionManager.readOutputVolumeAsync { [weak self] raw in
+                guard let self else { return }
+                let actual = min(1.0, max(0.0, raw))
+                self.volume = actual
+                self.isMuted = actual <= 0.001
+                if abs(actual - self.lastEmittedSystemVolume) > 0.005 {
+                    self.lastEmittedSystemVolume = actual
+                    self.emitVolumeChange()
+                }
             }
         }
         systemVolumeSettleWorkItem = work
@@ -1603,37 +1709,24 @@ final class NativeAudioPlayer {
     ) -> AVMutableAudioMix {
         let params = AVMutableAudioMixInputParameters(track: audioTrack)
         let profile: AudioSmoothProfile = (stage == .arabic) ? .recitation : .speech
-        if let tap = AudioSmoothTap.create(profile: profile) {
-            params.audioTapProcessor = tap
+        let isTrimmedFootnote = (stage == .footnote) && (trimStart > 0 || trimEnd > 0) && dur > 0.6
+        let safeTrimStart = isTrimmedFootnote ? max(0, min(trimStart, dur * 0.2)) : 0.0
+        let fadeInSec: Double
+        if isTrimmedFootnote {
+            let safeTrimEnd = max(0, min(trimEnd, dur * 0.3))
+            let safeEnd = max(safeTrimStart + 0.25, dur - safeTrimEnd)
+            fadeInSec = min(0.04, (safeEnd - safeTrimStart) * 0.1)
+        } else if dur > 0.04 {
+            fadeInSec = min(0.004, dur * 0.1)
+        } else {
+            fadeInSec = 0.0
         }
 
-        let isTrimmedFootnote = (stage == .footnote) && (trimStart > 0 || trimEnd > 0) && dur > 0.6
-        if isTrimmedFootnote {
-            let safeStart = max(0, min(trimStart, dur * 0.2))
-            let safeTrimEnd = max(0, min(trimEnd, dur * 0.3))
-            let safeEnd = max(safeStart + 0.25, dur - safeTrimEnd)
-            let fadeInDur = min(0.04, (safeEnd - safeStart) * 0.1)
-            let fadeOutDur = min(0.05, (safeEnd - safeStart) * 0.1)
-
-            if safeStart > 0 {
-                // Hard-mute [0 .. trimStart] so the 0.024s embedded RIFF pop can never leak before seek lands
-                params.setVolume(0.0, at: .zero)
-            }
-            let tStart = CMTime(seconds: safeStart, preferredTimescale: 600)
-            let tFadeIn = CMTime(seconds: fadeInDur, preferredTimescale: 600)
-            let tFadeOutStart = CMTime(seconds: max(safeStart, safeEnd - fadeOutDur), preferredTimescale: 600)
-            let tFadeOut = CMTime(seconds: fadeOutDur, preferredTimescale: 600)
-            params.setVolumeRamp(fromStartVolume: 0.0, toEndVolume: 1.0, timeRange: CMTimeRange(start: tStart, duration: tFadeIn))
-            params.setVolumeRamp(fromStartVolume: 1.0, toEndVolume: 0.0, timeRange: CMTimeRange(start: tFadeOutStart, duration: tFadeOut))
-        } else if dur > 0.04 {
-            // Subtle 4ms fade-in / 6ms fade-out prevents sample-rate & clip-boundary micro-pops
-            let fadeInDur = min(0.004, dur * 0.1)
-            let fadeOutDur = min(0.006, dur * 0.1)
-            let tFadeIn = CMTime(seconds: fadeInDur, preferredTimescale: 600)
-            let tFadeOutStart = CMTime(seconds: max(fadeInDur, dur - fadeOutDur), preferredTimescale: 600)
-            let tFadeOut = CMTime(seconds: fadeOutDur, preferredTimescale: 600)
-            params.setVolumeRamp(fromStartVolume: 0.0, toEndVolume: 1.0, timeRange: CMTimeRange(start: .zero, duration: tFadeIn))
-            params.setVolumeRamp(fromStartVolume: 1.0, toEndVolume: 0.0, timeRange: CMTimeRange(start: tFadeOutStart, duration: tFadeOut))
+        // All fade-in and raw-WAV head-trim muting run sample-accurately inside AudioSmoothTap.
+        // Do NOT schedule setVolumeRamp / setVolume on AVMutableAudioMixInputParameters: on iOS 27.3+,
+        // AUMultiChannelMixer3 drops ramp-up events at AudioQueue's startup offset, leaving gain stuck at 0.0.
+        if let tap = AudioSmoothTap.create(profile: profile, fadeInSec: fadeInSec, trimStartSec: safeTrimStart) {
+            params.audioTapProcessor = tap
         }
 
         let mix = AVMutableAudioMix()
@@ -1968,6 +2061,8 @@ final class NativeAudioPlayer {
         footnoteTask?.cancel()
         footnoteTask = nil
         activeFootnoteTrim = (0, 0)
+        isActivatingSession = false
+        resetWatchdogProgress()
 
         if stage == .footnote {
             cancelScheduledRetries()
@@ -2125,6 +2220,7 @@ final class NativeAudioPlayer {
                 player.rate = activeRate
             }
             startTimeObserverIfNeeded()
+            startWatchdogIfNeeded()
         }
 
         updateNowPlaying()
@@ -2156,52 +2252,67 @@ final class NativeAudioPlayer {
             player.rate = activeRate
         }
         startTimeObserverIfNeeded()
+        startWatchdogIfNeeded()
         updateNowPlaying()
         emitState()
     }
 
     private func resumeWithRetry(attempt: Int) {
         guard wantToPlay, !isInterrupted else {
+            isActivatingSession = false
             endTransitionBackgroundTask()
             return
         }
 
-        let activated = AudioSessionManager.activate()
-        if activated {
-            if player.currentItem?.status == .failed, tracks.indices.contains(currentIndex) {
-                let resumePos = currentElapsedTime
-                pendingSeekTime = resumePos > 0 ? resumePos : nil
-                loadTrack(at: currentIndex, stage: stage, autoPlay: true)
+        let expectedActiveID = activeItemID
+        isActivatingSession = true
+        AudioSessionManager.activateAsync { [weak self] activated in
+            guard let self else { return }
+            if self.activeItemID != expectedActiveID || self.awaitingReadyToStart {
+                self.isActivatingSession = false
                 return
             }
-            startPlaybackAtActiveRate()
-        }
-
-        let delays: [TimeInterval] = [0.4, 0.8, 1.5]
-        guard attempt < delays.count else {
-            if !activated {
-                isBuffering = false
-                endTransitionBackgroundTask()
-                emitState()
-            }
-            return
-        }
-
-        let delay = delays[attempt]
-        retryWorkItem?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            guard let self else { return }
-            guard self.wantToPlay, !self.isInterrupted else { return }
-            if self.player.timeControlStatus == .playing {
+            self.isActivatingSession = false
+            guard self.wantToPlay, !self.isInterrupted else {
                 self.endTransitionBackgroundTask()
                 return
             }
-            if !activated || self.player.timeControlStatus == .paused {
-                self.resumeWithRetry(attempt: attempt + 1)
+            if activated {
+                if self.player.currentItem?.status == .failed, self.tracks.indices.contains(self.currentIndex) {
+                    let resumePos = self.currentElapsedTime
+                    self.pendingSeekTime = resumePos > 0 ? resumePos : nil
+                    self.loadTrack(at: self.currentIndex, stage: self.stage, autoPlay: true)
+                    return
+                }
+                self.startPlaybackAtActiveRate()
             }
+
+            let delays: [TimeInterval] = [0.4, 0.8, 1.5]
+            guard attempt < delays.count else {
+                if !activated {
+                    self.isBuffering = false
+                    self.endTransitionBackgroundTask()
+                    self.emitState()
+                }
+                return
+            }
+
+            let delay = delays[attempt]
+            self.retryWorkItem?.cancel()
+            let work = DispatchWorkItem { [weak self] in
+                guard let self else { return }
+                guard self.wantToPlay, !self.isInterrupted else { return }
+                if self.player.timeControlStatus == .playing {
+                    self.endTransitionBackgroundTask()
+                    return
+                }
+                if !activated || self.player.timeControlStatus == .paused {
+                    self.resumeWithRetry(attempt: attempt + 1)
+                }
+            }
+            self.retryWorkItem = work
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
         }
-        retryWorkItem = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
     }
 
     private func cancelScheduledRetries() {
@@ -2386,10 +2497,32 @@ final class NativeAudioPlayer {
             return
         }
 
+        // Never pre-enqueue across a playback-rate mismatch (e.g. 1.25x Urdu/Footnote -> 1.0x Arabic):
+        // changing player.rate mid-auto-advance hits a CoreMedia AudioQueue stop/restart race on iOS 27.3+
+        // that can leave CMTimebase frozen at 0:00 with timeControlStatus == .playing.
+        let sameRate = abs(rate(for: next1.stage) - activeRate) <= 0.001
         let alreadyQueuedSame = nextQueued?.clip == next1
             && nextQueued.map({ queued in player.items().contains(where: { $0 === queued.item }) }) == true
 
-        if !alreadyQueuedSame {
+        if !sameRate {
+            queueGeneration += 1
+            clearUpcomingQueuedItems()
+            let nextTrack = tracks[next1.trackIndex]
+            if localURLFor(track: nextTrack, stage: next1.stage) == nil,
+               let remoteUrl = remoteURLFor(track: nextTrack, stage: next1.stage) {
+                Task {
+                    _ = await AudioPrefetchCache.shared.prefetch(
+                        edition: next1.stage.rawValue,
+                        surah: next1.surah,
+                        ayah: next1.ayah,
+                        remoteUrl: remoteUrl
+                    )
+                }
+            }
+            if player.timeControlStatus == .playing {
+                endTransitionBackgroundTask()
+            }
+        } else if !alreadyQueuedSame {
             queueGeneration += 1
             clearUpcomingQueuedItems()
             let nextTrack = tracks[next1.trackIndex]
@@ -2560,6 +2693,7 @@ final class NativeAudioPlayer {
                 DispatchQueue.main.async {
                     guard let self, self.player.currentItem === item, self.wantToPlay, !self.isInterrupted else { return }
                     self.isBuffering = true
+                    self.resetWatchdogProgress()
                     self.emitState()
                     self.stallRetryWorkItem?.cancel()
                     let work = DispatchWorkItem { [weak self] in
@@ -2624,9 +2758,10 @@ final class NativeAudioPlayer {
                     guard let self else { return }
                     self.isForeground = true
                     #if !targetEnvironment(simulator)
-                    self.ensureAudioSessionReadyForSystemVolume()
                     _ = self.ensureSystemVolumeSlider()
-                    self.syncFromSystemVolume(forceEmit: true)
+                    AudioSessionManager.activateAsync(onlyIfNoOtherAudioPlaying: true) { [weak self] _ in
+                        self?.syncFromSystemVolume(forceEmit: true)
+                    }
                     #endif
                     if self.wantToPlay && !self.isInterrupted {
                         self.startTimeObserverIfNeeded()
@@ -2666,11 +2801,13 @@ final class NativeAudioPlayer {
             }
             guard !tracks.isEmpty else { return }
             isInterrupted = true
+            isActivatingSession = false
             if wantToPlay || player.timeControlStatus != .paused {
                 resumeAfterInterruption = true
             }
             cancelScheduledRetries()
             player.pause()
+            stopWatchdog(clearRecovery: false)
             stopTimeObserver()
             updateNowPlaying()
             emitState()
@@ -2783,6 +2920,84 @@ final class NativeAudioPlayer {
         guard let token = timeObserverToken else { return }
         player.removeTimeObserver(token)
         timeObserverToken = nil
+    }
+
+    // MARK: - Wall-Clock No-Progress Watchdog
+
+    private func startWatchdogIfNeeded() {
+        guard watchdogTimer == nil else { return }
+        let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.checkPlaybackWatchdog()
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        watchdogTimer = timer
+    }
+
+    private func resetWatchdogProgress() {
+        watchdogItemID = nil
+        watchdogLastTime = 0
+        watchdogLastProgressAt = 0
+    }
+
+    private func stopWatchdog(clearRecovery: Bool) {
+        watchdogTimer?.invalidate()
+        watchdogTimer = nil
+        resetWatchdogProgress()
+        if clearRecovery {
+            watchdogRecoveredClipKey = nil
+        }
+    }
+
+    private func checkPlaybackWatchdog() {
+        guard wantToPlay,
+              !isInterrupted,
+              !awaitingReadyToStart,
+              !isActivatingSession,
+              !isBuffering,
+              footnoteTask == nil,
+              player.timeControlStatus == .playing,
+              tracks.indices.contains(currentIndex),
+              let activeID = activeItemID,
+              let item = player.currentItem,
+              ObjectIdentifier(item) == activeID else {
+            resetWatchdogProgress()
+            return
+        }
+
+        let dur = currentDuration
+        guard dur.isFinite, dur > 0.5 else {
+            resetWatchdogProgress()
+            return
+        }
+
+        let pos = currentElapsedTime
+        guard pos < max(0.0, dur - 0.35) else {
+            resetWatchdogProgress()
+            return
+        }
+
+        let clipKey = "\(albumSlug)|\(currentIndex)|\(stage.rawValue)"
+        let now = CACurrentMediaTime()
+        if watchdogItemID != activeID || abs(pos - watchdogLastTime) >= 0.05 {
+            if watchdogItemID != activeID, watchdogRecoveredClipKey != clipKey {
+                watchdogRecoveredClipKey = nil
+            }
+            watchdogItemID = activeID
+            watchdogLastTime = pos
+            watchdogLastProgressAt = now
+            return
+        }
+
+        if now - watchdogLastProgressAt >= 2.0 {
+            guard watchdogRecoveredClipKey != clipKey else { return }
+            watchdogRecoveredClipKey = clipKey
+            print("[Watchdog] No playback progress on \(clipKey) at \(String(format: "%.2f", pos))s for >=2.0s; reloading once.")
+            resetWatchdogProgress()
+            pendingSeekTime = pos > 0.1 ? pos : nil
+            loadTrack(at: currentIndex, stage: stage, autoPlay: true)
+        }
     }
 
     private func emitState() {

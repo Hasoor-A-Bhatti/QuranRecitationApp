@@ -4,6 +4,7 @@ import { usePlayer } from '../context/PlayerContext';
 import type { AlbumSummary, Catalog } from '../types/quran';
 import type { WebSessionValue } from '../hooks/useWebSession';
 import { getAlbumPalette } from '../utils/artwork';
+import { tapGuardProps } from '../utils/tapGuard';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
 import { AudioModePicker } from './AudioModeControl';
@@ -181,14 +182,14 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
                       <div
                         role="button"
                         tabIndex={0}
-                        onClick={() => onOpenAlbum(album.slug)}
+                        {...tapGuardProps(() => onOpenAlbum(album.slug))}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             onOpenAlbum(album.slug);
                           }
                         }}
-                        className="relative cursor-pointer overflow-hidden rounded-[12px] ring-[0.5px] ring-separator shadow-[0_8px_24px_-10px_rgba(0,0,0,0.45)] transition-transform duration-150 active:scale-[0.98]"
+                        className="relative cursor-pointer overflow-hidden rounded-[12px] ring-[0.5px] ring-separator shadow-[0_8px_24px_-10px_rgba(0,0,0,0.45)] [touch-action:pan-x_pan-y] transition-transform duration-150 active:scale-[0.98]"
                         style={{ backgroundColor: palette.to }}
                       >
                         <AlbumArtwork
@@ -207,14 +208,16 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
                           </div>
                           <button
                             type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (isCurrent) togglePlay();
-                              else void playAlbum(album.slug);
-                            }}
+                            {...tapGuardProps(
+                              () => {
+                                if (isCurrent) togglePlay();
+                                else void playAlbum(album.slug);
+                              },
+                              { stopPropagation: true }
+                            )}
                             onKeyDown={(e) => e.stopPropagation()}
                             aria-label={playingHere ? `Pause ${album.name}` : `Play ${album.name}`}
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white transition active:scale-90"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white [touch-action:pan-x_pan-y] transition active:scale-90"
                           >
                             {playingHere ? (
                               <Pause className="h-4 w-4 fill-current" strokeWidth={0} />
@@ -337,14 +340,14 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
                       key={album.slug}
                       role="button"
                       tabIndex={0}
-                      onClick={() => onOpenAlbum(album.slug)}
+                      {...tapGuardProps(() => onOpenAlbum(album.slug))}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
                           onOpenAlbum(album.slug);
                         }
                       }}
-                      className="verse-row-cv hover-row group flex items-center gap-3 pl-4 transition-colors cursor-pointer active:bg-fill"
+                      className="verse-row-cv hover-row group flex items-center gap-3 pl-4 touch-pan-y transition-colors cursor-pointer active:bg-fill"
                     >
                       <AlbumArtwork
                         number={album.number}
@@ -370,14 +373,16 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
                         </span>
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (isCurrent) togglePlay();
-                            else void playAlbum(album.slug);
-                          }}
+                          {...tapGuardProps(
+                            () => {
+                              if (isCurrent) togglePlay();
+                              else void playAlbum(album.slug);
+                            },
+                            { stopPropagation: true }
+                          )}
                           onKeyDown={(e) => e.stopPropagation()}
                           aria-label={playingHere ? `Pause ${album.name}` : `Play ${album.name}`}
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-label-2 transition active:scale-90 active:bg-fill"
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-label-2 touch-pan-y transition active:scale-90 active:bg-fill"
                         >
                           {playingHere ? (
                             <Pause className="h-[18px] w-[18px] fill-current" strokeWidth={0} />

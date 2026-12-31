@@ -3,7 +3,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { X } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AlbumView } from './components/AlbumView';
 import { HomeView } from './components/HomeView';
 import { LibraryView } from './components/LibraryView';
@@ -175,7 +175,6 @@ function AppShell() {
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHashRoute());
-      if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -189,8 +188,9 @@ function AppShell() {
       window.location.hash = nextHash;
     }
     setRoute({ tab, albumSlug: null });
-    if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
-  }, [setLyricsOpen]);
+    // Tapping the tab you are already on scrolls to top
+    if (tab === route.tab && mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
+  }, [route.tab, setLyricsOpen]);
 
   const openAlbum = useCallback((slug: string) => {
     setLyricsOpen(false);
@@ -202,12 +202,19 @@ function AppShell() {
       window.location.hash = nextHash;
     }
     setRoute({ tab: 'album', albumSlug: slug });
-    if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [route.tab, setLyricsOpen]);
 
   const handleBackFromAlbum = useCallback(() => {
     navigateTab(previousTabRef.current || 'home');
   }, [navigateTab]);
+
+  // Main tabs share one scroller: remember each tab's position; chapters always open at the top
+  const tabScrollRef = useRef<Partial<Record<NavTab, number>>>({});
+  useLayoutEffect(() => {
+    const el = mainScrollRef.current;
+    if (!el || isLyricsOpen) return;
+    el.scrollTop = route.tab === 'album' ? 0 : (tabScrollRef.current[route.tab] ?? 0);
+  }, [route.tab, route.albumSlug, isLyricsOpen, catalog]);
 
   if (loadError) {
     return (
@@ -277,6 +284,9 @@ function AppShell() {
 
         <main
           ref={mainScrollRef}
+          onScroll={(e) => {
+            if (!isLyricsOpen) tabScrollRef.current[route.tab] = e.currentTarget.scrollTop;
+          }}
           className={`app-scroll-pane relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:mb-2 lg:rounded-xl lg:ring-[0.5px] lg:ring-separator ${mobileBottomPadding}`}
         >
           {audioError && (
