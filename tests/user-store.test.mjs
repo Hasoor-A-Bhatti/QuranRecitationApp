@@ -6,9 +6,12 @@ import { join } from 'node:path';
 import { signCookie } from '../lib/webAuth.mjs';
 import { DEFAULT_SETTINGS, emptyProfile, readUserProfile, saveAppleRefreshToken, writeUserProfile, validateProfileInput, SURAH_VERSE_COUNTS } from '../lib/userStore.mjs';
 import { clearFirestoreTokenCache, consumeIosTicket, deleteUserProfile, firestoreDocumentId } from '../lib/userStore.mjs';
-import profileHandler from '../api/user/profile.js';
-import accountHandler from '../api/user/account.js';
-import iosExchange from '../api/auth/ios-exchange.js';
+import authDispatcher from '../api/auth.js';
+import userDispatcher from '../api/user.js';
+
+const profileHandler = (req, res) => userDispatcher({ ...req, url: req.url || '/api/user/profile' }, res);
+const accountHandler = (req, res) => userDispatcher({ ...req, url: req.url || '/api/user/account' }, res);
+const iosExchange = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/ios-exchange' }, res);
 
 const secret = 'user-store-test-secret-with-at-least-thirty-two-characters';
 function responseStub() {

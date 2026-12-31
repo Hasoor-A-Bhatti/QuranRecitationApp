@@ -5,15 +5,19 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import { authCookieAttributes, createAppleClientSecret, createPkceChallenge, getSessionFromRequest, isAllowedGoogleAccount, isAllowedProviderAccount, makeProviderAuthorizationUrl, providerConfigured, requestUrlForAuth, safeRelativeRedirect, sha256Hex, signCookie, verifyAppleIdentityToken, verifyCookie, verifySessionToken } from '../lib/webAuth.mjs';
 import middleware, { config, isExcludedByMatcher, isPublicPath } from '../middleware.js';
-import login from '../api/auth/login.js';
-import callback from '../api/auth/callback.js';
-import providersHandler from '../api/auth/providers.js';
-import callbackApple from '../api/auth/callback/apple.js';
-import callbackMicrosoft from '../api/auth/callback/microsoft.js';
-import iosExchange from '../api/auth/ios-exchange.js';
-import appleNative from '../api/auth/apple-native.js';
-import sessionHandler from '../api/auth/session.js';
-import logoutHandler from '../api/auth/logout.js';
+import authDispatcher from '../api/auth.js';
+import userDispatcher from '../api/user.js';
+
+const login = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/login' }, res);
+const callback = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/callback' }, res);
+const providersHandler = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/providers' }, res);
+const callbackApple = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/callback/apple' }, res);
+const callbackMicrosoft = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/callback/microsoft' }, res);
+const iosExchange = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/ios-exchange' }, res);
+const appleNative = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/apple-native' }, res);
+const sessionHandler = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/session' }, res);
+const logoutHandler = (req, res) => authDispatcher({ ...req, url: req.url || '/api/auth/logout' }, res);
+const profileHandler = (req, res) => userDispatcher({ ...req, url: req.url || '/api/user/profile' }, res);
 
 const secret = 'unit-test-secret-that-is-longer-than-thirty-two-characters';
 
@@ -359,7 +363,6 @@ test('Apple native sign-in verifies RSA identity, audience, hashed nonce, refres
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
   const { deleteUserProfile } = await import('../lib/userStore.mjs');
-  const { default: profileHandler } = await import('../api/user/profile.js');
   const signingPair = generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const restore = setEnvironment({ AUTH_SESSION_SECRET: secret, APPLE_BUNDLE_ID: 'com.minnatussamee.app', APPLE_CLIENT_ID: 'com.minnatussamee.app', APPLE_TEAM_ID: 'TEAM', APPLE_KEY_ID: 'KEY', APPLE_PRIVATE_KEY: signingPair.privateKey.export({ format: 'pem', type: 'pkcs8' }).toString() });
   const originalFetch = globalThis.fetch;
@@ -418,7 +421,6 @@ test('two devices signed in after deletion stay valid while the pre-deletion ses
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
   const { deleteUserProfile } = await import('../lib/userStore.mjs');
-  const { default: profileHandler } = await import('../api/user/profile.js');
   const restore = setEnvironment({ AUTH_SESSION_SECRET: secret });
   const oldCwd = process.cwd();
   const temp = await mkdtemp(join(tmpdir(), 'quran-two-device-auth-'));
@@ -583,4 +585,75 @@ test('login hides unavailable providers and shows the all-provider fallback only
   assert.equal(none.get('microsoft-link').hidden, true);
   assert.equal(none.get('provider-fallback').hidden, false);
   assert.equal(none.get('provider-fallback').dataset.show, 'true');
+});
+
+test('api/auth.js and api/user.js dispatch all rewritten __route paths cleanly and return 404 no-store for unknown routes', async () => {
+  const restore = setEnvironment({ AUTH_SESSION_SECRET: secret, GOOGLE_CLIENT_ID: 'gid', GOOGLE_CLIENT_SECRET: 'gsec' });
+  try {
+    const authRoutes = [
+      ['GET', 'login', 302],
+      ['GET', 'callback', 302],
+      ['GET', 'callback/google', 302],
+      ['GET', 'callback/microsoft', 302],
+      ['POST', 'callback/apple', 302],
+      ['GET', 'providers', 200],
+      ['GET', 'session', 200],
+      ['GET', 'logout', 302],
+      ['POST', 'ios-exchange', 401],
+      ['POST', 'apple-native', 400],
+    ];
+    for (const [method, route, expectedStatus] of authRoutes) {
+      const req = {
+        method,
+        url: `/api/auth?__route=${encodeURIComponent(route)}&provider=google&extra=1`,
+        query: { __route: route, provider: 'google', extra: '1' },
+        headers: { host: 'quran.test' },
+        body: {},
+      };
+      const res = responseStub();
+      await authDispatcher(req, res);
+      assert.equal(res.statusCode, expectedStatus, `auth route ${route}`);
+      assert.equal(res.headers['Cache-Control'], 'no-store', `auth route ${route} no-store`);
+      assert.ok(!req.url.includes('__route'), `auth route ${route} stripped __route from req.url`);
+      assert.ok(req.url.startsWith(`/api/auth/${route}`), `auth route ${route} restored pathname: ${req.url}`);
+      assert.ok(req.url.includes('extra=1'), `auth route ${route} preserved query params`);
+    }
+
+    for (const [method, route] of [['GET', 'profile'], ['DELETE', 'account']]) {
+      const req = {
+        method,
+        url: `/api/user?__route=${encodeURIComponent(route)}`,
+        query: { __route: route },
+        headers: { host: 'quran.test' },
+      };
+      const res = responseStub();
+      await userDispatcher(req, res);
+      assert.equal(res.statusCode, 401, `user route ${route}`);
+      assert.equal(res.headers['Cache-Control'], 'no-store', `user route ${route} no-store`);
+      assert.equal(req.url, `/api/user/${route}`);
+    }
+
+    // Array __route shape (Vercel catch-all safety)
+    const arrayReq = {
+      method: 'GET',
+      url: '/api/auth?__route=callback&__route=google',
+      query: { __route: ['callback', 'google'] },
+      headers: { host: 'quran.test' },
+    };
+    const arrayRes = responseStub();
+    await authDispatcher(arrayReq, arrayRes);
+    assert.equal(arrayRes.statusCode, 302);
+    assert.equal(arrayReq.url, '/api/auth/callback/google');
+
+    // Unknown routes return 404 JSON + Cache-Control: no-store
+    for (const [dispatcher, path] of [[authDispatcher, '/api/auth?__route=does-not-exist'], [userDispatcher, '/api/user?__route=does-not-exist']]) {
+      const res = responseStub();
+      await dispatcher({ method: 'GET', url: path, query: { __route: 'does-not-exist' }, headers: {} }, res);
+      assert.equal(res.statusCode, 404);
+      assert.equal(res.headers['Cache-Control'], 'no-store');
+      assert.deepEqual(res.body, { error: 'Not found' });
+    }
+  } finally {
+    restore();
+  }
 });

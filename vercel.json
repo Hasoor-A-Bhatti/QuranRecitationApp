@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/auth/:path*", "destination": "/api/auth?__route=:path*" },
+    { "source": "/api/user/:path*", "destination": "/api/user?__route=:path*" },
     { "source": "/((?!api/|assets/|data/|audio/|privacy(?:/|$)|support(?:/|$)|login(?:/|$)|manifest\\.webmanifest|apple-touch-icon\\.png|icon-512\\.png).*)", "destination": "/index.html" }
   ]
 }

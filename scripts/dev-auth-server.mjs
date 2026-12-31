@@ -1,17 +1,8 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import login from '../api/auth/login.js';
-import googleCallback from '../api/auth/callback.js';
-import microsoftCallback from '../api/auth/callback/microsoft.js';
-import appleCallback from '../api/auth/callback/apple.js';
-import providers from '../api/auth/providers.js';
-import iosExchange from '../api/auth/ios-exchange.js';
-import appleNative from '../api/auth/apple-native.js';
-import session from '../api/auth/session.js';
-import logout from '../api/auth/logout.js';
-import profile from '../api/user/profile.js';
-import account from '../api/user/account.js';
+import authDispatcher from '../api/auth.js';
+import userDispatcher from '../api/user.js';
 import { signCookie } from '../lib/webAuth.mjs';
 
 async function loadLocalEnv() {
@@ -33,10 +24,10 @@ const host = '127.0.0.1';
 const port = Number(process.env.PORT || 4173);
 const dist = resolve('dist');
 const routes = new Map([
-  ['GET /api/auth/login', login], ['GET /api/auth/callback', googleCallback], ['POST /api/auth/callback/apple', appleCallback],
-  ['GET /api/auth/callback/microsoft', microsoftCallback], ['GET /api/auth/providers', providers], ['OPTIONS /api/auth/providers', providers], ['GET /api/auth/session', session], ['OPTIONS /api/auth/session', session],
-  ['GET /api/auth/logout', logout], ['POST /api/auth/logout', logout], ['OPTIONS /api/auth/logout', logout], ['POST /api/auth/ios-exchange', iosExchange], ['OPTIONS /api/auth/ios-exchange', iosExchange], ['POST /api/auth/apple-native', appleNative], ['OPTIONS /api/auth/apple-native', appleNative],
-  ['GET /api/user/profile', profile], ['PUT /api/user/profile', profile], ['OPTIONS /api/user/profile', profile], ['DELETE /api/user/account', account], ['OPTIONS /api/user/account', account],
+  ['GET /api/auth/login', authDispatcher], ['GET /api/auth/callback', authDispatcher], ['GET /api/auth/callback/google', authDispatcher], ['POST /api/auth/callback/apple', authDispatcher],
+  ['GET /api/auth/callback/microsoft', authDispatcher], ['GET /api/auth/providers', authDispatcher], ['OPTIONS /api/auth/providers', authDispatcher], ['GET /api/auth/session', authDispatcher], ['OPTIONS /api/auth/session', authDispatcher],
+  ['GET /api/auth/logout', authDispatcher], ['POST /api/auth/logout', authDispatcher], ['OPTIONS /api/auth/logout', authDispatcher], ['POST /api/auth/ios-exchange', authDispatcher], ['OPTIONS /api/auth/ios-exchange', authDispatcher], ['POST /api/auth/apple-native', authDispatcher], ['OPTIONS /api/auth/apple-native', authDispatcher],
+  ['GET /api/user/profile', userDispatcher], ['PUT /api/user/profile', userDispatcher], ['OPTIONS /api/user/profile', userDispatcher], ['DELETE /api/user/account', userDispatcher], ['OPTIONS /api/user/account', userDispatcher],
 ]);
 function apiResponse(res) {
   return {
