@@ -3,22 +3,25 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { X } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlbumView } from './components/AlbumView';
 import { HomeView } from './components/HomeView';
 import { LibraryView } from './components/LibraryView';
 import { MobileNav } from './components/MobileNav';
+import { NativeSignInGate } from './components/NativeSignInGate';
+import { ProfileModal } from './components/ProfileModal';
 import { NowPlayingModal } from './components/NowPlayingModal';
 import { PlayerBar } from './components/PlayerBar';
 import { QueueDrawer } from './components/QueueDrawer';
 import { SearchView } from './components/SearchView';
 import { Sidebar, type NavTab } from './components/Sidebar';
 import { SyncedLyrics } from './components/SyncedLyrics';
-import { getAlbumPalette } from './utils/artwork';
+import { VerseNoteSheet } from './components/VerseNoteSheet';
 import { DownloadsProvider } from './context/DownloadsContext';
 import { playbackBridge, PlayerProvider, usePlayer } from './context/PlayerContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { fetchCatalog } from './data/catalogService';
+import { useUserProfile } from './hooks/useUserProfile';
 import { useWebSession } from './hooks/useWebSession';
 import type { Catalog } from './types/quran';
 
@@ -53,9 +56,11 @@ function AppShell() {
     setTranslationMode,
     isLyricsOpen,
     setLyricsOpen,
+    setProfileOpen,
   } = usePlayer();
   const { theme } = useTheme();
   const webSession = useWebSession();
+  const userProfile = useUserProfile(webSession);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [launchPhase, setLaunchPhase] = useState<'visible' | 'fading' | 'hidden'>('visible');
@@ -89,26 +94,39 @@ function AppShell() {
     };
   }, [hideNativeSplashOnce]);
 
-  // Keep native iOS status bar glyphs light over the black launch cover, then match active theme
+  const showNativeSignInGate =
+    Capacitor.isNativePlatform() &&
+    webSession.isSessionResolved &&
+    !webSession.authenticated &&
+    !webSession.guestDismissed;
+
+  // Close modal sheets above top layer when returning to the native Sign-In gate
+  useEffect(() => {
+    if (!showNativeSignInGate) return;
+    setProfileOpen(false);
+    setLyricsOpen(false);
+  }, [showNativeSignInGate, setProfileOpen, setLyricsOpen]);
+
+  // Keep native iOS status bar glyphs light over the black launch cover and sign-in gate, then match active theme
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
     const style =
-      launchPhase === 'visible' && !loadError
+      (launchPhase === 'visible' && !loadError) || showNativeSignInGate
         ? Style.Dark
         : theme === 'dark'
           ? Style.Dark
           : Style.Light;
     StatusBar.setStyle({ style }).catch(() => {});
-  }, [theme, launchPhase, loadError]);
+  }, [theme, launchPhase, loadError, showNativeSignInGate]);
 
-  // Dismiss native splash & start cross-fade once catalog is ready (or hide immediately on error)
+  // Dismiss native splash & start cross-fade once catalog and Keychain session are ready (or hide immediately on error)
   useEffect(() => {
     if (loadError) {
       hideNativeSplashOnce();
       setLaunchPhase('hidden');
       return;
     }
-    if (!catalog || launchPhase !== 'visible') return;
+    if (!catalog || !webSession.isSessionResolved || launchPhase !== 'visible') return;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -122,7 +140,7 @@ function AppShell() {
     return () => {
       window.cancelAnimationFrame(raf);
     };
-  }, [catalog, loadError, launchPhase, hideNativeSplashOnce]);
+  }, [catalog, webSession.isSessionResolved, loadError, launchPhase, hideNativeSplashOnce]);
 
   // Unmount the launch cover cleanly after the 240ms cross-fade finishes
   useEffect(() => {
@@ -191,13 +209,6 @@ function AppShell() {
     navigateTab(previousTabRef.current || 'home');
   }, [navigateTab]);
 
-  // The ambient aura follows the chapter on screen, else the one playing.
-  const ambientColor = useMemo(() => {
-    const viewing = route.tab === 'album' ? catalog?.albums.find((a) => a.slug === route.albumSlug) : null;
-    const n = viewing?.number ?? currentTrack?.albumNumber ?? 1;
-    return getAlbumPalette(n).via;
-  }, [catalog, currentTrack?.albumNumber, route.albumSlug, route.tab]);
-
   if (loadError) {
     return (
       <div className="flex h-full items-center justify-center bg-app-bg p-6 pt-safe pb-safe text-center">
@@ -250,11 +261,9 @@ function AppShell() {
     <>
       {catalog && (
         <div
+          inert={showNativeSignInGate ? true : undefined}
           className="relative flex h-[100dvh] flex-col overflow-hidden bg-app-bg text-label"
-          style={{ ['--ambient' as string]: ambientColor }}
         >
-      <div className="ambient-aura" data-on={route.tab === 'album' ? '' : undefined} aria-hidden="true" />
-
       {/* Middle Workspace: Sidebar + Main Viewport + Optional Queue Drawer */}
       <div className="relative z-10 flex min-h-0 flex-1 overflow-hidden">
         <Sidebar
@@ -344,8 +353,13 @@ function AppShell() {
 
           {/* Full-Screen Now Playing Sheet */}
           <NowPlayingModal onOpenAlbum={openAlbum} />
+
+          <ProfileModal session={webSession} profile={userProfile} albums={catalog.albums} onOpenAlbum={openAlbum} />
+
+          <VerseNoteSheet />
         </div>
       )}
+      {showNativeSignInGate && <NativeSignInGate session={webSession} />}
       {launchCover}
     </>
   );

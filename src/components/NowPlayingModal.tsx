@@ -2,6 +2,7 @@ import {
   BookOpenText,
   ChevronDown,
   Heart,
+  StickyNote,
   Loader2,
   Pause,
   Play,
@@ -16,12 +17,11 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePlayer } from '../context/PlayerContext';
-import { useTheme } from '../context/ThemeContext';
+import { SleepRemaining } from './Progress';
 import { SegmentedTabs } from './SegmentedTabs';
 import { PLAYBACK_SPEED_STEPS } from '../types/quran';
-import { getAlbumPalette } from '../utils/artwork';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
 import { Scrubber } from './Scrubber';
@@ -66,6 +66,8 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     setTranslationMode,
     isVerseLiked,
     toggleLikeVerse,
+    verseNotes,
+    openVerseNote,
     volume,
     isMuted,
     setVolume,
@@ -99,7 +101,8 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
   useEffect(() => {
     if (!isNowPlayingOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      // A note sheet on top takes Escape for itself.
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
         e.preventDefault();
         setNowPlayingOpen(false);
       }
@@ -108,13 +111,9 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isNowPlayingOpen, setNowPlayingOpen]);
 
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
-  const reduceMotion = useReducedMotion();
 
   if (!isNowPlayingOpen || !currentTrack) return null;
 
-  const palette = getAlbumPalette(currentTrack.albumNumber);
   const liked = isVerseLiked(currentTrack.verseKey);
   const cycleArabicSpeed = () => setArabicPlaybackRate(nextSpeed(arabicPlaybackRate));
   const cycleUrduSpeed = () => setUrduPlaybackRate(nextSpeed(urduPlaybackRate));
@@ -210,39 +209,6 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
         transition: dragOffsetY === 0 ? 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
       }}
     >
-      {/* Artwork-tinted atmospheric backdrop adapted cleanly for both dark and light modes */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {[
-          { c: palette.via, x: ['-20%', '25%', '-10%'], y: ['-25%', '5%', '-15%'], size: '95%', d: 22 },
-          { c: palette.from, x: ['40%', '-5%', '30%'], y: ['30%', '55%', '20%'], size: '85%', d: 27 },
-          { c: palette.accent, x: ['10%', '50%', '0%'], y: ['70%', '40%', '85%'], size: '60%', d: 31 },
-        ].map((b, i) => (
-          <motion.div
-            key={i}
-            className="absolute left-0 top-0 aspect-square rounded-full will-change-transform"
-            style={{
-              width: b.size,
-              background: `radial-gradient(closest-side, ${b.c}, transparent)`,
-              opacity: isLight ? (i === 2 ? 0.16 : 0.24) : i === 2 ? 0.35 : 0.65,
-            }}
-            animate={reduceMotion ? undefined : { x: b.x, y: b.y, scale: [1, 1.14, 0.96] }}
-            transition={
-              reduceMotion
-                ? undefined
-                : { duration: isPlaying ? b.d : b.d * 2.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
-            }
-          />
-        ))}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: isLight
-              ? 'radial-gradient(120% 80% at 50% 100%, rgba(245,247,251,0.92), rgba(245,247,251,0.62))'
-              : 'radial-gradient(120% 80% at 50% 100%, rgba(0,0,0,0.85), rgba(0,0,0,0.35))',
-          }}
-        />
-      </div>
-
       {/* Grabber + header (swipe down anywhere here to dismiss) */}
       <div
         onTouchStart={handleHeaderTouchStart}
@@ -277,6 +243,7 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
               Playing from Chapter {currentTrack.albumNumber}
             </div>
             <div className="truncate text-[15px] font-semibold text-label">{currentTrack.albumName}</div>
+            <SleepRemaining />
           </button>
 
           <button
@@ -481,6 +448,17 @@ export function NowPlayingModal({ onOpenAlbum }: NowPlayingModalProps) {
                   )}
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => openVerseNote(currentTrack.verseKey)}
+                aria-label={verseNotes[currentTrack.verseKey] ? 'Edit study note' : 'Add study note'}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-fill active:scale-90 transition ${
+                  verseNotes[currentTrack.verseKey] ? 'text-accent' : 'text-label'
+                }`}
+              >
+                <StickyNote className="h-5 w-5" />
+              </button>
 
               <button
                 type="button"

@@ -108,3 +108,43 @@ export interface LikedVerse {
   durationFormatted: string;
   likedAt: number;
 }
+
+export interface UserSettings {
+  dailyGoalVerses: number;
+  defaultTranslationMode: 'arabic' | 'urdu' | 'urdu_footnotes';
+  arabicPlaybackRate: number;
+  urduPlaybackRate: number;
+  textSize: 'compact' | 'standard' | 'large';
+  theme: 'light' | 'dark';
+  autoMarkCompleted: boolean;
+  smartResume: boolean;
+}
+
+export interface LastPlayed {
+  albumSlug: string;
+  ayah: number;
+  updatedAt: string;
+}
+
+export type NoteTag = 'reflection' | 'memorization' | 'tafseer' | 'daily_wird';
+
+export interface VerseNote {
+  text: string;
+  tag: NoteTag;
+  updatedAt: string;
+}
+
+export interface SyncedProfile {
+  completedVerses: string[];
+  dailyActivity: Record<string, number>;
+  favorites: string[];
+  likedVerses: LikedVerse[];
+  recentChapters: string[];
+  lastPlayed: LastPlayed | null;
+  settings: UserSettings;
+  /** Personal study notes keyed by "surah:ayah". */
+  verseNotes: Record<string, VerseNote>;
+}
+
+/** Minutes, or stop when the current surah ends. */
+export type SleepMode = 'off' | 10 | 15 | 30 | 'surah';

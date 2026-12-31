@@ -5,8 +5,9 @@ import type { AlbumSummary } from '../types/quran';
 import type { WebSessionValue } from '../hooks/useWebSession';
 import { AlbumArtwork } from './AlbumArtwork';
 import { EqualizerBars } from './EqualizerBars';
+import { ChapterProgressPill } from './Progress';
 import { ThemeToggle } from './ThemeToggle';
-import { WebSignOutButton } from './WebSignOutButton';
+import { ProfileButton } from './ProfileButton';
 
 export type NavTab = 'home' | 'browse' | 'search' | 'library' | 'album';
 
@@ -52,18 +53,18 @@ export function Sidebar({
   return (
     <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-3 p-3 pr-0 pb-2 select-none">
       {/* Brand + Main Nav */}
-      <div className="glass-nav-panel rounded-2xl p-4">
+      <div className="glass-nav-panel rounded-2xl p-3">
         <div className="mb-4 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectTab('home')}
-            className="flex min-w-0 flex-1 items-center gap-3 text-left group"
+            className="flex min-w-0 flex-1 items-center gap-2 text-left group"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-sm">
               <Sparkles className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-base font-extrabold tracking-tight text-label group-hover:text-accent transition-colors">
+              <div className="truncate text-[15px] font-extrabold tracking-tight text-label group-hover:text-accent transition-colors">
                 Minnatus Samee
               </div>
               <div className="truncate text-[11px] font-medium text-label-2">
@@ -73,7 +74,7 @@ export function Sidebar({
           </button>
           <div className="flex shrink-0 items-center gap-1.5">
             <ThemeToggle compact />
-            <WebSignOutButton session={webSession} />
+            <ProfileButton session={webSession} />
           </div>
         </div>
 
@@ -165,6 +166,7 @@ export function Sidebar({
                     {album.verseCount} verses • {album.totalDurationFormatted}
                   </div>
                 </div>
+                <ChapterProgressPill number={album.number} verseCount={album.verseCount} />
                 {isActiveAudio ? (
                   <EqualizerBars playing={isPlaying} className="h-3.5 w-3.5 shrink-0 mr-1" />
                 ) : (

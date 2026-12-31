@@ -15,6 +15,7 @@ class QiraahBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         CarPlayPlayer.shared.webView = bridge?.webView
         bridge?.registerPluginInstance(PlaybackBridge())
+        bridge?.registerPluginInstance(NativeAuthPlugin())
         applyAppearance(isDark: false)
     }
 
@@ -53,6 +54,8 @@ class PlaybackBridge: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "removeVerses", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "removeAllDownloads", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getOfflineState", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "drainCompletedVerses", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setSleepTimer", returnType: CAPPluginReturnPromise),
     ]
 
     override func load() {
@@ -66,6 +69,12 @@ class PlaybackBridge: CAPPlugin, CAPBridgedPlugin {
             }
             NativeAudioPlayer.shared.onVolumeChange = { [weak self] payload in
                 self?.notifyListeners("volumeChange", data: payload)
+            }
+            NativeAudioPlayer.shared.onVerseCompleted = { [weak self] payload in
+                self?.notifyListeners("verseCompleted", data: payload)
+            }
+            NativeAudioPlayer.shared.onSleepTimerFired = { [weak self] in
+                self?.notifyListeners("sleepTimerFired", data: [:])
             }
             OfflineStore.shared.onProgress = { [weak self] payload in
                 self?.notifyListeners("downloadProgress", data: payload)
@@ -219,6 +228,27 @@ class PlaybackBridge: CAPPlugin, CAPBridgedPlugin {
             if let vc = self?.bridge?.viewController as? QiraahBridgeViewController {
                 vc.applyAppearance(isDark: isDark)
             }
+            call.resolve()
+        }
+    }
+
+    // MARK: - Lock-screen completion & sleep timer
+
+    @objc func drainCompletedVerses(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            call.resolve(["verses": NativeAudioPlayer.shared.drainCompletedVerses()])
+        }
+    }
+
+    @objc func setSleepTimer(_ call: CAPPluginCall) {
+        let mode = call.getString("mode") ?? "off"
+        let seconds = call.getDouble("durationSeconds") ?? 0
+        guard mode == "off" || mode == "end_of_surah" || (mode == "minutes" && seconds > 0) else {
+            call.reject("Invalid sleep timer")
+            return
+        }
+        DispatchQueue.main.async {
+            NativeAudioPlayer.shared.setSleepTimer(mode: mode, durationSeconds: seconds)
             call.resolve()
         }
     }

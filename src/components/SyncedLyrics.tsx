@@ -12,8 +12,6 @@ import {
 import { AudioModePicker } from './AudioModeControl';
 import { EqualizerBars } from './EqualizerBars';
 
-const FONT_SIZE_KEY = 'qiraah:lyricsFontSize:v1';
-
 const FONT_SCALES = [
   {
     label: 'S',
@@ -922,6 +920,8 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     translationMode,
     playQueueIndex,
     togglePlay,
+    fontScaleIdx: storedFontScaleIdx,
+    setFontScaleIdx,
   } = usePlayer();
 
   const chapterTafsir = useChapterTafsir(currentTrack?.surah);
@@ -946,18 +946,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
     });
   }, []);
 
-  const [fontScaleIdx, setFontScaleIdx] = useState<number>(() => {
-    try {
-      const raw = localStorage.getItem(FONT_SIZE_KEY);
-      if (raw !== null) {
-        const saved = Number(raw);
-        if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) return saved;
-      }
-    } catch {
-      // ignore
-    }
-    return compact ? 1 : 2;
-  });
+  const fontScaleIdx = storedFontScaleIdx ?? (compact ? 1 : 2);
 
   const [autoScrollLocked, setAutoScrollLocked] = useState(true);
   const autoScrollLockedRef = useRef(true);
@@ -970,15 +959,7 @@ export function SyncedLyrics({ compact = false, onOpenAlbum, onClose }: SyncedLy
   const activeWordAnchorRef = useRef<HTMLSpanElement | null>(null);
 
   const changeFontScale = (delta: number) => {
-    setFontScaleIdx((prev) => {
-      const next = Math.max(0, Math.min(FONT_SCALES.length - 1, prev + delta));
-      try {
-        localStorage.setItem(FONT_SIZE_KEY, String(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
+    setFontScaleIdx(Math.max(0, Math.min(FONT_SCALES.length - 1, fontScaleIdx + delta)));
   };
 
   /** Scrolls an element inside the lyrics container without disturbing outer sheets or page scroll. */

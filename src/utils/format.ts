@@ -34,7 +34,7 @@ export function formatBytes(bytes: number): string {
 const CUSTOM_AUDIO_BASE = (import.meta.env.VITE_AUDIO_BASE_URL as string | undefined)?.replace(/\/+$/, '');
 const DEFAULT_NATIVE_API_BASE = 'https://quran-translation-114.vercel.app';
 const API_BASE =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ||
+  ((import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_BASE_URL) as string | undefined)?.replace(/\/+$/, '') ||
   (Capacitor.isNativePlatform() ? DEFAULT_NATIVE_API_BASE : '');
 
 export function getTranslationApiBase(): string {

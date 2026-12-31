@@ -1,8 +1,10 @@
-import { BookMarked, ChevronLeft, ChevronRight, CircleArrowDown, Clock, Heart } from 'lucide-react';
+import { BookMarked, ChevronLeft, ChevronRight, CircleArrowDown, Clock, Heart, Pencil, StickyNote } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { LIKED_PLAYLIST_ID, albumJobId, useDownloads } from '../context/DownloadsContext';
 import { usePlayer } from '../context/PlayerContext';
-import type { AlbumSummary } from '../types/quran';
+import type { AlbumSummary, NoteTag } from '../types/quran';
+import { NOTE_TAGS } from '../utils/progress';
+import { verseJump } from './AlbumView';
 import { formatBytes } from '../utils/format';
 import type { WebSessionValue } from '../hooks/useWebSession';
 import { AlbumArtwork } from './AlbumArtwork';
@@ -10,7 +12,7 @@ import { AlbumCard } from './AlbumCard';
 import { DownloadButton } from './DownloadButton';
 import { EqualizerBars } from './EqualizerBars';
 import { ThemeToggle } from './ThemeToggle';
-import { WebSignOutButton } from './WebSignOutButton';
+import { ProfileButton } from './ProfileButton';
 
 interface LibraryViewProps {
   albums: AlbumSummary[];
@@ -18,7 +20,7 @@ interface LibraryViewProps {
   webSession: WebSessionValue;
 }
 
-type LibraryTab = 'chapters' | 'verses' | 'downloaded' | 'recent';
+type LibraryTab = 'chapters' | 'verses' | 'notes' | 'downloaded' | 'recent';
 
 export function LibraryView({ albums, onOpenAlbum, webSession }: LibraryViewProps) {
   const {
@@ -30,7 +32,10 @@ export function LibraryView({ albums, onOpenAlbum, webSession }: LibraryViewProp
     playbackStage,
     playAlbum,
     togglePlay,
+    verseNotes,
+    openVerseNote,
   } = usePlayer();
+  const [noteFilter, setNoteFilter] = useState<NoteTag | 'all'>('all');
 
   const downloads = useDownloads();
   const [tab, setTab] = useState<LibraryTab | null>(null);
@@ -74,9 +79,18 @@ export function LibraryView({ albums, onOpenAlbum, webSession }: LibraryViewProp
 
   const likedStatus = downloads.getLikedStatus(likedVerses);
 
+  const notes = Object.entries(verseNotes).sort(([, a], [, b]) => b.updatedAt.localeCompare(a.updatedAt));
+  const shownNotes = notes.filter(([, note]) => noteFilter === 'all' || note.tag === noteFilter);
+  const jumpToVerse = (album: AlbumSummary, verseKey: string) => {
+    verseJump.key = verseKey;
+    onOpenAlbum(album.slug);
+    void playAlbum(album.slug, Number(verseKey.split(':')[1]));
+  };
+
   const tabs: { id: LibraryTab; label: string; count: number; icon: typeof Heart }[] = [
     { id: 'chapters', label: 'Saved Chapters', count: savedAlbums.length, icon: BookMarked },
     { id: 'verses', label: 'Liked Verses', count: likedVerses.length, icon: Heart },
+    { id: 'notes', label: 'Study Notes', count: notes.length, icon: StickyNote },
     ...(downloads.supported
       ? [{ id: 'downloaded' as const, label: 'Downloaded', count: offlineAlbums.length, icon: CircleArrowDown }]
       : []),
@@ -108,7 +122,7 @@ export function LibraryView({ albums, onOpenAlbum, webSession }: LibraryViewProp
           <h1 className="large-title">{activeTab ? activeTab.label : 'Library'}</h1>
           <div className="mb-1 flex shrink-0 items-center gap-1.5 lg:hidden">
             <ThemeToggle compact />
-            <WebSignOutButton session={webSession} />
+            <ProfileButton session={webSession} />
           </div>
         </div>
       </header>
@@ -255,6 +269,66 @@ export function LibraryView({ albums, onOpenAlbum, webSession }: LibraryViewProp
               icon={Heart}
               title="No liked verses yet"
               description="Tap the heart on any verse to build your personal verse playlist."
+            />
+          ))}
+
+        {tab === 'notes' &&
+          (notes.length > 0 ? (
+            <>
+              <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+                {[{ value: 'all' as const, label: 'All' }, ...NOTE_TAGS].map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={noteFilter === value}
+                    onClick={() => setNoteFilter(value)}
+                    className={`h-10 rounded-full px-4 text-[15px] font-semibold ${
+                      noteFilter === value ? 'bg-accent text-white' : 'bg-fill text-label'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <ul className="hairline-list overflow-hidden rounded-xl bg-grouped">
+                {shownNotes.map(([verseKey, note]) => {
+                  const album = albums.find((a) => a.number === Number(verseKey.split(':')[0]));
+                  return (
+                    <li key={verseKey} className="flex items-start gap-2 py-3 pl-4 pr-2">
+                      <button
+                        type="button"
+                        onClick={() => album && jumpToVerse(album, verseKey)}
+                        className="min-w-0 flex-1 text-left"
+                      >
+                        <span className="block truncate text-[17px] font-semibold text-label">
+                          {album?.name ?? 'Surah'} · {verseKey}
+                        </span>
+                        <span className="block text-[13px] text-label-2">{NOTE_TAGS.find((t) => t.value === note.tag)?.label}</span>
+                        <span dir="auto" className="mt-1 line-clamp-3 whitespace-pre-wrap break-words text-[15px] text-label">
+                          {note.text}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openVerseNote(verseKey)}
+                        aria-label={`Edit note for verse ${verseKey}`}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-accent active:bg-fill"
+                      >
+                        <Pencil className="h-[18px] w-[18px]" />
+                      </button>
+                    </li>
+                  );
+                })}
+                {shownNotes.length === 0 && (
+                  <li className="px-4 py-3 text-[15px] text-label-2">No notes in this category yet.</li>
+                )}
+              </ul>
+            </>
+          ) : (
+            <EmptyState
+              icon={StickyNote}
+              title="No study notes yet"
+              description="Tap the note button on any verse to record a reflection, memorization cue or tafseer point."
             />
           ))}
 

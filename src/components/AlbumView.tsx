@@ -1,5 +1,6 @@
 import {
   BookOpenText,
+  CircleCheck,
   ChevronLeft,
   ChevronRight,
   Heart,
@@ -7,6 +8,7 @@ import {
   Play,
   Search,
   Shuffle,
+  StickyNote,
   Volume2,
   X,
 } from 'lucide-react';
@@ -22,6 +24,8 @@ import { DownloadButton, DownloadedBadge } from './DownloadButton';
 import { motion } from 'motion/react';
 import { EqualizerBars } from './EqualizerBars';
 import { LiveActiveArabicVerse } from './SyncedLyrics';
+import { ProgressBar } from './Progress';
+import { formatPercent } from '../utils/progress';
 
 interface AlbumViewProps {
   slug: string;
@@ -29,6 +33,9 @@ interface AlbumViewProps {
   onBack: () => void;
   onOpenAlbum: (slug: string) => void;
 }
+
+/** Set before navigating here to land on that verse (Library > Study Notes). */
+export const verseJump = { key: null as string | null };
 
 interface VerseRowProps {
   track: VerseTrack;
@@ -38,9 +45,13 @@ interface VerseRowProps {
   isTrackPlaying: boolean;
   activeStage: 'arabic' | 'urdu' | 'footnote';
   liked: boolean;
+  completed: boolean;
+  onToggleCompleted: (surah: number, ayah: number) => void;
   downloaded: boolean;
   onPlay: (ayah: number, isActive: boolean) => void;
   onToggleLike: (track: VerseTrack) => void;
+  hasNote: boolean;
+  onOpenNote: (verseKey: string) => void;
 }
 
 const VerseRow = React.memo(function VerseRow({
@@ -51,14 +62,19 @@ const VerseRow = React.memo(function VerseRow({
   isTrackPlaying,
   activeStage,
   liked,
+  completed,
+  onToggleCompleted,
   downloaded,
   onPlay,
   onToggleLike,
+  hasNote,
+  onOpenNote,
 }: VerseRowProps) {
   const isUrduStage = isTrackActive && activeStage === 'urdu';
   const isFootnoteStage = isTrackActive && activeStage === 'footnote';
   return (
     <div
+      id={`verse-${track.verseKey}`}
       role="button"
       tabIndex={0}
       onClick={() => onPlay(track.ayah, isTrackActive)}
@@ -108,6 +124,36 @@ const VerseRow = React.memo(function VerseRow({
           <div className="flex shrink-0 items-center gap-1.5">
             {downloaded && <DownloadedBadge />}
             <span className="text-[13px] tabular-nums text-label-2">{track.durationFormatted}</span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleCompleted(track.surah, track.ayah);
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+              aria-pressed={completed}
+              aria-label={`Verse ${track.verseKey} completed`}
+              title={completed ? 'Completed' : 'Mark as completed'}
+              className={`-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-full transition active:scale-90 ${
+                completed ? 'text-accent' : 'text-label-3 hover:text-label-2'
+              }`}
+            >
+              <CircleCheck className="h-[18px] w-[18px]" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenNote(track.verseKey);
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+              aria-label={hasNote ? `Edit note for verse ${track.verseKey}` : `Add note to verse ${track.verseKey}`}
+              className={`-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-full transition active:scale-90 ${
+                hasNote ? 'text-accent' : 'text-label-3 hover:text-label-2'
+              }`}
+            >
+              <StickyNote className="h-[18px] w-[18px]" />
+            </button>
             <button
               type="button"
               onClick={(e) => {
@@ -169,6 +215,12 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
     toggleFavoriteChapter,
     isVerseLiked,
     toggleLikeVerse,
+    completedSet,
+    chapterProgress,
+    toggleVerseCompleted,
+    markChapterCompleted,
+    verseNotes,
+    openVerseNote,
   } = usePlayer();
   const downloads = useDownloads();
   const { isVerseDownloaded } = downloads;
@@ -230,6 +282,14 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
     if (!manifest) return null;
     return allAlbums.find((a) => a.number === manifest.number + 1) || null;
   }, [allAlbums, manifest]);
+
+  useEffect(() => {
+    if (!manifest || !verseJump.key) return;
+    const row = document.getElementById(`verse-${verseJump.key}`);
+    if (!row) return;
+    verseJump.key = null;
+    row.scrollIntoView({ block: 'center' });
+  }, [manifest, loading]);
 
   const filteredTracks = useMemo(() => {
     if (!manifest) return [];
@@ -323,6 +383,8 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
 
   const isThisAlbumActive = activeAlbumSlug === manifest.slug;
   const isThisAlbumPlaying = isThisAlbumActive && isPlaying;
+  const progress = chapterProgress(manifest.number, manifest.verseCount);
+  const isRead = progress.completed === progress.total;
   const isFavorited = isFavoriteChapter(manifest.slug);
 
   const handlePlayAlbumButton = () => {
@@ -491,6 +553,29 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
         {/* Sentinel for sticky scrolled header */}
         <div ref={heroSentinelRef} className="h-1 w-full" aria-hidden="true" />
 
+        <div className="mt-3 flex items-center gap-3">
+          {progress.completed > 0 && (
+            <div className="min-w-0 flex-1 sm:max-w-xs">
+              <p className="text-[13px] tabular-nums text-label-2">
+                {progress.completed} of {progress.total} verses · {formatPercent(progress.percent)}
+              </p>
+              <ProgressBar percent={progress.percent} className="mt-1" />
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              const question = isRead
+                ? `Mark all of ${manifest.name} as unread?`
+                : `Mark all ${manifest.verseCount} verses of ${manifest.name} as completed?`;
+              if (window.confirm(question)) markChapterCompleted(manifest.slug, manifest.verseCount, !isRead);
+            }}
+            className="ml-auto h-11 shrink-0 rounded-full px-2 text-[15px] font-semibold text-accent active:opacity-60"
+          >
+            {isRead ? 'Mark Unread' : 'Mark as Read'}
+          </button>
+        </div>
+
         {/* Jump-to-verse search field */}
         <div className="relative mt-4 sm:mt-6 sm:max-w-xs">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-label-2" />
@@ -533,9 +618,13 @@ export function AlbumView({ slug, allAlbums, onBack, onOpenAlbum }: AlbumViewPro
                 isTrackPlaying={isTrackPlaying}
                 activeStage={isTrackActive ? playbackStage : 'arabic'}
                 liked={liked}
+                completed={completedSet.has(track.verseKey)}
+                onToggleCompleted={toggleVerseCompleted}
                 downloaded={isVerseDownloaded(track.surah, track.ayah)}
                 onPlay={handlePlayVerse}
                 onToggleLike={handleToggleLikeTrack}
+                hasNote={Boolean(verseNotes[track.verseKey])}
+                onOpenNote={openVerseNote}
               />
             );
           })}

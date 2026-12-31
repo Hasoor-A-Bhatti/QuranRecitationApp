@@ -1,5 +1,5 @@
 import { next } from '@vercel/functions';
-import { safeRelativeRedirect, verifyCookie } from './lib/webAuth.mjs';
+import { CAPACITOR_ORIGINS, getSessionFromRequest, safeRelativeRedirect, validSession, verifyCookie } from './lib/webAuth.mjs';
 
 export const config = {
   runtime: 'nodejs',
@@ -42,13 +42,35 @@ export default async function middleware(request) {
   const pathname = url.pathname;
   if (isPublicPath(pathname)) return next();
 
+  if (pathname === '/api/user' || pathname.startsWith('/api/user/')) {
+    const origin = request.headers.get('origin') || '';
+    if (request.method === 'OPTIONS' && CAPACITOR_ORIGINS.includes(origin)) return next();
+    const session = await getSessionFromRequest(request);
+    if (validSession(session)) return next();
+    const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+    if (CAPACITOR_ORIGINS.includes(origin)) {
+      headers['Access-Control-Allow-Origin'] = origin;
+      headers['Access-Control-Allow-Credentials'] = 'true';
+      headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type, X-Requested-With';
+      headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS';
+      headers.Vary = 'Origin';
+    }
+    return new Response(JSON.stringify({ error: 'Authentication required' }), { status: 401, headers });
+  }
+
   const secret = process.env.AUTH_SESSION_SECRET;
   const token = readCookie(request.headers.get('cookie'), 'ms_session');
   const session = secret ? await verifyCookie(token, secret) : null;
-  const signedIn = session?.typ === 'session' && session.email_verified === true;
+  const signedIn = validSession(session);
 
   if (pathname === '/login' || pathname === '/login/') {
     if (signedIn) {
+      if (typeof session.userId !== 'string' && typeof session.user?.email === 'string') {
+        const reauth = new URL('/api/auth/login', url.origin);
+        reauth.searchParams.set('provider', 'google');
+        reauth.searchParams.set('next', safeRelativeRedirect(url.searchParams.get('next'), '/'));
+        return new Response(null, { status: 302, headers: { Location: reauth.toString(), 'Cache-Control': 'no-store' } });
+      }
       const destination = new URL(safeRelativeRedirect(url.searchParams.get('next'), '/'), url.origin);
       return new Response(null, { status: 302, headers: { Location: destination.toString(), 'Cache-Control': 'no-store' } });
     }

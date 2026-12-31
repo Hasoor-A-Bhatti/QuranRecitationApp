@@ -822,6 +822,12 @@ final class NativeAudioPlayer {
     var onStateChange: (([String: Any]) -> Void)?
     var onTimeUpdate: (([String: Any]) -> Void)?
     var onVolumeChange: (([String: Any]) -> Void)?
+    var onVerseCompleted: (([String: Any]) -> Void)?
+    var onSleepTimerFired: (() -> Void)?
+
+    private static let pendingCompletedKey = "qiraah_pending_completed_verses"
+    private var sleepTimer: DispatchSourceTimer?
+    private var sleepAtEndOfSurah = false
 
     private let player = AVQueuePlayer()
     private let remote = MPRemoteCommandCenter.shared()
@@ -1036,6 +1042,51 @@ final class NativeAudioPlayer {
         stopTimeObserver()
         updateNowPlaying()
         emitState()
+    }
+
+    // MARK: - Completion queue & sleep timer
+
+    /// Survives a suspended WebView: JS drains this on launch and on return to the foreground.
+    func recordCompletedVerse(surah: Int, ayah: Int) {
+        let key = "\(surah):\(ayah)"
+        var pending = UserDefaults.standard.stringArray(forKey: Self.pendingCompletedKey) ?? []
+        if !pending.contains(key) {
+            pending.append(key)
+            UserDefaults.standard.set(pending, forKey: Self.pendingCompletedKey)
+        }
+        onVerseCompleted?(["surah": surah, "ayah": ayah])
+    }
+
+    func drainCompletedVerses() -> [String] {
+        let pending = UserDefaults.standard.stringArray(forKey: Self.pendingCompletedKey) ?? []
+        UserDefaults.standard.removeObject(forKey: Self.pendingCompletedKey)
+        return pending
+    }
+
+    func setSleepTimer(mode: String, durationSeconds: Double) {
+        sleepTimer?.cancel()
+        sleepTimer = nil
+        sleepAtEndOfSurah = mode == "end_of_surah"
+        guard mode == "minutes" else { return }
+        let timer = DispatchSource.makeTimerSource(queue: .main)
+        timer.schedule(wallDeadline: .now() + durationSeconds)
+        timer.setEventHandler { [weak self] in self?.fireSleepTimer() }
+        sleepTimer = timer
+        timer.resume()
+    }
+
+    private func fireSleepTimer() {
+        setSleepTimer(mode: "off", durationSeconds: 0)
+        pause()
+        CarPlayPlayer.shared.pauseForSleepTimer()
+        onSleepTimerFired?()
+    }
+
+    /// Records the verse at `index` as heard. True when that ends the surah the sleep timer waits for.
+    private func finishVerse(at index: Int) -> Bool {
+        guard tracks.indices.contains(index) else { return false }
+        recordCompletedVerse(surah: tracks[index].surah, ayah: tracks[index].ayah)
+        return sleepAtEndOfSurah && index == tracks.count - 1
     }
 
     func yieldToCarPlay() {
@@ -1950,6 +2001,11 @@ final class NativeAudioPlayer {
                     let currentAutoPlay = self.wantToPlay
                     guard lookup.available, let signedUrl = lookup.url else {
                         // Silently skip verses without footnote audio while honoring current pause intent
+                        if currentAutoPlay && self.finishVerse(at: index) {
+                            self.fireSleepTimer()
+                            self.loadTrack(at: index, stage: .arabic, autoPlay: false)
+                            return
+                        }
                         if self.repeatMode == "verse" {
                             self.loadTrack(at: index, stage: .arabic, autoPlay: currentAutoPlay)
                         } else {
@@ -2031,6 +2087,8 @@ final class NativeAudioPlayer {
     private func handleGaplessAdvance(to item: AVPlayerItem, clip: QueuedClip, isLocalFile: Bool) {
         guard tracks.indices.contains(clip.trackIndex), clip.albumSlug == albumSlug else { return }
 
+        let surahEnded = clip.stage == .arabic && finishVerse(at: currentIndex)
+
         // Clear nextQueued & record activeItemID immediately so KVO + DidPlayToEndTime can never double-handle.
         nextQueued = nil
         activeItemID = ObjectIdentifier(item)
@@ -2056,6 +2114,7 @@ final class NativeAudioPlayer {
         }
 
         observeCurrentItem(item)
+        if surahEnded { fireSleepTimer() }
 
         applyPlayerAudioProperties()
         if wantToPlay && !isInterrupted {
@@ -2167,6 +2226,13 @@ final class NativeAudioPlayer {
         if stage == .urdu && translationMode == "urdu_footnotes" {
             pendingSeekTime = nil
             loadTrack(at: currentIndex, stage: .footnote, autoPlay: true)
+            return
+        }
+
+        if finishVerse(at: currentIndex) {
+            fireSleepTimer()
+            // Rewind to a playable item, or Play would do nothing on the finished one.
+            loadTrack(at: currentIndex, stage: .arabic, autoPlay: false)
             return
         }
 

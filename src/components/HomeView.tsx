@@ -8,9 +8,10 @@ import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
 import { AudioModePicker } from './AudioModeControl';
 import { EqualizerBars } from './EqualizerBars';
+import { ChapterProgressPill } from './Progress';
 import { SegmentedTabs } from './SegmentedTabs';
 import { ThemeToggle } from './ThemeToggle';
-import { WebSignOutButton } from './WebSignOutButton';
+import { ProfileButton } from './ProfileButton';
 
 interface HomeViewProps {
   catalog: Catalog;
@@ -162,7 +163,7 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
               <div className="mb-1 flex items-center gap-1.5">
                 {urduToggle}
                 <ThemeToggle compact className="lg:hidden" />
-                <WebSignOutButton session={webSession} className="lg:hidden" />
+                <ProfileButton session={webSession} className="lg:hidden" />
               </div>
             </header>
 
@@ -259,7 +260,7 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
                 <div className="mb-1 flex items-center gap-1.5">
                   {urduToggle}
                   <ThemeToggle compact className="lg:hidden" />
-                  <WebSignOutButton session={webSession} className="lg:hidden" />
+                  <ProfileButton session={webSession} className="lg:hidden" />
                 </div>
               </div>
             </header>
@@ -363,6 +364,7 @@ export function HomeView({ catalog, mode, onOpenAlbum, webSession }: HomeViewPro
                           </div>
                         </div>
 
+                        <ChapterProgressPill number={album.number} verseCount={album.verseCount} />
                         <span dir="rtl" className="hidden shrink-0 font-arabic text-lg text-label-2 sm:inline">
                           {album.arabicName}
                         </span>

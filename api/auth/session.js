@@ -1,14 +1,12 @@
-import { verifyCookie } from '../../lib/webAuth.mjs';
-
-function readCookie(header, name) {
-  return String(header || '').split(';').map((part) => part.trim()).find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1) || '';
-}
+import { applyCapacitorCors, getSessionFromRequest, handleCapacitorPreflight } from '../../lib/webAuth.mjs';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  applyCapacitorCors(req, res);
+  if (handleCapacitorPreflight(req, res)) return res;
   if (req.method !== 'GET') return res.status(405).setHeader('Allow', 'GET').json({ authenticated: false, user: null });
-  const payload = await verifyCookie(readCookie(req.headers.cookie, 'ms_session'), process.env.AUTH_SESSION_SECRET);
-  const authenticated = Boolean(payload?.typ === 'session' && payload.email_verified === true && payload.user && typeof payload.user.email === 'string');
-  return res.status(200).json({ authenticated, user: authenticated ? payload.user : null });
+  const payload = await getSessionFromRequest(req);
+  const authenticated = Boolean(payload?.userId && payload.user && typeof payload.user === 'object');
+  return res.status(200).json({ authenticated, user: authenticated ? { ...payload.user, provider: payload.provider, userId: payload.userId } : null });
 }

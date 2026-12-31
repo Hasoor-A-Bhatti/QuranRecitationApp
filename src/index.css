@@ -38,7 +38,6 @@
     --app-surface-ring: rgba(255, 255, 255, 0.1);
     --app-scrollbar-thumb: rgba(255, 255, 255, 0.2);
     --app-scrollbar-hover: rgba(255, 255, 255, 0.34);
-    --ambient: #0a4d8c;
     --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
     --font-arabic: 'Amiri', 'Traditional Arabic', serif;
     --font-urdu: 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri', 'Traditional Arabic', serif;
@@ -107,8 +106,7 @@
     position: relative;
     isolation: isolate;
     background:
-      linear-gradient(180deg, rgba(40, 42, 50, 0.78), rgba(22, 24, 30, 0.72)),
-      rgba(22, 24, 30, 0.72);
+      rgba(32, 34, 41, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -121,9 +119,7 @@
   [data-theme='light'] .glass-dock,
   [data-theme='light'] .glass-panel,
   [data-theme='light'] .liquid {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 247, 252, 0.8)),
-      rgba(255, 255, 255, 0.82);
+    background: rgba(250, 251, 254, 0.97);
     border: 1px solid rgba(15, 23, 42, 0.1);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -150,16 +146,16 @@
       0 4px 12px rgba(15, 23, 42, 0.08);
   }
 
-  /* Sticky nav bars: glass fading into content below */
+  /* Sticky nav bars: translucent glass over scrolling content */
   .glass-bar {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.52));
+    background: rgba(0, 0, 0, 0.72);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     border-bottom: 0.5px solid var(--app-separator);
   }
 
   [data-theme='light'] .glass-bar {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(245, 247, 251, 0.78));
+    background: rgba(255, 255, 255, 0.86);
   }
 
   .glass-card {
@@ -183,8 +179,7 @@
     isolation: isolate;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background:
-      linear-gradient(180deg, rgba(40, 42, 50, 0.82), rgba(20, 22, 28, 0.76)),
-      rgba(18, 20, 26, 0.76);
+      rgba(30, 32, 39, 0.95);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.18),
       inset 0 0 0 0.5px rgba(255, 255, 255, 0.06),
@@ -201,8 +196,7 @@
   [data-theme='light'] .glass-nav-action {
     border: 1px solid rgba(15, 23, 42, 0.1);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(242, 245, 251, 0.84)),
-      rgba(255, 255, 255, 0.86);
+      rgba(250, 251, 254, 0.98);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 0 0 0.5px rgba(15, 23, 42, 0.04),
@@ -210,28 +204,9 @@
       0 4px 10px rgba(15, 23, 42, 0.07);
   }
 
-  .glass-nav-shell::before,
-  .glass-nav-panel::before,
-  .glass-nav-action::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0));
-    opacity: 0.85;
-  }
-
-  [data-theme='light'] .glass-nav-shell::before,
-  [data-theme='light'] .glass-nav-panel::before,
-  [data-theme='light'] .glass-nav-action::before {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 50%);
-  }
-
   .glass-nav-indicator {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)),
-      rgba(72, 76, 88, 0.88);
+      rgba(84, 88, 100, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.26),
@@ -243,7 +218,7 @@
   }
 
   [data-theme='light'] .glass-nav-indicator {
-    background: linear-gradient(180deg, #ffffff, #f2f5fb);
+    background: #ffffff;
     border: 1px solid rgba(15, 23, 42, 0.09);
     box-shadow:
       inset 0 1px 0 #ffffff,
@@ -338,29 +313,6 @@
 
   .hairline-list > * + * {
     box-shadow: inset 0 0.5px 0 var(--app-separator);
-  }
-
-  /* Ambient aura: soft chapter artwork bleed */
-  .ambient-aura {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 70vh;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 280ms ease;
-    z-index: 0;
-    background:
-      radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--ambient) 52%, transparent), transparent 80%);
-    transform: translateZ(0);
-  }
-
-  [data-theme='light'] .ambient-aura {
-    background:
-      radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--ambient) 22%, transparent), transparent 80%);
-  }
-
-  .ambient-aura[data-on] {
-    opacity: 1;
   }
 
   .surface-card {
@@ -587,6 +539,15 @@ input[type='range'].audio-slider::-moz-range-thumb {
   border: 1.5px solid rgba(218, 160, 36, 0.24);
   border-top-color: rgba(218, 160, 36, 0.88);
   animation: launch-spin 850ms linear infinite;
+}
+
+@keyframes gate-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -55,6 +55,9 @@ final class CarPlayPlayer {
             guard let item = notification.object as? AVPlayerItem else { return }
             DispatchQueue.main.async {
                 guard let self, self.player.currentItem === item else { return }
+                if let verse = self.album?.tracks[self.trackIndex] {
+                    NativeAudioPlayer.shared.recordCompletedVerse(surah: verse.surah, ayah: verse.ayah)
+                }
                 if self.hasNextTrack {
                     self.loadTrack(at: self.trackIndex + 1)
                 } else {
@@ -101,6 +104,14 @@ final class CarPlayPlayer {
             start()
         }
         return true
+    }
+
+    func pauseForSleepTimer() {
+        guard album != nil else { return }
+        wantToPlay = false
+        resumeAfterInterruption = false
+        player.pause()
+        updateNowPlaying()
     }
 
     func handOffToPhone(completion: @escaping @MainActor @Sendable () -> Void) {

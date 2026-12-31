@@ -22,6 +22,7 @@
 		B93023AE38294101BCB5A003 /* PlaybackBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93023AE38294101BCA5A003 /* PlaybackBridge.swift */; };
 		B93023AE38294101BCB5A005 /* NativeAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93023AE38294101BCA5A005 /* NativeAudioPlayer.swift */; };
 		B93023AE38294101BCB5A006 /* OfflineStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93023AE38294101BCA5A006 /* OfflineStore.swift */; };
+		B93023AE38294101BCB5A008 /* NativeAuthPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93023AE38294101BCA5A008 /* NativeAuthPlugin.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +44,7 @@
 		B93023AE38294101BCA5A004 /* CarPlay.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CarPlay.entitlements; sourceTree = "<group>"; };
 		B93023AE38294101BCA5A005 /* NativeAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAudioPlayer.swift; sourceTree = "<group>"; };
 		B93023AE38294101BCA5A006 /* OfflineStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineStore.swift; sourceTree = "<group>"; };
+		B93023AE38294101BCA5A008 /* NativeAuthPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthPlugin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +85,7 @@
 				B93023AE38294101BCA5A004 /* CarPlay.entitlements */,
 				B93023AE38294101BCA5A005 /* NativeAudioPlayer.swift */,
 				B93023AE38294101BCA5A006 /* OfflineStore.swift */,
+				B93023AE38294101BCA5A008 /* NativeAuthPlugin.swift */,
 				9582B6822FE993A50072D4E8 /* SceneDelegate.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -186,6 +189,7 @@
 				B93023AE38294101BCB5A003 /* PlaybackBridge.swift in Sources */,
 				B93023AE38294101BCB5A005 /* NativeAudioPlayer.swift in Sources */,
 				B93023AE38294101BCB5A006 /* OfflineStore.swift in Sources */,
+				B93023AE38294101BCB5A008 /* NativeAuthPlugin.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -19,7 +19,26 @@ import {
   type QueueTrack,
   type RepeatMode,
   type TranslationMode,
+  type LastPlayed,
+  type SleepMode,
+  type NoteTag,
+  type SyncedProfile,
+  type UserSettings,
 } from '../types/quran';
+import {
+  chapterProgressOf,
+  MAX_NOTES,
+  sanitizeNotes,
+  type VerseNotes,
+  currentStreak,
+  dayKey,
+  isVerseKey,
+  percentOf,
+  TOTAL_VERSES,
+  VERSE_COUNTS,
+  type DailyActivity,
+} from '../utils/progress';
+import { useTheme } from './ThemeContext';
 import { getMediaArtworkUrl } from '../utils/artwork';
 import { cleanGeminiWavBuffer } from '../utils/cleanWav';
 import {
@@ -255,6 +274,10 @@ interface PlaybackBridgePlugin {
     translationApiBase?: string;
   }): Promise<void>;
   setAppearance?(options: { isDark: boolean }): Promise<void>;
+  drainCompletedVerses(): Promise<{ verses: string[] }>;
+  setSleepTimer(options: { mode: 'off' | 'minutes' | 'end_of_surah'; durationSeconds?: number }): Promise<void>;
+  addListener(eventName: 'verseCompleted', listenerFunc: (verse: { surah: number; ayah: number }) => void): Promise<PluginListenerHandle>;
+  addListener(eventName: 'sleepTimerFired', listenerFunc: () => void): Promise<PluginListenerHandle>;
   getState(): Promise<NativePlaybackStatePayload>;
   addListener(
     eventName: 'playbackState',
@@ -289,7 +312,15 @@ const STORAGE_KEYS = {
   recent: 'qiraah:recentChapters:v1',
   prefs: 'qiraah:prefs:v1',
   lastPlayed: 'qiraah:lastPlayed:v1',
+  completed: 'qiraah:completedVerses:v1',
+  activity: 'qiraah:dailyActivity:v1',
+  settings: 'qiraah:settings:v1',
+  fontSize: 'qiraah:lyricsFontSize:v1',
+  verseNotes: 'qiraah:verseNotes:v1',
 } as const;
+
+/** Lyrics font steps (S M L XL) <-> the three synced text sizes. */
+const TEXT_SIZE_INDEX = { compact: 1, standard: 2, large: 3 } as const;
 
 interface StoredPrefs {
   volume: number;
@@ -306,9 +337,37 @@ function normalizePlaybackRate(value: unknown, fallback = 1): number {
   return Math.round(clamped * 4) / 4;
 }
 
-interface StoredLastPlayed {
-  albumSlug: string;
-  ayah: number;
+type StoredLastPlayed = Pick<LastPlayed, 'albumSlug' | 'ayah'> & { updatedAt?: string };
+
+interface StoredSettings {
+  dailyGoalVerses: number;
+  autoMarkCompleted: boolean;
+  smartResume: boolean;
+}
+
+function readSettings(): StoredSettings {
+  const raw = readStorage<Partial<StoredSettings>>(STORAGE_KEYS.settings, {});
+  return {
+    dailyGoalVerses: typeof raw.dailyGoalVerses === 'number' ? raw.dailyGoalVerses : 10,
+    autoMarkCompleted: raw.autoMarkCompleted !== false,
+    smartResume: raw.smartResume !== false,
+  };
+}
+
+function readActivity(): DailyActivity {
+  const raw = readStorage<unknown>(STORAGE_KEYS.activity, {});
+  if (!raw || typeof raw !== 'object') return {};
+  return Object.fromEntries(Object.entries(raw).filter(([, n]) => Number.isInteger(n) && (n as number) > 0)) as DailyActivity;
+}
+
+function readFontScale(): number | null {
+  const saved = readStorage<unknown>(STORAGE_KEYS.fontSize, null);
+  return typeof saved === 'number' && Number.isInteger(saved) && saved >= 0 && saved <= 3 ? saved : null;
+}
+
+function readLastPlayed(): LastPlayed | null {
+  const saved = readStorage<StoredLastPlayed | null>(STORAGE_KEYS.lastPlayed, null);
+  return saved?.albumSlug ? { ...saved, updatedAt: saved.updatedAt ?? new Date(0).toISOString() } : null;
 }
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -337,7 +396,7 @@ function readStringArray(key: string): string[] {
   return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
 }
 
-function readLikedVerses(key: string): LikedVerse[] {
+export function readLikedVerses(key: string): LikedVerse[] {
   const parsed = readStorage<unknown>(key, []);
   if (!Array.isArray(parsed)) return [];
   return parsed.filter(
@@ -417,6 +476,34 @@ interface PlayerContextValue {
   toggleLikeVerse: (track: QueueTrack) => void;
   isVerseLiked: (verseKey: string) => boolean;
   registerCatalogAlbums: (albums: AlbumSummary[]) => void;
+  completedSet: ReadonlySet<string>;
+  completedVerseCount: number;
+  completedChapterCount: number;
+  overallPercent: number;
+  todayCompletedCount: number;
+  currentStreakDays: number;
+  chapterProgress: (surah: number, verseCount: number) => ReturnType<typeof chapterProgressOf>;
+  toggleVerseCompleted: (surah: number, ayah: number) => void;
+  markChapterCompleted: (albumSlug: string, totalVerses: number, completed: boolean) => void;
+  resetReadingProgress: () => void;
+  /** Everything that syncs to the account, in local shapes. */
+  syncedProfile: SyncedProfile;
+  applySyncedProfile: (next: SyncedProfile) => void;
+  updateSettings: (patch: Partial<UserSettings>) => void;
+  clearLocalData: () => void;
+  sleepTimer: { mode: SleepMode; endsAt: number | null };
+  setSleepTimer: (mode: SleepMode) => void;
+  fontScaleIdx: number | null;
+  setFontScaleIdx: (index: number) => void;
+  isProfileOpen: boolean;
+  setProfileOpen: (open: boolean) => void;
+  verseNotes: VerseNotes;
+  /** False when a new note would exceed the account limit. */
+  saveVerseNote: (verseKey: string, text: string, tag: NoteTag) => boolean;
+  deleteVerseNote: (verseKey: string) => void;
+  /** The verse whose note sheet is open. */
+  noteVerseKey: string | null;
+  openVerseNote: (verseKey: string | null) => void;
 }
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -485,6 +572,109 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [recentChapters, setRecentChapters] = useState<string[]>(() =>
     readStringArray(STORAGE_KEYS.recent)
   );
+
+  const { theme, setTheme } = useTheme();
+  const [completedVerses, setCompletedVerses] = useState<string[]>(() =>
+    readStringArray(STORAGE_KEYS.completed).filter(isVerseKey)
+  );
+  const [dailyActivity, setDailyActivity] = useState<DailyActivity>(readActivity);
+  const [storedSettings, setStoredSettings] = useState<StoredSettings>(readSettings);
+  const [fontScaleIdx, setFontScaleIdx] = useState<number | null>(readFontScale);
+  const [lastPlayed, setLastPlayed] = useState<LastPlayed | null>(readLastPlayed);
+  const [sleepTimer, setSleepTimerState] = useState<{ mode: SleepMode; endsAt: number | null }>({
+    mode: 'off',
+    endsAt: null,
+  });
+  const [isProfileOpen, setProfileOpen] = useState(false);
+  const [verseNotes, setVerseNotes] = useState<VerseNotes>(() => sanitizeNotes(readStorage(STORAGE_KEYS.verseNotes, {})));
+  const [noteVerseKey, openVerseNote] = useState<string | null>(null);
+  const verseNotesRef = useRef(verseNotes);
+  verseNotesRef.current = verseNotes;
+  useEffect(() => writeStorage(STORAGE_KEYS.verseNotes, verseNotes), [verseNotes]);
+
+  const saveVerseNote = useCallback((verseKey: string, text: string, tag: NoteTag) => {
+    const current = verseNotesRef.current;
+    if (!current[verseKey] && Object.keys(current).length >= MAX_NOTES) return false;
+    verseNotesRef.current = { ...current, [verseKey]: { text: text.trim(), tag, updatedAt: new Date().toISOString() } };
+    setVerseNotes(verseNotesRef.current);
+    return true;
+  }, []);
+  const deleteVerseNote = useCallback((verseKey: string) => {
+    setVerseNotes(({ [verseKey]: _removed, ...rest }) => rest);
+  }, []);
+  const completedRef = useRef(completedVerses);
+  completedRef.current = completedVerses;
+  const autoMarkRef = useRef(storedSettings.autoMarkCompleted);
+  autoMarkRef.current = storedSettings.autoMarkCompleted;
+  const sleepModeRef = useRef<SleepMode>(sleepTimer.mode);
+  sleepModeRef.current = sleepTimer.mode;
+  const pausePlaybackRef = useRef<() => void>(() => {});
+
+  useEffect(() => writeStorage(STORAGE_KEYS.completed, completedVerses), [completedVerses]);
+  useEffect(() => writeStorage(STORAGE_KEYS.activity, dailyActivity), [dailyActivity]);
+  useEffect(() => writeStorage(STORAGE_KEYS.settings, storedSettings), [storedSettings]);
+  useEffect(() => {
+    if (fontScaleIdx !== null) writeStorage(STORAGE_KEYS.fontSize, fontScaleIdx);
+  }, [fontScaleIdx]);
+
+  const saveLastPlayed = useCallback((track: QueueTrack) => {
+    const next = { albumSlug: track.albumSlug, ayah: track.ayah, updatedAt: new Date().toISOString() };
+    writeStorage(STORAGE_KEYS.lastPlayed, next);
+    setLastPlayed(next);
+  }, []);
+
+  /** The only writer of completion, so today's activity always moves with it. */
+  const markVerses = useCallback((keys: string[], done: boolean) => {
+    const current = new Set(completedRef.current);
+    const changed = keys.filter((key) => isVerseKey(key) && current.has(key) !== done);
+    if (changed.length === 0) return;
+    for (const key of changed) {
+      if (done) current.add(key);
+      else current.delete(key);
+    }
+    completedRef.current = [...current];
+    setCompletedVerses(completedRef.current);
+    // shortcut: un-marking always debits today, keep a per-verse date if history must be exact.
+    setDailyActivity((prev) => {
+      const today = dayKey();
+      const count = Math.max(0, (prev[today] ?? 0) + (done ? changed.length : -changed.length));
+      const next = { ...prev };
+      if (count) next[today] = count;
+      else delete next[today];
+      return next;
+    });
+  }, []);
+
+  const setSleepTimer = useCallback((mode: SleepMode) => {
+    sleepModeRef.current = mode;
+    // Native iOS owns the timer: the WebView is suspended behind the lock screen.
+    if (isNativeIosAudioEnabled()) {
+      void playbackBridge
+        .setSleepTimer(
+          typeof mode === 'number'
+            ? { mode: 'minutes', durationSeconds: mode * 60 }
+            : { mode: mode === 'surah' ? 'end_of_surah' : 'off' }
+        )
+        .catch(() => {});
+    }
+    setSleepTimerState({ mode, endsAt: typeof mode === 'number' ? Date.now() + mode * 60_000 : null });
+  }, []);
+
+  /** A verse played through every stage. Returns true when the sleep timer stops playback here. */
+  const finishVerse = useCallback(
+    (track: QueueTrack | undefined): boolean => {
+      if (!track) return false;
+      if (autoMarkRef.current) markVerses([track.verseKey], true);
+      const tracks = queueRef.current;
+      if (sleepModeRef.current !== 'surah' || tracks[tracks.length - 1]?.verseKey !== track.verseKey) return false;
+      setSleepTimer('off');
+      pausePlaybackRef.current();
+      return true;
+    },
+    [markVerses, setSleepTimer]
+  );
+  const finishVerseRef = useRef(finishVerse);
+  finishVerseRef.current = finishVerse;
 
   const useNativeIosAudio = useMemo(() => isNativeIosAudioEnabled(), []);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -778,10 +968,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           setIsPlaying(false);
         }
 
-        writeStorage(STORAGE_KEYS.lastPlayed, {
-          albumSlug: track.albumSlug,
-          ayah: track.ayah,
-        } satisfies StoredLastPlayed);
+        saveLastPlayed(track);
 
         nativeLoadedSlugRef.current = track.albumSlug;
         void playbackBridge.loadQueue({
@@ -867,6 +1054,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
               setIsBuffering(false);
               return;
             }
+            if (finishVerseRef.current(track)) return;
             if (repeatModeRef.current === 'verse') {
               loadAndPlayTrackRef.current(track, effectiveAutoPlay, 'arabic');
               preloadNextTrackRef.current(queueRef.current, currentIndexRef.current, 'arabic');
@@ -1005,10 +1193,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
             }
           }
 
-          writeStorage(STORAGE_KEYS.lastPlayed, {
-            albumSlug: track.albumSlug,
-            ayah: track.ayah,
-          } satisfies StoredLastPlayed);
+          saveLastPlayed(track);
 
           const effectiveAutoPlay = shouldAutoPlay && shouldAutoPlayRef.current;
           if (effectiveAutoPlay) {
@@ -1078,10 +1263,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           setCurrentTime(trimStart);
         }
 
-        writeStorage(STORAGE_KEYS.lastPlayed, {
-          albumSlug: track.albumSlug,
-          ayah: track.ayah,
-        } satisfies StoredLastPlayed);
+        saveLastPlayed(track);
 
         const effectiveFnAutoPlay = shouldAutoPlay && shouldAutoPlayRef.current;
         if (effectiveFnAutoPlay) {
@@ -1137,6 +1319,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       restoreTargetVolume,
       revokeFootnoteBlobUrl,
       runMicroFadeIn,
+      saveLastPlayed,
       setActiveResolvedSource,
       updateMediaPositionState,
       useNativeIosAudio,
@@ -1934,16 +2117,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           setCurrentIndex(state.currentIndex);
           const track = currentTracks[state.currentIndex];
           if (track) {
-            writeStorage(STORAGE_KEYS.lastPlayed, {
-              albumSlug: track.albumSlug,
-              ayah: track.ayah,
-            } satisfies StoredLastPlayed);
+            saveLastPlayed(track);
           }
         }
         return;
       }
 
-      // Native player advanced to a new Surah while screen was locked / app was backgrounded
       if (nativeAlbumSyncSlugRef.current === state.albumSlug) return;
       nativeAlbumSyncSlugRef.current = state.albumSlug;
       fetchAlbumManifest(state.albumSlug)
@@ -1959,10 +2138,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           recordRecentChapter(manifest.slug);
           const track = newQueue[safeIndex];
           if (track) {
-            writeStorage(STORAGE_KEYS.lastPlayed, {
-              albumSlug: track.albumSlug,
-              ayah: track.ayah,
-            } satisfies StoredLastPlayed);
+            saveLastPlayed(track);
           }
         })
         .catch(() => {
@@ -2020,7 +2196,36 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       handles.forEach((h) => void h.remove());
     };
-  }, [applyNativeVolume, recordRecentChapter, useNativeIosAudio]);
+  }, [applyNativeVolume, recordRecentChapter, saveLastPlayed, useNativeIosAudio]);
+
+  // Verses finished natively (also behind the lock screen) and the native sleep timer.
+  useEffect(() => {
+    if (!useNativeIosAudio) return;
+    let cancelled = false;
+    // Only drain while visible, so the native queue keeps everything heard with the screen locked.
+    const drain = () => {
+      if (document.visibilityState !== 'visible') return;
+      void playbackBridge
+        .drainCompletedVerses()
+        .then(({ verses }) => {
+          if (autoMarkRef.current) markVerses(verses, true);
+        })
+        .catch(() => {});
+    };
+    const handles = [
+      playbackBridge.addListener('verseCompleted', drain),
+      playbackBridge.addListener('sleepTimerFired', () => {
+        if (!cancelled) setSleepTimer('off');
+      }),
+    ];
+    drain();
+    document.addEventListener('visibilitychange', drain);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', drain);
+      for (const handle of handles) void handle.then((h) => h.remove()).catch(() => {});
+    };
+  }, [markVerses, setSleepTimer, useNativeIosAudio]);
 
   // Initialize persistent HTMLAudioElements once (web/desktop only; iOS uses NativeAudioPlayer)
   useEffect(() => {
@@ -2226,6 +2431,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
+      if (finishVerseRef.current(active)) return;
+
       if (repeatModeRef.current === 'verse') {
         pendingSeekRef.current = null;
         if ((stage === 'urdu' || stage === 'footnote') && active) {
@@ -2300,6 +2507,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
       if (playbackStageRef.current === 'footnote') {
         // Gracefully skip broken/missing footnote audio without blocking continuous playback
+        if (finishVerseRef.current(active)) return;
         if (repeatModeRef.current === 'verse' && active) {
           loadAndPlayTrackRef.current(active, shouldAutoPlayRef.current, 'arabic');
         } else {
@@ -2537,6 +2745,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           const idx = currentIndexRef.current;
           const active = tracks[idx];
           restoreTargetVolume(audio);
+          if (finishVerseRef.current(active)) return;
           if (repeatModeRef.current === 'verse' && active) {
             pendingSeekRef.current = null;
             loadAndPlayTrackRef.current(active, true, 'arabic');
@@ -2694,6 +2903,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const target = e.target as HTMLElement | null;
+      if (target?.closest?.('dialog')) return;
       if (
         target &&
         (target.tagName === 'INPUT' ||
@@ -2742,6 +2952,156 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [playNext, playPrevious, seek, toggleMute, togglePlay]);
+
+  pausePlaybackRef.current = pausePlayback;
+
+  // Heard 80% of the Arabic recitation.
+  useEffect(() => {
+    if (!storedSettings.autoMarkCompleted || !isPlaying || playbackStage !== 'arabic' || !currentTrack) return;
+    if (duration <= 0 || currentTime < duration * 0.8) return;
+    // While a skip is loading, the clock still belongs to the previous verse's audio.
+    if (!useNativeIosAudio && activeSourceRef.current?.prefetchKey !== getTrackSourceDescriptor(currentTrack, 'arabic').prefetchKey) return;
+    markVerses([currentTrack.verseKey], true);
+  }, [currentTime, duration, isPlaying, playbackStage, currentTrack, storedSettings.autoMarkCompleted, markVerses, getTrackSourceDescriptor, useNativeIosAudio]);
+
+  // Timed sleep timer. A suspended tab or app catches up as soon as it is visible again.
+  useEffect(() => {
+    const { endsAt } = sleepTimer;
+    if (endsAt === null) return;
+    const expire = () => {
+      if (Date.now() < endsAt) return;
+      // Native already paused at the deadline; pausing again could stop audio the listener restarted.
+      if (!useNativeIosAudio) pausePlaybackRef.current();
+      setSleepTimer('off');
+    };
+    const timer = window.setTimeout(expire, Math.max(0, endsAt - Date.now()));
+    document.addEventListener('visibilitychange', expire);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', expire);
+    };
+  }, [sleepTimer, setSleepTimer, useNativeIosAudio]);
+
+  const completedSet = useMemo(() => new Set(completedVerses), [completedVerses]);
+  const completedChapterCount = useMemo(
+    () => VERSE_COUNTS.filter((total, i) => chapterProgressOf(completedSet, i + 1, total).completed === total).length,
+    [completedSet]
+  );
+  const chapterProgress = useCallback(
+    (surah: number, verseCount: number) => chapterProgressOf(completedSet, surah, verseCount),
+    [completedSet]
+  );
+  const toggleVerseCompleted = useCallback(
+    (surah: number, ayah: number) => {
+      const key = `${surah}:${ayah}`;
+      markVerses([key], !completedRef.current.includes(key));
+    },
+    [markVerses]
+  );
+  const markChapterCompleted = useCallback(
+    (albumSlug: string, totalVerses: number, completed: boolean) => {
+      const surah = parseInt(albumSlug, 10);
+      markVerses(Array.from({ length: totalVerses }, (_, i) => `${surah}:${i + 1}`), completed);
+    },
+    [markVerses]
+  );
+  const resetReadingProgress = useCallback(() => {
+    completedRef.current = [];
+    setCompletedVerses([]);
+    setDailyActivity({});
+  }, []);
+
+  const textSize: UserSettings['textSize'] =
+    fontScaleIdx === null || fontScaleIdx === 2 ? 'standard' : fontScaleIdx === 3 ? 'large' : 'compact';
+
+  const syncedProfile = useMemo<SyncedProfile>(
+    () => ({
+      completedVerses,
+      dailyActivity,
+      favorites: favoriteChapters,
+      likedVerses,
+      recentChapters,
+      lastPlayed,
+      verseNotes,
+      settings: {
+        ...storedSettings,
+        defaultTranslationMode: translationMode === 'off' ? 'arabic' : translationMode,
+        arabicPlaybackRate,
+        urduPlaybackRate,
+        textSize,
+        theme,
+      },
+    }),
+    [completedVerses, dailyActivity, favoriteChapters, likedVerses, recentChapters, lastPlayed, verseNotes, storedSettings, translationMode, arabicPlaybackRate, urduPlaybackRate, textSize, theme]
+  );
+  const syncedProfileRef = useRef(syncedProfile);
+  syncedProfileRef.current = syncedProfile;
+
+  const updateSettings = useCallback(
+    (patch: Partial<UserSettings>) => {
+      const now = syncedProfileRef.current.settings;
+      const { defaultTranslationMode: mode, arabicPlaybackRate: arabic, urduPlaybackRate: urdu, textSize: size, theme: nextTheme, ...rest } = patch;
+      if (Object.keys(rest).length) setStoredSettings((prev) => ({ ...prev, ...rest }));
+      if (mode && mode !== now.defaultTranslationMode) setTranslationMode(mode === 'arabic' ? 'off' : mode);
+      if (arabic && arabic !== now.arabicPlaybackRate) setArabicPlaybackRate(arabic);
+      if (urdu && urdu !== now.urduPlaybackRate) setUrduPlaybackRate(urdu);
+      if (size && size !== now.textSize) setFontScaleIdx(TEXT_SIZE_INDEX[size]);
+      if (nextTheme) setTheme(nextTheme);
+    },
+    [setArabicPlaybackRate, setTheme, setTranslationMode, setUrduPlaybackRate]
+  );
+
+  const applySyncedProfile = useCallback(
+    (next: SyncedProfile) => {
+      completedRef.current = next.completedVerses;
+      setCompletedVerses(next.completedVerses);
+      setDailyActivity(next.dailyActivity);
+      setFavoriteChapters(next.favorites);
+      setLikedVerses(next.likedVerses);
+      setRecentChapters(next.recentChapters);
+      setVerseNotes(next.verseNotes);
+      updateSettings(next.settings);
+
+      const resume = next.lastPlayed;
+      const local = syncedProfileRef.current.lastPlayed;
+      if (!resume || (resume.albumSlug === local?.albumSlug && resume.ayah === local.ayah)) return;
+      // Never yank playback away from someone who already pressed play.
+      if (albumRequestIdRef.current > 0 || isPlayingRef.current) return;
+      writeStorage(STORAGE_KEYS.lastPlayed, resume);
+      setLastPlayed(resume);
+      fetchAlbumManifest(resume.albumSlug)
+        .then((manifest) => {
+          if (albumRequestIdRef.current > 0) return;
+          const restored = buildAlbumQueue(manifest);
+          const index = Math.max(0, restored.findIndex((t) => t.ayah === resume.ayah));
+          queueRef.current = restored;
+          currentIndexRef.current = index;
+          setQueue(restored);
+          setCurrentIndex(index);
+          setCurrentTime(0);
+          setDuration(restored[index]?.durationSeconds ?? 0);
+          activeSourceRef.current = null;
+        })
+        .catch(() => {});
+    },
+    [updateSettings]
+  );
+
+  const clearLocalData = useCallback(() => {
+    resetReadingProgress();
+    setFavoriteChapters([]);
+    setLikedVerses([]);
+    setRecentChapters([]);
+    setLastPlayed(null);
+    setVerseNotes({});
+    openVerseNote(null);
+    try {
+      const { completed, activity, favorites, likedVerses: liked, recent, lastPlayed: last, verseNotes: notes } = STORAGE_KEYS;
+      for (const key of [completed, activity, favorites, liked, recent, last, notes]) localStorage.removeItem(key);
+    } catch {
+      // Storage unavailable: nothing was persisted.
+    }
+  }, [resetReadingProgress]);
 
   const timeValue = useMemo<PlaybackTimeContextValue>(
     () => ({
@@ -2805,8 +3165,53 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       toggleLikeVerse,
       isVerseLiked,
       registerCatalogAlbums,
+      completedSet,
+      completedVerseCount: completedVerses.length,
+      completedChapterCount,
+      overallPercent: percentOf(completedVerses.length, TOTAL_VERSES),
+      todayCompletedCount: dailyActivity[dayKey()] ?? 0,
+      currentStreakDays: currentStreak(dailyActivity),
+      chapterProgress,
+      toggleVerseCompleted,
+      markChapterCompleted,
+      resetReadingProgress,
+      syncedProfile,
+      applySyncedProfile,
+      updateSettings,
+      clearLocalData,
+      sleepTimer,
+      setSleepTimer,
+      fontScaleIdx,
+      setFontScaleIdx,
+      isProfileOpen,
+      setProfileOpen,
+      verseNotes,
+      saveVerseNote,
+      deleteVerseNote,
+      noteVerseKey,
+      openVerseNote,
     }),
     [
+      completedSet,
+      completedVerses.length,
+      completedChapterCount,
+      dailyActivity,
+      chapterProgress,
+      toggleVerseCompleted,
+      markChapterCompleted,
+      resetReadingProgress,
+      syncedProfile,
+      applySyncedProfile,
+      updateSettings,
+      clearLocalData,
+      sleepTimer,
+      setSleepTimer,
+      fontScaleIdx,
+      isProfileOpen,
+      verseNotes,
+      saveVerseNote,
+      deleteVerseNote,
+      noteVerseKey,
       queue,
       currentIndex,
       currentTrack,

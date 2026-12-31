@@ -27,10 +27,8 @@ function SegmentedTabsInner<T extends string>({
   className = '',
 }: SegmentedTabsProps<T>) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const activeIndex = Math.max(
-    0,
-    options.findIndex((o) => o.value === value)
-  );
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  const activeIndex = Math.max(0, selectedIndex);
   const count = options.length;
   const isBar = size === 'bar';
   const trackSizeClass = isBar ? 'h-11 sm:h-12 !py-0' : '';
@@ -70,6 +68,7 @@ function SegmentedTabsInner<T extends string>({
         style={{
           width: `calc((100% - 6px) / ${count})`,
           transform: `translate3d(${activeIndex * 100}%, 0, 0)`,
+          opacity: selectedIndex < 0 ? 0 : 1,
         }}
       />
       {options.map((option, index) => {
@@ -85,7 +84,7 @@ function SegmentedTabsInner<T extends string>({
             aria-selected={active}
             aria-label={option.ariaLabel}
             title={option.title}
-            tabIndex={active ? 0 : -1}
+            tabIndex={index === activeIndex ? 0 : -1}
             onClick={() => onValueChange(option.value)}
             className={`relative z-10 flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${heightClass} ${
               active

@@ -123,7 +123,7 @@
         <div>
           <h1>Privacy Policy</h1>
           <p class="subtitle">Minnatus Samee — Noble Quran Audio Player</p>
-          <span class="badge">iOS App: Data Not Collected</span>
+          <span class="badge">No account required on iOS</span>
         </div>
       </div>
 
@@ -131,40 +131,55 @@
         <strong>Effective Date:</strong> December 30, 2026
       </p>
       <p>
-        The Minnatus Samee iOS app (<code>com.minnatussamee.app</code>) requires no account or
-        sign-in and collects no personal data. The website has a separate Google Sign-In flow for
-        web session authentication, described below.
+        The Minnatus Samee iOS app (<code>com.minnatussamee.app</code>) works without an account or
+        sign-in. Optional sign-in on iOS and the website enables cross-device profile sync; details
+        and controls are described below.
       </p>
 
       <h2>1. iOS App Data Collection</h2>
       <p>
-        <strong>The Minnatus Samee iOS app collects no personal data and requires no account or
-        sign-in.</strong> It does not ask for your name, email address, location, or device
-        identifiers, and contains no third-party advertising SDKs or behavioral analytics trackers.
+        Quran listening, reading, and karaoke lyric sync work immediately in the Minnatus Samee iOS
+        app as a guest. Local bookmarks and study notes work without sign-in, and guest use sends
+        no profile data to our cloud store. Sign-in is optional on iOS and supports Sign in with
+        Apple, Google, or Microsoft. The app contains no third-party advertising SDKs or behavioral
+        analytics trackers.
       </p>
 
       <h2>2. On-Device Local Storage (iOS App)</h2>
       <p>
-        Bookmarks, favorites, theme preferences, and listening preferences are stored locally on
-        your device only:
+        Without signing in, bookmarks and study notes remain on your device. If you choose to sign
+        in, the app stores your account ID, email address, display name (if provided), listening
+        progress, favorites, liked verses, personal verse study notes, and preferences in the
+        server-only Firestore profile described below, solely for cross-device sync:
       </p>
       <ul>
+        <li>Completed verses and personal verse study notes</li>
         <li>Favorite chapters and liked verses</li>
         <li>Recently played chapters and last played verse position</li>
         <li>Playback speed, volume, repeat mode, theme, and translation audio toggle</li>
       </ul>
       <p>
-        This information stays on your device and is removed if you uninstall the app or clear its
-        local app data.
+        Local app data is removed if you uninstall the app or clear its local app data. Signed-in
+        sync data is stored as described below.
       </p>
 
-      <h2>3. Web Version</h2>
+      <h2>3. Web Version and Signed-in iOS</h2>
       <p>
-        The website uses Google Sign-In only to authenticate access to a web session. It verifies
-        your Google email address and email-verification status. The basic account details returned
-        for sign-in (email address, name, and profile image) are held only in a signed, HttpOnly
-        session cookie, which expires after seven days or is cleared when you sign out. We do not
-        store personal profiles in a database, sell data, or use tracking or advertising cookies.
+        Sign-in is required to use the web app and is optional in the iOS app. Both support Google
+        and Microsoft Sign-In and Sign in with Apple. For signed-in accounts, we store your account
+        ID, email address, display name (if provided), listening and reading completion progress,
+        daily goal and streak activity, bookmarks, favorites, liked verses, personal verse study
+        notes, and preferences in Google Cloud Firestore in europe-west2. Our server is the only
+        service that accesses Firestore. We use this information solely to sync your profile across
+        devices; we do not use it for tracking or advertising. The web session cookie expires after
+        seven days, and the iOS bearer session is stored in the device Keychain.
+      </p>
+      <p>
+        In <strong>Profile → Delete Account &amp; Cloud Data</strong>, you can export your progress
+        as JSON or permanently delete your account and cloud profile data at any time. When
+        applicable, account deletion also revokes the app's Sign in with Apple authorization. A
+        minimal deletion marker is retained to prevent an older session from restoring deleted
+        data.
       </p>
 
       <h2>4. Audio Streaming &amp; Network Requests</h2>
@@ -177,8 +192,8 @@
 
       <h2>5. Children's Privacy</h2>
       <p>
-        The iOS app collects no personal information. The website's Google sign-in uses account
-        details only for web session authentication, as described above.
+        Optional iOS sign-in and required web sign-in and their synced profile data are used only as
+        described above.
       </p>
 
       <h2>6. Changes to This Policy</h2>

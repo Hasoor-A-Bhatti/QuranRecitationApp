@@ -6,7 +6,7 @@ import type { AlbumSummary } from '../types/quran';
 import { AlbumArtwork } from './AlbumArtwork';
 import { AlbumCard } from './AlbumCard';
 import { ThemeToggle } from './ThemeToggle';
-import { WebSignOutButton } from './WebSignOutButton';
+import { ProfileButton } from './ProfileButton';
 
 interface SearchViewProps {
   albums: AlbumSummary[];
@@ -65,7 +65,7 @@ export function SearchView({ albums, onOpenAlbum, webSession }: SearchViewProps)
           <h1 className="large-title">Search</h1>
           <div className="mb-1 flex shrink-0 items-center gap-1.5 lg:hidden">
             <ThemeToggle compact />
-            <WebSignOutButton session={webSession} />
+            <ProfileButton session={webSession} />
           </div>
         </div>
 
